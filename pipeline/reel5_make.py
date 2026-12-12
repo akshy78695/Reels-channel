@@ -11,7 +11,12 @@ FLOOR = (0.72, 0.47, 0.3)
 SHIRTS = {'bada': (0.22, 0.5, 0.85), 'manjhla': (0.85, 0.3, 0.3), 'chhota': (0.25, 0.7, 0.45)}
 
 
-def box(c, s, y=170, col=YELLOW, a=1.0, size=78):
+NOBOX = False
+
+
+def box(c, s, y=170, col=YELLOW, a=1.0, size=78, force=False):
+    if NOBOX and not force:
+        return
     c.save(); c.push_group()
     c.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size)
     w = c.text_extents(s)[4]
@@ -153,8 +158,8 @@ def q2(c, t):
     rr(c, 400, 520, 280, 110, 10); fill_stroke(c, (0.95, 0.9, 0.8), 6)
     text(c, 'BAND', 540, 597, 60, (0.5, 0.2, 0.1))
     c.pop_group_to_source(); c.paint_with_alpha(0.35 + 0.65 * a); c.restore()
-    if t > 4.5:
-        b = pop(t, 4.5)
+    if t > 4.6:
+        b = pop(t, 4.6)
         glow(c, 860, 560, 200, (1, 0.9, 0.4), 0.6 * b)
         bulb(c, 860, 600, 0.6, 'off')
         text(c, '?', 860, 470, 120, (0.95, 0.35, 0.2), a=b, stroke=12)
@@ -169,7 +174,7 @@ def q3(c, t):
     states = [((k >> i) & 1) for i in range(3)] if t < 2.0 else [0, 0, 0]
     switchboard(c, 540, 760, states)
     grandsons(c, t, xs=(230, 540, 850), y=1250, looks=((0, -1),) * 3)
-    box(c, 'UPAR SIRF EK BAAR!', col=(1, 0.55, 0.45), a=pop(t, 1.9))
+    box(c, 'UPAR SIRF EK BAAR!', col=(1, 0.55, 0.45), a=pop(t, 2.4))
 
 
 def q4(c, t):
@@ -179,15 +184,15 @@ def q4(c, t):
         rr(c, 120 + k * 80, 1460 - k * 120, 420, 40, 6)
     c.set_source_rgb(0.6, 0.38, 0.22); c.fill()
     rr(c, 820, 100, 200, 320, 10); fill_stroke(c, (0.5, 0.3, 0.18), 9)
-    for who, t0, t1 in (('bada', 0.0, 1.5), ('manjhla', 2.3, 3.45)):
+    for who, t0, t1 in (('bada', 0.0, 1.5), ('manjhla', 1.9, 3.2)):
         if t0 <= t < t0 + 2.2:
             p = min(1, (t - t0) / (t1 - t0))
             sc = 1.1 if who == 'bada' else 0.98
             char(c, 260 + 620 * p, 1240 - 960 * p, sc, shirt=SHIRTS[who], look=(1, -1), mouth='o' if t > t1 else 'flat')
     stamp(c, 'GALAT!', 540, 820, t, 1.45)
-    if t > 3.4:
+    if t > 3.2:
         c.set_source_rgba(*WALL, 1); rr(c, 300, 680, 480, 200, 20); c.fill()
-    stamp(c, 'PHIR GALAT!', 540, 820, t, 3.4)
+    stamp(c, 'PHIR GALAT!', 540, 820, t, 3.2)
 
 
 def q5(c, t):
@@ -213,35 +218,57 @@ def q6(c, t):
     c.save(); c.translate(820, 820); c.scale(pul, pul)
     text(c, '?', 0, 0, 260, YELLOW, stroke=16); c.restore()
     box(c, 'USNE KYA KIYA?', a=pop(t, 0.1), size=90)
-    b = pop(t, 4.0)
+    b = pop(t, 3.9)
     text(c, 'COMMENT KARO', 540, 1490, 70, (1, 1, 1), a=b, stroke=12)
     text(c, 'Jawab Part 2 mein  ·  @ek.tha.kissa', 540, 1570, 46, YELLOW, a=b, stroke=10)
 
 
 P1 = [
-    (4.3, q1, [(0.3, 'Daadi ne kaha:', False, 0.65), (1.49, 'jo ye paheli suljhaayega...', False, 1.08), (3.05, 'haveli usi ki.', False, 0.72)]),
-    (5.9, q2, [(0.3, 'Neeche, teen switch.', False, 1.32), (2.24, 'Upar,', False, 0.4), (3.15, 'atari ke band kamre mein...', False, 1.2), (4.87, 'ek bulb.', False, 0.55)]),
-    (4.7, q3, [(0.3, 'Switch jitni baar chaaho dabao.', False, 1.25), (2.03, 'Par upar...', False, 0.61), (3.14, 'sirf ek baar ja sakte ho.', False, 1.05)]),
-    (4.4, q4, [(0.3, 'Bada pota gaya...', False, 0.69), (1.5, 'galat.', False, 0.33), (2.58, 'Manjhla gaya...', False, 0.45), (3.45, 'woh bhi galat.', False, 0.49)]),
-    (4.9, q5, [(0.3, 'Chhote ne ek switch dabaya,', False, 1.14), (1.83, 'das minute intezaar kiya...', False, 1.11), (3.4, 'aur sahi jawab de diya.', False, 0.95)]),
-    (5.6, q6, [(0.3, 'Usne kya kiya?', False, 0.75), (1.55, 'Comment mein batao.', False, 0.64), (2.82, 'Jawab...', False, 0.54), (3.71, 'Part 2 mein.', False, 0.65)]),
+    (4.4, q1, [(0.3, 'Daadi ne kaha:', False, 0.73), (1.53, 'jo ye paheli suljhaayega...', False, 1.2), (3.23, 'haveli usi ki.', False, 0.74)]),
+    (5.7, q2, [(0.3, 'Neeche, teen switch.', False, 1.32), (2.23, 'Upar,', False, 0.34), (3.03, 'atari ke band kamre mein...', False, 1.28), (4.72, 'ek bulb.', False, 0.47)]),
+    (5.2, q3, [(0.3, 'Switch jitni baar chaaho dabao.', False, 1.36), (2.41, 'Par upar...', False, 0.44), (3.58, 'sirf ek baar ja sakte ho.', False, 1.1)]),
+    (4.3, q4, [(0.3, 'Bada pota gaya...', False, 0.73), (1.45, 'galat.', False, 0.3), (2.12, 'Manjhla gaya...', False, 0.51), (3.23, 'woh bhi galat.', False, 0.5)]),
+    (4.9, q5, [(0.3, 'Chhote ne ek switch dabaya,', False, 1.05), (1.7, 'das minute intezaar kiya...', False, 1.09), (3.43, 'aur sahi jawab de diya.', False, 0.91)]),
+    (5.3, q6, [(0.3, 'Usne kya kiya?', False, 0.69), (1.37, 'Comment mein batao.', False, 0.58), (2.53, 'Jawab...', False, 0.38), (3.39, 'Part 2 mein.', False, 0.48)]),
 ]
 
 
 # ---------------- Part 2: the answer ----------------
+def r1(c, t):
+    global NOBOX
+    NOBOX = True
+    if t < 1.6:
+        q1(c, 3.0)
+    elif t < 4.2:
+        q2(c, 5.5)
+    else:
+        q3(c, 4.0)
+    NOBOX = False
+    if t < 4.2:
+        box(c, 'KAL KI PAHELI', col=(0.45, 0.85, 0.5), y=110 if t >= 1.6 else 170)
+    else:
+        box(c, 'UPAR SIRF EK BAAR!', col=(1, 0.55, 0.45))
+
+
+def r2(c, t):
+    global NOBOX
+    NOBOX = True; q6(c, 2.0); NOBOX = False
+    box(c, 'KAISE?  DEKHO!' if t > 1.6 else 'CHHOTE NE SAHI KAHA', col=(0.45, 0.85, 0.5), size=84)
+
+
 def a1(c, t):
     interior(c, board=False)
-    switchboard(c, 540, 700, (1 if t > 1.9 else 0, 0, 0), hl=0 if t > 1.9 else None)
-    frac = min(1, max(0, (t - 3.9) / 1.3))
+    switchboard(c, 540, 700, (1 if t > 0.5 else 0, 0, 0), hl=0 if t > 0.5 else None)
+    frac = min(1, max(0, (t - 1.9) / 1.1))
     clock(c, 540, 1180, 150, frac * 2)
-    text(c, '10 MIN', 540, 1420, 70, (0.2, 0.2, 0.2), a=pop(t, 3.9))
+    text(c, '10 MIN', 540, 1420, 70, (0.2, 0.2, 0.2), a=pop(t, 1.9))
     box(c, 'JAWAB', col=(0.45, 0.85, 0.5), a=pop(t, 0.1), size=100)
 
 
 def a2(c, t):
     interior(c, board=False)
     on1 = t < 0.6
-    switchboard(c, 540, 760, (1 if on1 else 0, 1 if t > 1.4 else 0, 0), hl=1 if t > 1.4 else (0 if t > 0.6 else None))
+    switchboard(c, 540, 760, (1 if on1 else 0, 1 if t > 1.6 else 0, 0), hl=1 if t > 1.6 else (0 if t > 0.6 else None))
     box(c, '1 BAND  ·  2 ON', a=pop(t, 0.6))
 
 
@@ -266,13 +293,13 @@ def cards(c, t, shown):
 def a3(c, t):
     c.set_source_rgb(*WALL); c.paint()
     box(c, 'UPAR JAAKAR...', a=pop(t, 0.1), y=120)
-    cards(c, t, (pop(t, 1.7), 0, 0))
+    cards(c, t, (pop(t, 1.55), 0, 0))
 
 
 def a4(c, t):
     c.set_source_rgb(*WALL); c.paint()
     box(c, 'UPAR JAAKAR...', y=120)
-    cards(c, t, (1, pop(t, 0.3), pop(t, 3.2)))
+    cards(c, t, (1, pop(t, 0.3), pop(t, 2.9)))
 
 
 def a5(c, t):
@@ -294,11 +321,13 @@ def a5(c, t):
 
 
 P2 = [
-    (5.5, a1, [(0.3, 'Jawab ye hai.', False, 0.76), (1.97, 'Chhote ne pehla switch on kiya...', False, 1.6), (3.99, 'aur das minute chhod diya.', False, 1.05)]),
-    (3.3, a2, [(0.3, 'Phir use band kiya,', False, 0.83), (1.33, 'aur doosra switch on kar diya.', False, 1.42)]),
-    (4.3, a3, [(0.3, 'Upar jaakar dekha.', False, 0.83), (1.79, 'Bulb jal raha hai?', False, 0.64), (3.27, 'Toh doosra switch.', False, 0.72)]),
-    (5.4, a4, [(0.3, 'Bujha hai, par garam?', False, 1.31), (2.17, 'Toh pehla.', False, 0.35), (3.2, 'Bujha aur thanda?', False, 0.65), (4.45, 'Toh teesra.', False, 0.46)]),
-    (4.2, a5, [(0.3, 'Kya tumne sahi socha tha?', False, 0.95), (1.83, 'Agli paheli...', False, 0.65), (2.95, 'kal.', False, 0.25)]),
+    (6.3, r1, [(0.3, 'Kal ki paheli yaad hai?', False, 1.07), (1.92, 'Neeche teen switch,', False, 0.89), (3.14, 'upar ek bulb...', False, 0.71), (4.52, 'aur upar sirf ek baar jaana tha.', False, 1.31)]),
+    (3.3, r2, [(0.3, 'Chhote ne sahi jawab diya.', False, 1.11), (2.05, 'Kaise?', False, 0.28), (2.74, 'Dekho.', False, 0.26)]),
+    (3.6, a1, [(0.3, 'Pehla switch on kiya...', False, 1.19), (2.04, 'aur das minute chhod diya.', False, 1.08)]),
+    (3.4, a2, [(0.3, 'Phir use band kiya,', False, 0.94), (1.56, 'aur doosra switch on kar diya.', False, 1.4)]),
+    (3.8, a3, [(0.3, 'Upar jaakar dekha.', False, 0.89), (1.55, 'Bulb jal raha hai?', False, 0.85), (2.75, 'Toh doosra switch.', False, 0.73)]),
+    (4.9, a4, [(0.3, 'Bujha hai, par garam?', False, 1.01), (1.96, 'Toh pehla.', False, 0.38), (2.93, 'Bujha aur thanda?', False, 0.72), (4.11, 'Toh teesra.', False, 0.43)]),
+    (4.0, a5, [(0.3, 'Kya tumne sahi socha tha?', False, 0.98), (1.9, 'Agli paheli...', False, 0.64), (2.8, 'kal.', False, 0.2)]),
 ]
 
 

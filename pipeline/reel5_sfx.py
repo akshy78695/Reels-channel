@@ -1,6 +1,6 @@
 import numpy as np, wave, sys
 part=sys.argv[1]; sr=44100
-D=29.8 if part=='p1' else 22.7
+D=29.8 if part=='p1' else 29.3
 N=int(sr*D); t=np.arange(N)/sr; rng=np.random.default_rng(4)
 def env(t0,t1,f=0.5): return np.clip((t-t0)/f,0,1)*np.clip((t1-t)/f,0,1)
 def hit(t0,fs,dec,amp):
@@ -22,8 +22,8 @@ while tt<endm:
     out+=hit(tt,(f,f*3.98),9,0.16)
     if k%4==0: out+=hit(tt,(ch[0]/2,),5,0.35)
     tt+=beat/2; k+=1
-ev={'p1':dict(clicks=[10.2+i/6 for i in range(12)]+[19.9],buzz=[16.35,18.3],ticks=(20.9,22.4),ding=[22.7],sting=[0.0,24.2]),
-    'p2':dict(clicks=[1.9,6.1,6.9],buzz=[],ticks=(3.9,5.2),ding=[10.5,13.4,16.3],sting=[0.0,18.5])}[part]
+ev={'p1':dict(clicks=[10.1+i/6 for i in range(12)]+[20.2],buzz=[16.75,18.5],ticks=(21.2,22.7),ding=[23.0],sting=[0.0,24.5]),
+    'p2':dict(clicks=[10.1,13.8,14.8],buzz=[],ticks=(11.5,12.6),ding=[18.15,20.7,23.3],sting=[0.0,9.6,25.3])}[part]
 for c0 in ev['clicks']: out+=click(c0)
 for b in ev['buzz']:
     d=t-b; m=(d>=0)&(d<0.45); out[m]+=0.3*np.sign(np.sin(2*np.pi*110*d[m]))*np.sin(2*np.pi*2*d[m]+1)
@@ -32,7 +32,7 @@ while tt<b: out+=hit(tt,(2400,),140,0.3); tt+=0.12
 for d0 in ev['ding']: out+=hit(d0,(1046.5,1568,2093),5,0.45)
 for s0 in ev['sting']: out+=hit(s0,(130.8,196,261.6,329.6),3,0.5)
 if part=='p2':
-    for k in range(6): out+=hit(18.6+k*0.09,(784*(1+0.25*k),),6,0.18)
+    for k in range(6): out+=hit(25.4+k*0.09,(784*(1+0.25*k),),6,0.18)
 L=int(sr*1.2); ir=rng.standard_normal(L)*np.exp(-np.arange(L)/sr*4.5); ir[0]=0
 wet=np.fft.irfft(np.fft.rfft(out,N+L)*np.fft.rfft(ir,N+L))[:N]
 out=out+0.22*wet/np.abs(wet).max()*np.abs(out).max()
