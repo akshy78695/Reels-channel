@@ -1,0 +1,10 @@
+{
+  "repo": "akshy78695/reels-channel",
+  "timezone": "Asia/Kolkata",
+  "slots": ["12:00", "17:00", "21:30"],
+  "keep_media_days": 7,
+  "pages_base": "https://akshy78695.github.io/reels-channel",
+  "raw_base": "https://raw.githubusercontent.com/akshy78695/reels-channel/media",
+  "instagram_api": "https://graph.instagram.com/v25.0",
+  "render": {"pct": 75, "samples": 8, "step": 2}
+}

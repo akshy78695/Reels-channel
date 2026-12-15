@@ -1,0 +1,28 @@
+{
+  "id": "_sample",
+  "sample": true,
+  "title": "Sample reel (pipeline test, never posted)",
+  "style": "blender",
+  "voice": {"name": "Kore", "style": "warm, natural Hindi storyteller, clear pronunciation, medium pace", "tempo": 1.05},
+  "phrases": [
+    {"hi": "रात के ठीक बारह बजे,", "cap": "Raat ke theek baarah baje,", "shot": 1},
+    {"hi": "पुरानी हवेली का दरवाज़ा खुद खुल गया।", "cap": "purani haveli ka darwaza khud khul gaya.", "shot": 1},
+    {"hi": "अंदर एक लाल गेंद अकेली उछल रही थी।", "cap": "Andar ek laal gend akeli uchhal rahi thi.", "shot": 2},
+    {"hi": "आपको क्या लगता है? कमेंट करो।", "cap": "Comment karo.", "cta": true}
+  ],
+  "keywords": ["BAARAH", "KHUD", "LAAL"],
+  "overlays": [
+    {"text": "12:00 AM", "from": 0, "to": 0, "kind": "big", "y": 360, "color": "white"},
+    {"text": "Purani haveli", "from": 1, "to": 1, "kind": "box", "y": 330, "color": "yellow"},
+    {"text": "Kalpanik drishya (recreation)", "from": 2, "to": 2, "kind": "small", "y": 1790}
+  ],
+  "end_card": {"question": "Gend kisne uchhali?", "note": "Sirf ek test.", "helpline": false},
+  "end_seconds": 2.6,
+  "music": "thriller",
+  "grade": "dark",
+  "cover": {"shot": 2, "u": 0.5, "top": "Ek Tha Kissa", "lines": [["Raat 12 baje", "white", 100], ["Laal gend", "red", 170]]},
+  "post": {
+    "youtube": {"title": "Haveli mein kaun tha? 🎈 #shorts", "description": "Test", "tags": ["ekthakissa"], "made_for_kids": false},
+    "instagram": {"caption": "Test"}
+  }
+}

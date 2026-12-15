@@ -1,0 +1,163 @@
+# Builds new reels for free on GitHub's runners: voice (Gemini), timing, 3D/2D shots in parallel,
+# captions + sound, then puts the finished videos on the "media" branch (served by GitHub Pages).
+# Nothing is posted anywhere from here: posting waits for the user's approval.
+name: Build reels
+
+on:
+  push:
+    branches: [main]
+    paths: ['auto/reels/**/reel.json', 'auto/reels/**/*.py']
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: 'Reel folder to (re)build, e.g. 2026-12-16-a or _sample. Empty = all new or changed reels.'
+        required: false
+        default: ''
+      fake_voice:
+        description: 'Use a stand-in voice (test without spending a Gemini request)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: build-reels
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  APT: ffmpeg libgl1 libegl1 libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      reels: ${{ steps.plan.outputs.reels }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get earlier narration from the media branch
+        run: |
+          git fetch --depth 1 origin media && git worktree add --detach media origin/media || mkdir -p media
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r auto/requirements.txt
+      - name: Voice and timing
+        id: plan
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python auto/lib/plan.py --media media \
+            ${{ inputs.reel != '' && format('--reel {0}', inputs.reel) || '' }} \
+            ${{ inputs.fake_voice && '--fake-tts' || '' }}
+      - name: Keep the voice and timing for the next jobs
+        if: steps.plan.outputs.count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: auto/reels/*/build/
+          retention-days: 3
+
+  render:
+    needs: prep
+    if: needs.prep.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: auto/reels}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip, cache-dependency-path: 'auto/requirements-*.txt'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT
+      - run: pip install -q -r auto/requirements-${{ matrix.style == '2d' && '2d' || 'render' }}.txt
+      - name: Render shot ${{ matrix.shot }} of ${{ matrix.reel }}
+        run: |
+          read PCT SAMPLES STEP < <(python -c "import json;c=json.load(open('auto/config.json'))['render'];r=json.load(open('auto/reels/${{ matrix.reel }}/reel.json')).get('render',{});c.update(r);print(c['pct'],c['samples'],c['step'])")
+          PCT=$PCT SAMPLES=$SAMPLES STEP=$STEP python auto/lib/shotrun.py auto/reels/${{ matrix.reel }} ${{ matrix.shot }} 2>&1 | grep --line-buffered -E "^shot |clip |Error|rror:" 
+          test -f auto/reels/${{ matrix.reel }}/build/shots/shot_${{ matrix.shot }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot-${{ matrix.reel }}-${{ matrix.shot }}
+          path: auto/reels/${{ matrix.reel }}/build/shots/shot_${{ matrix.shot }}.mp4
+          retention-days: 3
+
+  compose:
+    needs: [prep, render]
+    if: always() && needs.prep.result == 'success' && needs.prep.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        reel: ${{ fromJSON(needs.prep.outputs.reels) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: auto/reels}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shot-${{ matrix.reel }}-*
+          path: auto/reels/${{ matrix.reel }}/build/shots
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r auto/requirements.txt
+      - name: Check every shot rendered
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          d = 'auto/reels/${{ matrix.reel }}'
+          miss = [k for k in json.load(open(d + '/build/timing.json'))['shots'] if not os.path.exists(f'{d}/build/shots/shot_{k}.mp4')]
+          if miss: sys.exit(f'missing shots {miss}: see the render jobs')
+          PY
+      - name: Captions, sound, cover
+        run: |
+          python auto/lib/compose.py auto/reels/${{ matrix.reel }}
+          b=auto/reels/${{ matrix.reel }}/build
+          cp $b/vo_raw.wav $b/voice_hash.txt $b/timing.json $b/source_hash.txt $b/out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.reel }}
+          path: auto/reels/${{ matrix.reel }}/build/out/
+          retention-days: 7
+
+  publish:
+    needs: [prep, compose]
+    if: always() && needs.prep.result == 'success' && needs.prep.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'out-*', path: outs}
+      - name: Name the outputs by reel
+        run: |
+          mkdir -p outs2; for d in outs/out-*; do [ -d "$d" ] && mv "$d" "outs2/${d#outs/out-}"; done; ls outs2
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Update the media branch and status files
+        run: |
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin media; then git worktree add --detach media origin/media; else git worktree add --orphan -b media-first media; fi
+          python auto/lib/publish.py outs2 media
+          cd media
+          git checkout -q --orphan "media-$GITHUB_RUN_ID"
+          git add -A && git commit -qm "Reels media $(date -u +%F)"
+          git push -f origin HEAD:refs/heads/media
+          cd ..
+          git add auto/reels/*/status.json
+          git commit -qm "Built reels: ${{ join(fromJSON(needs.prep.outputs.reels), ', ') }}" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Summary
+        run: |
+          for f in auto/reels/*/status.json; do python -c "import json,sys;s=json.load(open('$f'));print('$f'.split('/')[2], s.get('video_url'))"; done >> $GITHUB_STEP_SUMMARY

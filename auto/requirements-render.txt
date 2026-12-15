@@ -1,0 +1,3 @@
+numpy
+pillow
+bpy==5.3.1

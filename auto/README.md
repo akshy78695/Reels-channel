@@ -1,0 +1,45 @@
+# Ek Tha Kissa: free daily reels
+
+3 reels a day, made and posted for free, each one waiting for the user's OK.
+
+```
+01:30 IST  Claude writes 3 reels (script, scenes, captions, titles)  -> pushes auto/reels/<date>-a|b|c
+           GitHub Actions "Build reels": Gemini voice (Kore) -> timing -> every shot rendered in
+           parallel in Blender -> captions, sound, cover -> media branch (GitHub Pages)
+08:15 IST  Claude posts the 3 previews in chat and asks to post them
+on "yes"   Claude schedules YouTube through Windsor and marks the reel approved
+12:00, 17:00, 21:30 IST
+           YouTube goes live by itself; "Post approved reels to Instagram" posts the Reel with
+           Instagram's official API
+```
+
+Everything runs on free tiers: GitHub Actions is free for public repositories, the Gemini API free
+tier gives a few voice requests a day (one per reel), Instagram's own API is free, Windsor's free plan
+keeps one platform (YouTube). YouTube's own upload API is not used, because Google keeps videos
+uploaded by unaudited apps private.
+
+- How to write a reel: `NIGHTLY.md`
+- Preview and approval: `APPROVE.md`
+- Code: `lib/` (tts, vo, shotrun, toon, compose, music, plan, publish, approve, ig_post, ig_refresh)
+- Settings: `config.json` (posting times, how long videos stay on the media branch, render quality)
+- Test reel: `reels/_sample` (never posted). Build it from the Actions tab: Build reels, Run workflow,
+  reel `_sample`, tick "Use a stand-in voice".
+
+## One-time setup (done by the user, keys never go through Claude)
+
+1. **Gemini key.** In Google AI Studio (aistudio.google.com), choose Get API key, then Create API key.
+   In this repository: Settings, Secrets and variables, Actions, New repository secret.
+   Name `GEMINI_API_KEY`, paste the key, Add secret.
+2. **Instagram token.** At developers.facebook.com: My Apps, Create app, choose the use case for
+   managing content on Instagram. In the app open Instagram, API setup with Instagram login,
+   Generate access tokens, Add account, sign in as @ek.tha.kissa and allow it. Copy the token and save
+   it as the repository secret `IG_TOKEN`. (The account must be a professional account, which it is
+   already if it is connected to Windsor. If Meta asks for a tester invite, accept it in the Instagram
+   app.)
+3. **Preview page.** After the first build has run: Settings, Pages, Source "Deploy from a branch",
+   branch `media`, folder `/ (root)`, Save. Previews then play at
+   https://akshy78695.github.io/reels-channel/
+4. **Windsor.** When the free trial ends, keep YouTube as the one connected account on the free plan.
+5. Optional: a fine-grained GitHub token for this repository with "Secrets: read and write", saved as
+   `GH_PAT`, lets the weekly workflow save a refreshed Instagram token by itself. Without it, GitHub
+   emails a reminder when the Instagram token needs replacing (every 60 days at most).

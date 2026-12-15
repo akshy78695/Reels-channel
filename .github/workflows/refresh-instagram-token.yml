@@ -1,0 +1,32 @@
+# Instagram tokens last 60 days. This refreshes it every week.
+# If the refreshed token is a new string, it is saved back to the IG_TOKEN secret, which needs
+# a GH_PAT secret (fine-grained token for this repo with "Secrets: read and write").
+name: Refresh Instagram token
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 auto/lib/ig_refresh.py "$RUNNER_TEMP/tok"
+      - name: Save the new token
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          [ -s "$RUNNER_TEMP/tok" ] || exit 0
+          if [ "$(cat $RUNNER_TEMP/tok)" = "$IG_TOKEN" ]; then echo "Same token, now valid for 60 more days."; exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then echo "::error::Instagram gave a new token but there is no GH_PAT secret to save it. Make a new token in the Meta app and save it as IG_TOKEN."; exit 1; fi
+          gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/tok"
+          rm -f "$RUNNER_TEMP/tok"; echo "Saved the refreshed token."
