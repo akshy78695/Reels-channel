@@ -7,11 +7,11 @@ Nothing goes public without the user's yes for that reel.
 1. `git pull`, then read `auto/reels/<today>-a|b|c/status.json`. A reel is ready when `built_at` is
    from last night and `fake_voice` is false.
 2. If a reel is missing, look at the last "Build reels" run:
-   `gh api repos/akshy78695/reels-channel/actions/runs?per_page=3` and its jobs, and say which reel
+   `gh api repos/akshy78695/Reels-channel/actions/runs?per_page=3` and its jobs, and say which reel
    failed and why in one line.
 3. Download each ready `reel.mp4` (from `video_url`, or `raw_video_url`) into
    `/mnt/project-files/reels/auto/<id>/` and attach them to the post, with each reel's YouTube title,
-   its length, and the preview page https://akshy78695.github.io/reels-channel/ .
+   its length, and the preview page https://akshy78695.github.io/Reels-channel/ .
 4. Ask once: should these post at 12:00, 5:00 PM and 9:30 PM? The user can approve some, all, or ask
    for changes.
 

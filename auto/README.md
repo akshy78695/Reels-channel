@@ -38,7 +38,7 @@ uploaded by unaudited apps private.
    app.)
 3. **Preview page.** After the first build has run: Settings, Pages, Source "Deploy from a branch",
    branch `media`, folder `/ (root)`, Save. Previews then play at
-   https://akshy78695.github.io/reels-channel/
+   https://akshy78695.github.io/Reels-channel/
 4. **Windsor.** When the free trial ends, keep YouTube as the one connected account on the free plan.
 5. Optional: a fine-grained GitHub token for this repository with "Secrets: read and write", saved as
    `GH_PAT`, lets the weekly workflow save a refreshed Instagram token by itself. Without it, GitHub
