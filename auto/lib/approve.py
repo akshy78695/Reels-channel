@@ -4,12 +4,13 @@ usage:
   python approve.py <id>                      approve; Instagram + YouTube at the reel's slot
   python approve.py <id> --at "2026-12-16 16:00"   approve for that time (India time)
   python approve.py <id> --no-instagram       approve for YouTube only
-  python approve.py <id> --youtube-id VIDEO   record the YouTube video id after the Windsor upload
+  python approve.py <id> --youtube-by-hand    the user uploads this one to YouTube themselves
+  python approve.py <id> --youtube-id VIDEO   record the YouTube video id once it is up
   python approve.py <id> --cancel             take the approval back (before it posts)
 
-Prints the chosen time in India time and in UTC; pass the UTC time as publish_at to Windsor's
-youtube_upload_video (privacy_status private) so both platforms go live together.
-The Instagram workflow posts the reel when post_at has passed (it checks every 20 minutes).
+Prints the chosen time in India time and in UTC. At that time the posting workflow (every 20 minutes)
+posts to Instagram with the official API and adds the reel to auto/youtube-feed.xml, which the user's
+own Zapier Zap uploads to YouTube as public within about 15 minutes.
 """
 import datetime as dt, json, os, sys
 from zoneinfo import ZoneInfo
@@ -65,7 +66,10 @@ def main():
     if '--cancel' in args:
         if st.get('instagram', {}).get('media_id'):
             raise SystemExit('already on Instagram; delete it there instead')
+        if st.get('youtube', {}).get('fed_at'):
+            print('note: already handed to YouTube; delete the video in YouTube Studio if it went up')
         st['approved'] = False; st.pop('post_at', None); st.setdefault('instagram', {}).pop('post_at', None)
+        st.setdefault('youtube', {}).pop('publish_at', None)
         json.dump(st, open(p, 'w'), indent=1); print('approval cancelled for', rid); return
     if '--youtube-id' in args:
         st.setdefault('youtube', {})['video_id'] = args[args.index('--youtube-id') + 1]
@@ -85,7 +89,12 @@ def main():
         ig['skip'] = True; ig.pop('post_at', None)
     else:
         ig.pop('skip', None); ig['post_at'] = utc
-    st.setdefault('youtube', {})['publish_at'] = utc
+    yt = st.setdefault('youtube', {})
+    yt['publish_at'] = utc; yt.pop('fed_at', None)
+    if '--youtube-by-hand' in args:          # the user uploads this one in the YouTube app
+        yt['skip'] = True
+    else:
+        yt.pop('skip', None)
     json.dump(st, open(p, 'w'), indent=1)
     print(f'{rid} approved for {t:%a %d %b %H:%M} India time ({utc})')
 

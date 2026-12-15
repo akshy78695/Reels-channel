@@ -4,7 +4,7 @@ usage: python publish.py <outs_dir> <media_dir>
 
 outs_dir/<id>/ holds reel.mp4, cover.jpg, vo_raw.wav, voice_hash.txt, timing.json, source_hash.txt.
 The media branch keeps only the last few days of reels (config keep_media_days), plus any reel that is
-approved but not yet on Instagram, so the repository stays small. It is served by GitHub Pages
+approved but not yet on Instagram or handed to YouTube, so the repository stays small. It is served by GitHub Pages
 (real video links for previews and for Instagram) and by raw.githubusercontent.com.
 """
 import datetime as dt, json, os, shutil, subprocess, sys
@@ -70,7 +70,13 @@ def main():
         except ValueError:
             day = None
         st = status_of(rid)
-        waiting = st.get('approved') and not st.get('instagram', {}).get('media_id') and st.get('instagram', {}).get('post_at')
+        ig, yt = st.get('instagram', {}), st.get('youtube', {})
+        ig_wait = ig.get('post_at') and not ig.get('media_id') and not ig.get('skip')
+        # YouTube gets the file through the feed; keep it 2 days after it was handed over
+        yt_wait = (yt.get('publish_at') and not yt.get('video_id') and not yt.get('skip')
+                   and (not yt.get('fed_at') or dt.datetime.fromisoformat(yt['fed_at'].replace('Z', '+00:00'))
+                        > dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)))
+        waiting = st.get('approved') and (ig_wait or yt_wait)
         if (day is None and rid.startswith('_') and rid not in built) or (day and day < keep and not waiting):
             shutil.rmtree(p); print('removed old', rid)
 

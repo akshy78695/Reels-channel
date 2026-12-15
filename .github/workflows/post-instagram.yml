@@ -1,6 +1,7 @@
-# Posts approved reels to Instagram at their time, with Instagram's official API.
-# Only reels with approved: true in status.json are posted (Claude sets that after the user says yes).
-name: Post approved reels to Instagram
+# At each approved reel's time: posts it to Instagram with Instagram's official API, and adds it to
+# auto/youtube-feed.xml, which the user's own Zapier Zap uploads to YouTube.
+# Only reels with approved: true in status.json are touched (Claude sets that after the user says yes).
+name: Post approved reels
 
 on:
   schedule:
@@ -25,26 +26,34 @@ jobs:
         run: |
           python3 - <<'PY' >> $GITHUB_OUTPUT
           import json, os, datetime as dt
-          now = dt.datetime.now(dt.timezone.utc); n = 0
+          now = dt.datetime.now(dt.timezone.utc); n = 0; y = 0
+          t = lambda v: dt.datetime.fromisoformat(v.replace('Z', '+00:00'))
           for r in os.listdir('auto/reels'):
               p = f'auto/reels/{r}/status.json'
               if os.path.exists(p):
-                  s = json.load(open(p)); ig = s.get('instagram', {})
+                  s = json.load(open(p)); ig = s.get('instagram', {}); yt = s.get('youtube', {})
                   if s.get('approved') and ig.get('post_at') and not ig.get('media_id') and not ig.get('skip') and ig.get('attempts', 0) < 3 \
-                     and dt.datetime.fromisoformat(ig['post_at'].replace('Z', '+00:00')) <= now:
+                     and t(ig['post_at']) <= now:
                       n += 1
+                  if s.get('approved') and yt.get('publish_at') and not yt.get('fed_at') and not yt.get('video_id') \
+                     and not yt.get('skip') and t(yt['publish_at']) <= now:
+                      y += 1
+          print(f'youtube={y}')
           print(f'count={n}')
           PY
-      - name: Post
+      - name: Hand due reels to YouTube (feed for the Zap)
+        if: steps.due.outputs.youtube != '0'
+        run: python3 auto/lib/yt_feed.py
+      - name: Post to Instagram
         if: steps.due.outputs.count != '0'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python3 auto/lib/ig_post.py
       - name: Save what was posted
-        if: always() && steps.due.outputs.count != '0'
+        if: always() && (steps.due.outputs.count != '0' || steps.due.outputs.youtube != '0')
         run: |
           git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add auto/reels/*/status.json
-          git commit -qm "Instagram posting result" || exit 0
+          git add auto/reels/*/status.json auto/youtube-feed.xml 2>/dev/null || git add auto/reels/*/status.json
+          git commit -qm "Posting result" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

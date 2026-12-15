@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+ <channel>
+  <title>Ek Tha Kissa: reels ready for YouTube</title>
+  <link>https://github.com/akshy78695/Reels-channel</link>
+  <description>Approved reels whose YouTube time has come. Read by the user's own Zapier Zap.</description>
+  <lastBuildDate>Tue, 15 Dec 2026 08:30:00 +0000</lastBuildDate>
+  <item>
+   <title>SETUP SAMPLE, only for mapping the Zap fields, not a reel to upload</title>
+   <link>https://raw.githubusercontent.com/akshy78695/Reels-channel/main/videos/002-spotlight-effect.mp4</link>
+   <description>Sample description line one
+
+#ekthakissa</description>
+   <category>false</category>
+   <guid isPermaLink="false">ek-tha-kissa-setup-sample</guid>
+   <pubDate>Tue, 15 Dec 2026 08:30:00 +0000</pubDate>
+  </item>
+ </channel>
+</rss>

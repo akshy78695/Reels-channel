@@ -7,17 +7,18 @@
            GitHub Actions "Build reels": Gemini voice (Kore) -> timing -> every shot rendered in
            parallel in Blender -> captions, sound, cover -> media branch (GitHub Pages)
 08:15 IST  Claude posts the 3 previews in chat and asks to post them
-on "yes"   the session started by that reply schedules YouTube through Windsor (private, set to
-           go public at the slot) and marks the reel approved
+on "yes"   the session started by that reply marks the reel approved with its time
 2:00, 4:00, 6:00 PM IST
-           YouTube goes live by itself; "Post approved reels to Instagram" posts the Reel with
-           Instagram's official API
+           "Post approved reels" (every 20 minutes) posts the Reel with Instagram's official API
+           and adds it to auto/youtube-feed.xml; the user's own free Zap uploads it to YouTube as
+           public within about 15 minutes
 ```
 
 Everything runs on free tiers: GitHub Actions is free for public repositories, the Gemini API free
-tier gives a few voice requests a day (one per reel), Instagram's own API is free, Windsor's free plan
-keeps one platform (YouTube). YouTube's own upload API is not used, because Google keeps videos
-uploaded by unaudited apps private.
+tier gives a few voice requests a day (one per reel), Instagram's own API is free, and YouTube uploads
+go through a free Zapier Zap (about 90 tasks a month of the 100 free). Windsor's free plan uploads
+only 1 video a day, and an upload from your own Google API project stays locked private until Google
+audits it, so neither is used for YouTube.
 
 - How to write a reel: `NIGHTLY.md`
 - Preview and approval: `APPROVE.md`
@@ -42,10 +43,19 @@ uploaded by unaudited apps private.
 3. **Preview page.** After the first build has run: Settings, Pages, Source "Deploy from a branch",
    branch `media`, folder `/ (root)`, Save. Previews then play at
    https://akshy78695.github.io/Reels-channel/
-4. **Windsor.** When the free trial ends, keep YouTube as the one connected account on the free plan.
-   Instagram posting does not need Windsor (it uses Instagram's own API), but Windsor's Instagram
-   view counts stop on the free plan.
-5. Optional: a fine-grained GitHub token for this repository with "Secrets: read and write", saved as
+4. **YouTube Zap (free Zapier plan).** At zapier.com: Create, Zap.
+   - Trigger: app "RSS by Zapier", event "New Item in Feed", Feed URL
+     `https://raw.githubusercontent.com/akshy78695/Reels-channel/main/auto/youtube-feed.xml`.
+     Test it: it finds an item titled "SETUP SAMPLE". That item is only there so the fields can be
+     picked; it is never uploaded, because a Zap ignores items that exist when it is turned on.
+   - Action: app "YouTube", event "Upload Video", sign in as the Ek Tha Kissa channel.
+     Video = Link, Title = Title, Description = Description, Privacy Status = public,
+     Made For Kids = Categories, Notify Subscribers = true.
+   - Choose **Skip test** (a test would upload the sample), then Publish.
+   Each reel then uses 1 Zapier task: 3 a day is about 90 of the 100 free tasks a month.
+5. **Windsor.** Not needed for posting. When the trial ends, its free plan can keep one account for
+   view counts (YouTube or Instagram).
+6. Optional: a fine-grained GitHub token for this repository with "Secrets: read and write", saved as
    `GH_PAT`, lets the weekly workflow save a refreshed Instagram token by itself. Without it, GitHub
    emails a reminder when the Instagram token needs replacing (every 60 days at most).
 
@@ -57,6 +67,8 @@ uploaded by unaudited apps private.
 | GitHub Pages (previews, Instagram video link) | Free for a public repository | 1 GB site, about 100 GB a month; media older than 4 days is removed |
 | Gemini voice (Kore) | Free tier, no billing | Google does not publish the free voice numbers. AI Studio showed about 3 a minute and 10 a day for the main voice model in Nov 2026. One request per reel; if the main model's day is used up the lite model is tried; if both fail, add the voice by hand (`APPROVE.md`) |
 | Instagram API | Free | 100 API posts a day; token lasts 60 days |
-| Windsor (YouTube upload) | Free plan after the trial: 1 source, 1 account; write actions are not tied to a plan | 100 MB per video. If it ever refuses, upload by hand (`APPROVE.md`) |
+| YouTube via Zapier Zap | Free plan: 100 tasks a month, feed checked about every 15 minutes | 1 task per reel, so 3 a day is about 90 a month. A month with 31 days and retries is close to the cap; any reel can go by hand instead (`APPROVE.md`) |
+| Windsor | Not used for posting | Its free plan uploads only 1 YouTube video a day (found Dec 15) |
+| Own YouTube API project | Not used | Uploads stay locked private until Google audits the project |
 
 The repository must stay public for Actions minutes to stay free.

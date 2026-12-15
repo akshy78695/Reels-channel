@@ -22,32 +22,27 @@ Nothing goes public without the user's yes for that reel.
 ## When the user approves a reel
 
 Do this only in a session started by the user's own approval message, right after it, never from a
-scheduled or unattended run (those cannot post publicly). The YouTube upload happens now, as a private
-video set to go public at the slot; the Instagram post is made later by GitHub Actions because the
-reel is marked approved. No Claude session has to be running at posting time.
+scheduled or unattended run. Nothing is uploaded now: at the reel's time GitHub Actions posts it to
+Instagram and adds it to `auto/youtube-feed.xml`, and the user's own Zapier Zap uploads it to YouTube
+as public. No Claude session has to be running at posting time.
 
-1. `python auto/lib/approve.py <id>` (or `--at "YYYY-MM-DD HH:MM"` for another India time). It prints
-   the time in UTC. Commit `status.json` and push to `main`.
-2. YouTube, with Windsor's `youtube_upload_video` (account 182819): `video_url` = the reel's
-   `raw_video_url`, title, description and tags from `reel.json` `post.youtube`,
-   `made_for_kids` from there (false for true crime), `privacy_status` private, `publish_at` = the UTC
-   time from step 1. Then `python auto/lib/approve.py <id> --youtube-id <video id>` and push.
-3. Instagram needs nothing more: the "Post approved reels to Instagram" workflow posts it at that time
-   with the official API, and writes the link into `status.json` (`instagram.permalink`).
-   If posting fails, `instagram.error` says why and GitHub emails the repository owner.
+1. `python auto/lib/approve.py <id>` (or `--at "YYYY-MM-DD HH:MM"` for another India time). Commit
+   `status.json` and push to `main`.
+2. Nothing more for either platform. Instagram's link lands in `status.json` (`instagram.permalink`);
+   if posting fails, `instagram.error` says why and GitHub emails the repository owner.
+   `youtube.fed_at` shows when the reel was handed to the Zap; the Zap's own history in Zapier shows
+   whether the upload worked.
 
-### If the YouTube upload through Windsor fails or is not allowed
+### If the user wants to upload a reel to YouTube by hand
 
-Windsor's free plan keeps one connected account. If the upload is refused (plan, quota, or the
-account is not connected), do not try another route. Tell the user in one line and give them, for
-uploading by hand in the YouTube app: the reel file (attach it), the title, the description, the
-audience setting (made for kids yes or no) and the slot time to schedule it for. When they send the
-video link back, run `approve.py <id> --youtube-id <id from the link>` and push. Instagram still
-posts by itself.
+Use `approve.py <id> --youtube-by-hand` so it never enters the feed. Give the user, for the YouTube
+app: the reel file (attach it), the title, the description, the audience setting (made for kids yes
+or no) and the time. When they send the video link back, run `approve.py <id> --youtube-id <id from the
+link>` and push. Do the same if the Zap is off or Zapier's free tasks for the month are used up.
 
 ## Changes
 
 Edit the reel's `reel.json`, `shots.py` or `sfx.py` and push: the reel rebuilds by itself. The voice
 is made again only if the spoken text or voice settings changed (a few free requests a day).
-To take back an approval before it posts: `python auto/lib/approve.py <id> --cancel`, push, and delete
-the scheduled YouTube video in YouTube Studio.
+To take back an approval before it posts: `python auto/lib/approve.py <id> --cancel` and push. If the
+time has already passed, it may be on YouTube already: the user deletes it in YouTube Studio.
