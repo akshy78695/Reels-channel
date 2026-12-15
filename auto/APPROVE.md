@@ -12,10 +12,15 @@ Nothing goes public without the user's yes for that reel.
 3. Download each ready `reel.mp4` (from `video_url`, or `raw_video_url`) into
    `/mnt/project-files/reels/auto/<id>/` and attach them to the post, with each reel's YouTube title,
    its length, and the preview page https://akshy78695.github.io/Reels-channel/ .
-4. Ask once: should these post at 12:00, 5:00 PM and 9:30 PM? The user can approve some, all, or ask
+4. Ask once: should these post at 2:00, 4:00 and 6:00 PM? The user can approve some, all, or ask
    for changes.
 
 ## When the user approves a reel
+
+Do this only in a session started by the user's own approval message, right after it, never from a
+scheduled or unattended run (those cannot post publicly). The YouTube upload happens now, as a private
+video set to go public at the slot; the Instagram post is made later by GitHub Actions because the
+reel is marked approved. No Claude session has to be running at posting time.
 
 1. `python auto/lib/approve.py <id>` (or `--at "YYYY-MM-DD HH:MM"` for another India time). It prints
    the time in UTC. Commit `status.json` and push to `main`.

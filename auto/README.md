@@ -7,8 +7,9 @@
            GitHub Actions "Build reels": Gemini voice (Kore) -> timing -> every shot rendered in
            parallel in Blender -> captions, sound, cover -> media branch (GitHub Pages)
 08:15 IST  Claude posts the 3 previews in chat and asks to post them
-on "yes"   Claude schedules YouTube through Windsor and marks the reel approved
-12:00, 17:00, 21:30 IST
+on "yes"   the session started by that reply schedules YouTube through Windsor (private, set to
+           go public at the slot) and marks the reel approved
+2:00, 4:00, 6:00 PM IST
            YouTube goes live by itself; "Post approved reels to Instagram" posts the Reel with
            Instagram's official API
 ```

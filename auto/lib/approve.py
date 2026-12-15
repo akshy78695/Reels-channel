@@ -2,7 +2,7 @@
 
 usage:
   python approve.py <id>                      approve; Instagram + YouTube at the reel's slot
-  python approve.py <id> --at "2026-12-16 17:00"   approve for that time (India time)
+  python approve.py <id> --at "2026-12-16 16:00"   approve for that time (India time)
   python approve.py <id> --no-instagram       approve for YouTube only
   python approve.py <id> --youtube-id VIDEO   record the YouTube video id after the Windsor upload
   python approve.py <id> --cancel             take the approval back (before it posts)

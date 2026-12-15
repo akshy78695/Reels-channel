@@ -1,7 +1,7 @@
 {
   "repo": "akshy78695/Reels-channel",
   "timezone": "Asia/Kolkata",
-  "slots": ["12:00", "17:00", "21:30"],
+  "slots": ["14:00", "16:00", "18:00"],
   "keep_media_days": 7,
   "pages_base": "https://akshy78695.github.io/Reels-channel",
   "raw_base": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media",

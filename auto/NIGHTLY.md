@@ -7,7 +7,8 @@ the user approves each reel in chat (see `APPROVE.md`).
 ## What to make
 
 - Reel folders are `auto/reels/YYYY-MM-DD-a`, `-b`, `-c`, where the date is the India date the reels
-  will post (the run's own India date, since it runs after midnight). Slots: a = 12:00, b = 17:00, c = 21:30 IST.
+  will post (the run's own India date, since it runs after midnight). Slots: a = 2:00 PM, b = 4:00 PM, c = 6:00 PM IST
+  (from `config.json`).
 - Pick 3 different stories. Read the channel's notes first (memory: research log, growth plan, what did
   well) and `ls auto/reels pipeline` so nothing repeats. Mix kinds: a true story, a "what if" science
   idea, a riddle or mind trick. What has done best so far: riddles (Daadi ki Paheli) and true mysteries.
