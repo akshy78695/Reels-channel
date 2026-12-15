@@ -12,7 +12,8 @@ import hashlib, json, os, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REELS = os.path.join(ROOT, 'reels')
 LIB = os.path.join(ROOT, 'lib')
-SOURCES = ('reel.json', 'shots.py', 'scene.py', 'sfx.py')
+SOURCES = ('reel.json', 'shots.py', 'scene.py', 'sfx.py', 'voice.wav', 'voice.mp3', 'voice.m4a')
+HAND_VOICE = ('voice.wav', 'voice.mp3', 'voice.m4a')   # narration made by hand in AI Studio
 
 
 def src_hash(d):
@@ -70,15 +71,22 @@ def main():
             vf = os.path.join(media, rid, 'voice_hash.txt')
             cached = (os.path.exists(vf) and os.path.exists(os.path.join(media, rid, 'vo_raw.wav'))
                       and open(vf).read().strip() == vh)
+        hand = next((os.path.join(d, f) for f in HAND_VOICE if os.path.isfile(os.path.join(d, f))), None)
+        if hand:
+            vh = 'hand-' + hashlib.sha256(open(hand, 'rb').read()).hexdigest()[:16]
         try:
-            if cached:
+            if hand:
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', hand, '-ac', '1', '-ar', '24000',
+                                os.path.join(b, 'vo_raw.wav')], check=True)
+                print(rid, 'using the narration file added by hand', flush=True)
+            elif cached:
                 shutil.copy(os.path.join(media, rid, 'vo_raw.wav'), os.path.join(b, 'vo_raw.wav'))
                 print(rid, 'reusing narration', flush=True)
             else:
                 if n and not fake:
                     subprocess.run(['sleep', '25'])           # stay under the per-minute TTS limit
                 subprocess.run([sys.executable, os.path.join(LIB, 'tts.py'), d] + (['--fake'] if fake else []), check=True)
-            open(os.path.join(b, 'voice_hash.txt'), 'w').write(vh + ('-fake' if fake else ''))
+            open(os.path.join(b, 'voice_hash.txt'), 'w').write(vh + ('-fake' if fake and not hand else ''))
             subprocess.run([sys.executable, os.path.join(LIB, 'vo.py'), d], check=True)
         except subprocess.CalledProcessError as e:
             print(f'::error::{rid}: narration failed ({e})', flush=True)

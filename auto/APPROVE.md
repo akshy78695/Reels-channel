@@ -8,7 +8,11 @@ Nothing goes public without the user's yes for that reel.
    from last night and `fake_voice` is false.
 2. If a reel is missing, look at the last "Build reels" run:
    `gh api repos/akshy78695/Reels-channel/actions/runs?per_page=3` and its jobs, and say which reel
-   failed and why in one line.
+   failed and why in one line. If the voice failed because today's free voice allowance was used up
+   ("TTS failed on every model"), say so and offer the hand-made voice: the user makes the narration
+   in Google AI Studio (Generate speech, voice Kore) from the reel's `phrases[].hi` lines, one short
+   pause between lines, and sends the file in the chat. A session started by that message saves it as
+   `auto/reels/<id>/voice.wav` (or .mp3 / .m4a) and pushes; the reel rebuilds with it.
 3. Download each ready `reel.mp4` (from `video_url`, or `raw_video_url`) into
    `/mnt/project-files/reels/auto/<id>/` and attach them to the post, with each reel's YouTube title,
    its length, and the preview page https://akshy78695.github.io/Reels-channel/ .
@@ -31,6 +35,15 @@ reel is marked approved. No Claude session has to be running at posting time.
 3. Instagram needs nothing more: the "Post approved reels to Instagram" workflow posts it at that time
    with the official API, and writes the link into `status.json` (`instagram.permalink`).
    If posting fails, `instagram.error` says why and GitHub emails the repository owner.
+
+### If the YouTube upload through Windsor fails or is not allowed
+
+Windsor's free plan keeps one connected account. If the upload is refused (plan, quota, or the
+account is not connected), do not try another route. Tell the user in one line and give them, for
+uploading by hand in the YouTube app: the reel file (attach it), the title, the description, the
+audience setting (made for kids yes or no) and the slot time to schedule it for. When they send the
+video link back, run `approve.py <id> --youtube-id <id from the link>` and push. Instagram still
+posts by itself.
 
 ## Changes
 

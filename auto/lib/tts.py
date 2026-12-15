@@ -4,12 +4,17 @@ usage: python tts.py <reel_dir> [--fake]
 
 Reads reel.json (phrases[].hi), writes <reel_dir>/build/vo_raw.wav (24 kHz mono).
 One API call per reel, because the free tier allows only a few TTS requests a day.
+If the reel folder holds voice.wav / voice.mp3 / voice.m4a (made by hand in AI Studio), plan.py uses that
+instead and this script is not called.
 --fake writes a stand-in track (tones per phrase) so the pipeline can be tested without a key.
 """
 import base64, json, os, sys, time, urllib.request, urllib.error, wave
 import numpy as np
 
-MODEL = os.environ.get('TTS_MODEL', 'gemini-3.8-flash-tts')
+# The free tier gives each model its own small daily allowance, so if the first model's
+# allowance is used up the next one is tried. Both are free; neither needs billing.
+MODELS = [m.strip() for m in os.environ.get(
+    'TTS_MODELS', 'gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts').split(',') if m.strip()]
 API = 'https://generativelanguage.googleapis.com/v1beta'
 
 
@@ -50,16 +55,16 @@ def find_audio(obj):
     return None
 
 
-def call_gemini(text, voice, style, key):
+def call_model(model, text, voice, style, key):
     tries = [
         ('interactions', f'{API}/interactions', {
-            'model': MODEL,
+            'model': model,
             'input': [{'type': 'user_input', 'content': [{
                 'type': 'text', 'text': text,
                 'annotations': [{'type': 'speech_metadata', 'style': style}]}]}],
             'response_format': {'type': 'audio'},
             'generation_config': {'speech_config': [{'voice': voice}]}}),
-        ('generateContent', f'{API}/models/{MODEL}:generateContent', {
+        ('generateContent', f'{API}/models/{model}:generateContent', {
             'contents': [{'parts': [{'text': f'Say in a {style} voice: {text}'}]}],
             'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {
                 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}}}}),
@@ -71,19 +76,32 @@ def call_gemini(text, voice, style, key):
                 res = post(url, body, key)
                 a = find_audio(res)
                 if a:
-                    print('tts via', name, flush=True)
+                    print('tts via', model, name, flush=True)
                     return base64.b64decode(a[0]), a[1]
                 last = f'{name}: no audio in response'
                 break
             except urllib.error.HTTPError as e:
                 msg = e.read().decode('utf8', 'replace')[:400]
                 last = f'{name}: HTTP {e.code} {msg}'
-                if e.code == 429:                     # per-minute limit: wait and retry
-                    time.sleep(30 * (attempt + 1)); continue
+                if e.code == 429:
+                    if 'per day' in msg.lower() or 'perday' in msg.lower().replace('_', ''):
+                        return None, last             # today's allowance for this model is used up
+                    time.sleep(30 * (attempt + 1)); continue   # per-minute limit: wait and retry
                 if e.code in (500, 503):
                     time.sleep(10); continue
                 break
-    raise SystemExit('TTS failed: ' + str(last))
+    return None, last
+
+
+def call_gemini(text, voice, style, key):
+    notes = []
+    for model in MODELS:
+        audio, info = call_model(model, text, voice, style, key)
+        if audio is not None:
+            return audio, info
+        notes.append(f'{model}: {info}')
+        print('::warning::TTS', model, 'gave no audio:', info, flush=True)
+    raise SystemExit('TTS failed on every model. ' + ' | '.join(notes))
 
 
 def write_wav(path, pcm, sr=24000):
