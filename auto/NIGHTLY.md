@@ -22,6 +22,27 @@ the user approves each reel in chat (see `APPROVE.md`).
 - Length 35 to 60 seconds of narration, 6 to 10 shots, no shot longer than about 8 seconds
   (each shot renders on its own runner; long shots take long).
 
+## Hook and ending (every reel)
+
+Viewers leave around seconds 4 to 10 when the opening is weak, so the first 3 seconds decide the reel.
+
+1. **Pick the hook from 3.** Before writing the rest, write 3 different spoken openings (`hi` for phrase 0)
+   and, for each, a short on-screen text hook. Keep the one that makes a viewer most need the answer:
+   a question, or the strangest true fact of the story. Note the 3 options and why you picked one in
+   `hooks.md` in the reel folder.
+   - Phrase 0 is the hook, spoken from the very first frame. Never open on a date, a place name,
+     a recap or a silent shot.
+   - Add an overlay from phrase 0 (`"from": 0, "kind": "big"`) with the text hook. It should add to
+     the spoken line, not repeat it word for word (for example voice "Mumbai mein ek kamra, 10 log?"
+     and text "10x10 KA KAMRA").
+   - Shot 1 must show the hook's subject at once, with the text readable.
+   - Keep it honest: the reel must answer what the hook asks.
+2. **End with a reason to follow.** The last phrase (`"cta": true`) gives a specific reason tied to the
+   series, not "follow karo for more". For example "Aise roz ek kyun ka jawab, follow karo Ek Tha Kissa"
+   or "Kal ka kissa isse bhi ajeeb hai, follow karo". Where it fits, add a share line such as
+   "Us dost ko bhejo jo..." (the 1RK reel's shares came from this). Use the same reason in the
+   `post.instagram.caption` follow line and the YouTube description.
+
 ## Files in a reel folder
 
 `reel.json` (see `reels/_sample/reel.json` for a full example):
