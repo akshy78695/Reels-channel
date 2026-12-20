@@ -37,11 +37,21 @@ Viewers leave around seconds 4 to 10 when the opening is weak, so the first 3 se
      and text "10x10 KA KAMRA").
    - Shot 1 must show the hook's subject at once, with the text readable.
    - Keep it honest: the reel must answer what the hook asks.
-2. **End with a reason to follow.** The last phrase (`"cta": true`) gives a specific reason tied to the
-   series, not "follow karo for more". For example "Aise roz ek kyun ka jawab, follow karo Ek Tha Kissa"
-   or "Kal ka kissa isse bhi ajeeb hai, follow karo". Where it fits, add a share line such as
-   "Us dost ko bhejo jo..." (the 1RK reel's shares came from this). Use the same reason in the
-   `post.instagram.caption` follow line and the YouTube description.
+2. **Follow ask before the payoff, funny share line at the end.**
+   - Around 65-75% of the reel, just before the twist or answer, add one short phrase (2-3 s, over a
+     normal shot) that asks for a follow with a reason, for example "Twist abhi baaki hai, follow kar lo".
+     Add a big overlay "FOLLOW" on that phrase. The story keeps going after it.
+   - Mark the last two phrases `"cta": true`. The first is a share line: "Ye reel us dost ko bhejo jo ..."
+     naming a small, harmless habit you can picture, tied to the story's object or line (example:
+     "us dost ko bhejo jo cinema ka 3D chashma ghar le aata hai"). A habit, not a type of person. Light
+     teasing only: never body, caste, religion, gender, money troubles, or real victims. For true
+     tragedies, use a respectful share line instead of a joke. Write 3 share lines in `hooks.md` and keep
+     the funniest. Put a short version in `end_card.note` (about 45 characters, for example
+     "Bhejo us dost ko jo 3D chashma ghar le jaata hai") so it shows on screen.
+   - The second is a comment question with a one-word answer (A ya B, haan ya na, a number). Put the
+     same question in `end_card.question`.
+   - Use the same share line and "Follow @ek.tha.kissa" in `post.instagram.caption` and the YouTube
+     description.
 
 ## Files in a reel folder
 
@@ -52,7 +62,7 @@ Viewers leave around seconds 4 to 10 when the opening is weak, so the first 3 se
 | `title` | working title |
 | `style` | `"blender"` (3D cel-shaded, default) or `"2d"` |
 | `voice` | `name` (Kore), `style` (how to speak, in English), `tempo` (1.0 to 1.1) |
-| `phrases` | the script, one phrase each: `hi` = Hindi in Devanagari (what is spoken), `cap` = Hinglish caption in Latin letters, `shot` = which shot it plays over. The last phrase is the spoken call to action with `"cta": true` and no shot. |
+| `phrases` | the script, one phrase each: `hi` = Hindi in Devanagari (what is spoken), `cap` = Hinglish caption in Latin letters, `shot` = which shot it plays over. The last two phrases (share line, then comment question) are the spoken call to action, each with `"cta": true` and no shot. |
 | `keywords` | caption words shown in red |
 | `overlays` | text on screen: `text`, `from`/`to` (phrase numbers, from 0), `kind` (`box`, `big`, `small`), `y` (pixels from top, 1920 tall), `color` (`yellow`, `white`, `red`, `cyan`, `green`, `orange`) |
 | `end_card` | `question` (shown above COMMENT KARO), optional `note`, `helpline` |
