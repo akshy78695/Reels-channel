@@ -4,11 +4,14 @@ Nothing goes public without the user's yes for that reel.
 
 ## Morning preview (scheduled, about 8:15 AM India time)
 
-1. `git pull`, then read `auto/reels/<today>-a|b|c/status.json`. A reel is ready when `built_at` is
-   from last night and `fake_voice` is false.
-2. If a reel is missing, look at the last "Build reels" run:
-   `gh api repos/akshy78695/Reels-channel/actions/runs?per_page=3` and its jobs, and say which reel
-   failed and why in one line. If the voice failed because today's free voice allowance was used up
+1. Read (no sign-in needed, the repository is public):
+   - `https://raw.githubusercontent.com/akshy78695/Reels-channel/main/auto/nightly/latest.json`: what the
+     writer made last night (`written`, and `failed` with a reason for each reel it could not write),
+   - `https://raw.githubusercontent.com/akshy78695/Reels-channel/main/auto/nightly/build-latest.json`: the
+     last build (`jobs`, `built`, `errors`, and each reel's `built_at`, `seconds`, `fake_voice`, video links),
+   - each `auto/reels/<today>-a|b|c/status.json` and `reel.json` on the same raw path for titles.
+   A reel is ready when `built_at` is from last night and `fake_voice` is false.
+2. If a reel is missing, say which and why in one line, from those two reports. If the voice failed because today's free voice allowance was used up
    ("TTS failed on every model"), say so and offer the hand-made voice: the user makes the narration
    in Google AI Studio (Generate speech, voice Kore) from the reel's `phrases[].hi` lines, one short
    pause between lines, and sends the file in the chat. A session started by that message saves it as

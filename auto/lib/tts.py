@@ -8,7 +8,7 @@ If the reel folder holds voice.wav / voice.mp3 / voice.m4a (made by hand in AI S
 instead and this script is not called.
 --fake writes a stand-in track (tones per phrase) so the pipeline can be tested without a key.
 """
-import base64, json, os, sys, time, urllib.request, urllib.error, wave
+import base64, json, os, re, sys, time, urllib.request, urllib.error, wave
 import numpy as np
 
 # The free tier gives each model its own small daily allowance, so if the first model's
@@ -55,7 +55,7 @@ def find_audio(obj):
     return None
 
 
-def call_model(model, text, voice, style, key):
+def call_model(model, text, voice, style, key, plain=False):
     tries = [
         ('interactions', f'{API}/interactions', {
             'model': model,
@@ -69,6 +69,13 @@ def call_model(model, text, voice, style, key):
             'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {
                 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}}}}),
     ]
+    if plain:
+        tries = [
+        ('generateContent', f'{API}/models/{model}:generateContent', {
+            'contents': [{'parts': [{'text': text}]}],
+            'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {
+                'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}}}}),
+        ]
     last = None
     for name, url, body in tries:
         for attempt in range(3):
@@ -93,15 +100,54 @@ def call_model(model, text, voice, style, key):
     return None, last
 
 
-def call_gemini(text, voice, style, key):
+def call_gemini(text, voice, style, key, plain=False):
     notes = []
     for model in MODELS:
-        audio, info = call_model(model, text, voice, style, key)
+        audio, info = call_model(model, text, voice, style, key, plain)
         if audio is not None:
             return audio, info
         notes.append(f'{model}: {info}')
         print('::warning::TTS', model, 'gave no audio:', info, flush=True)
     raise SystemExit('TTS failed on every model. ' + ' | '.join(notes))
+
+
+# Words that only appear if the voice read our English speaking-style notes aloud (it happened on Dec 20).
+TELL = ('say in', 'voice', 'storyteller', 'pronunciation', 'narrator', 'medium pace', 'tone', 'speak')
+CHECK_MODELS = [m.strip() for m in os.environ.get('CHECK_MODELS', 'gemini-flash-latest,gemini-flash-lite-latest').split(',') if m.strip()]
+
+
+def wav_seconds(path):
+    w = wave.open(path, 'rb'); n = w.getnframes() / float(w.getframerate()); w.close()
+    return n
+
+
+def spoken_instructions(path, spec, key):
+    """Return a reason if the narration seems to include the English style notes, else None."""
+    style = spec.get('voice', {}).get('style', '')
+    chars = sum(len(p['hi'].replace(' ', '')) for p in spec['phrases'])
+    secs = wav_seconds(path)
+    words = [w for w in re.findall(r'[a-z]{5,}', style.lower())] + list(TELL)
+    try:                                           # best check: listen to it (one free text-model request)
+        b64 = base64.b64encode(open(path, 'rb').read()).decode()
+        body = {'contents': [{'parts': [
+            {'inline_data': {'mime_type': 'audio/wav', 'data': b64}},
+            {'text': 'Transcribe this audio word for word. Write Hindi in Devanagari and any English words in '
+                     'English letters. Output only the transcript.'}]}]}
+        for m in CHECK_MODELS:
+            try:
+                res = post(f'{API}/models/{m}:generateContent', body, key)
+                tr = ''.join(p.get('text', '') for p in res['candidates'][0]['content']['parts']).lower()
+                hits = sorted({w for w in words if w in tr})
+                print('voice check via', m, '- English style words heard:', hits or 'none', flush=True)
+                return f'the voice spoke English notes aloud ({", ".join(hits)})' if len(hits) >= 2 else None
+            except Exception as e:
+                print('::warning::voice check with', m, 'failed:', str(e)[:200], flush=True)
+    except Exception as e:
+        print('::warning::voice check failed:', str(e)[:200], flush=True)
+    # fallback: Hindi narration runs about 13 letters a second; much longer means extra speech
+    if secs > chars * 0.075 * 1.6 + 4:
+        return f'the voice track is {secs:.0f} s for about {chars * 0.075:.0f} s of text, so it likely read extra words'
+    return None
 
 
 def write_wav(path, pcm, sr=24000):
@@ -130,15 +176,23 @@ def main():
     if not key:
         raise SystemExit('GEMINI_API_KEY is not set (add it as a repository secret)')
     v = spec.get('voice', {})
-    audio, mime = call_gemini(script_text(spec), v.get('name', 'Kore'),
-                              v.get('style', 'warm, natural Hindi storyteller, clear pronunciation, medium pace'), key)
-    if audio[:4] == b'RIFF':
-        open(out, 'wb').write(audio)
-    else:                                   # raw 16-bit PCM
-        sr = 24000
-        if 'rate=' in mime:
-            sr = int(mime.split('rate=')[1].split(';')[0])
-        write_wav(out, audio, sr)
+    style = v.get('style', 'warm, natural Hindi storyteller, clear pronunciation, medium pace')
+    for plain in (False, True):                 # second try: the Hindi text alone, no style notes at all
+        audio, mime = call_gemini(script_text(spec), v.get('name', 'Kore'), style, key, plain)
+        if audio[:4] == b'RIFF':
+            open(out, 'wb').write(audio)
+        else:                                   # raw 16-bit PCM
+            sr = 24000
+            if 'rate=' in mime:
+                sr = int(mime.split('rate=')[1].split(';')[0])
+            write_wav(out, audio, sr)
+        bad = spoken_instructions(out, spec, key)
+        if not bad:
+            break
+        print('::warning::', bad, '- trying again with the Hindi text only' if not plain else '', flush=True)
+    else:
+        os.remove(out)
+        raise SystemExit(f'TTS check failed: {bad}. Make the voice by hand (see APPROVE.md).')
     print('vo', out)
 
 

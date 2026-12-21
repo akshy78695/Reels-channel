@@ -50,9 +50,14 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          set -o pipefail
           python auto/lib/plan.py --media media \
             ${{ inputs.reel != '' && format('--reel {0}', inputs.reel) || '' }} \
-            ${{ inputs.fake_voice && '--fake-tts' || '' }}
+            ${{ inputs.fake_voice && '--fake-tts' || '' }} 2>&1 | tee prep-log.txt
+      - name: Keep the voice step's log for the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: prep-log, path: prep-log.txt, retention-days: 3, if-no-files-found: ignore}
       - name: Keep the voice and timing for the next jobs
         if: steps.plan.outputs.count != '0'
         uses: actions/upload-artifact@v4
@@ -161,3 +166,47 @@ jobs:
       - name: Summary
         run: |
           for f in auto/reels/*/status.json; do python -c "import json,sys;s=json.load(open('$f'));print('$f'.split('/')[2], s.get('video_url'))"; done >> $GITHUB_STEP_SUMMARY
+
+  report:
+    # Writes auto/nightly/build-latest.json, so the morning preview can say what built and why anything failed.
+    needs: [prep, render, compose, publish]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: prep-log, path: .}
+      - name: Write the build report
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'PY'
+          import datetime, glob, json, os
+          needs = json.loads(os.environ['RESULTS'])
+          errors = []
+          if os.path.exists('prep-log.txt'):
+              errors = [l.split('::error::', 1)[1].strip() for l in open(encoding='utf8', file='prep-log.txt') if '::error::' in l]
+              errors += [l.strip() for l in open(encoding='utf8', file='prep-log.txt') if 'TTS failed' in l or 'TTS check failed' in l]
+          reels = {}
+          for f in sorted(glob.glob('auto/reels/*/status.json')):
+              rid = f.split('/')[2]
+              if rid.startswith('_'):
+                  continue
+              s = json.load(open(f))
+              reels[rid] = {k: s.get(k) for k in ('built_at', 'seconds', 'fake_voice', 'video_url', 'raw_video_url', 'approved')}
+          rep = {'finished_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+                 'run_url': f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+                 'jobs': {k: v.get('result') for k, v in needs.items()},
+                 'built': json.loads(needs['prep'].get('outputs', {}).get('reels') or '[]'),
+                 'errors': errors[:10], 'reels': dict(list(reels.items())[-9:])}
+          os.makedirs('auto/nightly', exist_ok=True)
+          json.dump(rep, open('auto/nightly/build-latest.json', 'w'), indent=1)
+          print(json.dumps(rep, indent=1))
+          PY
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto/nightly/build-latest.json
+          git commit -qm "Build report" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

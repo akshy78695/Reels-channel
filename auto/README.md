@@ -3,8 +3,9 @@
 3 reels a day, made and posted for free, each one waiting for the user's OK.
 
 ```
-01:30 IST  Claude writes 3 reels (script, scenes, captions, titles)  -> pushes auto/reels/<date>-a|b|c
-           GitHub Actions "Build reels": Gemini voice (Kore) -> timing -> every shot rendered in
+01:17 IST  GitHub Actions "Write nightly reels": Gemini (free tier) writes 3 reels (script, scenes, captions,
+           titles), checks every shot renders, commits auto/reels/<date>-a|b|c, report in auto/nightly/
+           GitHub Actions "Build reels": Gemini voice (Kore, checked for spoken English notes) -> timing -> every shot rendered in
            parallel in Blender -> captions, sound, cover -> media branch (GitHub Pages)
 08:15 IST  Claude posts the 3 previews in chat and asks to post them
 on "yes"   the session started by that reply marks the reel approved with its time
@@ -20,7 +21,8 @@ go through a free Zapier Zap (about 90 tasks a month of the 100 free). Windsor's
 only 1 video a day, and an upload from your own Google API project stays locked private until Google
 audits it, so neither is used for YouTube.
 
-- How to write a reel: `NIGHTLY.md`
+- How to write a reel: `NIGHTLY.md` (the writer `writer/write.py` follows it; steer it with `writer-notes.md`)
+- Night reports: `nightly/latest.json` (what was written) and `nightly/build-latest.json` (what built, errors)
 - Preview and approval: `APPROVE.md`
 - Code: `lib/` (tts, vo, shotrun, toon, compose, music, plan, publish, approve, ig_post, ig_refresh)
 - Settings: `config.json` (posting times, how long videos stay on the media branch, render quality)
