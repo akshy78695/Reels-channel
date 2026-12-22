@@ -1,0 +1,173 @@
+{
+ "id": "2026-12-22-b",
+ "title": "What if Oxygen disappeared for 5 seconds",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "dramatic, urgent Hindi storyteller, medium pace",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "अगर दुनिया से सिर्फ पाँच सेकंड के लिए ऑक्सीजन गायब हो जाए,",
+   "cap": "Agar duniya se sirf paanch second ke liye oxygen gayab ho jaye,",
+   "shot": 1
+  },
+  {
+   "hi": "तो आपको लगता होगा कि आप साँस रोक कर बच जाएँगे।",
+   "cap": "toh aapko lagta hoga ki aap saans rok kar bach jayenge.",
+   "shot": 1
+  },
+  {
+   "hi": "पर असलियत इससे बहुत खौफनाक है।",
+   "cap": "Par asliyat isse bahut khaufnaak hai.",
+   "shot": 2
+  },
+  {
+   "hi": "सबसे पहले, हवा का दबाव अचानक इक्कीस प्रतिशत कम हो जाएगा,",
+   "cap": "Sabse pehle, hawa ka dabaav achanak ikkees pratishat kam ho jayega,",
+   "shot": 2
+  },
+  {
+   "hi": "जिससे हमारे कान के पर्दे तुरंत फट जाएँगे।",
+   "cap": "jisse hamare kaan ke parde turant phat jayenge.",
+   "shot": 2
+  },
+  {
+   "hi": "दिन के उजाले में भी आसमान बिल्कुल काला हो जाएगा,",
+   "cap": "Din ke ujale mein bhi aasmaan bilkul kaala ho jayega,",
+   "shot": 3
+  },
+  {
+   "hi": "क्योंकि सूरज की रोशनी फैलाने के लिए हवा में ऑक्सीजन नहीं होगी।",
+   "cap": "kyunki suraj ki roshni phailane ke liye hawa mein oxygen nahi hogi.",
+   "shot": 3
+  },
+  {
+   "hi": "और यही नहीं, दुनिया की सारी कंक्रीट की इमारतें धूल बन जाएँगी।",
+   "cap": "Aur yahi nahi, duniya ki saari concrete ki imaaratein dhool ban jayengi.",
+   "shot": 4
+  },
+  {
+   "hi": "क्योंकि कंक्रीट को बाँधे रखने वाली ऑक्सीजन ही गायब हो जाएगी।",
+   "cap": "Kyunki concrete ko baandhe rakhne wali oxygen hi gayab ho jayegi.",
+   "shot": 4
+  },
+  {
+   "hi": "आगे क्या होगा, ये जानने से पहले फॉलो कर लो।",
+   "cap": "Aage kya hoga, ye janne se pehle follow kar lo.",
+   "shot": 5
+  },
+  {
+   "hi": "ज़मीन की सतह पैंतालीस प्रतिशत ऑक्सीजन से बनी है।",
+   "cap": "Zameen ki satah paintalees pratishat oxygen se bani hai.",
+   "shot": 6
+  },
+  {
+   "hi": "उसके बिना, पूरी धरती धँसने लगेगी और हम सब पाताल में गिर जाएँगे।",
+   "cap": "Uske bina, poori dharti dhasne lagegi aur hum sab paataal mein gir jayenge.",
+   "shot": 6
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजो जो बिना साँस लिए लगातार बोलता रहता है।",
+   "cap": "Ye reel us dost ko bhejo jo bina saans liye lagatar bolta rehta hai.",
+   "cta": true
+  },
+  {
+   "hi": "क्या आप एक मिनट साँस रोक सकते हैं? हाँ या ना?",
+   "cap": "Kya aap ek minute saans rok sakte hain? Haan ya na?",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "PAANCH",
+  "OXYGEN",
+  "SAANS",
+  "KHAUFNAAK",
+  "IKKEES",
+  "PHAT",
+  "KAALA",
+  "DHOOL",
+  "CONCRETE",
+  "FOLLOW",
+  "PAINTALEES",
+  "PAATAAL",
+  "DOST"
+ ],
+ "overlays": [
+  {
+   "text": "5 SECOND BINA OXYGEN",
+   "from": 0,
+   "to": 1,
+   "kind": "big",
+   "y": 350,
+   "color": "yellow"
+  },
+  {
+   "text": "Kaan ke parde phatenge",
+   "from": 4,
+   "to": 4,
+   "kind": "box",
+   "y": 1400,
+   "color": "white"
+  },
+  {
+   "text": "Dhool banengi imaratein",
+   "from": 7,
+   "to": 8,
+   "kind": "box",
+   "y": 400,
+   "color": "yellow"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 9,
+   "to": 9,
+   "kind": "big",
+   "y": 1400,
+   "color": "white"
+  }
+ ],
+ "end_card": {
+  "question": "Kya aap 1 minute saans rok sakte hain?",
+  "note": "Bhejo us dost ko jo lagatar bolta hai",
+  "helpline": false
+ },
+ "music": "thriller",
+ "grade": "dark",
+ "cover": {
+  "shot": 4,
+  "u": 0.8,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "5 SECOND",
+    "white",
+    120
+   ],
+   [
+    "BINA OXYGEN",
+    "yellow",
+    160
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Agar 5 second ke liye Oxygen gayab ho jaye? 😱 #shorts",
+   "description": "Agar duniya se sirf paanch second ke liye oxygen chali jaye to kya hoga? Hawa ka dabaav gir jayega, aasman kaala ho jayega aur saari imaratein mitti mein badal jayengi. Follow @ek.tha.kissa for more amazing science facts and what-ifs.\n\n#ekthakissa #whatif #science #hindi #space #oxygen",
+   "tags": [
+    "ekthakissa",
+    "what if",
+    "oxygen",
+    "science facts",
+    "hindi science",
+    "universe"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Agar 5 second ke liye oxygen gayab ho jaye? 😱 \n\nAapko lagta hoga aap saans rok kar bach jayenge, par sachai aur bhi khatarnak hai. Kaan ke parde phat jayenge aur duniya mitti ban jayegi.\n\nComment karo: Kya aap 1 minute saans rok sakte hain? Haan ya Na?\n\nYe reel us dost ko bhejo jo bina saans liye lagatar bolta rehta hai.\nFollow @ek.tha.kissa for more mind-blowing science stories!\n\n#ekthakissa #whatif #space #earth #sciencefacts #hindi"
+  }
+ }
+}

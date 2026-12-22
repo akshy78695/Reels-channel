@@ -1,0 +1,177 @@
+{
+ "id": "2026-12-22-a",
+ "title": "The Elevator Riddle (Kad Chhota Hai)",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "mysterious but friendly storyteller, clear Hindi",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "एक आदमी दस मंज़िला बिल्डिंग के टॉप फ्लोर पर रहता है।",
+   "cap": "Ek aadmi dus manzila building ke top floor par rehta hai.",
+   "shot": 1
+  },
+  {
+   "hi": "हर सुबह वो लिफ्ट से ग्राउंड फ्लोर पर आता है, और काम पर जाता है।",
+   "cap": "Har subah woh lift se ground floor par aata hai, aur kaam par jaata hai.",
+   "shot": 2
+  },
+  {
+   "hi": "लेकिन जब वो शाम को वापस आता है...",
+   "cap": "Lekin jab woh shaam ko wapas aata hai...",
+   "shot": 3
+  },
+  {
+   "hi": "...तो लिफ्ट में सिर्फ सातवें फ्लोर तक ही जाता है।",
+   "cap": "...toh lift mein sirf saatvein floor tak hi jaata hai.",
+   "shot": 3
+  },
+  {
+   "hi": "बाकी के तीन फ्लोर वो रोज़ सीढ़ियों से थक कर चढ़ता है।",
+   "cap": "Baaki ke teen floor woh roz seedhiyon se thak kar chadhta hai.",
+   "shot": 4
+  },
+  {
+   "hi": "ऐसा नहीं है कि लिफ्ट ख़राब है, या उसे कोई कसरत करनी है।",
+   "cap": "Aisa nahi hai ki lift kharab hai, ya use koi kasrat karni hai.",
+   "shot": 5
+  },
+  {
+   "hi": "और हाँ, जिस दिन तेज़ बारिश होती है...",
+   "cap": "Aur haan, jis din tez barish hoti hai...",
+   "shot": 6
+  },
+  {
+   "hi": "...उस दिन वो सीधा दसवें फ्लोर तक जाता है।",
+   "cap": "...us din woh seedha dusvein floor tak jaata hai.",
+   "shot": 6
+  },
+  {
+   "hi": "सोचो ऐसा क्यों? बारिश और लिफ्ट का क्या कनेक्शन है?",
+   "cap": "Socho aisa kyun? Barish aur lift ka kya connection hai?",
+   "shot": 7
+  },
+  {
+   "hi": "जवाब आपका दिमाग घुमा देगा, पहले फॉलो कर लो।",
+   "cap": "Jawab aapka dimaag ghuma dega, pehle follow kar lo.",
+   "shot": 8
+  },
+  {
+   "hi": "दरअसल, वो आदमी कद में बहुत छोटा है।",
+   "cap": "Darasal, woh aadmi kad mein bahut chhota hai.",
+   "shot": 9
+  },
+  {
+   "hi": "उसका हाथ सिर्फ सात नंबर के बटन तक ही पहुँचता है।",
+   "cap": "Uska haath sirf saat number ke button tak hi pahunchta hai.",
+   "shot": 9
+  },
+  {
+   "hi": "बारिश के दिन, वो अपने छाते से दस नंबर का बटन दबाता है!",
+   "cap": "Barish ke din, woh apne chhate se dus number ka button dabata hai!",
+   "shot": 10
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजो जो लिफ्ट के शीशे में हमेशा बाल सेट करता है।",
+   "cap": "Ye reel us dost ko bhejo jo lift ke sheeshe mein hamesha baal set karta hai.",
+   "cta": true
+  },
+  {
+   "hi": "क्या आपने ये पहेली पहले सुनी थी? हाँ या ना? कमेंट करो।",
+   "cap": "Kya aapne ye paheli pehle suni thi? Haan ya na? Comment karo.",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "टॉप",
+  "फ्लोर",
+  "लिफ्ट",
+  "सातवें",
+  "सीढ़ियों",
+  "ख़राब",
+  "बारिश",
+  "कनेक्शन",
+  "दिमाग",
+  "छोटा",
+  "छाते"
+ ],
+ "overlays": [
+  {
+   "text": "10th FLOOR KI PAHELI",
+   "from": 0,
+   "to": 0,
+   "kind": "big",
+   "y": 300,
+   "color": "yellow"
+  },
+  {
+   "text": "Roz ki aadat",
+   "from": 1,
+   "to": 1,
+   "kind": "box",
+   "y": 330,
+   "color": "white"
+  },
+  {
+   "text": "Sirf 7th floor?",
+   "from": 3,
+   "to": 4,
+   "kind": "box",
+   "y": 330,
+   "color": "orange"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 9,
+   "to": 9,
+   "kind": "big",
+   "y": 960,
+   "color": "yellow"
+  }
+ ],
+ "end_card": {
+  "question": "Kya aapko jawab pata tha?",
+  "note": "Bhejo us dost ko jo lift mein baal set karta hai",
+  "helpline": false
+ },
+ "end_seconds": 3.0,
+ "music": "curious",
+ "grade": "none",
+ "cover": {
+  "shot": 10,
+  "u": 0.8,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Lift ki Paheli",
+    "yellow",
+    120
+   ],
+   [
+    "99% log fail",
+    "white",
+    100
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Lift wale aadmi ki paheli? 🏢☂️ #shorts",
+   "description": "Ek aadmi roz 7th floor par utar kar seedhiyan kyun chadhta hai? Ek mazedar paheli jo aapka dimaag ghuma degi! #ekthakissa #riddle #paheli #hindistories #mystery #brainteaser",
+   "tags": [
+    "ekthakissa",
+    "riddle",
+    "paheli",
+    "hindipaheli",
+    "brainteaser",
+    "lift riddle"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "10th floor ki paheli 🏢☂️\n\nEk aisi paheli jo aapka dimaag ghuma degi! Barish ka aur lift ka aakhir kya connection hai?\n\nComment karo—kya aapne ye paheli pehle suni thi? (Haan ya Na)\n\nFollow @ek.tha.kissa aisi hi mazedar paheliyon aur kisson ke liye!\n\nYe reel us dost ko bhejo jo lift ke sheeshe mein hamesha baal set karta hai. 😂\n\n#ekthakissa #riddle #paheli #hindistories #brainteaser #logicpuzzle #mystery"
+  }
+ }
+}

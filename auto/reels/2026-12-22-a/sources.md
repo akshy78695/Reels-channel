@@ -1,0 +1,2 @@
+- The "Elevator Riddle" (The dwarf in the elevator) is a classic lateral thinking logic puzzle, popularized in many riddle collections and lateral thinking puzzle books (such as Paul Sloane's "Lateral Thinking Puzzlers").
+- The scientific mechanism relies on spatial logic and the physical limitations of height, presented as a situational mystery.

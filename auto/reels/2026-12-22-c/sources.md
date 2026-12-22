@@ -1,0 +1,2 @@
+1. Wikipedia: "Roopkund" (Skeleton Lake) - Confirms the basic facts about the glacial lake situated at 16,499 ft in Uttarakhand, where hundreds of human skeletons are found at the edge when the snow melts.
+2. Penn State University: "The Secrets of Skeleton Lake" - Details the findings of modern carbon dating and DNA analysis showing that the skeletons do not belong to a single event; instead, they died 1,000 years apart (some around 800 CE, others around 1800 CE) and had different genetic origins (South Asian and Mediterranean/Greece).

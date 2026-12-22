@@ -1,0 +1,200 @@
+{
+ "id": "2026-12-22-c",
+ "title": "Roopkund Skeleton Lake Mystery",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "mysterious Hindi storyteller, clear, medium pace",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "हिमालय में एक ऐसी झील है, जहाँ बर्फ पिघलते ही...",
+   "cap": "Himalaya mein ek aisi jheel hai, jahan barf pighalte hi...",
+   "shot": 1
+  },
+  {
+   "hi": "सैकड़ों इंसानी कंकाल बाहर आ जाते हैं।",
+   "cap": "saikdon insaani kankaal bahar aa jaate hain.",
+   "shot": 1
+  },
+  {
+   "hi": "सोलह हजार फीट की ऊंचाई पर मौजूद इसे रूपकुंड झील कहते हैं।",
+   "cap": "Solah hazaar feet ki unchai par maujood ise Roopkund jheel kehte hain.",
+   "shot": 2
+  },
+  {
+   "hi": "पहले लगता था कि ये लोग किसी भयंकर ओलावृष्टि में मारे गए होंगे।",
+   "cap": "Pehle lagta tha ki ye log kisi bhayankar olavrishti mein maare gaye honge.",
+   "shot": 2
+  },
+  {
+   "hi": "लेकिन वैज्ञानिकों की जांच में एक चौंकाने वाला सच सामने आया।",
+   "cap": "Lekin vaigyanikon ki jaanch mein ek chaunkane wala sach saamne aaya.",
+   "shot": 3
+  },
+  {
+   "hi": "रिपोर्ट्स के मुताबिक़, ये सारे कंकाल एक ही समय के नहीं हैं।",
+   "cap": "Reports ke mutabik, ye saare kankaal ek hi samay ke nahi hain.",
+   "shot": 3
+  },
+  {
+   "hi": "कुछ लोग आठ सौ ईस्वी में मरे थे, और कुछ अठारह सौ ईस्वी में।",
+   "cap": "Kuch log aath sau isvi mein mare the, aur kuch atharah sau isvi mein.",
+   "shot": 4
+  },
+  {
+   "hi": "यानी इन मौतों के बीच पूरे एक हजार साल का अंतर है।",
+   "cap": "Yaani in mauton ke beech poore ek hazaar saal ka antar hai.",
+   "shot": 4
+  },
+  {
+   "hi": "सबसे बड़ा ट्विस्ट अभी बाकी है, फॉलो कर लो।",
+   "cap": "Sabse bada twist abhi baaki hai, follow kar lo.",
+   "shot": 5
+  },
+  {
+   "hi": "डीएनए टेस्ट में पता चला कि इनमें से कुछ लोग भारत के थे, तो कुछ ग्रीस के।",
+   "cap": "DNA test mein pata chala ki inmein se kuch log Bharat ke the, to kuch Greece ke.",
+   "shot": 5
+  },
+  {
+   "hi": "इतने अलग लोग, हजार साल के फासले पर, एक ही जगह मरने कैसे पहुंचे?",
+   "cap": "Itne alag log, hazaar saal ke faasle par, ek hi jagah marne kaise pahunche?",
+   "shot": 6
+  },
+  {
+   "hi": "ये आज भी एक बहुत बड़ा रहस्य है।",
+   "cap": "Ye aaj bhi ek bahut bada rahasya hai.",
+   "shot": 6
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजो जो ट्रेकिंग पर दो कदम चल कर थक जाता है।",
+   "cap": "Ye reel us dost ko bhejo jo trekking par do kadam chal kar thak jaata hai.",
+   "cta": true
+  },
+  {
+   "hi": "क्या आप ऐसी जगह जाना चाहेंगे? हाँ या ना।",
+   "cap": "Kya aap aisi jagah jaana chahenge? Haan ya na.",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "HIMALAYA",
+  "KANKAAL",
+  "ROOPKUND",
+  "OLAVRISHTI",
+  "DNA",
+  "GREECE",
+  "RAHASYA"
+ ],
+ "overlays": [
+  {
+   "text": "SAIKDON KANKAAL",
+   "from": 0,
+   "to": 1,
+   "kind": "big",
+   "y": 400,
+   "color": "white"
+  },
+  {
+   "text": "Kalpanik drishya",
+   "from": 0,
+   "to": 11,
+   "kind": "small",
+   "y": 1780,
+   "color": "white"
+  },
+  {
+   "text": "ROOPKUND LAKE",
+   "from": 2,
+   "to": 2,
+   "kind": "box",
+   "y": 300,
+   "color": "yellow"
+  },
+  {
+   "text": "800 AD",
+   "from": 6,
+   "to": 6,
+   "kind": "box",
+   "y": 350,
+   "color": "white"
+  },
+  {
+   "text": "1000 SAAL KA ANTAR",
+   "from": 7,
+   "to": 7,
+   "kind": "big",
+   "y": 450,
+   "color": "red"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 8,
+   "to": 8,
+   "kind": "big",
+   "y": 500,
+   "color": "yellow"
+  },
+  {
+   "text": "GREECE?",
+   "from": 9,
+   "to": 9,
+   "kind": "big",
+   "y": 350,
+   "color": "cyan"
+  },
+  {
+   "text": "UNSOLVED MYSTERY",
+   "from": 11,
+   "to": 11,
+   "kind": "box",
+   "y": 1400,
+   "color": "yellow"
+  }
+ ],
+ "end_card": {
+  "question": "Kya aap aisi jagah jaana chahenge?",
+  "note": "Bhejo us dost ko jo trekking me thak jata hai.",
+  "helpline": false
+ },
+ "music": "thriller",
+ "grade": "dark",
+ "cover": {
+  "shot": 2,
+  "u": 0.5,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Kankaalo ki",
+    "white",
+    120
+   ],
+   [
+    "Jheel",
+    "yellow",
+    160
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Himalaya ki mysterious kankaalo ki jheel 💀❄️ #shorts",
+   "description": "Roopkund Skeleton Lake mystery unsolved. Kahan se aaye itne kankaal? #ekthakissa #mystery #roopkund #himalayas #truecrime",
+   "tags": [
+    "ekthakissa",
+    "mystery",
+    "roopkund",
+    "skeleton lake",
+    "himalayas",
+    "hindi stories",
+    "unsolved mystery"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Himalaya ki mysterious kankaalo ki jheel 💀❄️\n\nRoopkund skeleton lake mystery. Greece aur India ke log yahan ek hi jagah kaise mare?\n\nComment karo - Kya aap aisi jagah jaana chahenge? Haan ya na.\n\nYe reel us dost ko bhejo jo trekking par do kadam chal kar thak jaata hai.\n\nFollow @ek.tha.kissa for more amazing true stories.\n\n#ekthakissa #roopkund #skeletonlake #mystery #himalayas #hindi"
+  }
+ }
+}
