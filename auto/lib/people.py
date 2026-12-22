@@ -15,9 +15,11 @@ The body is driven by targets (feet, hands, head), which keeps the moves physica
 planted while walking, hands go where the story needs them.
 Needs MPFB in Blender's extension folder and the asset pack in its user data folder: see auto/chars/setup.py.
 """
-import importlib, math, os
+import importlib, math, os, sys
 import bpy
 from mathutils import Vector, Euler
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mocap
 
 _HS = _AS = None
 LOOKS = {
@@ -70,7 +72,9 @@ class Person:
         self.name, self.rig, self.mesh = name, rig, mesh
         self.root = rig                      # move the whole person by the rig object
         self.ctrl = {}
-        self.pos = Vector((0, 0)); self.face = 0.0
+        self.pos = Vector((0, 0)); self.face = 0.0; self.z = 0.0
+        self._ret = None
+        self._on = {'legs': True, 'L': True, 'R': True, 'look': True}
         self._setup_targets()
 
     # ---------------------------------------------------------------- rig set-up
@@ -130,6 +134,12 @@ class Person:
         for k in ('footL', 'footR'):
             self.ctrl[k].keyframe_insert('location', frame=frame)
         self.rig.keyframe_insert('location', frame=frame); self.rig.keyframe_insert('rotation_euler', frame=frame)
+        if not getattr(self, '_posed', False):
+            # natural standing pose from motion capture; targets only switch on when a move needs them
+            for k in ('legs', 'L', 'R', 'look'):
+                self._ik(k, 0, 0.0)
+            self.play('wait', frame, frame + 1, blend=0)
+            self._posed = True
         return self
 
     def _local_to_world(self, v):
@@ -145,10 +155,22 @@ class Person:
             e.location = self._local_to_world(Vector((0.1 if s == 'L' else -0.1, -0.02, 0.07)))
             e.keyframe_insert('location', frame=f1)
 
-    def walk(self, f0, f1, to, step=0.62, ground=None, lift=0.12, swing='LR'):
-        """Walk in a straight line from the current spot to `to` (x, y), feet planted step by step.
-        ground: optional function (x, y) -> floor height, for stairs and slopes."""
-        gz = ground or (lambda x, y: 0.0)
+    def walk(self, f0, f1, to, step=0.62, ground=None, lift=0.12, swing='LR', style='walk'):
+        """Walk in a straight line from the current spot to `to` (x, y).
+        On a flat floor this is real motion capture (style: walk, walk_b, walk_slow, walk_tired, creep);
+        swing: the arms that move freely ('' when both hands carry something).
+        ground: optional function (x, y) -> floor height, for stairs and slopes (feet are then placed step
+        by step with targets)."""
+        if ground is None:
+            return self._walk_mc(f0, f1, to, style, swing)
+        try:
+            c = mocap._load('walk'); nat = c['loop']['speed'] * self._mc().scale
+            self.play('walk', f0, f1, rate=max(0.5, min(1.6, ((Vector(to) - self.pos).length / max(1, f1 - f0)) / nat)),
+                      travel=True, arms=swing, legs=False)
+        except Exception as e:
+            print('people.walk: no upper-body motion on stairs:', e)
+        self._ik('legs', f0, 1.0)
+        gz = ground
         start = self.pos.copy(); end = Vector(to); d = end - start
         dist = d.length
         if dist < 0.05:
@@ -201,6 +223,105 @@ class Person:
         self.pos = end
         return self
 
+    # ---------------------------------------------------------------- motion capture
+    def _mc(self):
+        if self._ret is None:
+            self._ret = mocap.Retarget(self.rig)
+        return self._ret
+
+    def _ik(self, which, frame, value):
+        """Key how much the targets drive a part: 'legs', 'L' / 'R' arm, 'look' (head)."""
+        bones = {'legs': ['LeftLeg', 'RightLeg'], 'L': ['LeftForeArm'], 'R': ['RightForeArm'], 'look': ['Head']}[which]
+        for b in bones:
+            for c in self.rig.pose.bones[B + b].constraints:
+                c.influence = value * (0.6 if which == 'look' else 1.0)
+                c.keyframe_insert('influence', frame=frame)
+        self._on[which] = value > 0
+
+    def play(self, clip, f0, f1, start=0.0, rate=1.0, loop=True, arms='LR', blend=6, travel=False, legs=True):
+        """Play a motion-capture clip (see mocap.CLIPS) in place between frames f0 and f1.
+        start: clip frame to begin at; rate: speed (1 = real time); arms: the arms the clip moves
+        (leave out an arm that holds or reaches for something); blend: frames to ease in from the pose before."""
+        r = self._mc(); c = mocap._load(clip)
+        lp = c['loop'] if travel else None
+        fr = lp['frames'] if lp else c['frames']
+        n = len(fr)
+        skip = set()
+        for sd in 'LR':
+            if sd not in arms:
+                skip |= set(mocap.ARM_BONES[sd])
+        if not legs:
+            skip |= {'LeftUpLeg', 'LeftLeg', 'RightUpLeg', 'RightLeg'}
+        elif self._on['legs']:
+            self._ik('legs', max(0, f0 - 1), 1.0); self._ik('legs', f0 + max(1, blend), 0.0)
+        prev = mocap.current(self.rig, f0) if blend else None
+        base = fr[0]['hips']
+        for k in range(0, f1 - f0 + 1):
+            x = start + k * rate
+            if loop:
+                x = x % n
+            else:
+                x = min(x, n - 1.001)
+            i = int(x); j = (i + 1) % n if loop else min(i + 1, n - 1); w = x - i
+            a, b = fr[i], fr[j]
+            rot = {sname: a['rot'][sname].slerp(b['rot'][sname], w) for sname in a['rot']}
+            if lp:
+                hp = a['ip'].lerp(b['ip'], w)
+            else:
+                hp = a['hips'].lerp(b['hips'], w)
+                hp = Vector((0.0, 0.0, hp.z))          # stay on the spot the shot put the person
+            vals = r.pose({'rot': rot}, ip=hp)
+            bl = (prev, min(1.0, k / blend)) if prev and k < blend else None
+            mocap.key_pose(self.rig, vals, f0 + k, skip=skip, blend=bl)
+        self._hold_hands(f0, f1)
+        return self
+
+    def _hold_hands(self, f0, f1):
+        """Relaxed fingers (a slight curl) unless grip() set them."""
+        if getattr(self, '_relaxed', False):
+            return
+        for sd in 'LR':
+            self.grip(sd, max(0, f0), 0.45)
+        self._relaxed = True
+
+    def _walk_mc(self, f0, f1, to, clip, arms):
+        start = self.pos.copy(); end = Vector(to); d = end - start; dist = d.length
+        if dist < 0.05:
+            return self.idle(f0, f1)
+        face = math.degrees(math.atan2(d.x, -d.y))
+        tf = 0
+        if abs(((face - self.face + 180) % 360) - 180) > 5:
+            tf = max(1, min(10, (f1 - f0) // 5))
+            self.turn(f0, f0 + tf, face)
+        self.face = face
+        g0 = f0 + tf
+        frames = max(1, f1 - g0)
+        r = self._mc(); c = mocap._load(clip)
+        nat = c['loop']['speed'] * r.scale                 # metres per frame at real speed
+        rate = (dist / frames) / nat
+        if not 0.5 <= rate <= 1.8:
+            print(f'people.walk: {self.name} walks at {rate:.2f}x real speed; give the walk more or fewer frames')
+        for k in range(0, frames + 1):
+            t = k / frames
+            p = start + d * t
+            self.rig.location = (p.x, p.y, self.z)
+            self.rig.keyframe_insert('location', frame=g0 + k)
+        self.play(clip, f0, f1, rate=rate, travel=True, arms=arms, blend=6)
+        # settle into a standing pose after the last step
+        self.settle(f1)
+        self.pos = end
+        return self
+
+    def settle(self, f, frames=10):
+        """Ease from whatever the body is doing at frame f into a relaxed standing pose."""
+        r = self._mc(); c = mocap._load('wait')
+        a = c['frames'][0]
+        vals = r.pose({'rot': a['rot']}, ip=Vector((0, 0, a['hips'].z)))
+        prev = mocap.current(self.rig, f)
+        for k in range(1, frames + 1):
+            mocap.key_pose(self.rig, vals, f + k, blend=(prev, k / frames))
+        return self
+
     def shoulder(self, side='R'):
         """World position of a shoulder joint right now (to work out what the person can reach)."""
         bpy.context.view_layer.update()
@@ -214,17 +335,27 @@ class Person:
     def reach(self, side, f0, f1, point, back=None, hold_frames=8):
         """Move hand `side` ('L'/'R') to a world point between f0 and f1; return it by frame `back` if given."""
         h = self.ctrl[f'hand{side}']
+        if not self._on[side]:
+            self._ik(side, f0, 0.0)
+        self._ik(side, f1, 1.0)
         h.keyframe_insert('location', frame=f0)
         local = self.rig.matrix_world.inverted() @ Vector(point)
         h.location = local; h.keyframe_insert('location', frame=f1)
         h.keyframe_insert('location', frame=f1 + hold_frames)
         if back:
             h.location = self.ctrl[f'hand{side}_rest']; h.keyframe_insert('location', frame=back)
+            self._ik(side, f1 + hold_frames, 1.0); self._ik(side, back, 0.0)
         return self
 
     def hand_at(self, side, frame, local_xyz):
         """Put hand `side` at a point in the person's own space (x right... y back, z up) on a frame."""
         h = self.ctrl[f'hand{side}']; h.location = Vector(local_xyz); h.keyframe_insert('location', frame=frame)
+        self._ik(side, frame, 1.0)
+        return self
+
+    def free_arm(self, side, f0, f1):
+        """Hand goes back to moving naturally (motion capture) between f0 and f1."""
+        self._ik(side, f0, 1.0); self._ik(side, f1, 0.0)
         return self
 
     def hold(self, side, obj, offset=(0, 0, 0)):
@@ -246,25 +377,32 @@ class Person:
                 pb.rotation_mode = 'XYZ'
                 pb.rotation_euler = (0, 0, sign * w * amount)
                 pb.keyframe_insert('rotation_euler', frame=frame)
-        th = self.rig.pose.bones.get(f'{B}{sd}HandThumb2')
-        if th is not None:
-            th.rotation_mode = 'XYZ'; th.rotation_euler = (0, 0, sign * 0.5 * amount)
-            th.keyframe_insert('rotation_euler', frame=frame)
+        tf = min(1.0, 0.4 + amount)                   # thumb folds in along the index finger
+        for k, w in ((1, 0.6), (2, 0.35)):
+            th = self.rig.pose.bones.get(f'{B}{sd}HandThumb{k}')
+            if th is not None:
+                th.rotation_mode = 'XYZ'; th.rotation_euler = (w * tf, 0, 0)
+                th.keyframe_insert('rotation_euler', frame=frame)
         return self
 
     def look(self, f0, f1, point):
         e = self.ctrl['look']; e.keyframe_insert('location', frame=f0)
+        if not self._on['look']:
+            self._ik('look', f0, 0.0)
+        self._ik('look', f1, 1.0)
         e.location = self.rig.matrix_world.inverted() @ Vector(point); e.keyframe_insert('location', frame=f1)
         return self
 
-    def idle(self, f0, f1, amount=1.0, seed=0):
-        """Breathing and small weight shifts so a standing person is never frozen."""
-        sp = self.rig.pose.bones[B + 'Spine1']; sp.rotation_mode = 'XYZ'
-        for k in range(f0, f1 + 1, 6):
-            t = (k + seed * 17) / 30.0
-            sp.rotation_euler = (0.03 * amount * math.sin(t * 2.1), 0, 0.02 * amount * math.sin(t * 0.7))
-            sp.keyframe_insert('rotation_euler', frame=k)
-        return self
+    def idle(self, f0, f1, amount=1.0, seed=0, arms='LR', clip='wait'):
+        """A real person standing (weight shifts, small looks) so nobody is ever frozen.
+        clip: 'wait', 'talk', 'talk_b', 'look_around', 'sit_think', 'sit_relax' ... (mocap.CLIPS)."""
+        c = mocap._load(clip)
+        st = (seed * 97) % max(1, len(c['frames']))
+        return self.play(clip, f0, f1, start=st, arms=arms)
+
+    def talk(self, f0, f1, seed=0, arms='LR'):
+        """Stand and talk with natural hand gestures."""
+        return self.idle(f0, f1, seed=seed, arms=arms, clip='talk' if seed % 2 == 0 else 'talk_b')
 
 
 def _tint(obj, rgb, amount=1.0):

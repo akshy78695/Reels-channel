@@ -344,9 +344,13 @@ def build(shot, dur, fps):
             key(dd, 'location', int(n * 0.7), (x0 + sgn * 0.7, dd.location.y, dd.location.z))
             key(dd, 'location', n, (x0, dd.location.y, dd.location.z))
         light('AREA', (0, 0.8, 2.2), 120, (1.0, 0.95, 0.85), 0.8)
-        p.hand_at('L', int(n * 0.3), p.ctrl['handL_rest']); p.hand_at('R', int(n * 0.3), p.ctrl['handR_rest'])
-        p.hand_at('L', int(n * 0.45), (0.32, -0.12, p.hip_h + 0.22)); p.hand_at('R', int(n * 0.45), (-0.32, -0.12, p.hip_h + 0.22))
-        p.hand_at('L', int(n * 0.75), p.ctrl['handL_rest']); p.hand_at('R', int(n * 0.75), p.ctrl['handR_rest'])
+        # shrug: palms up from 0.3 to 0.62 of the shot, then the arms drop back to moving naturally
+        for sd, x in (('L', 0.32), ('R', -0.32)):
+            h = p.ctrl[f'hand{sd}']; h.location = (x * 0.9, -0.05, p.hip_h + 0.05)
+            h.keyframe_insert('location', frame=int(n * 0.3))
+            p._ik(sd, int(n * 0.3), 0.0)
+            p.hand_at(sd, int(n * 0.45), (x, -0.12, p.hip_h + 0.22))
+            p.free_arm(sd, int(n * 0.62), int(n * 0.8))
         key(cam, 'location', 1, (-1.9, -4.2, 1.4)); key(cam, 'location', n, (-1.6, -3.7, 1.35))
         tgt.location = (-0.3, -0.6, 1.1)
         return None
