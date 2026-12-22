@@ -67,7 +67,7 @@ def pick_models(key):
             n = m['name'].split('/')[-1]
             if 'generateContent' not in m.get('supportedGenerationMethods', []):
                 continue
-            if not n.startswith('gemini-') or re.search(r'tts|image|audio|live|embed|lite|robot|computer|nano|vision|learnlm|exp-', n):
+            if not n.startswith('gemini-') or re.search(r'tts|image|audio|live|embed|lite|robot|computer|nano|vision|learnlm|exp-|customtools', n):
                 continue
             names.append(n)
     except Exception as e:
