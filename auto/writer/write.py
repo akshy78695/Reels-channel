@@ -21,12 +21,27 @@ LIB = os.path.join(AUTO, 'lib')
 NIGHTLY = os.path.join(AUTO, 'nightly')
 API = 'https://generativelanguage.googleapis.com/v1beta'
 SLOTS = {'a': '2:00 PM', 'b': '4:00 PM', 'c': '6:00 PM'}
-# one of each kind a night; what has done best: riddles and true mysteries
-KINDS = {
-    'a': 'a riddle or mind trick (a "Daadi ki Paheli" style paheli or a brain-teaser with a clear answer at the end)',
-    'b': 'a "what if" science idea (Agar ... ho jaye to?), explained simply and correctly',
-    'c': 'a true mystery or strange true story from India or the world, widely reported, checked on 2 good sources',
-}
+# the kinds they picked on Dec 22, 2026; 3 a night in rotation. voice: their pick is Kore, with a different
+# voice by kind (Charon, a calm male narrator, for true stories and horror)
+KINDS = [
+    ('whatif', 'a "Kya hoga agar..." idea, ideally about a place in India people know (for example "Agar poora Mumbai '
+               'ek building mein rehta?"), explained simply with correct science or numbers', 'Kore'),
+    ('makeover', 'a room makeover story: a small Indian room (1RK, chawl, hostel, PG) turned into a better home with '
+                 'cheap, practical ideas a viewer can copy', 'Kore'),
+    ('drama', 'a roommates or family mini-drama with a funny twist that viewers recognise from their own life', 'Kore'),
+    ('horror', 'a horror kissa: original fiction with a folk feel, a slow build and a cliffhanger for Part 2, no gore', 'Charon'),
+    ('underdog', 'an underdog or prodigy story: someone everyone ignored turns out brilliant (fiction, or true and '
+                 'checked on 2 good sources)', 'Kore'),
+    ('true', 'a true story from India or the world, widely reported, every fact checked on 2 good sources', 'Charon'),
+]
+
+
+def kinds_for(date):
+    """Three different kinds for the night, rotating day by day."""
+    doy = datetime.date.fromisoformat(date).timetuple().tm_yday
+    return {slot: KINDS[(doy * 3 + i) % len(KINDS)] for i, slot in enumerate('abc')}
+
+
 FILES = ('reel.json', 'shots.py', 'hooks.md', 'sources.md')
 
 
@@ -86,7 +101,7 @@ class DayLimit(Exception):
 
 def ask(model, contents, key, search=False):
     body = {'contents': contents,
-            'generationConfig': {'temperature': 0.9, 'maxOutputTokens': 32768}}
+            'generationConfig': {'temperature': 0.9, 'maxOutputTokens': 65536}}
     if search:
         body['tools'] = [{'google_search': {}}]
     url = f'{API}/models/{model}:generateContent'
@@ -140,14 +155,51 @@ def used_topics():
     return '\n'.join(out[-60:])
 
 
+def people_clips():
+    import ast
+    src = read(os.path.join(LIB, 'mocap.py'))
+    m = re.search(r'CLIPS = \{(.*?)\n\}', src, re.S)
+    return re.findall(r"'(\w+)':\s*\(", m.group(1)) if m else []
+
+
+def people_api():
+    """people.py's public parts: module notes, LOOKS / OUTFITS / lists, and every function's signature and
+    docstring (bodies left out, so the prompt stays short)."""
+    import ast
+    src = read(os.path.join(LIB, 'people.py'))
+    tree = ast.parse(src)
+    lines = src.splitlines()
+    out = [ast.get_docstring(tree) or '']
+
+    def sig(node, ind=''):
+        a = ast.unparse(node.args)
+        doc = ast.get_docstring(node)
+        return f"{ind}def {node.name}({a}):" + (f'\n{ind}    """{doc}"""' if doc else '')
+
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, 'id', '') in ('LOOKS', 'OUTFITS', 'HAIR', 'CLOTHES', 'FACIAL', 'SKIN_TONES')
+                                               for t in node.targets):
+            out.append(ast.get_source_segment(src, node))
+        elif isinstance(node, ast.FunctionDef) and not node.name.startswith('_'):
+            out.append(sig(node))
+        elif isinstance(node, ast.ClassDef):
+            out.append(f'class {node.name}:   # what person() returns')
+            for f in node.body:
+                if isinstance(f, ast.FunctionDef) and not f.name.startswith('_'):
+                    out.append(sig(f, '    '))
+    return '\n\n'.join(out)
+
+
 def prompt(rid, slot, date, others):
+    kind, kind_text, voice = kinds_for(date)[slot]
     music = '\n'.join(l for l in read(os.path.join(LIB, 'music.py')).splitlines() if l.strip().startswith('def '))
     return f"""You write one short animated reel for "Ek Tha Kissa", a Hindi/Hinglish story Shorts channel
 (YouTube Shorts + Instagram Reels @ek.tha.kissa). Adults watch it. It is built by code: you write the files,
-a pipeline makes the Hindi voice (Gemini voice "Kore"), renders your Blender scenes and adds captions and sound.
+a pipeline makes the Hindi voice (Gemini voice "{voice}"), renders your Blender scenes with real 3D people
+(MakeHuman characters moved by real motion capture) and adds captions and sound.
 
 This reel: folder id "{rid}", posts {date} at {SLOTS[slot]} India time.
-Kind of story for this slot: {KINDS[slot]}.
+Kind of story for this slot: {kind_text}.
 Pick a fresh topic that is not in the lists below and not the same as tonight's other reels.
 
 === Rules for writing reels (follow all of them) ===
@@ -160,36 +212,50 @@ Reels already written in this repo (do not repeat):
 {used_topics() or '(none yet)'}
 Tonight's other reels: {others or '(none yet)'}
 
-=== Example reel.json (shape only; yours is a full 35-60 s reel with 6-10 shots) ===
+=== Example reel.json (shape only; yours is a full 90-120 s reel with 12-20 shots) ===
 {read(os.path.join(REELS, '_sample', 'reel.json'))}
 
-=== Example shots.py (shape only) ===
-{read(os.path.join(REELS, '_sample', 'shots.py'))}
+=== Example shots.py with real people: the lift riddle (they liked it; copy its approach, not its story) ===
+{read(os.path.join(REELS, '2026-12-22-a', 'shots.py'))}
 
-=== lib/toon.py: the ONLY helpers shots.py may use (plus bpy, math, random, mathutils.Vector) ===
+=== lib/people.py: real 3D people. Use person(), place(), walk(), idle(), talk(), play(), reach(), hold(),
+grip(), look(), turn(), settle(), free_arm(). Motion clips for play()/idle(clip=...): {', '.join(sorted(people_clips()))} ===
+{people_api()}
+
+=== lib/toon.py: helpers for sets, props, lights and the camera (plus bpy, math, random, mathutils.Vector) ===
 {read(os.path.join(LIB, 'toon.py'))}
 
 === music: use "music": "thriller" | "warm" | "curious" | "wonder" (no sfx.py) ===
 {music}
 
 === Hard requirements for your answer ===
-- "id" in reel.json is exactly "{rid}". "style": "blender". "voice": {{"name": "Kore", "style": "<short English
+- "id" in reel.json is exactly "{rid}". "style": "blender". "voice": {{"name": "{voice}", "style": "<short English
   speaking style, under 12 words>", "tempo": 1.05}}.
 - Every phrase "hi" is in Devanagari only (no Latin letters, no digits: write numbers as Hindi words),
   natural spoken Hindi/Hinglish that a Hindi speaker would say. "cap" is the same line in Hinglish Latin letters.
-- 35 to 60 seconds of narration (about 14 to 26 phrases), 6 to 10 shots numbered 1, 2, 3 ... in order of first use.
-  Each shot covers 1 to 4 phrases (about 8 seconds at most).
-- Phrase 0 is the hook and plays over shot 1. Overlay {{"from": 0, "to": 0 or 1, "kind": "big"}} with the text hook.
-- One follow-ask phrase at about 65-75% with a big "FOLLOW" overlay on it; the story continues after it.
-- The last two phrases have "cta": true and no "shot": first the share line ("Ye reel us dost ko bhejo jo ..."),
-  then a comment question with a one-word answer. end_card has "question" and "note".
+- 90 to 120 seconds of narration (about 34 to 50 phrases), 12 to 20 shots numbered 1, 2, 3 ... in order of
+  first use. Each shot covers 1 to 4 phrases (about 9 seconds at most).
+- Phrase 0 is the hook, a question, spoken from the first frame and over shot 1. Overlay {{"from": 0, "to": 0 or 1,
+  "kind": "big"}} with that question as the text hook.
+- One follow-ask phrase at about 65-75%, the Part 2 hook ("Part 2 ke liye follow kijiye" in Devanagari, with a
+  reason), with a big "FOLLOW" overlay on it; the story continues after it and ends so a Part 2 could follow.
+- The last two phrases have "cta": true and no "shot": first the share line, a sarcastic twist (send it to the
+  opposite of who it is really about, like "ye reel unko bhejiye jo height mein bahut lambe hain" on a story
+  about a short man) or a friend with a small harmless habit ("us dost ko bhejiye jo 3D chashma ghar le jaata
+  hai"); then a pick-a-side comment question ("aap hote to kya karte, A ya B?"). end_card has "question" and "note".
 - "post": {{"youtube": {{"title", "description", "tags", "made_for_kids": false}}, "instagram": {{"caption"}}}}.
-- shots.py: `from toon import *` and `def build(shot, dur, fps)`; n = round(dur*fps); call reset() first in
-  every shot, set world(), camera() and lights, build the set from primitives with outlines, key motion over
-  frames 1..n by fractions of n. Every shot number used in reel.json must build a visible, lit scene with the
-  camera aimed at the subject (keep the subject 2-8 m from the camera, use warm practical lights; a world
-  strength around 0.4-0.8 so nothing is black). Only use functions that exist in toon.py, with their exact
-  argument names. Make characters from spheres, cylinders and boxes. No external files, no text objects.
+- shots.py: `from toon import *` and `from people import *`, and `def build(shot, dur, fps)`; n = round(dur*fps);
+  call reset() first in every shot, set world(), camera() and lights, build a detailed set (walls with
+  texture colour, props on shelves, a real light source like a window, lamp or diya), and put real people in
+  it with person(). Use style='real' for modern city stories, and style='cartoon' with an Indian outfit
+  (outfit='kurta_pyjama', 'salwar_kameez', 'saree' or 'lungi_vest') when the story needs Indian clothes.
+  Use the young man and the man in his 40s most. People walk with walk(), stand with idle() or talk(), and
+  every action makes sense (umbrella closed indoors, doors open before someone walks through, a person
+  reaches only what their arm can reach). Key everything over frames 1..n by fractions of n. Every shot
+  must be a visible, lit scene with the camera aimed at the people (2-6 m away; world strength 0.3-0.8).
+  Only use functions that exist in toon.py and people.py, with their exact argument names.
+- Horror: follow the horror look in the channel notes (diya amber vs moonlit blue, glowing eyes made with an
+  emis() material, dust, slow push-ins, 2-3 s shots).
 - hooks.md: the 3 hook options and 3 share lines, and which you picked and why.
 - sources.md: for a true story, at least 2 real sources (site name and page title or URL); for riddles and
   what-if ideas, say where the science or riddle comes from in one or two lines.
@@ -231,13 +297,14 @@ def check_json(rid, spec):
         err.append(f'"id" must be "{rid}"')
     if spec.get('style', 'blender') != 'blender':
         err.append('"style" must be "blender"')
-    if spec.get('voice', {}).get('name') != 'Kore':
-        err.append('voice name must be "Kore"')
+    want_voice = kinds_for(rid[:10])[rid[-1]][2] if re.match(r'\d{4}-\d\d-\d\d-[abc]$', rid) else 'Kore'
+    if spec.get('voice', {}).get('name') != want_voice:
+        err.append(f'voice name must be "{want_voice}"')
     if len(spec.get('voice', {}).get('style', '').split()) > 14:
         err.append('voice.style must be a short English style (under 12 words)')
     ph = spec.get('phrases') or []
-    if not 10 <= len(ph) <= 32:
-        err.append(f'{len(ph)} phrases: write about 14 to 26')
+    if not 30 <= len(ph) <= 60:
+        err.append(f'{len(ph)} phrases: write about 34 to 50 (90 to 120 seconds)')
     for i, p in enumerate(ph):
         hi = p.get('hi', '')
         if not DEV.search(hi) or LATIN.search(hi):
@@ -258,8 +325,8 @@ def check_json(rid, spec):
             err.append(f'shots must be used in order 1, 2, 3 ... (got {order})')
         if sorted(order) != order or shots != sorted(shots):
             err.append('each shot must be one continuous run of phrases')
-        if not 6 <= len(order) <= 10:
-            err.append(f'{len(order)} shots: use 6 to 10')
+        if not 10 <= len(order) <= 22:
+            err.append(f'{len(order)} shots: use 12 to 20')
         if shots and shots[0] != 1:
             err.append('phrase 0 must play over shot 1')
     ov = spec.get('overlays') or []
@@ -297,9 +364,12 @@ def check_render(d, stills=True):
         if rc:
             return [f'{os.path.basename(cmd[1])} failed: {out[-800:]}']
     timing = json.load(open(os.path.join(d, 'build', 'timing.json')))
+    total = max(b for a, b in timing['shots'].values()) if timing['shots'] else 0
+    if total < 75:
+        err.append(f'the story runs about {total:.0f} s with a stand-in voice: make it 90 to 120 s (more phrases)')
     for s, (a, b) in timing['shots'].items():
-        if b - a > 11:
-            err.append(f'shot {s} runs about {b - a:.0f} s: split it (8 s at most)')
+        if b - a > 12:
+            err.append(f'shot {s} runs about {b - a:.0f} s: split it (9 s at most)')
     if not stills:
         return err
     from PIL import Image, ImageStat
@@ -319,6 +389,39 @@ def check_render(d, stills=True):
     return err
 
 
+def logic_review(d, spec, models, key):
+    """Show Gemini the test stills with each shot's lines and ask for real logic and look problems
+    (the kind they caught by eye: an umbrella open indoors, a hand that can't reach, a stiff pose)."""
+    import base64
+    stills = sorted(glob.glob(os.path.join(d, 'build', 'stills', 'shot*_f*.png')),
+                    key=lambda x: [int(n) for n in re.findall(r'\d+', os.path.basename(x))])
+    if not stills:
+        return []
+    lines = {}
+    for p in spec.get('phrases', []):
+        if p.get('shot'):
+            lines.setdefault(p['shot'], []).append(p.get('cap', ''))
+    parts = [{'text': 'These are small test stills of an animated reel, two per shot (early and late in the shot). '
+                      'For each shot, check that what you see makes sense for its lines: the right people and props, '
+                      'actions that are physically possible (closed umbrella indoors, doors open before someone walks '
+                      'through, hands reach what they touch), natural poses (no arms through the body, no twisted '
+                      'limbs), the subject in frame and lit. Ignore the low quality and grain of the stills. '
+                      'Answer only JSON: {"problems": [{"shot": N, "problem": "...", "fix": "..."}]} with an empty list '
+                      'when everything is fine. Report only problems a viewer would notice.'}]
+    for f in stills[:40]:
+        shot = int(re.search(r'shot(\d+)_', os.path.basename(f)).group(1))
+        parts.append({'text': f'Shot {shot}: ' + ' / '.join(lines.get(shot, []))})
+        parts.append({'inline_data': {'mime_type': 'image/png', 'data': base64.b64encode(open(f, 'rb').read()).decode()}})
+    for m in models:
+        try:
+            text = ask(m, [{'role': 'user', 'parts': parts}], key)
+            j = json.loads(re.search(r'\{.*\}', text, re.S).group(0))
+            return [f"shot {p.get('shot')}: {p.get('problem')} (fix: {p.get('fix')})" for p in j.get('problems', [])][:8]
+        except Exception as e:
+            log(f'::warning::logic review with {m} failed: {str(e)[:200]}')
+    return []
+
+
 # ---------------------------------------------------------------- main
 
 def write_one(rid, slot, date, others, models, key, stills):
@@ -331,7 +434,7 @@ def write_one(rid, slot, date, others, models, key, stills):
         for m in list(models):
             try:
                 log(f'{rid}: asking {m} (round {round_ + 1})')
-                text = ask(m, contents, key, search=(slot == 'c' and round_ == 0))
+                text = ask(m, contents, key, search=(kinds_for(date)[slot][0] in ('true', 'underdog') and round_ == 0))
                 break
             except DayLimit as e:
                 log(f'::warning::{m} unavailable today: {str(e)[:200]}'); models.remove(m)
@@ -362,6 +465,10 @@ def write_one(rid, slot, date, others, models, key, stills):
                     open(os.path.join(d, f), 'w', encoding='utf8').write(
                         json.dumps(spec, ensure_ascii=False, indent=1) + '\n' if f == 'reel.json' else body)
             err = check_render(d, stills)
+            if not err and stills and round_ < 2:
+                err = logic_review(d, spec, models, key)
+                if err:
+                    log(f'{rid}: logic review found ' + '; '.join(err)[:600])
         if not err:
             shutil.rmtree(os.path.join(d, 'build'), ignore_errors=True)
             log(f'{rid}: ok ({spec.get("title")})')

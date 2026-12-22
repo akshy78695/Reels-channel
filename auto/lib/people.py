@@ -10,9 +10,14 @@ Used by a reel's shots.py together with toon.py:  from toon import *;  from peop
     p.look(1, 40, (0, -5, 1.6))               # head turns to look at a point
     p.idle(1, n)                              # breathing and small weight shifts between frames
 
+    p.talk(1, n)                              # stands and talks with natural hand gestures
+    p.play('sit_think', 1, n)                 # any motion-capture clip from mocap.CLIPS
+
 Everything is keyed on frames, so a shot animates by fractions of its length like the rest of the reel.
-The body is driven by targets (feet, hands, head), which keeps the moves physically sensible: feet stay
-planted while walking, hands go where the story needs them.
+Walking, standing, talking and gestures are real motion capture (CMU library, see mocap.py), so bodies,
+arms and legs move like people. Hands switch to targets only while they reach for, press or hold something.
+Indian outfits (kurta pyjama, salwar kameez, saree, lungi) come from CC0 community clothes, and
+style='cartoon' gives the smooth animated-film look.
 Needs MPFB in Blender's extension folder and the asset pack in its user data folder: see auto/chars/setup.py.
 """
 import importlib, math, os, sys
@@ -138,7 +143,7 @@ class Person:
             # natural standing pose from motion capture; targets only switch on when a move needs them
             for k in ('legs', 'L', 'R', 'look'):
                 self._ik(k, 0, 0.0)
-            self.play('wait', frame, frame + 1, blend=0)
+            self.play('wait', frame, frame + 1, start=mocap.calm_start('wait', 30), blend=0)
             self._posed = True
         return self
 
@@ -147,6 +152,7 @@ class Person:
         return Vector((self.pos.x, self.pos.y, 0)) + rot @ v
 
     def turn(self, f0, f1, face):
+        """Turn on the spot to face `face` degrees between f0 and f1."""
         self.rig.rotation_euler = (0, 0, math.radians(self.face)); self.rig.keyframe_insert('rotation_euler', frame=f0)
         self.face = float(face)
         self.rig.rotation_euler = (0, 0, math.radians(face)); self.rig.keyframe_insert('rotation_euler', frame=f1)
@@ -255,7 +261,7 @@ class Person:
         elif self._on['legs']:
             self._ik('legs', max(0, f0 - 1), 1.0); self._ik('legs', f0 + max(1, blend), 0.0)
         prev = mocap.current(self.rig, f0) if blend else None
-        base = fr[0]['hips']
+        yq = mocap.face_fix(clip, start) if not travel else None
         for k in range(0, f1 - f0 + 1):
             x = start + k * rate
             if loop:
@@ -265,6 +271,8 @@ class Person:
             i = int(x); j = (i + 1) % n if loop else min(i + 1, n - 1); w = x - i
             a, b = fr[i], fr[j]
             rot = {sname: a['rot'][sname].slerp(b['rot'][sname], w) for sname in a['rot']}
+            if yq is not None:
+                rot = {sname: yq @ q for sname, q in rot.items()}
             if lp:
                 hp = a['ip'].lerp(b['ip'], w)
             else:
@@ -328,6 +336,7 @@ class Person:
         return self._bone_world(('Left' if side == 'L' else 'Right') + 'Arm')
 
     def arm_length(self, side='R'):
+        """Shoulder to wrist, in metres."""
         sd = 'Left' if side == 'L' else 'Right'
         bn = self.rig.data.bones
         return bn[B + sd + 'Arm'].length + bn[B + sd + 'ForeArm'].length
@@ -386,6 +395,7 @@ class Person:
         return self
 
     def look(self, f0, f1, point):
+        """Turn the head toward a world point between f0 and f1 (to what they talk about, a sound, a door)."""
         e = self.ctrl['look']; e.keyframe_insert('location', frame=f0)
         if not self._on['look']:
             self._ik('look', f0, 0.0)
@@ -396,9 +406,8 @@ class Person:
     def idle(self, f0, f1, amount=1.0, seed=0, arms='LR', clip='wait'):
         """A real person standing (weight shifts, small looks) so nobody is ever frozen.
         clip: 'wait', 'talk', 'talk_b', 'look_around', 'sit_think', 'sit_relax' ... (mocap.CLIPS)."""
-        c = mocap._load(clip)
-        st = (seed * 97) % max(1, len(c['frames']))
-        return self.play(clip, f0, f1, start=st, arms=arms)
+        st = mocap.calm_start(clip, f1 - f0, seed) if clip in ('wait', 'talk', 'talk_b') else 0
+        return self.play(clip, f0, f1, start=st, arms=arms, loop=False)
 
     def talk(self, f0, f1, seed=0, arms='LR'):
         """Stand and talk with natural hand gestures."""
@@ -433,10 +442,27 @@ SKIN_TONES = {'fair': (0.92, 0.82, 0.74), 'wheatish': (0.78, 0.6, 0.46), 'brown'
 
 
 def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), hair='short02', eyes='brown',
-           eyebrows='eyebrow001', tone='wheatish', hair_color=(0.05, 0.04, 0.035), height=None, colors=None):
+           eyebrows='eyebrow001', tone='wheatish', hair_color=(0.05, 0.04, 0.035), height=None, colors=None,
+           outfit=None, outfit_color=None, facial=None, style='real'):
     """Make a detailed person. look: one of LOOKS; clothes and hair: names from CLOTHES and HAIR.
     tone: a SKIN_TONES name; height: 0..1 overrides the look's height (0 = very short adult);
-    colors: {clothes name: (r, g, b)} to recolour a garment."""
+    colors: {clothes name: (r, g, b)} to recolour a garment.
+    outfit: an Indian outfit from OUTFITS ('kurta_pyjama', 'salwar_kameez', 'saree', 'lungi_vest') in place of
+    clothes; outfit_color: its main colour. facial: 'moustache', 'beard' or 'stubble'.
+    style: 'real' (natural skin and cloth) or 'cartoon' (smooth colours, slightly bigger head, like an animated film)."""
+    flat = set(); under = []
+    if outfit:
+        o = OUTFITS[outfit]
+        under = o.get('under', [])
+        clothes = list(o['clothes'])
+        flat = set(o['tint'])
+        colors = dict(colors or {})
+        main = outfit_color or o['color']
+        for c, k in o['tint'].items():
+            colors[c] = main if k == 'main' else k
+    if facial:
+        clothes = list(clothes) + [FACIAL[facial]]
+        colors = dict(colors or {}); colors.setdefault(FACIAL[facial], hair_color)
     HS, _ = _services()
     L = LOOKS[look]
     macro = {'gender': L['gender'], 'age': L['age'], 'muscle': L['muscle'], 'weight': L['weight'],
@@ -469,14 +495,235 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
             _tint(o, hair_color)
         elif 'eyebrow' in n or 'eyelash' in n:
             _tint(o, (0.2, 0.17, 0.15))
+        if any(u in n for u in under):
+            d = o.modifiers.new('under', 'DISPLACE'); d.strength = -0.012; d.mid_level = 0.0
         for c, rgb in (colors or {}).items():
             if c in n:
-                _tint(o, rgb)
+                if c in flat:
+                    _flat(o, rgb)
+                else:
+                    _tint(o, rgb)
     for o in [bm] + list(rig.children_recursive):
         if o.type == 'MESH':
             for mod in o.modifiers:
                 if mod.type == 'SUBSURF':
                     mod.levels = 0; mod.render_levels = 1
     p = Person(name, rig, bm)
+    p.colors = dict(colors or {})
+    p.look_name, p.tone_rgb, p.hair_rgb = look, tone_rgb, hair_color
+    p.hair_name = hair
+    if outfit and OUTFITS[outfit].get('drape'):
+        p.drape = _drape(p, OUTFITS[outfit]['drape'], outfit_color or OUTFITS[outfit]['color'])
+    if style == 'cartoon':
+        _cartoon(p)
     p.place((0, 0), 0)
     return p
+
+
+# Indian outfits from the CC0 community packs (see auto/chars/trim_assets.py). 'main' takes outfit_color.
+OUTFITS = {
+    # 'under': garments worn under a long top, pulled in a little so they never poke through it
+    'kurta_pyjama':  {'under': ['toigo_harem_pants'], 'clothes': ['wdg_mycenaean_tunic', 'toigo_harem_pants', 'shoes06'], 'color': (0.92, 0.9, 0.84),
+                      'tint': {'wdg_mycenaean_tunic': 'main', 'toigo_harem_pants': (0.95, 0.94, 0.9)}},
+    'salwar_kameez': {'under': ['toigo_harem_pants'], 'clothes': ['toigo_shift_dress', 'toigo_harem_pants', 'shoes04'], 'color': (0.75, 0.2, 0.35),
+                      'tint': {'toigo_shift_dress': 'main', 'toigo_harem_pants': (0.95, 0.85, 0.6)},
+                      'drape': 'dupatta'},
+    'saree':         {'under': [], 'clothes': ['toigo_long_full_skirt', 'toigo_basic_tucked_t-shirt', 'shoes04'], 'color': (0.8, 0.25, 0.1),
+                      'tint': {'toigo_long_full_skirt': 'main', 'toigo_basic_tucked_t-shirt': 'main'},
+                      'drape': 'pallu'},
+    'lungi_vest':    {'under': [], 'clothes': ['toigo_long_full_skirt', 'toigo_keyhole_tank_top'], 'color': (0.2, 0.35, 0.6),
+                      'tint': {'toigo_long_full_skirt': 'main', 'toigo_keyhole_tank_top': (0.95, 0.95, 0.93)}},
+}
+FACIAL = {'moustache': 'rehmanpolanski_moustache_viking', 'beard': 'wdg_scruffy_beard',
+          'stubble': 'wdg_scruffy_beard'}
+
+
+def _surface(p, z, x, front=True):
+    """How far the clothed body reaches forward (or back) at height z near x, in the person's own space."""
+    best = None
+    for o in [p.mesh] + [c for c in p.rig.children_recursive if c.type == 'MESH']:
+        if o.hide_render:
+            continue
+        mw = p.rig.matrix_world.inverted() @ o.matrix_world
+        for v in o.data.vertices:
+            w = mw @ v.co
+            if abs(w.z - z) < 0.03 and abs(w.x - x) < 0.05:
+                y = w.y
+                if best is None or (y < best if front else y > best):
+                    best = y
+    return best if best is not None else (-0.12 if front else 0.12)
+
+
+def _drape(p, kind, rgb):
+    """A saree pallu or a dupatta: a cloth band over the left shoulder and across the chest, riding with the
+    upper body."""
+    bpy.context.view_layer.update()
+    sh = p.rig.matrix_world.inverted() @ p._bone_world('LeftArm')
+    hip = p.hip_h
+    top = sh.z + 0.02
+    if kind == 'pallu':       # from the right waist, across the chest, over the left shoulder, down the back
+        path = [(-0.16, hip + 0.02, 'f'), (-0.08, hip + 0.2, 'f'), (0.02, hip + 0.38, 'f'), (0.1, top - 0.08, 'f'),
+                (0.13, top, 'top'), (0.14, top - 0.12, 'b'), (0.15, hip + 0.1, 'b'), (0.15, hip - 0.25, 'b')]
+        width = 0.2
+    else:                     # dupatta: both ends hang down the back from the shoulders, a loop across the chest
+        path = [(-0.14, top - 0.2, 'b'), (-0.14, top, 'top'), (-0.1, top - 0.12, 'f'), (0.0, top - 0.24, 'f'),
+                (0.1, top - 0.12, 'f'), (0.14, top, 'top'), (0.14, top - 0.2, 'b'), (0.14, hip - 0.1, 'b')]
+        width = 0.13
+    pts = []
+    for x, z, side in path:
+        if side == 'top':
+            pts.append(Vector((x, (_surface(p, z - 0.03, x) + _surface(p, z - 0.03, x, False)) / 2, z + 0.015)))
+        else:
+            y = _surface(p, z, x, front=(side == 'f'))
+            pts.append(Vector((x, y - 0.018 if side == 'f' else y + 0.018, z)))
+    # smooth the path (Catmull-Rom), then sweep a band along it, carrying its sideways direction from one
+    # point to the next so the cloth never twists
+    def cr(p0, p1, p2, p3, t):
+        return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3)
+    sm = []
+    for i in range(len(pts) - 1):
+        p0 = pts[max(0, i - 1)]; p1 = pts[i]; p2 = pts[i + 1]; p3 = pts[min(len(pts) - 1, i + 2)]
+        for k in range(4):
+            sm.append(cr(p0, p1, p2, p3, k / 4))
+    sm.append(pts[-1])
+    t0 = (sm[1] - sm[0]).normalized()
+    out0 = Vector((0, -1, 0)) if path[0][2] == 'f' else Vector((0, 1, 0))
+    side = t0.cross(out0).normalized()
+    verts, faces = [], []
+    for i, c in enumerate(sm):
+        a = sm[max(0, i - 1)]; b = sm[min(len(sm) - 1, i + 1)]
+        t = (b - a).normalized()
+        side = (side - t * side.dot(t)).normalized()
+        verts += [c - side * (width / 2), c + side * (width / 2)]
+        if i:
+            k = 2 * i
+            faces.append((k - 2, k - 1, k + 1, k))
+    rgb = tuple(c * 0.82 for c in rgb)           # a shade deeper than the outfit, so the drape reads
+    p.colors[kind] = rgb
+    me = bpy.data.meshes.new(f'{p.name}_{kind}'); me.from_pydata([tuple(v) for v in verts], [], faces)
+    ob = bpy.data.objects.new(f'{p.name}_{kind}', me)
+    bpy.context.collection.objects.link(ob)
+    so = ob.modifiers.new('t', 'SOLIDIFY'); so.thickness = 0.003
+    for poly in me.polygons:
+        poly.use_smooth = True
+    m = bpy.data.materials.new(f'{p.name}_{kind}_m'); m.use_nodes = True
+    bs = m.node_tree.nodes['Principled BSDF']
+    bs.inputs['Base Color'].default_value = (*rgb, 1); bs.inputs['Roughness'].default_value = 0.55
+    try:
+        bs.inputs['Sheen Weight'].default_value = 0.4
+    except Exception:
+        pass
+    ob.data.materials.append(m)
+    # skin it to the nearest torso bones so it moves with the body like the clothes do
+    ob.parent = p.rig
+    bones = [p.rig.data.bones[B + b] for b in ('Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'LeftShoulder',
+                                               'RightShoulder', 'LeftArm', 'RightArm', 'LeftUpLeg', 'RightUpLeg')]
+    groups = {bn.name: ob.vertex_groups.new(name=bn.name) for bn in bones}
+    for v in me.vertices:
+        ds = []
+        for bn in bones:
+            a, b = bn.head_local, bn.tail_local
+            ab = b - a
+            t = max(0.0, min(1.0, (v.co - a).dot(ab) / max(1e-9, ab.dot(ab))))
+            ds.append(((v.co - (a + ab * t)).length, bn.name))
+        ds.sort()
+        w = [(1.0 / max(1e-4, d) ** 4, n) for d, n in ds[:2]]
+        tot = sum(x for x, _ in w)
+        for x, n in w:
+            groups[n].add([v.index], x / tot, 'REPLACE')
+    am = ob.modifiers.new('arm', 'ARMATURE'); am.object = p.rig
+    ob.modifiers.move(len(ob.modifiers) - 1, 0)
+    return ob
+
+
+def _flat(obj, rgb):
+    """One plain colour for a garment (drops its printed pattern, keeps the cloth's bumps)."""
+    for slot in obj.material_slots:
+        m = slot.material
+        if not m or not m.use_nodes:
+            continue
+        nt = m.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if bsdf is None:
+            continue
+        inp = bsdf.inputs['Base Color']
+        for l in list(inp.links):
+            nt.links.remove(l)
+        inp.default_value = (*rgb, 1)
+        if 'Roughness' in bsdf.inputs:
+            bsdf.inputs['Roughness'].default_value = 0.8
+        m['tinted'] = 1
+
+
+SKIN_FLAT = {'fair': (0.86, 0.66, 0.53), 'wheatish': (0.74, 0.52, 0.38), 'brown': (0.56, 0.37, 0.25),
+             'dark': (0.38, 0.24, 0.16)}
+
+
+def _avg_color(img):
+    try:
+        px = img.pixels[:]
+        n = len(px) // 4
+        step = max(1, n // 4000)
+        r = g = b = c = 0.0
+        for i in range(0, n, step):
+            a = px[i * 4 + 3]
+            if a < 0.5:
+                continue
+            r += px[i * 4]; g += px[i * 4 + 1]; b += px[i * 4 + 2]; c += 1
+        return (r / c, g / c, b / c) if c else None
+    except Exception:
+        return None
+
+
+def _cartoon(p):
+    """Cartoon 3D: every surface becomes one smooth colour, with a soft dark outline and a slightly bigger
+    head, like an animated film."""
+    import toon
+    tone = p.tone_rgb
+    skin = next((v for k, v in SKIN_FLAT.items() if SKIN_TONES[k] == tone), None) or tuple(c * 0.95 for c in tone)
+    meshes = [p.mesh] + [o for o in p.rig.children_recursive if o.type == 'MESH']
+    for o in meshes:
+        n = o.name.lower()
+        if ('eye' in n and 'brow' not in n and 'lash' not in n) or 'teeth' in n or 'tongue' in n:
+            continue
+        if o == p.mesh:
+            col, rough, sss = skin, 0.55, 0.0
+        elif (p.hair_name and p.hair_name in n) or 'brow' in n or 'lash' in n or any(f in n for f in ('beard', 'moustache')):
+            col, rough, sss = p.hair_rgb, 0.5, 0.0
+        else:
+            col = next((rgb for c, rgb in p.colors.items() if c in n), None)
+            if col is None:
+                img = None
+                for slot in o.material_slots:
+                    if slot.material and slot.material.use_nodes:
+                        img = next((x.image for x in slot.material.node_tree.nodes if x.type == 'TEX_IMAGE' and x.image), None)
+                        if img:
+                            break
+                col = _avg_color(img) if img else (0.6, 0.6, 0.6)
+            rough, sss = 0.75, 0.0
+        m = bpy.data.materials.new(f'{o.name}_toon'); m.use_nodes = True
+        bs = m.node_tree.nodes['Principled BSDF']
+        bs.inputs['Base Color'].default_value = (*[min(1.0, c * 1.08) for c in col], 1)
+        bs.inputs['Roughness'].default_value = rough
+        for k, v in (('Subsurface Weight', sss), ('Specular IOR Level', 0.2)):
+            if k in bs.inputs:
+                bs.inputs[k].default_value = v
+        alpha_img = None
+        if 'lash' in n or 'brow' in n or (p.hair_name and p.hair_name in n) or 'beard' in n or 'moustache' in n:
+            # keep the strands' cut-out shape from the original texture's alpha
+            for slot in o.material_slots:
+                if slot.material and slot.material.use_nodes:
+                    alpha_img = next((x.image for x in slot.material.node_tree.nodes if x.type == 'TEX_IMAGE' and x.image), None)
+                    if alpha_img:
+                        break
+        if alpha_img is not None:
+            nt = m.node_tree
+            tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = alpha_img
+            nt.links.new(tx.outputs['Alpha'], bs.inputs['Alpha'])
+        for slot in o.material_slots:
+            slot.material = m
+    hb = p.rig.pose.bones[B + 'Head']
+    hb.scale = (1.12, 1.12, 1.12)
+    hb.keyframe_insert('scale', frame=0)
+    p.style = 'cartoon'
+

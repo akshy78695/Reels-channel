@@ -11,9 +11,10 @@ the user approves each reel in chat (see `APPROVE.md`).
 - Reel folders are `auto/reels/YYYY-MM-DD-a`, `-b`, `-c`, where the date is the India date the reels
   will post (the run's own India date, since it runs after midnight). Slots: a = 2:00 PM, b = 4:00 PM, c = 6:00 PM IST
   (from `config.json`).
-- Pick 3 different stories. Read the channel's notes first (memory: research log, growth plan, what did
-  well) and `ls auto/reels pipeline` so nothing repeats. Mix kinds: a true story, a "what if" science
-  idea, a riddle or mind trick. What has done best so far: riddles (Daadi ki Paheli) and true mysteries.
+- Pick 3 different stories. Read the channel's notes first (`writer-notes.md`: their rules from Dec 22 win)
+  and `ls auto/reels pipeline` so nothing repeats. The kinds rotate night by night among the six they picked:
+  "Kya hoga agar...", room makeover, roommates or family mini-drama, horror kissa, underdog or prodigy story,
+  true story (see `KINDS` in `writer/write.py`).
 - Every reel must be its own work: its own story, scenes, camera, overlays and sound cues. YouTube does
   not pay for templated, mass-produced videos, so never reuse another reel's shots with new words.
 - Facts: check every fact of a true story on at least two good sources and list them in
@@ -21,8 +22,11 @@ the user approves each reel in chat (see `APPROVE.md`).
   private people who were not already widely reported. Mark recreations ("Kalpanik drishya").
 - Death, crime, suicide or violence: `"post": {"youtube": {"made_for_kids": false}}`, adult-facing
   wording, no gore, and for suicide or self-harm set `"end_card": {"helpline": true}`.
-- Length 35 to 60 seconds of narration, 6 to 10 shots, no shot longer than about 8 seconds
-  (each shot renders on its own runner; long shots take long).
+- Length 90 seconds to 2 minutes of narration (their pick), 12 to 20 shots, no shot longer than about 9
+  seconds (each shot renders on its own runner; long shots take long).
+- People are real 3D characters from `lib/people.py` that move with real motion capture (`lib/mocap.py`).
+  Modern city stories use `style='real'`; stories that need Indian clothes use `style='cartoon'` with an
+  `outfit` (kurta_pyjama, salwar_kameez, saree, lungi_vest).
 
 ## Hook and ending (every reel)
 
@@ -41,7 +45,8 @@ Viewers leave around seconds 4 to 10 when the opening is weak, so the first 3 se
    - Keep it honest: the reel must answer what the hook asks.
 2. **Follow ask before the payoff, funny share line at the end.**
    - Around 65-75% of the reel, just before the twist or answer, add one short phrase (2-3 s, over a
-     normal shot) that asks for a follow with a reason, for example "Twist abhi baaki hai, follow kar lo".
+     normal shot) that asks for a follow with the Part 2 hook (their pick), for example
+     "Part 2 ke liye follow kijiye, asli twist abhi baaki hai".
      Add a big overlay "FOLLOW" on that phrase. The story keeps going after it.
    - Mark the last two phrases `"cta": true`. The first is a share line: "Ye reel us dost ko bhejo jo ..."
      naming a small, harmless habit you can picture, tied to the story's object or line (example:
@@ -50,7 +55,9 @@ Viewers leave around seconds 4 to 10 when the opening is weak, so the first 3 se
      tragedies, use a respectful share line instead of a joke. Write 3 share lines in `hooks.md` and keep
      the funniest. Put a short version in `end_card.note` (about 45 characters, for example
      "Bhejo us dost ko jo 3D chashma ghar le jaata hai") so it shows on screen.
-   - The second is a comment question with a one-word answer (A ya B, haan ya na, a number). Put the
+   - Share line styles they picked: a sarcastic twist (send it to the opposite of who it is about, like
+     "ye reel unko bhejiye jo height mein bahut lambe hain" on a short man's story) or a friend with a habit.
+   - The second is a pick-a-side comment question ("aap hote to kya karte, A ya B?"). Put the
      same question in `end_card.question`.
    - Use the same share line and "Follow @ek.tha.kissa" in `post.instagram.caption` and the YouTube
      description.

@@ -271,3 +271,38 @@ def _fcurves(action):
             for bag in getattr(strip, 'channelbags', []):
                 out.extend(bag.fcurves)
     return out
+
+
+def calm_start(name, length, seed=0, limit=16.0):
+    """A start frame where the body stays upright (spine within `limit` degrees of vertical) for `length`
+    frames, so an idle person never slouches or bends down. seed picks among the good windows."""
+    c = _load(name); fr = c['frames']; n = len(fr)
+    if 'tilt' not in c:
+        up = Vector((0, 0, 1))
+        parts = [(b, c['tdir'][b]) for b in ('LowerBack', 'Spine1', 'Neck', 'Head') if c['tdir'].get(b) is not None]
+        c['tilt'] = [max(math.degrees((f['rot'][b] @ d).angle(up)) for b, d in parts) for f in fr]
+    t = c['tilt']
+    length = min(length, n - 1)
+    good, best = [], None
+    for st in range(0, n - length, 5):
+        m = max(t[st:st + length + 1])
+        if m <= limit:
+            good.append(st)
+        if best is None or m < best[0]:
+            best = (m, st)
+    if good:
+        return good[(seed * 7919) % len(good)]
+    return best[1]
+
+
+def face_fix(name, idx, travel=False):
+    """Yaw that turns a clip so the body at frame idx faces -Y (the way the character was placed)."""
+    c = _load(name)
+    fr = (c['loop']['frames'] if travel and c['loop'] else c['frames'])
+    f = fr[int(idx) % len(fr)]
+    r = f['rot']['Hips'] @ (c['tr'] - c['tl'])
+    fw = Vector((0, 0, 1)).cross(r); fw.z = 0
+    if fw.length < 1e-6:
+        return Quaternion()
+    ang = math.atan2(fw.x, -fw.y)
+    return _yaw_q(-ang)
