@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.13', cache: pip, cache-dependency-path: 'auto/requirements-*.txt'}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT
+      - run: bash .github/scripts/apt.sh $APT
       - run: pip install -q -r auto/requirements-render.txt
       - run: bash auto/chars/setup.sh
       - name: Write and check the reels
