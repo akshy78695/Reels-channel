@@ -1,6 +1,6 @@
 {
- "finished_at": "2026-12-22T06:10:04+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/50977249003",
+ "finished_at": "2026-12-22T08:00:18+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/50998562796",
  "jobs": {
   "prep": "success",
   "render": "success",
@@ -8,14 +8,12 @@
   "publish": "success"
  },
  "built": [
-  "2026-12-22-a",
-  "2026-12-22-b",
-  "2026-12-22-c"
+  "2026-12-22-a"
  ],
  "errors": [],
  "reels": {
   "2026-12-22-a": {
-   "built_at": "2026-12-22T06:09:12+00:00",
+   "built_at": "2026-12-22T07:59:52+00:00",
    "seconds": 52.53,
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-22-a/reel.mp4",
