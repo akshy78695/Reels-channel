@@ -38,6 +38,7 @@ jobs:
         with: {python-version: '3.13', cache: pip, cache-dependency-path: 'auto/requirements-*.txt'}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT
       - run: pip install -q -r auto/requirements-render.txt
+      - run: bash auto/chars/setup.sh
       - name: Write and check the reels
         id: write
         env:

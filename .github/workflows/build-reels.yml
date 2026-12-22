@@ -83,6 +83,9 @@ jobs:
         with: {python-version: '3.13', cache: pip, cache-dependency-path: 'auto/requirements-*.txt'}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT
       - run: pip install -q -r auto/requirements-${{ matrix.style == '2d' && '2d' || 'render' }}.txt
+      - name: Real 3D people (MakeHuman, CC0)
+        if: matrix.style != '2d'
+        run: bash auto/chars/setup.sh
       - name: Render shot ${{ matrix.shot }} of ${{ matrix.reel }}
         run: |
           read PCT SAMPLES STEP < <(python -c "import json;c=json.load(open('auto/config.json'))['render'];r=json.load(open('auto/reels/${{ matrix.reel }}/reel.json')).get('render',{});c.update(r);print(c['pct'],c['samples'],c['step'])")

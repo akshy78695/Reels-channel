@@ -1,6 +1,6 @@
 {
  "id": "2026-12-22-a",
- "title": "The Elevator Riddle (Kad Chhota Hai)",
+ "title": "Lift ki paheli (real 3D people)",
  "style": "blender",
  "voice": {
   "name": "Kore",
@@ -141,7 +141,7 @@
  "grade": "none",
  "cover": {
   "shot": 10,
-  "u": 0.8,
+  "u": 0.5,
   "top": "Ek Tha Kissa",
   "lines": [
    [
@@ -150,7 +150,7 @@
     120
    ],
    [
-    "99% log fail",
+    "Jawab socho!",
     "white",
     100
    ]
