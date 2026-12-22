@@ -234,6 +234,24 @@ class Person:
         obj.location = offset
         return obj
 
+    def grip(self, side, frame, amount=1.0):
+        """Curl the fingers of hand `side` (as around a handle) from `frame`; amount 0 opens the hand again."""
+        sd = 'Left' if side == 'L' else 'Right'
+        sign = -1 if side == 'L' else 1
+        for fng in ('Index', 'Middle', 'Ring', 'Pinky'):
+            for k, w in ((1, 0.9), (2, 1.2), (3, 0.9)):
+                pb = self.rig.pose.bones.get(f'{B}{sd}Hand{fng}{k}')
+                if pb is None:
+                    continue
+                pb.rotation_mode = 'XYZ'
+                pb.rotation_euler = (0, 0, sign * w * amount)
+                pb.keyframe_insert('rotation_euler', frame=frame)
+        th = self.rig.pose.bones.get(f'{B}{sd}HandThumb2')
+        if th is not None:
+            th.rotation_mode = 'XYZ'; th.rotation_euler = (0, 0, sign * 0.5 * amount)
+            th.keyframe_insert('rotation_euler', frame=frame)
+        return self
+
     def look(self, f0, f1, point):
         e = self.ctrl['look']; e.keyframe_insert('location', frame=f0)
         e.location = self.rig.matrix_world.inverted() @ Vector(point); e.keyframe_insert('location', frame=f1)

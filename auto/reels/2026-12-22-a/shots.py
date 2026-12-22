@@ -131,14 +131,16 @@ def buttons(base_z, step, x=0.79, y=0.35):
 
 
 def light_up(btn, frame):
-    glow = bpy.data.materials.new('btn_on_' + btn.name); glow.use_nodes = True
-    nt = glow.node_tree; nt.nodes.clear()
-    e = nt.nodes.new('ShaderNodeEmission'); e.inputs['Color'].default_value = (1.0, 0.55, 0.15, 1)
-    o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], o.inputs[0])
-    st = e.inputs['Strength']
+    """The button looks like the others until `frame`, then glows (it was pressed)."""
+    m = bpy.data.materials.new('btn_on_' + btn.name); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.75, 0.75, 0.78, 1); b.inputs['Metallic'].default_value = 0.9
+    b.inputs['Roughness'].default_value = 0.25
+    b.inputs['Emission Color'].default_value = (1.0, 0.55, 0.15, 1)
+    st = b.inputs['Emission Strength']
     st.default_value = 0.0; st.keyframe_insert('default_value', frame=max(1, frame - 1))
     st.default_value = 9.0; st.keyframe_insert('default_value', frame=max(1, frame))
-    btn.data.materials.clear(); btn.data.materials.append(glow)
+    btn.data.materials.clear(); btn.data.materials.append(m)
 
 
 def rain(n=500, area=((-5, 5), (-12, -6.6)), top=6.0, seed=3):
@@ -274,7 +276,7 @@ def build(shot, dur, fps):
         if shot == 7:
             # "why?": he holds the CLOSED, wet umbrella pointing down and looks up at the panel
             u = umbrella('umb', open_=False)
-            p.hand_at('L', 1, (0.18, 0.05, p.hip_h - 0.02))
+            p.hand_at('L', 1, (0.18, 0.05, p.hip_h - 0.02)); p.grip('L', 1)
             p.look(1, int(n * 0.5), (0.8, 0.35, z10))
             bpy.context.scene.frame_set(1)
             hand_follow(p, 'L', u, n, tip_dir=(0, 0, -1))
@@ -303,14 +305,14 @@ def build(shot, dur, fps):
         b10 = Vector(btn['10'].location)
         d = Vector((0.35, -0.08, 0.93)).normalized()
         grip_end = b10 - d * 0.875                       # where his hand must be for the tip to touch 10
-        p.hand_at('R', 1, (-0.12, 0.05, p.hip_h - 0.02))
+        p.hand_at('R', 1, (-0.12, 0.05, p.hip_h - 0.02)); p.grip('R', 1)
         p.reach('R', int(n * 0.12), int(n * 0.42), grip_end, back=int(n * 0.9), hold_frames=int(n * 0.2))
         p.look(int(n * 0.1), int(n * 0.3), tuple(b10))
         bpy.context.scene.frame_set(1)
         hand_follow(p, 'R', u, n, tip_dir=(0, 0, -1), aim=b10, aim_from=int(n * 0.12), aim_to=int(n * 0.72))
         light_up(btn['10'], int(n * 0.45))
-        key(cam, 'location', 1, (-0.45, -1.0, 1.25)); key(cam, 'location', n, (-0.3, -0.85, 1.45))
-        tgt.location = (0.55, 0.45, 1.5)
+        key(cam, 'location', 1, (-0.6, -1.3, 1.05)); key(cam, 'location', n, (-0.5, -1.15, 1.15))
+        tgt.location = (0.5, 0.45, 1.3)                  # man and umbrella sit above the captions
         return None
 
     if shot in (3, 5):
@@ -377,6 +379,7 @@ def build(shot, dur, fps):
         u = umbrella('umb', open_=True)
         for f in (1, n):
             p.hand_at('R', f, (-0.05, -0.3, p.hip_h + 0.42))
+        p.grip('R', 1)
         bpy.context.scene.frame_set(1)
         hand_follow(p, 'R', u, n, tip_dir=(0, 0, 1))
         step = rain(700, area=((-6, 4), (-12, -3.3)), top=7)
