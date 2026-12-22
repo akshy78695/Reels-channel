@@ -1,0 +1,38 @@
+# One-off helper: downloads the free MakeHuman asset pack (CC0) used for the real 3D characters, keeps the
+# parts the reels use (skins, eyes, brows, lashes, hair, casual clothes, shoes, teeth), shrinks the textures,
+# and stores them on the "char-assets" branch so builds don't download 267 MB each time.
+name: Fetch character assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q pillow
+      - name: Download
+        run: |
+          mkdir -p dl && cd dl
+          for u in https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip \
+                   https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip; do
+            curl -fsSL --retry 3 -o sys.zip "$u" && break
+          done
+          ls -la; unzip -q sys.zip -d sys; find sys -maxdepth 3 -type d | head -50
+      - name: Keep what the reels use and shrink textures
+        run: python auto/chars/trim_assets.py dl/sys out
+      - name: Store on the char-assets branch
+        run: |
+          cd out
+          git init -q -b char-assets
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "MakeHuman system assets (CC0), trimmed"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:char-assets
+          du -sh .
