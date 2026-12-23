@@ -212,7 +212,7 @@ Reels already written in this repo (do not repeat):
 {used_topics() or '(none yet)'}
 Tonight's other reels: {others or '(none yet)'}
 
-=== Example reel.json (shape only; yours is a full 90-120 s reel with 20-32 shots) ===
+=== Example reel.json (shape only; yours is a full 60-75 s reel with 14-22 shots) ===
 {read(os.path.join(REELS, '_sample', 'reel.json'))}
 
 === Example shots.py with real people: the lift riddle (they liked it; copy its approach, not its story) ===
@@ -233,7 +233,7 @@ grip(), look(), turn(), settle(), free_arm(). Motion clips for play()/idle(clip=
   speaking style, under 12 words>", "tempo": 1.05}}.
 - Every phrase "hi" is in Devanagari only (no Latin letters, no digits: write numbers as Hindi words),
   natural spoken Hindi/Hinglish that a Hindi speaker would say. "cap" is the same line in Hinglish Latin letters.
-- 90 to 120 seconds of narration (about 34 to 50 phrases), 20 to 32 shots numbered 1, 2, 3 ... in order of
+- 60 to 75 seconds of narration (about 16 to 22 phrases, short ones), 14 to 22 shots numbered 1, 2, 3 ... in order of
   first use. Each shot covers 1 or 2 phrases (about 5 seconds at most), so the picture changes every 3-5 s.
 - Pacing (see "Keep them watching" in the channel notes): open on the climax image or strangest moment with a
   face in frame; something new every 6-10 s; conflict clear by 10%, first surprise by 20%, first payoff by 30%,
@@ -307,8 +307,8 @@ def check_json(rid, spec):
     if len(spec.get('voice', {}).get('style', '').split()) > 14:
         err.append('voice.style must be a short English style (under 12 words)')
     ph = spec.get('phrases') or []
-    if not 30 <= len(ph) <= 60:
-        err.append(f'{len(ph)} phrases: write about 34 to 50 (90 to 120 seconds)')
+    if not 14 <= len(ph) <= 26:
+        err.append(f'{len(ph)} phrases: write about 16 to 22 (60 to 75 seconds)')
     for i, p in enumerate(ph):
         hi = p.get('hi', '')
         if not DEV.search(hi) or LATIN.search(hi):
@@ -329,8 +329,8 @@ def check_json(rid, spec):
             err.append(f'shots must be used in order 1, 2, 3 ... (got {order})')
         if sorted(order) != order or shots != sorted(shots):
             err.append('each shot must be one continuous run of phrases')
-        if not 18 <= len(order) <= 34:
-            err.append(f'{len(order)} shots: use 20 to 32')
+        if not 12 <= len(order) <= 24:
+            err.append(f'{len(order)} shots: use 14 to 22')
         if shots and shots[0] != 1:
             err.append('phrase 0 must play over shot 1')
     ov = spec.get('overlays') or []
@@ -369,8 +369,10 @@ def check_render(d, stills=True):
             return [f'{os.path.basename(cmd[1])} failed: {out[-800:]}']
     timing = json.load(open(os.path.join(d, 'build', 'timing.json')))
     total = max(b for a, b in timing['shots'].values()) if timing['shots'] else 0
-    if total < 75:
-        err.append(f'the story runs about {total:.0f} s with a stand-in voice: make it 90 to 120 s (more phrases)')
+    if total < 50:
+        err.append(f'the story runs about {total:.0f} s with a stand-in voice: make it 60 to 75 s (more phrases)')
+    if total > 85:
+        err.append(f'the story runs about {total:.0f} s with a stand-in voice: cut it to 60 to 75 s')
     for s, (a, b) in timing['shots'].items():
         if b - a > 7:
             err.append(f'shot {s} runs about {b - a:.0f} s: split it (5 s at most, the picture should change every 3-5 s)')

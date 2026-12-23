@@ -17,7 +17,7 @@ Read by `writer/write.py` every night. Edit this file to steer what gets written
   So write stories that can have a Part 2. Mid-story at about 70% use a re-hook ("asli twist abhi baaki hai"), not the follow ask.
 - First second: the question on screen, and the voice speaking it from frame 1 (the lift riddle lost 49% of
   viewers in its first 3 seconds).
-- Length: 90 seconds to 2 minutes.
+- Length: 60 to 75 seconds (their pick on Dec 23, replacing 90 s to 2 min, to compare with longer reels).
 - Language: Hindi voice (Devanagari), Hinglish captions.
 - Never: politics, religion and gods, blood and violence, death and suicide, real crimes, children in danger,
   brands and celebrities.
@@ -65,7 +65,7 @@ setup ("Rohan is 24, his day runs on his phone"), and had one quiet idea stretch
   on screen and spoken from the first frame.
 - A funny "send it to the friend who ..." ending gets shares (the reel ending "send it to the friend who takes
   the 3D glasses home" was a favourite). Keep it a small, harmless habit tied to the story.
-- Longer stories (90 s to 2 min, their pick) with a real payoff.
+- A real payoff. Top Sheru Bhai shorts are mostly 60 s or less (14 of the top 22, about 75% of their views).
 - Not working: the 3D lift riddle (Dec 22) lost 49.7% of viewers in the first 3 s and kept them 10 s on average;
   the 1RK makeover (opened on a life moment, usable tips) lost 22.5% and kept them 47 s.
 

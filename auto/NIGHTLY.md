@@ -22,7 +22,7 @@ the user approves each reel in chat (see `APPROVE.md`).
   private people who were not already widely reported. Mark recreations ("Kalpanik drishya").
 - Death, crime, suicide or violence: `"post": {"youtube": {"made_for_kids": false}}`, adult-facing
   wording, no gore, and for suicide or self-harm set `"end_card": {"helpline": true}`.
-- Length 90 seconds to 2 minutes of narration (their pick), 12 to 20 shots, no shot longer than about 9
+- Length 60 to 75 seconds of narration (their pick, Dec 23), 14 to 22 shots, no shot longer than about 5
   seconds (each shot renders on its own runner; long shots take long).
 - People are real 3D characters from `lib/people.py` that move with real motion capture (`lib/mocap.py`).
   Modern city stories use `style='real'`; stories that need Indian clothes use `style='cartoon'` with an
