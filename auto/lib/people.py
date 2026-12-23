@@ -245,10 +245,11 @@ class Person:
         self._on[which] = value > 0
 
     def play(self, clip, f0, f1, start=0.0, rate=1.0, loop=True, arms='LR', blend=6, travel=False, legs=True,
-             hip_offset=None):
+             hip_offset=None, gesture=1.0):
         """Play a motion-capture clip (see mocap.CLIPS) in place between frames f0 and f1.
         start: clip frame to begin at; rate: speed (1 = real time); arms: the arms the clip moves
-        (leave out an arm that holds or reaches for something); blend: frames to ease in from the pose before."""
+        (leave out an arm that holds or reaches for something); blend: frames to ease in from the pose before;
+        gesture: below 1 the arms move less (0.5 = half as wide), measured from the clip's calm starting pose."""
         r = self._mc(); c = mocap._load(clip)
         lp = c['loop'] if travel else None
         fr = lp['frames'] if lp else c['frames']
@@ -263,6 +264,14 @@ class Person:
             self._ik('legs', max(0, f0 - 1), 1.0); self._ik('legs', f0 + max(1, blend), 0.0)
         prev = mocap.current(self.rig, f0) if blend else None
         yq = mocap.face_fix(clip, start) if not travel else None
+        arm_src = {sname for sname, t in mocap.MAP if t in mocap.ARM_BONES['L'] + mocap.ARM_BONES['R']}
+        calm = None
+        if gesture < 1.0:                       # arms hanging relaxed, from a calm moment of a standing person
+            wc = mocap._load('wait'); calm = wc['frames'][mocap.calm_start('wait', 30, 0)]['rot']
+            if yq is not None:                  # same facing as this clip before the clip's own turn
+                yw = mocap.face_fix('wait', mocap.calm_start('wait', 30, 0))
+                calm = {k: yw @ q for k, q in calm.items()}
+                calm = {k: yq.inverted() @ q for k, q in calm.items()}
         for k in range(0, f1 - f0 + 1):
             x = start + k * rate
             if loop:
@@ -272,6 +281,9 @@ class Person:
             i = int(x); j = (i + 1) % n if loop else min(i + 1, n - 1); w = x - i
             a, b = fr[i], fr[j]
             rot = {sname: a['rot'][sname].slerp(b['rot'][sname], w) for sname in a['rot']}
+            if calm is not None:
+                for sname in arm_src & rot.keys():
+                    rot[sname] = calm[sname].slerp(rot[sname], gesture)
             if yq is not None:
                 rot = {sname: yq @ q for sname, q in rot.items()}
             if lp:
@@ -439,15 +451,17 @@ class Person:
         e.location = self.rig.matrix_world.inverted() @ Vector(point); e.keyframe_insert('location', frame=f1)
         return self
 
-    def idle(self, f0, f1, amount=1.0, seed=0, arms='LR', clip='wait'):
+    def idle(self, f0, f1, amount=1.0, seed=0, arms='LR', clip='wait', gesture=None):
         """A real person standing (weight shifts, small looks) so nobody is ever frozen.
         clip: 'wait', 'talk', 'talk_b', 'look_around', 'sit_think', 'sit_relax' ... (mocap.CLIPS)."""
         st = mocap.calm_start(clip, f1 - f0, seed) if clip in ('wait', 'talk', 'talk_b') else 0
-        return self.play(clip, f0, f1, start=st, arms=arms, loop=False)
+        if gesture is None:
+            gesture = 0.22 if clip.startswith('talk') else 0.85   # real recordings gesture wider than people at home
+        return self.play(clip, f0, f1, start=st, arms=arms, loop=False, gesture=gesture)
 
-    def talk(self, f0, f1, seed=0, arms='LR'):
-        """Stand and talk with natural hand gestures."""
-        return self.idle(f0, f1, seed=seed, arms=arms, clip='talk' if seed % 2 == 0 else 'talk_b')
+    def talk(self, f0, f1, seed=0, arms='LR', gesture=0.22):
+        """Stand and talk with natural hand gestures (gesture 1 = as wide as the recording, 0.22 = calm)."""
+        return self.idle(f0, f1, seed=seed, arms=arms, clip='talk' if seed % 2 == 0 else 'talk_b', gesture=gesture)
 
 
 def _tint(obj, rgb, amount=1.0):

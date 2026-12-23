@@ -433,7 +433,7 @@ def build(shot, dur, fps):
         r.talk(1, n, seed=3, arms='L')
         ph = phone('r_phone', lit=True)
         r.hand_at('R', 1, (-0.12, -0.05, r.hip_h + 0.55))
-        el = r.ctrl['elbowR']; el.location = (-0.38, -0.12, r.hip_h + 0.25); el.keyframe_insert('location', frame=1)
+        el = r.ctrl['elbowR']; el.location = (-0.22, -0.35, r.hip_h - 0.05); el.keyframe_insert('location', frame=1)
         r.look(1, 4, (-1.2, -1.3, 1.5))
         in_hand(r, 'R', ph, n, offset=(0.0, 0.02, 0.06), tilt=(0, 0, math.radians(90)))
         note('note3', ['Dadi ko aakhri baar', 'phone kab kiya tha?'], (ROUTER.x, ROUTER.y - 0.083, ROUTER.z - 0.07), w=0.15, h=0.09, size=0.012)
