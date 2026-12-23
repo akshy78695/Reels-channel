@@ -39,6 +39,8 @@ def reset(samples=None):
         pass
     s.render.film_transparent = False
     s.render.use_persistent_data = True
+    s.render.use_motion_blur = True          # people and cameras move smoothly, like a filmed shot
+    s.render.motion_blur_shutter = 0.5
     s.view_settings.exposure = 0.55
     s.render.resolution_percentage = int(__import__('os').environ.get('PCT', 75))
     w = bpy.data.worlds.new('W'); s.world = w

@@ -88,7 +88,7 @@ jobs:
         run: bash auto/chars/setup.sh
       - name: Render shot ${{ matrix.shot }} of ${{ matrix.reel }}
         run: |
-          read PCT SAMPLES STEP < <(python -c "import json;c=json.load(open('auto/config.json'))['render'];r=json.load(open('auto/reels/${{ matrix.reel }}/reel.json')).get('render',{});c.update(r);print(c['pct'],c['samples'],c['step'])")
+          read PCT SAMPLES STEP < <(python -c "import json;c=json.load(open('auto/config.json'))['render'];c.update(c.get('people',{}) if 'from people import' in open('auto/reels/${{ matrix.reel }}/shots.py').read() else {});r=json.load(open('auto/reels/${{ matrix.reel }}/reel.json')).get('render',{});c.update(r);print(c['pct'],c['samples'],c['step'])")
           PCT=$PCT SAMPLES=$SAMPLES STEP=$STEP python auto/lib/shotrun.py auto/reels/${{ matrix.reel }} ${{ matrix.shot }} 2>&1 | grep --line-buffered -E "^shot |clip |Error|rror:" 
           test -f auto/reels/${{ matrix.reel }}/build/shots/shot_${{ matrix.shot }}.mp4
       - uses: actions/upload-artifact@v4

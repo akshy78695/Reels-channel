@@ -280,7 +280,12 @@ def calm_start(name, length, seed=0, limit=16.0):
     if 'tilt' not in c:
         up = Vector((0, 0, 1))
         parts = [(b, c['tdir'][b]) for b in ('LowerBack', 'Spine1', 'Neck', 'Head') if c['tdir'].get(b) is not None]
-        c['tilt'] = [max(math.degrees((f['rot'][b] @ d).angle(up)) for b, d in parts) for f in fr]
+        down = Vector((0, 0, -1))
+        arms = [(b, c['tdir'][b]) for b in ('LeftForeArm', 'RightForeArm')]
+        # upright, and (for plain standing) hands down by the sides rather than on the hips or raised;
+        # an arm angle counts at half weight so talking gestures still pass
+        c['tilt'] = [max([math.degrees((f['rot'][b] @ d).angle(up)) for b, d in parts] +
+                         [0.35 * math.degrees((f['rot'][b] @ d).angle(down)) for b, d in arms]) for f in fr]
     t = c['tilt']
     length = min(length, n - 1)
     good, best = [], None

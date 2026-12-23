@@ -304,11 +304,24 @@ class Person:
         self.face = face
         g0 = f0 + tf
         frames = max(1, f1 - g0)
-        r = self._mc(); c = mocap._load(clip)
-        nat = c['loop']['speed'] * r.scale                 # metres per frame at real speed
-        rate = (dist / frames) / nat
-        if not 0.5 <= rate <= 1.8:
-            print(f'people.walk: {self.name} walks at {rate:.2f}x real speed; give the walk more or fewer frames')
+        r = self._mc()
+        need = dist / frames                                # metres per frame the shot asks for
+        if clip == 'walk':
+            # pick the real walk whose own pace is closest, so the steps are never slowed down or sped up
+            # much (a stretched gait is what makes a walk look floaty or rushed)
+            clip = min(('walk', 'walk_b', 'walk_slow', 'walk_tired'),
+                       key=lambda k: abs(math.log(need / (mocap._load(k)['loop']['speed'] * r.scale))))
+        nat = mocap._load(clip)['loop']['speed'] * r.scale  # metres per frame at real speed
+        rate = need / nat
+        if rate < 0.85:
+            # far too much time for the distance: stand for a moment first, then walk at a real pace
+            walk_frames = max(10, int(round(dist / (nat * 0.92))))
+            wait = frames - walk_frames
+            self.idle(g0, g0 + wait)
+            g0 += wait; f0 = g0; frames = walk_frames; rate = (dist / frames) / nat
+        elif rate > 1.3:
+            print(f'people.walk: {self.name} walks at {rate:.2f}x real speed; give the walk more frames')
+        self.rig.location = (start.x, start.y, self.z); self.rig.keyframe_insert('location', frame=g0)
         for k in range(0, frames + 1):
             t = k / frames
             p = start + d * t
