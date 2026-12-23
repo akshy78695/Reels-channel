@@ -1,0 +1,269 @@
+{
+ "id": "2026-12-23-a",
+ "title": "Raat ki Chakki",
+ "style": "blender",
+ "voice": {
+  "name": "Charon",
+  "style": "spooky, slow folk storyteller, low pitch",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "रात के ठीक दो बजे,",
+   "cap": "Raat ke theek do baje,",
+   "shot": 1
+  },
+  {
+   "hi": "आपके सूने घर में पत्थर की चक्की कौन चला रहा है?",
+   "cap": "Aapke soone ghar mein patthar ki chakki kaun chala raha hai?",
+   "shot": 1
+  },
+  {
+   "hi": "सुरेश जब शहर छोड़कर अपने गाँव के पुश्तैनी घर में रहने आया,",
+   "cap": "Suresh jab shehar chhodkar apne gaon ke pushtaini ghar mein rehne aaya,",
+   "shot": 2
+  },
+  {
+   "hi": "तो शुरुआत में सब कुछ बहुत शांत और अच्छा था।",
+   "cap": "Toh shuruwat mein sab kuch bahut shaant aur achha tha.",
+   "shot": 2
+  },
+  {
+   "hi": "पर दूसरी ही रात, ठीक दो बजे, एक अजीब सी आवाज़ ने उसकी नींद तोड़ दी।",
+   "cap": "Par doosri hi raat, theek do baje, ek ajeeb si aawaz ne uski neend tod di.",
+   "shot": 3
+  },
+  {
+   "hi": "खड़... खड़... खड़...",
+   "cap": "Khad... khad... khad...",
+   "shot": 3
+  },
+  {
+   "hi": "ये आवाज़ आँगन से आ रही थी,",
+   "cap": "Ye aawaz aangan se aa rahi thi,",
+   "shot": 4
+  },
+  {
+   "hi": "जैसे कोई पुरानी पत्थर की चक्की बहुत ज़ोर लगाकर चला रहा हो।",
+   "cap": "Jaise koi purani patthar ki chakki bahut zor lagakar chala raha ho.",
+   "shot": 4
+  },
+  {
+   "hi": "सुरेश ने पास रखा अपना दीया उठाया और धीरे से कमरे के बाहर निकला।",
+   "cap": "Suresh ne paas rakha apna diya uthaya aur dheere se kamre ke bahar nikla.",
+   "shot": 5
+  },
+  {
+   "hi": "आँगन में बहुत तेज़ ठंड थी,",
+   "cap": "Aangan mein bahut tez thand thi,",
+   "shot": 6
+  },
+  {
+   "hi": "और चारों तरफ एक खौफनाक नीली चाँदनी फैली हुई थी।",
+   "cap": "Aur chaaron taraf ek khaufnaak neeli chandni phaili hui thi.",
+   "shot": 6
+  },
+  {
+   "hi": "उसने जो नज़ारा देखा, उससे उसकी साँसें अटक गईं।",
+   "cap": "Usne jo nazara dekha, usse uski saansein atak gayi.",
+   "shot": 7
+  },
+  {
+   "hi": "आँगन के बीचों-बीच रखी चक्की का भारी पत्थर, अपने आप गोल घूम रहा था।",
+   "cap": "Aangan ke beechon-beech rakhi chakki ka bhari patthar, apne aap gol ghoom raha tha.",
+   "shot": 7
+  },
+  {
+   "hi": "वहाँ कोई भी इंसान मौजूद नहीं था,",
+   "cap": "Wahan koi bhi insaan maujood nahi tha,",
+   "shot": 8
+  },
+  {
+   "hi": "पर चक्की बिना रुके, लगातार चल रही थी।",
+   "cap": "Par chakki bina ruke, lagataar chal rahi thi.",
+   "shot": 8
+  },
+  {
+   "hi": "और सबसे डरावनी बात ये थी,",
+   "cap": "Aur sabse darawani baat ye thi,",
+   "shot": 9
+  },
+  {
+   "hi": "कि उसमें से आटे की जगह, गहरा लाल सिंदूर बाहर गिर रहा था।",
+   "cap": "Ki usme se aate ki jagah, gehra laal sindoor bahar gir raha tha.",
+   "shot": 9
+  },
+  {
+   "hi": "तभी सुरेश की नज़र आँगन के सबसे अँधेरे कोने पर पड़ी।",
+   "cap": "Tabhi Suresh ki nazar aangan ke sabse andhere kone par padi.",
+   "shot": 10
+  },
+  {
+   "hi": "धूल और जालों के बीच, दो चमकती पीली आँखें उसे ही घूर रही थीं।",
+   "cap": "Dhool aur jaalon ke beech, do chamakti peeli aankhein use hi ghoor rahi thi.",
+   "shot": 10
+  },
+  {
+   "hi": "और एक बहुत ही ठंडी, भयानक आवाज़ गूँजी...",
+   "cap": "Aur ek bahut hi thandi, bhayanak aawaz goonji...",
+   "shot": 11
+  },
+  {
+   "hi": "सुरेश... मेरा पीसना अभी बाकी है।",
+   "cap": "Suresh... mera peesna abhi baaki hai.",
+   "shot": 11
+  },
+  {
+   "hi": "पार्ट टू के लिए फॉलो कीजिए, असली ट्विस्ट तो अभी बाकी है!",
+   "cap": "Part 2 ke liye follow kijiye, asli twist toh abhi baaki hai!",
+   "shot": 12
+  },
+  {
+   "hi": "सुरेश अपनी जान बचाकर वापस कमरे में भागा,",
+   "cap": "Suresh apni jaan bachakar wapas kamre mein bhaga,",
+   "shot": 13
+  },
+  {
+   "hi": "और कांपते हुए दरवाज़े की कुंडी लगा ली।",
+   "cap": "Aur kaanpte hue darwaze ki kundi laga li.",
+   "shot": 13
+  },
+  {
+   "hi": "वो पूरी रात रज़ाई में दुबका रहा और हनुमान चालीसा पढ़ता रहा।",
+   "cap": "Wo poori raat razai mein dubka raha aur Hanuman Chalisa padhta raha.",
+   "shot": 13
+  },
+  {
+   "hi": "अगली सुबह उसने वो चक्की उठाकर घर के बाहर फेंक दी।",
+   "cap": "Agli subah usne wo chakki uthakar ghar ke bahar phenk di.",
+   "shot": 14
+  },
+  {
+   "hi": "लेकिन असली खौफनाक बात तो अगली रात हुई।",
+   "cap": "Lekin asli khaufnaak baat toh agli raat hui.",
+   "shot": 14
+  },
+  {
+   "hi": "जब ठीक दो बजे...",
+   "cap": "Jab theek do baje...",
+   "shot": 15
+  },
+  {
+   "hi": "फिर से वही खड़-खड़ की आवाज़ आने लगी...",
+   "cap": "Phir se wahi khad-khad ki aawaz aane lagi...",
+   "shot": 15
+  },
+  {
+   "hi": "और इस बार ये आवाज़... उसके बंद कमरे के अंदर से आ रही थी!",
+   "cap": "Aur iss baar ye aawaz... uske band kamre ke andar se aa rahi thi!",
+   "shot": 15
+  },
+  {
+   "hi": "ये रील उस निडर दोस्त को भेजिए जो रात में अकेले पानी पीने जाने से भी डरता है।",
+   "cap": "Ye reel us nidar dost ko bhejiye jo raat mein akele paani peene jaane se bhi darta hai.",
+   "cta": true
+  },
+  {
+   "hi": "आप होते तो क्या करते, ए: घर छोड़कर भाग जाते, या बी: वो चक्की ही तोड़ देते?",
+   "cap": "Aap hote toh kya karte, A: Ghar chhodkar bhaag jaate, ya B: Wo chakki hi tod dete?",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "DO BAJE",
+  "CHAKKI",
+  "KAUN",
+  "KHAD",
+  "AANGAN",
+  "DIYA",
+  "THAND",
+  "CHANDNI",
+  "BHARI",
+  "GHOOM",
+  "SINDOOR",
+  "PEELI",
+  "AANKHEIN",
+  "BHAYANAK",
+  "PEESNA",
+  "TWIST",
+  "KUNDI",
+  "RAZAI",
+  "PHENK",
+  "KHAUFNAAK",
+  "ANDAR"
+ ],
+ "overlays": [
+  {
+   "text": "RAAT 2 BAJE CHAKKI",
+   "from": 0,
+   "to": 0,
+   "kind": "big",
+   "y": 360,
+   "color": "white"
+  },
+  {
+   "text": "KAUN CHALA RAHA HAI?",
+   "from": 1,
+   "to": 1,
+   "kind": "big",
+   "y": 360,
+   "color": "red"
+  },
+  {
+   "text": "Kalpanik drishya (fiction)",
+   "from": 2,
+   "to": 2,
+   "kind": "small",
+   "y": 1790
+  },
+  {
+   "text": "FOLLOW",
+   "from": 21,
+   "to": 21,
+   "kind": "big",
+   "y": 1400,
+   "color": "yellow"
+  }
+ ],
+ "end_card": {
+  "question": "Aap hote toh kya karte, A ya B?",
+  "note": "Bhejo us dost ko jo andhere se darta hai",
+  "helpline": false
+ },
+ "music": "thriller",
+ "grade": "dark",
+ "cover": {
+  "shot": 15,
+  "u": 0.8,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Raat 2 baje",
+    "white",
+    100
+   ],
+   [
+    "Chakki ka raaz",
+    "red",
+    150
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Raat ke 2 baje chakki kaun chala raha hai? 🪨 #shorts",
+   "description": "Ek kissa aadhi raat ka... jab anaj ki jagah chakki se sindoor nikalne lage. Part 2 ke liye follow kijiye! Ye reel us dost ko bhejiye jo raat mein akele paani peene jaane se bhi darta hai. #ekthakissa #horror #story #hindi #mystery",
+   "tags": [
+    "ekthakissa",
+    "horror",
+    "story",
+    "hindi",
+    "mystery"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Raat ke 2 baje chakki kaun chala raha hai? 🪨\nEk kissa aadhi raat ka... jab anaj ki jagah chakki se sindoor nikalne lage.\n\nComment karo: Aap hote toh kya karte, A ya B?\nPart 2 ke liye follow kijiye @ek.tha.kissa\nYe reel us dost ko bhejiye jo raat mein akele paani peene jaane se bhi darta hai.\n\n#ekthakissa #horror #story #hindi #mystery"
+  }
+ }
+}

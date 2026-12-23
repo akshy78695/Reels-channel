@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-23",
+ "started_at": "2026-12-22T23:58:57+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51203103402",
+ "written": [
+  {
+   "id": "2026-12-23-a",
+   "title": "Raat ki Chakki",
+   "youtube_title": "Raat ke 2 baje chakki kaun chala raha hai? 🪨 #shorts"
+  }
+ ],
+ "skipped": [],
+ "failed": [
+  {
+   "id": "2026-12-23-b",
+   "reason": "Gemini gave no answer (free daily limit used up, or the key is missing or wrong)"
+  },
+  {
+   "id": "2026-12-23-c",
+   "reason": "Gemini gave no answer (free daily limit used up, or the key is missing or wrong)"
+  }
+ ],
+ "models": [
+  "gemini-3.1-pro-preview",
+  "gemini-2.5-pro",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash"
+ ],
+ "finished_at": "2026-12-23T00:13:11+00:00"
+}
