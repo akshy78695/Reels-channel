@@ -1,25 +1,13 @@
 {
  "date": "2026-12-24",
- "started_at": "2026-12-23T20:46:21+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51434142601",
- "written": [
-  {
-   "id": "2026-12-24-a",
-   "title": "Mumbai in One Building",
-   "youtube_title": "Agar poora Mumbai ek building mein rehta? 🏢🤯 #shorts"
-  },
-  {
-   "id": "2026-12-24-b",
-   "title": "PG Room Makeover",
-   "youtube_title": "Bina keel thoke chote PG ko luxury flat kaise banayein? 🛠️✨ #shorts"
-  },
-  {
-   "id": "2026-12-24-c",
-   "title": "Roommates AC War",
-   "youtube_title": "Roommates ki AC Jung! 🥶🔥 #shorts"
-  }
+ "started_at": "2026-12-23T23:52:58+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51467517743",
+ "written": [],
+ "skipped": [
+  "2026-12-24-a",
+  "2026-12-24-b",
+  "2026-12-24-c"
  ],
- "skipped": [],
  "failed": [],
  "models": [
   "gemini-3.1-pro-preview",
@@ -27,5 +15,5 @@
   "gemini-3.8-flash",
   "gemini-3.7-flash"
  ],
- "finished_at": "2026-12-23T21:48:18+00:00"
+ "finished_at": "2026-12-23T23:52:59+00:00"
 }
