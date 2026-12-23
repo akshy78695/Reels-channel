@@ -1,0 +1,176 @@
+{
+ "id": "2026-12-24-a",
+ "title": "Mumbai in One Building",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "curious, fast-paced educational tone",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "अगर मुंबई के दो करोड़ लोग सिर्फ एक बिल्डिंग में रहें, तो क्या होगा?",
+   "cap": "Agar Mumbai ke 2 crore log sirf ek building mein rahein, to kya hoga?",
+   "shot": 1
+  },
+  {
+   "hi": "कल्पना कीजिए, सिर्फ वानखेड़े स्टेडियम के बराबर ज़मीन है।",
+   "cap": "Kalpana kijiye, sirf Wankhede stadium ke barabar zameen hai.",
+   "shot": 2
+  },
+  {
+   "hi": "हर इंसान को रहने के लिए सिर्फ सौ स्क्वायर फुट जगह दें...",
+   "cap": "Har insaan ko rehne ke liye sirf 100 square foot jagah dein...",
+   "shot": 3
+  },
+  {
+   "hi": "तो यह बिल्डिंग बुर्ज खलीफा नहीं, माउंट एवरेस्ट से भी ऊंची होगी!",
+   "cap": "To yeh building Burj Khalifa nahi, Mount Everest se bhi oonchi hogi!",
+   "shot": 4
+  },
+  {
+   "hi": "जी हां, साढ़े तीन हज़ार मंज़िलें, दस किलोमीटर आसमान में।",
+   "cap": "Ji haan, 3500 manzilein, 10 kilometer aasman mein.",
+   "shot": 5
+  },
+  {
+   "hi": "नीचे के फ्लोर्स पर हमेशा अंधेरा रहेगा...",
+   "cap": "Neeche ke floors par hamesha andhera rahega...",
+   "shot": 6
+  },
+  {
+   "hi": "क्योंकि सूरज की रोशनी वहां तक पहुंच ही नहीं पाएगी।",
+   "cap": "Kyunki sooraj ki roshni wahan tak pahunch hi nahi payegi.",
+   "shot": 7
+  },
+  {
+   "hi": "और टॉप फ्लोर्स का क्या हाल होगा?",
+   "cap": "Aur top floors ka kya haal hoga?",
+   "shot": 8
+  },
+  {
+   "hi": "वहां हवाई जहाज़ उड़ते हैं और माइनस पचास डिग्री ठंड होती है।",
+   "cap": "Wahan hawai jahaaz udte hain aur -50 degree thand hoti hai.",
+   "shot": 9
+  },
+  {
+   "hi": "बालकनी में कपड़े सुखाने जाएंगे, तो ऑक्सीजन मास्क पहनना पड़ेगा।",
+   "cap": "Balcony mein kapde sukhane jayenge, to oxygen mask pehenna padega.",
+   "shot": 10
+  },
+  {
+   "hi": "और लिफ्ट से ज़मीन तक आने में पूरे आधा घंटा लगेगा।",
+   "cap": "Aur lift se zameen tak aane mein poore aadha ghanta lagega.",
+   "shot": 11
+  },
+  {
+   "hi": "पर असली ट्विस्ट अभी बाकी है।",
+   "cap": "Par asli twist abhi baaki hai.",
+   "shot": 12
+  },
+  {
+   "hi": "इतनी बड़ी बिल्डिंग का वज़न इतना ज़्यादा होगा...",
+   "cap": "Itni badi building ka wazan itna zyada hoga...",
+   "shot": 13
+  },
+  {
+   "hi": "कि मुंबई की ज़मीन उसे सह नहीं पाएगी, और वो समंदर में धंसने लगेगी।",
+   "cap": "Ki Mumbai ki zameen use seh nahi payegi, aur wo samandar mein dhansne lagegi.",
+   "shot": 14
+  },
+  {
+   "hi": "क्या ऐसी बिल्डिंग सच में बन सकती है? पार्ट टू के लिए फॉलो कीजिए।",
+   "cap": "Kya aisi building sach mein ban sakti hai? Part 2 ke liye follow kijiye.",
+   "shot": 15
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजिए जो अकेले पूरे बिस्तर पर कब्ज़ा करता है।",
+   "cap": "Ye reel us dost ko bhejiye jo akele poore bistar par kabza karta hai.",
+   "cta": true
+  },
+  {
+   "hi": "आप टॉप फ्लोर पर रहना पसंद करेंगे या ग्राउंड फ्लोर पर, ए या बी?",
+   "cap": "Aap top floor par rehna pasand karenge ya ground floor par, A ya B?",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "CRORE",
+  "WANKHEDE",
+  "EVEREST",
+  "MANZILEIN",
+  "ANDHERA",
+  "OXYGEN",
+  "AADHA",
+  "TWIST",
+  "WAZAN",
+  "SAMANDAR"
+ ],
+ "overlays": [
+  {
+   "text": "2 CRORE LOG, 1 BUILDING?",
+   "from": 0,
+   "to": 0,
+   "kind": "big",
+   "y": 300,
+   "color": "yellow"
+  },
+  {
+   "text": "ASLI TWIST!",
+   "from": 11,
+   "to": 11,
+   "kind": "big",
+   "y": 1400,
+   "color": "red"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 14,
+   "to": 14,
+   "kind": "big",
+   "y": 1400,
+   "color": "yellow"
+  }
+ ],
+ "end_card": {
+  "question": "Aap kahan rahenge, Top (A) ya Ground (B)?",
+  "note": "Bhejo us dost ko jo bistar gher leta hai",
+  "helpline": false
+ },
+ "music": "wonder",
+ "grade": "none",
+ "cover": {
+  "shot": 10,
+  "u": 0.5,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Mumbai in 1 Building",
+    "white",
+    100
+   ],
+   [
+    "Oxygen Mask?",
+    "yellow",
+    160
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Agar poora Mumbai ek building mein rehta? 🏢🤯 #shorts",
+   "description": "Kya hoga agar Mumbai ke 2 crore log sirf Wankhede stadium jitni jagah mein rahein? Yeh building Mount Everest se bhi oonchi hogi! Dekhiye kya hota hai top floor par. Ye reel us dost ko bhejiye jo akele poore bistar par kabza karta hai. Aap hote to kya karte, A ya B? Follow @ek.tha.kissa",
+   "tags": [
+    "ekthakissa",
+    "mumbai",
+    "whatif",
+    "science",
+    "factsinhindi"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Agar poora Mumbai ek building mein rehta? 🏢🤯\n\nKya hoga agar Mumbai ke 2 crore log sirf Wankhede stadium jitni jagah mein rahein? Yeh building Mount Everest se bhi oonchi hogi!\n\nAap top floor par rehna pasand karenge ya ground floor par, A ya B? Comment karo.\nYe reel us dost ko bhejiye jo akele poore bistar par kabza karta hai.\nPart 2 ke liye follow kijiye @ek.tha.kissa\n\n#ekthakissa #mumbai #whatif #factsinhindi #science"
+  }
+ }
+}

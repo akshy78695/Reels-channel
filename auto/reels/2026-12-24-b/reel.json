@@ -1,0 +1,194 @@
+{
+ "id": "2026-12-24-b",
+ "title": "PG Room Makeover",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "warm, natural Hindi storyteller, medium pace",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "बिना एक भी कील ठोके, क्या आप इस कबाड़ खाने को लग्ज़री रूम बना सकते हैं?",
+   "cap": "Bina ek bhi keel thoke, kya aap is kabaad khaane ko luxury room bana sakte hain?",
+   "shot": 1
+  },
+  {
+   "hi": "ये है समीर का पीजी। कपड़े कुर्सी पर, किताबें ज़मीन पर।",
+   "cap": "Ye hai Sameer ka PG. Kapde kursi par, kitabein zameen par.",
+   "shot": 2
+  },
+  {
+   "hi": "मकान मालिक की सख्त हिदायत थी- दीवार पर खरोंच भी नहीं आनी चाहिए।",
+   "cap": "Makaan maalik ki sakht hidayat thi- deewar par kharonch bhi nahi aani chahiye.",
+   "shot": 3
+  },
+  {
+   "hi": "तो समीर ने लगाया एक सस्ता जुगाड़।",
+   "cap": "To Sameer ne lagaya ek sasta jugaad.",
+   "shot": 4
+  },
+  {
+   "hi": "उसने बाज़ार से दो सौ रुपये का एक टेंशन रॉड खरीदा।",
+   "cap": "Usne bazaar se do sau rupaye ka ek tension rod khareeda.",
+   "shot": 4
+  },
+  {
+   "hi": "इसे बिना किसी स्क्रू के, दीवार के बीच फंसा दिया।",
+   "cap": "Ise bina kisi screw ke, deewar ke beech fansa diya.",
+   "shot": 5
+  },
+  {
+   "hi": "और उस पर टांग दिया एक मोटा पर्दा।",
+   "cap": "Aur us par taang diya ek mota parda.",
+   "shot": 6
+  },
+  {
+   "hi": "कुर्सी के सारे कपड़े पर्दे के पीछे छुप गए, और बन गई एक ओपन वॉर्डरोब।",
+   "cap": "Kursi ke saare kapde parde ke peeche chhup gaye, aur ban gayi ek open wardrobe.",
+   "shot": 7
+  },
+  {
+   "hi": "लेकिन असली सिरदर्द थी तारों की उलझन।",
+   "cap": "Lekin asli sirdard thi taaron ki ulzhan.",
+   "shot": 8
+  },
+  {
+   "hi": "समीर ने एक पुराने जूते के डिब्बे में छेद किए।",
+   "cap": "Sameer ne ek purane joote ke dibbe mein chhed kiye.",
+   "shot": 9
+  },
+  {
+   "hi": "एक्सटेंशन बोर्ड को अंदर रखा, और सारे तार क्लिप से सेट कर दिए।",
+   "cap": "Extension board ko andar rakha, aur saare taar clip se set kar diye.",
+   "shot": 10
+  },
+  {
+   "hi": "पूरा कमरा एकदम साफ और सुंदर लगने लगा।",
+   "cap": "Poora kamra ekdam saaf aur sundar lagne laga.",
+   "shot": 11
+  },
+  {
+   "hi": "असली ट्विस्ट अभी बाकी है।",
+   "cap": "Asli twist abhi baaki hai.",
+   "shot": 12
+  },
+  {
+   "hi": "तभी अचानक मकान मालिक चेकिंग के लिए आ गया।",
+   "cap": "Tabhi achanak makaan maalik checking ke liye aa gaya.",
+   "shot": 13
+  },
+  {
+   "hi": "समीर डर गया कि अब पक्का डांट पड़ेगी।",
+   "cap": "Sameer darr gaya ki ab pakka daant padegi.",
+   "shot": 14
+  },
+  {
+   "hi": "लेकिन कमरा देखकर मालिक इतना खुश हुआ कि...",
+   "cap": "Lekin kamra dekhkar maalik itna khush hua ki...",
+   "shot": 15
+  },
+  {
+   "hi": "उसने समीर का उस महीने का किराया ही माफ़ कर दिया!",
+   "cap": "Usne Sameer ka us mahine ka kiraya hi maaf kar diya!",
+   "shot": 16
+  },
+  {
+   "hi": "क्या आपके पास भी ऐसा कोई जुगाड़ है? पार्ट टू के लिए फॉलो कीजिए!",
+   "cap": "Kya aapke paas bhi aisa koi jugaad hai? Part 2 ke liye follow kijiye!",
+   "shot": 17
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजिए जिसकी कुर्सी हमेशा कपड़ों से ढकी रहती है।",
+   "cap": "Ye reel us dost ko bhejiye jiski kursi hamesha kapdon se dhaki rehti hai.",
+   "cta": true
+  },
+  {
+   "hi": "आप होते तो जूतों के डिब्बे का क्या करते, वॉर्डरोब या डस्टबिन? कमेंट करो!",
+   "cap": "Aap hote to jooton ke dibbe ka kya karte, wardrobe ya dustbin? Comment karo!",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "LUXURY",
+  "JUGAAD",
+  "WARDROBE",
+  "TWIST",
+  "FOLLOW"
+ ],
+ "overlays": [
+  {
+   "text": "PG TO LUXURY?",
+   "from": 0,
+   "to": 0,
+   "kind": "big",
+   "y": 400,
+   "color": "yellow"
+  },
+  {
+   "text": "Bina Keel (No Nails)",
+   "from": 5,
+   "to": 5,
+   "kind": "box",
+   "y": 1400,
+   "color": "white"
+  },
+  {
+   "text": "ASLI TWIST BAAKI HAI",
+   "from": 12,
+   "to": 12,
+   "kind": "big",
+   "y": 900,
+   "color": "red"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 17,
+   "to": 17,
+   "kind": "big",
+   "y": 800,
+   "color": "white"
+  }
+ ],
+ "end_card": {
+  "question": "Aap hote to jooton ke dibbe ka kya karte, A ya B?",
+  "note": "Bhejo us dost ko jiski kursi kapdon se dhaki rehti hai",
+  "helpline": false
+ },
+ "music": "wonder",
+ "grade": "warm",
+ "cover": {
+  "shot": 11,
+  "u": 0.5,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "PG TO LUXURY",
+    "yellow",
+    120
+   ],
+   [
+    "₹500 Jugaad",
+    "white",
+    90
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Bina keel thoke chote PG ko luxury flat kaise banayein? 🛠️✨ #shorts",
+   "description": "Ek chhote PG room ka sasta aur behtareen makeover! Ye reel us dost ko bhejiye jiski kursi hamesha kapdon se dhaki rehti hai. Part 2 ke liye follow kijiye @ek.tha.kissa",
+   "tags": [
+    "ekthakissa",
+    "roommakeover",
+    "jugaad",
+    "hostellife",
+    "diy"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Bina keel thoke PG room bana luxury flat! 🛠️✨\n\nEk saste PVC pipe aur joote ke dibbe ne is kamre ki kismat badal di. Makan malik ka reaction dekhkar aap bhi hairan reh jayenge!\n\nAap hote to jooton ke dibbe ka kya karte, A ya B? Comment karo!\n\nYe reel us dost ko bhejiye jiski kursi hamesha kapdon se dhaki rehti hai. Part 2 ke liye follow kijiye @ek.tha.kissa\n\n#ekthakissa #roommakeover #hostellife #jugaad #diy"
+  }
+ }
+}

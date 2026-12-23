@@ -1,0 +1,2 @@
+- DIY Tension Rod Room Divider (No Nails): Real-world renter-friendly hack commonly featured on interior design blogs like Apartment Therapy ("How to Build a Temporary Fake Wall or Room Divider").
+- Shoebox Cable Organizer: A well-known low-cost DIY cable management trick widely documented on Lifehacker ("DIY Shoebox Charging Station / Cable Organizer").

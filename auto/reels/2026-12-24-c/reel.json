@@ -1,0 +1,176 @@
+{
+ "id": "2026-12-24-c",
+ "title": "Roommates AC War",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "dramatic comedy storyteller, energetic",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "रात के ठीक दो बजे, एक कमरे में दो रिमोट और एक भयंकर जंग।",
+   "cap": "Raat ke theek do baje, ek kamre mein do remote aur ek bhayankar jung.",
+   "shot": 1
+  },
+  {
+   "hi": "भाई राहुल को चाहिए शिमला वाली ठंड, एसी पूरे सोलह डिग्री पर सेट।",
+   "cap": "Bhai Rahul ko chahiye Shimla wali thand, AC poore solah degree par set.",
+   "shot": 2
+  },
+  {
+   "hi": "और चालीस साल के शर्मा जी को, छब्बीस डिग्री पर भी रज़ाई चाहिए होती है।",
+   "cap": "Aur chalees saal ke Sharma ji ko, chhabis degree par bhi razai chahiye hoti hai.",
+   "shot": 3
+  },
+  {
+   "hi": "हर रात ये दोनों चोरी-छुपे उठते हैं, और एसी का टेम्परेचर बदलते हैं।",
+   "cap": "Har raat ye dono chori-chhupe uthte hain, aur AC ka temperature badalte hain.",
+   "shot": 4
+  },
+  {
+   "hi": "एक दिन बात इतनी बढ़ गई, कि राहुल ने रिमोट अपने तकिए के नीचे छुपा लिया।",
+   "cap": "Ek din baat itni badh gayi, ki Rahul ne remote apne takiye ke neeche chupa liya.",
+   "shot": 5
+  },
+  {
+   "hi": "पर शर्मा जी कहाँ हार मानने वाले थे, वो चुपचाप एक यूनिवर्सल रिमोट खरीद लाए!",
+   "cap": "Par Sharma ji kahan haar manne wale the, wo chupchap ek universal remote khareed laaye!",
+   "shot": 6
+  },
+  {
+   "hi": "दोनों की ये ठंडी और गरम लड़ाई चल ही रही थी, कि एक दिन एसी बंद पड़ गया।",
+   "cap": "Dono ki ye thandi aur garam ladaai chal hi rahi thi, ki ek din AC band pad gaya.",
+   "shot": 7
+  },
+  {
+   "hi": "अगले दिन मैकेनिक आया। उसने एसी खोला और ऐसी बात बोली कि दोनों के होश उड़ गए।",
+   "cap": "Agle din mechanic aaya. Usne AC khola aur aisi baat boli ki dono ke hosh ud gaye.",
+   "shot": 8
+  },
+  {
+   "hi": "मैकेनिक बोला, सर जी, इसका कंप्रेसर तो पिछले दो महीने से बिल्कुल खराब पड़ा है!",
+   "cap": "Mechanic bola, sir ji, iska compressor toh pichle do mahine se bilkul kharab pada hai!",
+   "shot": 9
+  },
+  {
+   "hi": "ये तो सिर्फ एक आम पंखे की तरह नॉर्मल हवा फेंक रहा था।",
+   "cap": "Ye toh sirf ek aam pankhe ki tarah normal hawa phenk raha tha.",
+   "shot": 10
+  },
+  {
+   "hi": "असली ट्विस्ट अभी बाकी है।",
+   "cap": "Asli twist abhi baaki hai.",
+   "shot": 11
+  },
+  {
+   "hi": "राहुल गुस्से में बोला, अगर एसी खराब था, तो कल रात मैं ठंड से क्यों कांप रहा था?",
+   "cap": "Rahul gusse mein bola, agar AC kharab tha, toh kal raat main thand se kyun kaanp raha tha?",
+   "shot": 12
+  },
+  {
+   "hi": "शर्मा जी ने एक शैतानी मुस्कान के साथ, राहुल के बेड के नीचे इशारा किया।",
+   "cap": "Sharma ji ne ek shaitani muskaan ke saath, Rahul ke bed ke neeche ishara kiya.",
+   "shot": 13
+  },
+  {
+   "hi": "वहां राहुल को सारी रात जमाने के लिए, बर्फ की दो बड़ी सिल्लियां रखी थीं!",
+   "cap": "Wahan Rahul ko sari raat jamane ke liye, baraf ki do badi silliyan rakhi thin!",
+   "shot": 14
+  },
+  {
+   "hi": "शर्मा जी के इस शानदार बदले का पार्ट टू देखने के लिए तुरंत फॉलो कीजिए।",
+   "cap": "Sharma ji ke is shandaar badle ka Part 2 dekhne ke liye turant follow kijiye.",
+   "shot": 15
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजिए जो एसी का रिमोट तकिए के नीचे रखकर सोता है।",
+   "cap": "Ye reel us dost ko bhejiye jo AC ka remote takiye ke neeche rakhkar sota hai.",
+   "cta": true
+  },
+  {
+   "hi": "आप होते तो क्या करते, शर्मा जी का साथ देते या राहुल का? ए या बी?",
+   "cap": "Aap hote toh kya karte, Sharma ji ka saath dete ya Rahul ka? A ya B?",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "JUNG",
+  "SOLAH",
+  "CHHABIS",
+  "TAKIYE",
+  "UNIVERSAL",
+  "COMPRESSOR",
+  "BARAF",
+  "PART"
+ ],
+ "overlays": [
+  {
+   "text": "ROOMMATES KI JUNG 🥶",
+   "from": 0,
+   "to": 0,
+   "kind": "big",
+   "y": 400,
+   "color": "white"
+  },
+  {
+   "text": "ASLI TWIST",
+   "from": 10,
+   "to": 10,
+   "kind": "big",
+   "y": 960,
+   "color": "yellow"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 14,
+   "to": 14,
+   "kind": "big",
+   "y": 1200,
+   "color": "red"
+  }
+ ],
+ "end_card": {
+  "question": "Aap kiska saath dete, Rahul (A) ya Sharma ji (B)?",
+  "note": "Bhejo us dost ko jo AC remote takiye ke neeche rakhta hai!",
+  "helpline": false
+ },
+ "music": "curious",
+ "grade": "none",
+ "cover": {
+  "shot": 1,
+  "u": 0.5,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Roommates ki",
+    "white",
+    120
+   ],
+   [
+    "AC JUNG 🥶",
+    "yellow",
+    160
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Roommates ki AC Jung! 🥶🔥 #shorts",
+   "description": "Roommates AC ke temperature par kyu ladte hain? Janiye is funny kisse mein! Ye reel us dost ko bhejiye jo AC ka remote takiye ke neeche rakhkar sota hai. Follow @ek.tha.kissa for Part 2! #ekthakissa #roommates #ac #funny #hostellife",
+   "tags": [
+    "ekthakissa",
+    "roommates",
+    "ac",
+    "funny",
+    "hostellife",
+    "comedy",
+    "minidrama"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Roommates ki AC Jung! 🥶🔥\n\nEk ko chahiye Shimla wali thand, dusre ko lagti hai sardi. Phir ek din AC mechanic ne aakar kya bataya?\n\nComment karo: Aap kiska saath dete, Rahul ya Sharma ji?\n\nYe reel us dost ko bhejiye jo AC ka remote takiye ke neeche rakhkar sota hai.\nPart 2 ke liye follow kijiye @ek.tha.kissa!\n\n#ekthakissa #roommates #funnyreels #hostellife #ac #comedy"
+  }
+ }
+}
