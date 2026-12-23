@@ -3,7 +3,9 @@
 # Run:  bash hanuman_wan22_test.sh      (closing the browser tab does not stop it; run it again to carry on)
 D="$HOME"; [ -d /workspace ] && D=/workspace
 mkdir -p "$D" && sed '1,/^__DATA__$/d' "$0" | base64 -d | tar xz -C "$D" || { echo "Could not unpack"; exit 1; }
-cd "$D/wan_kit" && nohup bash go.sh >> progress.log 2>&1 &
+if pgrep -f "bash go.sh" >/dev/null; then echo "Already running, showing progress."; else
+  cd "$D/wan_kit" && nohup bash go.sh >> progress.log 2>&1 &
+fi
 sleep 3
 echo "Started in $D/wan_kit. Progress below (closing this does not stop it):"
 tail -f "$D/wan_kit/progress.log"
