@@ -42,7 +42,7 @@ jobs:
       - name: Write and check the reels
         id: write
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PAID || secrets.GEMINI_API_KEY }}
         run: |
           python auto/writer/write.py \
             ${{ inputs.date != '' && format('--date {0}', inputs.date) || '' }} \

@@ -48,7 +48,7 @@ jobs:
       - name: Voice and timing
         id: plan
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PAID || secrets.GEMINI_API_KEY }}
         run: |
           set -o pipefail
           python auto/lib/plan.py --media media \
