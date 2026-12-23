@@ -1,6 +1,6 @@
 {
- "finished_at": "2026-12-22T19:27:24+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51135073958",
+ "finished_at": "2026-12-23T01:04:07+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51205804576",
  "jobs": {
   "prep": "success",
   "render": "success",
@@ -8,9 +8,13 @@
   "publish": "success"
  },
  "built": [
-  "2026-12-22-a"
+  "2026-12-22-b",
+  "2026-12-22-c"
  ],
- "errors": [],
+ "errors": [
+  "2026-12-23-a: narration failed (Command '['/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '/home/runner/work/Reels-channel/Reels-channel/auto/lib/tts.py', '/home/runner/work/Reels-channel/Reels-channel/auto/reels/2026-12-23-a']' returned non-zero exit status 1.)",
+  "TTS failed on every model. gemini-3.8-flash-tts: generateContent: HTTP 402 {"
+ ],
  "reels": {
   "2026-12-22-a": {
    "built_at": "2026-12-22T19:26:58+00:00",
@@ -21,7 +25,7 @@
    "approved": false
   },
   "2026-12-22-b": {
-   "built_at": "2026-12-22T06:09:12+00:00",
+   "built_at": "2026-12-23T01:03:42+00:00",
    "seconds": 53.1,
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-22-b/reel.mp4",
@@ -29,7 +33,7 @@
    "approved": false
   },
   "2026-12-22-c": {
-   "built_at": "2026-12-22T06:09:12+00:00",
+   "built_at": "2026-12-23T01:03:42+00:00",
    "seconds": 63.92,
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-22-c/reel.mp4",
