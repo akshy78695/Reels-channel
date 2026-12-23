@@ -1,0 +1,277 @@
+{
+ "id": "2026-12-23-b",
+ "title": "Papa ka WiFi password",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "warm family storyteller",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "रोज़ रात ठीक ग्यारह बजे, पापा वाई-फ़ाई का पासवर्ड क्यों बदल देते हैं?",
+   "cap": "Roz raat theek gyarah baje, Papa WiFi ka password kyun badal dete hain?",
+   "shot": 1
+  },
+  {
+   "hi": "रोहन चौबीस साल का है, और उसका पूरा दिन फ़ोन पर चलता है।",
+   "cap": "Rohan chaubees saal ka hai, aur uska poora din phone par chalta hai.",
+   "shot": 2
+  },
+  {
+   "hi": "पर पिछले एक हफ़्ते से, रात ग्यारह बजते ही, नेट बंद हो जाता है।",
+   "cap": "Par pichhle ek hafte se, raat gyarah bajte hi, net band ho jaata hai.",
+   "shot": 3
+  },
+  {
+   "hi": "राउटर की बत्तियाँ जलती रहती हैं, पर फ़ोन पर लिखा आता है, ग़लत पासवर्ड।",
+   "cap": "Router ki battiyan jalti rehti hain, par phone par likha aata hai, galat password.",
+   "shot": 3
+  },
+  {
+   "hi": "रोहन को शक हुआ, कि ये काम पापा का है।",
+   "cap": "Rohan ko shak hua, ki ye kaam Papa ka hai.",
+   "shot": 4
+  },
+  {
+   "hi": "एक रात उसने तय किया, कि आज वो जागकर देखेगा।",
+   "cap": "Ek raat usne tay kiya, ki aaj woh jaagkar dekhega.",
+   "shot": 5
+  },
+  {
+   "hi": "ठीक ग्यारह बजे, पापा धीरे से अपने कमरे से बाहर निकले।",
+   "cap": "Theek gyarah baje, Papa dheere se apne kamre se bahar nikle.",
+   "shot": 5
+  },
+  {
+   "hi": "राउटर के पास गए, और अपने फ़ोन पर कुछ टाइप करने लगे।",
+   "cap": "Router ke paas gaye, aur apne phone par kuch type karne lage.",
+   "shot": 6
+  },
+  {
+   "hi": "रोहन सोफ़े के पीछे छुपकर सब देख रहा था।",
+   "cap": "Rohan sofe ke peechhe chhupkar sab dekh raha tha.",
+   "shot": 6
+  },
+  {
+   "hi": "पापा ने राउटर पर एक पर्ची चिपकाई, और चुपचाप वापस चले गए।",
+   "cap": "Papa ne router par ek parchi chipkaai, aur chupchaap wapas chale gaye.",
+   "shot": 7
+  },
+  {
+   "hi": "रोहन दबे पाँव राउटर तक पहुँचा, और पर्ची उठाई।",
+   "cap": "Rohan dabe paanv router tak pahuncha, aur parchi uthaai.",
+   "shot": 8
+  },
+  {
+   "hi": "उस पर लिखा था, नया पासवर्ड चाहिए? तो पहले बताओ, आज माँ ने खाना खाया?",
+   "cap": "Us par likha tha, naya password chahiye? Toh pehle batao, aaj Maa ne khaana khaaya?",
+   "shot": 8
+  },
+  {
+   "hi": "रोहन वहीं रुक गया। उसे सच में नहीं पता था।",
+   "cap": "Rohan wahin ruk gaya. Use sach mein nahi pata tha.",
+   "shot": 9
+  },
+  {
+   "hi": "वो दिन भर घर पर था, पर माँ से ठीक से बात तक नहीं की थी।",
+   "cap": "Woh din bhar ghar par tha, par Maa se theek se baat tak nahi ki thi.",
+   "shot": 9
+  },
+  {
+   "hi": "अगली सुबह उसने रसोई में माँ से पूछा, आपने खाना खाया?",
+   "cap": "Agli subah usne rasoi mein Maa se poochha, aapne khaana khaaya?",
+   "shot": 10
+  },
+  {
+   "hi": "माँ मुस्कुराईं, और बोलीं, आज बहुत दिनों बाद किसी ने पूछा है।",
+   "cap": "Maa muskuraayin, aur boleen, aaj bahut dinon baad kisi ne poochha hai.",
+   "shot": 10
+  },
+  {
+   "hi": "उस रात पर्ची पर नया पासवर्ड था, माँ की हँसी।",
+   "cap": "Us raat parchi par naya password tha, Maa ki hansi.",
+   "shot": 11
+  },
+  {
+   "hi": "दादी को आख़िरी बार फ़ोन कब किया था?",
+   "cap": "Dadi ko aakhri baar phone kab kiya tha?",
+   "shot": 12
+  },
+  {
+   "hi": "रोहन ने दादी को फ़ोन किया, और पूरे एक घंटे बात की।",
+   "cap": "Rohan ne Dadi ko phone kiya, aur poore ek ghante baat ki.",
+   "shot": 12
+  },
+  {
+   "hi": "हर रात एक नया सवाल, और हर सवाल का जवाब, इसी घर के अंदर था।",
+   "cap": "Har raat ek naya sawaal, aur har sawaal ka jawaab, isi ghar ke andar tha.",
+   "shot": 13
+  },
+  {
+   "hi": "पर असली ट्विस्ट सातवीं रात आया। पार्ट दो के लिए फ़ॉलो कर लीजिए।",
+   "cap": "Par asli twist saatvin raat aaya. Part 2 ke liye follow kar lijiye.",
+   "shot": 13
+  },
+  {
+   "hi": "सातवीं रात पर्ची पर कोई सवाल नहीं था।",
+   "cap": "Saatvin raat parchi par koi sawaal nahi tha.",
+   "shot": 14
+  },
+  {
+   "hi": "बस लिखा था, आज का पासवर्ड तुम बनाओ, और मेरे कमरे में आकर बताओ।",
+   "cap": "Bas likha tha, aaj ka password tum banao, aur mere kamre mein aakar batao.",
+   "shot": 14
+  },
+  {
+   "hi": "रोहन पापा के कमरे में गया। पापा फ़ोन लिए परेशान बैठे थे।",
+   "cap": "Rohan Papa ke kamre mein gaya. Papa phone liye pareshaan baithe the.",
+   "shot": 15
+  },
+  {
+   "hi": "पापा धीरे से बोले, बेटा, ये वीडियो कॉल कैसे करते हैं? बुआ से बात करनी है।",
+   "cap": "Papa dheere se bole, beta, ye video call kaise karte hain? Bua se baat karni hai.",
+   "shot": 15
+  },
+  {
+   "hi": "रोहन हँस पड़ा। इतने दिन पापा उसे घर से जोड़ रहे थे,",
+   "cap": "Rohan hans pada. Itne din Papa use ghar se jod rahe the,",
+   "shot": 16
+  },
+  {
+   "hi": "और ख़ुद फ़ोन से जुड़ना सीखना चाहते थे।",
+   "cap": "Aur khud phone se judna seekhna chahte the.",
+   "shot": 16
+  },
+  {
+   "hi": "उस रात घर का नया पासवर्ड बना, पापा और मैं।",
+   "cap": "Us raat ghar ka naya password bana, Papa aur main.",
+   "shot": 17
+  },
+  {
+   "hi": "और अब सवाल ये है, कल रात की पर्ची पर क्या लिखा होगा?",
+   "cap": "Aur ab sawaal ye hai, kal raat ki parchi par kya likha hoga?",
+   "shot": 17
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजिए, जो किसी के घर जाते ही सबसे पहले वाई-फ़ाई का पासवर्ड पूछता है।",
+   "cap": "Ye reel us dost ko bhejiye, jo kisi ke ghar jaate hi sabse pehle WiFi ka password poochhta hai.",
+   "cta": true
+  },
+  {
+   "hi": "आप रोहन होते तो क्या करते? ए, पासवर्ड हैक करते, या बी, पापा से सीधे पूछते?",
+   "cap": "Aap Rohan hote toh kya karte? A, password hack karte, ya B, Papa se seedhe poochhte?",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "पासवर्ड",
+  "पापा",
+  "पर्ची",
+  "माँ",
+  "दादी",
+  "ट्विस्ट",
+  "वीडियो"
+ ],
+ "overlays": [
+  {
+   "text": "11 BAJE PASSWORD KYUN BADLA?",
+   "from": 0,
+   "to": 0,
+   "kind": "big",
+   "y": 300,
+   "color": "yellow"
+  },
+  {
+   "text": "Galat password",
+   "from": 3,
+   "to": 3,
+   "kind": "box",
+   "y": 330,
+   "color": "red"
+  },
+  {
+   "text": "Raat 11:00",
+   "from": 6,
+   "to": 7,
+   "kind": "box",
+   "y": 330,
+   "color": "white"
+  },
+  {
+   "text": "Parchi 1",
+   "from": 11,
+   "to": 11,
+   "kind": "box",
+   "y": 330,
+   "color": "orange"
+  },
+  {
+   "text": "Parchi 2",
+   "from": 17,
+   "to": 17,
+   "kind": "box",
+   "y": 330,
+   "color": "orange"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 20,
+   "to": 20,
+   "kind": "big",
+   "y": 960,
+   "color": "yellow"
+  },
+  {
+   "text": "7th raat",
+   "from": 21,
+   "to": 21,
+   "kind": "box",
+   "y": 330,
+   "color": "cyan"
+  }
+ ],
+ "end_card": {
+  "question": "Aap kya karte: A hack, B seedha poochhte?",
+  "note": "Bhejiye us dost ko jo pehle WiFi password poochhta hai",
+  "helpline": false
+ },
+ "end_seconds": 3.0,
+ "music": "warm",
+ "grade": "warm",
+ "cover": {
+  "shot": 8,
+  "u": 0.7,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Papa ka WiFi password",
+    "yellow",
+    110
+   ],
+   [
+    "Har raat ek parchi",
+    "white",
+    90
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Papa raat 11 baje WiFi password kyun badalte hain? 📶👨‍👦 #shorts",
+   "description": "Har raat 11 baje net band, aur router par ek parchi. Papa ka WiFi password ek sawaal tha. Ye reel us dost ko bhejiye jo kisi ke bhi ghar jaate hi pehle WiFi password poochhta hai. Follow @ek.tha.kissa #ekthakissa #family #hindistories #papa #wifi",
+   "tags": [
+    "ekthakissa",
+    "family story",
+    "papa",
+    "wifi password",
+    "hindi kahani",
+    "emotional"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Papa raat 11 baje WiFi password kyun badalte hain? 📶\n\nHar raat router par ek nayi parchi, aur har sawaal ka jawaab isi ghar ke andar tha.\n\nComment karo: aap Rohan hote toh kya karte, A ya B?\n\nYe reel us dost ko bhejiye jo kisi ke bhi ghar jaate hi pehle WiFi password poochhta hai 😄\n\nFollow @ek.tha.kissa, Part 2 jald aa raha hai!\n\n#ekthakissa #family #hindistories #papa #wifi"
+  }
+ }
+}

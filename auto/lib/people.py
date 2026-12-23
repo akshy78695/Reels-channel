@@ -244,7 +244,8 @@ class Person:
                 c.keyframe_insert('influence', frame=frame)
         self._on[which] = value > 0
 
-    def play(self, clip, f0, f1, start=0.0, rate=1.0, loop=True, arms='LR', blend=6, travel=False, legs=True):
+    def play(self, clip, f0, f1, start=0.0, rate=1.0, loop=True, arms='LR', blend=6, travel=False, legs=True,
+             hip_offset=None):
         """Play a motion-capture clip (see mocap.CLIPS) in place between frames f0 and f1.
         start: clip frame to begin at; rate: speed (1 = real time); arms: the arms the clip moves
         (leave out an arm that holds or reaches for something); blend: frames to ease in from the pose before."""
@@ -278,6 +279,8 @@ class Person:
             else:
                 hp = a['hips'].lerp(b['hips'], w)
                 hp = Vector((0.0, 0.0, hp.z))          # stay on the spot the shot put the person
+            if hip_offset is not None:
+                hp = hp + Vector(hip_offset) / r.scale
             vals = r.pose({'rot': rot}, ip=hp)
             bl = (prev, min(1.0, k / blend)) if prev and k < blend else None
             mocap.key_pose(self.rig, vals, f0 + k, skip=skip, blend=bl)
@@ -331,6 +334,26 @@ class Person:
         # settle into a standing pose after the last step
         self.settle(f1)
         self.pos = end
+        return self
+
+    def sit(self, f0, f1, seat=0.45, seed=0, arms='LR', clip='wait', feet=0.42, spread=0.13):
+        """Sit on a seat `seat` metres high (sofa, bed, chair) at the spot the person was placed, facing the same
+        way: the upper body moves like a real person (clip 'wait' or 'talk'), the hips sit on the seat and the
+        feet rest flat on the floor in front."""
+        r = self._mc()
+        bpy.context.view_layer.update()
+        hips_rest = self.rig.data.bones[B + 'Hips'].head_local.z
+        drop = (seat + 0.08) - hips_rest                        # hip joint about 8 cm above the seat
+        st = mocap.calm_start(clip, f1 - f0, seed) if clip in ('wait', 'talk', 'talk_b') else 0
+        self.play(clip, f0, f1, start=st, arms=arms, loop=False, legs=False, blend=0,
+                  hip_offset=(0.0, 0.06, drop))
+        # legs: thighs forward along the seat, shins down to the floor
+        for sd, x in (('L', spread), ('R', -spread)):
+            e = self.ctrl[f'foot{sd}']
+            e.location = self._local_to_world(Vector((x, -feet, 0.07 + getattr(self, 'z', 0.0))))
+            e.keyframe_insert('location', frame=f0); e.keyframe_insert('location', frame=f1)
+        self._ik('legs', f0, 1.0)
+        self.seated = (f0, f1, seat)
         return self
 
     def settle(self, f, frames=10):
