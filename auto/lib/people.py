@@ -152,14 +152,25 @@ class Person:
         return Vector((self.pos.x, self.pos.y, 0)) + rot @ v
 
     def turn(self, f0, f1, face):
-        """Turn on the spot to face `face` degrees between f0 and f1."""
+        """Turn on the spot to face `face` degrees between f0 and f1, with two small steps (left foot, then
+        right) so the feet never twist on the floor."""
+        f1 = max(f1, f0 + 8)
+        z = getattr(self, 'z', 0.0)
         self.rig.rotation_euler = (0, 0, math.radians(self.face)); self.rig.keyframe_insert('rotation_euler', frame=f0)
+        old = {s: self._local_to_world(Vector((0.1 if s == 'L' else -0.1, -0.02, 0.07 + z))) for s in 'LR'}
         self.face = float(face)
         self.rig.rotation_euler = (0, 0, math.radians(face)); self.rig.keyframe_insert('rotation_euler', frame=f1)
+        new = {s: self._local_to_world(Vector((0.1 if s == 'L' else -0.1, -0.02, 0.07 + z))) for s in 'LR'}
+        mid = (f0 + f1) // 2
+        steps = {'L': (f0, mid), 'R': (mid, f1)}
         for s in 'LR':
-            e = self.ctrl[f'foot{s}']; e.keyframe_insert('location', frame=f0)
-            e.location = self._local_to_world(Vector((0.1 if s == 'L' else -0.1, -0.02, 0.07)))
-            e.keyframe_insert('location', frame=f1)
+            e = self.ctrl[f'foot{s}']; a, b = steps[s]
+            e.location = old[s]; e.keyframe_insert('location', frame=f0); e.keyframe_insert('location', frame=a)
+            e.location = (old[s] + new[s]) / 2 + Vector((0, 0, 0.06)); e.keyframe_insert('location', frame=(a + b) // 2)
+            e.location = new[s]; e.keyframe_insert('location', frame=b); e.keyframe_insert('location', frame=f1)
+        self._ik('legs', max(0, f0 - 3), 0.0 if not self._on['legs'] else 1.0)
+        self._ik('legs', f0, 1.0); self._ik('legs', f1, 1.0)
+        return self
 
     def walk(self, f0, f1, to, step=0.62, ground=None, lift=0.12, swing='LR', style='walk'):
         """Walk in a straight line from the current spot to `to` (x, y).
