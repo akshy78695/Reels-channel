@@ -212,7 +212,7 @@ Reels already written in this repo (do not repeat):
 {used_topics() or '(none yet)'}
 Tonight's other reels: {others or '(none yet)'}
 
-=== Example reel.json (shape only; yours is a full 90-120 s reel with 12-20 shots) ===
+=== Example reel.json (shape only; yours is a full 90-120 s reel with 20-32 shots) ===
 {read(os.path.join(REELS, '_sample', 'reel.json'))}
 
 === Example shots.py with real people: the lift riddle (they liked it; copy its approach, not its story) ===
@@ -233,12 +233,16 @@ grip(), look(), turn(), settle(), free_arm(). Motion clips for play()/idle(clip=
   speaking style, under 12 words>", "tempo": 1.05}}.
 - Every phrase "hi" is in Devanagari only (no Latin letters, no digits: write numbers as Hindi words),
   natural spoken Hindi/Hinglish that a Hindi speaker would say. "cap" is the same line in Hinglish Latin letters.
-- 90 to 120 seconds of narration (about 34 to 50 phrases), 12 to 20 shots numbered 1, 2, 3 ... in order of
-  first use. Each shot covers 1 to 4 phrases (about 9 seconds at most).
+- 90 to 120 seconds of narration (about 34 to 50 phrases), 20 to 32 shots numbered 1, 2, 3 ... in order of
+  first use. Each shot covers 1 or 2 phrases (about 5 seconds at most), so the picture changes every 3-5 s.
+- Pacing (see "Keep them watching" in the channel notes): open on the climax image or strangest moment with a
+  face in frame; something new every 6-10 s; conflict clear by 10%, first surprise by 20%, first payoff by 30%,
+  a reversal near 50%, a spoken re-hook near 70%, the big payoff, then an open thread. No setup or mood lines.
 - Phrase 0 is the hook, a question, spoken from the first frame and over shot 1. Overlay {{"from": 0, "to": 0 or 1,
   "kind": "big"}} with that question as the text hook.
-- One follow-ask phrase at about 65-75%, the Part 2 hook ("Part 2 ke liye follow kijiye" in Devanagari, with a
-  reason), with a big "FOLLOW" overlay on it; the story continues after it and ends so a Part 2 could follow.
+- One re-hook phrase at about 65-75% ("asli twist abhi baaki hai" style, in Devanagari) with a big overlay on it.
+  The last story phrase (before the two cta phrases) is the Part 2 follow ask ("Part 2 ke liye follow kijiye"
+  in Devanagari, with a reason from the open thread), with a big "FOLLOW" overlay on it.
 - The last two phrases have "cta": true and no "shot": first the share line, a sarcastic twist (send it to the
   opposite of who it is really about, like "ye reel unko bhejiye jo height mein bahut lambe hain" on a story
   about a short man) or a friend with a small harmless habit ("us dost ko bhejiye jo 3D chashma ghar le jaata
@@ -325,8 +329,8 @@ def check_json(rid, spec):
             err.append(f'shots must be used in order 1, 2, 3 ... (got {order})')
         if sorted(order) != order or shots != sorted(shots):
             err.append('each shot must be one continuous run of phrases')
-        if not 10 <= len(order) <= 22:
-            err.append(f'{len(order)} shots: use 12 to 20')
+        if not 18 <= len(order) <= 34:
+            err.append(f'{len(order)} shots: use 20 to 32')
         if shots and shots[0] != 1:
             err.append('phrase 0 must play over shot 1')
     ov = spec.get('overlays') or []
@@ -368,8 +372,8 @@ def check_render(d, stills=True):
     if total < 75:
         err.append(f'the story runs about {total:.0f} s with a stand-in voice: make it 90 to 120 s (more phrases)')
     for s, (a, b) in timing['shots'].items():
-        if b - a > 12:
-            err.append(f'shot {s} runs about {b - a:.0f} s: split it (9 s at most)')
+        if b - a > 7:
+            err.append(f'shot {s} runs about {b - a:.0f} s: split it (5 s at most, the picture should change every 3-5 s)')
     if not stills:
         return err
     from PIL import Image, ImageStat

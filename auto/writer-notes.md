@@ -13,7 +13,8 @@ Read by `writer/write.py` every night. Edit this file to steer what gets written
 - Share endings: a sarcastic twist ("ये रील उनको भेजिए जो हाइट में बहुत लंबे हैं।", aimed at the opposite of who it's
   really about) or a friend with a small habit ("उस दोस्त को भेजिए जो 3D चश्मा घर ले जाता है।").
 - Comment question: pick a side ("आप होते तो क्या करते, A या B?").
-- Follow ask: the Part 2 hook ("Part 2 के लिए follow कीजिए"). So write stories that can have a Part 2.
+- Follow ask: the Part 2 hook ("Part 2 के लिए follow कीजिए") at the end, after the payoff, on an open thread.
+  So write stories that can have a Part 2. Mid-story at about 70% use a re-hook ("asli twist abhi baaki hai"), not the follow ask.
 - First second: the question on screen, and the voice speaking it from frame 1 (the lift riddle lost 49% of
   viewers in its first 3 seconds).
 - Length: 90 seconds to 2 minutes.
@@ -22,6 +23,24 @@ Read by `writer/write.py` every night. Edit this file to steer what gets written
   brands and celebrities.
 - True stories are allowed, with every fact checked on 2 good sources.
 - Posting: preview 8:15 AM, posts 2, 4 and 6 PM India time.
+
+## Keep them watching (their note, Dec 23: "hook within 3 seconds, and again at 10, 20, 30%")
+The WiFi password reel (Dec 23) was called "very boring": it opened on a man's back at a wall, spent 20 s on
+setup ("Rohan is 24, his day runs on his phone"), and had one quiet idea stretched over 2 minutes. Never again.
+- Seconds 0-3: open on the most surprising or tense moment of the story (a cold open of the climax image or
+  the strangest fact), a face or a moving person in frame from frame 1, the question on screen and spoken from
+  frame 1. Never a static wall, a back view or a slow establishing shot.
+- Something new every 6-10 seconds: a reveal, a twist, a raised stake or a funny reversal. Every phrase must
+  add new information; cut mood lines and character introductions ("X is 24 and ...").
+- Checkpoints: by 10% the conflict and what's at stake are clear; by 20% the first surprise; by 30% a first
+  payoff (answer part of the question); about 50% a reversal (what we believed turns out wrong); about 70% a
+  spoken re-hook ("asli twist abhi baaki hai") then the big payoff; end on an open thread for Part 2.
+- Stories need a clear goal, an obstacle and someone to root for. What works in India right now (Dec 2026):
+  one big reversal (Sheru Bhai shorts: a rival bids, he answers bigger), soap-opera intensity and emotion with
+  a recurring lead (Bandar Apna Dost), micro-drama hooks: secret identity, revenge or comeback, betrayal,
+  inheritance, the underdog proving everyone wrong. Gentle "aww" stories with no conflict lose people.
+- Cuts every 3-5 seconds: shots of 2-5 s, mixing close-ups of faces and hands with wide shots; the camera
+  always moves a little (push-in, pan, orbit).
 
 ## Animation quality (their notes, Dec 22)
 - Walking must look natural: heel lands first, body rises and falls a little, hips and shoulders turn,
@@ -47,6 +66,8 @@ Read by `writer/write.py` every night. Edit this file to steer what gets written
 - A funny "send it to the friend who ..." ending gets shares (the reel ending "send it to the friend who takes
   the 3D glasses home" was a favourite). Keep it a small, harmless habit tied to the story.
 - Longer stories (90 s to 2 min, their pick) with a real payoff.
+- Not working: the 3D lift riddle (Dec 22) lost 49.7% of viewers in the first 3 s and kept them 10 s on average;
+  the 1RK makeover (opened on a life moment, usable tips) lost 22.5% and kept them 47 s.
 
 ## Facts
 - "What if" science reels must be correct science, checked against a real science source. Never retell viral
@@ -62,4 +83,4 @@ Burari case, roommates, 1RK room makeover, dabbawala ink, Mumbai 1BHK family mak
 helmet strap, aunty on the phone, Howrah paper, railway coach turned into a home, Fairy Queen engine,
 chawl life, tandoor roti, dabbawala race, aakhri local (last train horror), doodh ka gilaas horror,
 chaiwala kissa, Agar Suraj gayab ho jaye, Is aadmi ne niyam toda, Spotlight effect, the lift riddle (short man and the 7th floor button), oxygen gone for 5 seconds,
-Roopkund skeleton lake.
+Roopkund skeleton lake, Papa ka WiFi password (Papa changes the WiFi password at 11 PM).
