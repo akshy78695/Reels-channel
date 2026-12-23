@@ -1,5 +1,5 @@
 #!/bin/bash
-# Wan 2.2 image-to-video test (Hanuman ji and the sindoor), for a rented RTX 4090 with 24 GB.
+# Wan 2.2 image-to-video test (Aruna, the half-born charioteer of the Sun), for a rented RTX 4090 with 24 GB.
 # Safe to run again: it skips what is already done.
 cd "$(dirname "$0")"
 K="$(pwd)"
@@ -70,5 +70,5 @@ mkdir -p ComfyUI/input
 say "Making 4 clips of 5 seconds (about 2 to 4 minutes each, the first is slower)"
 "$PY" make_clips.py || { tail -20 comfy.log; fail "clip making stopped, see comfy.log (type: bash go.sh  to carry on)"; }
 
-cd out && rm -f hanuman_clips.zip && "$PY" -c "import zipfile,glob;z=zipfile.ZipFile('hanuman_clips.zip','w');[z.write(f) for f in sorted(glob.glob('shot*.mp4'))];z.close()"
-say "DONE. Download wan_kit/out/hanuman_clips.zip ($(du -h hanuman_clips.zip | cut -f1)), send it to me, then delete the machine on Vast.ai."
+cd out && rm -f aruna_clips.zip && "$PY" -c "import zipfile,glob;z=zipfile.ZipFile('aruna_clips.zip','w');[z.write(f) for f in sorted(glob.glob('shot*.mp4'))];z.close()"
+say "DONE. Download wan_kit/out/aruna_clips.zip ($(du -h aruna_clips.zip | cut -f1)), send it to me, then delete the machine on Vast.ai."

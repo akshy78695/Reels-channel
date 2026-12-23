@@ -11,23 +11,21 @@ W, H, FRAMES = 544, 960, 81  # 81 frames = 5 s at 16 fps
 NEG = ("过曝，静态，细节模糊不清，字幕，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，"
        "画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，"
        "背景人很多，倒着走, extra people, text, watermark")
-STYLE = " Hand-painted Indian mythology illustration style, keep the painting style, smooth natural motion."
+STYLE = " Epic hand-painted Indian mythology illustration style, keep the painting style, smooth natural cinematic motion."
 SHOTS = [
     ("shot1", "shot1.jpg", 101,
-     "Hanuman ji slowly opens his eyes wider and looks into the camera with calm devotion, fine orange sindoor powder "
-     "drifts and sparkles in the air in front of him, the oil lamp flames flicker, a soft golden divine glow pulses "
-     "behind his crown, slow camera push in."),
+     "Seven white horses gallop forward through fiery clouds, their manes flowing, the golden chariot wheels turn, "
+     "Aruna grips the reins tightly and his long hair blows in the wind, the huge sun disc blazes and its rays pulse, "
+     "slow camera push in."),
     ("shot2", "shot2.jpg", 202,
-     "Mata Sita gently draws red sindoor along her hair parting with her fingertip and lowers her hand, her bangles and "
-     "earrings move; behind her Hanuman ji tilts his head with curiosity and blinks; the hanging oil lamps sway, dust "
-     "floats in the warm sunbeams, slow camera push in."),
+     "Vinata pulls the golden egg apart with both hands, the crack widens and blinding golden light bursts out onto her "
+     "face, the campfire flickers, the cobras in the background rise and sway, embers float, slow camera push in."),
     ("shot3", "shot3.jpg", 303,
-     "Mata Sita smiles warmly and speaks, her lips moving naturally, she touches the sindoor in her hair parting, her "
-     "earrings sway, Hanuman ji's folded hands at the edge of the frame, warm lamp light flickers, subtle slow camera move."),
+     "Aruna rises out of the burning egg shell, his eyes blaze with anger and he points down at his mother, his long hair "
+     "and the flames whip upward, embers swirl, Vinata cowers and trembles, camera slowly tilts up."),
     ("shot4", "shot4.jpg", 404,
-     "Hanuman ji tips the big brass pot and bright orange sindoor powder pours over his head and body, a huge orange "
-     "powder cloud bursts and swirls around him in the wind, marigold garlands sway, he laughs with joy, the camera "
-     "slowly pulls back."),
+     "The crack in the giant golden egg slowly widens, the fierce golden eye inside blinks and stares at the viewer, "
+     "golden light pulses through the crack, mist swirls around the stone altar, sparks rise, slow camera push in."),
 ]
 
 def graph(prefix, image, seed, text):
