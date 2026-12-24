@@ -78,8 +78,8 @@ def room(night=False, hour=7, minute=15):
     box('lr_front', (0, Y0 - 0.08, H / 2), (X1 - X0, 0.16, H), wall)
     box('skirt', (0, Y1 - 0.01, 0.05), (X1 - X0, 0.02, 0.1), simple('skirt', (0.3, 0.22, 0.15), 0.5), bevel=0)
     # furniture
-    prop('Sofa_01', (-0.3, Y1 - 0.5, 0), 180, height=0.85)
-    prop('throw_pillows_01', (-0.75, Y1 - 0.55, 0.45), 180, height=0.3)
+    prop('Sofa_01', (-0.3, Y1 - 0.5, 0), 0, height=0.85)
+    prop('throw_pillows_01', (-0.85, Y1 - 0.45, 0.45), 0, height=0.3)
     prop('CoffeeTable_01', (-0.3, 1.15, 0), 0, height=0.42)
     prop('tea_set_01', (-0.2, 1.15, 0.42), 30, height=0.12)
     prop('modern_wooden_cabinet', (X1 - 0.3, 1.0, 0), 270, height=0.6)
@@ -210,12 +210,12 @@ def build(shot, dur, fps):
     F = lambda u: max(1, int(n * u))
     if shot == 1:       # hook: the clock reads 7:15, Papa beside it, a sly look to camera
         room()
-        p = who('papa'); p.place((0.35, 2.15), face=-15); p.talk(1, n, gesture=0.3)
-        cam(n, (0.3, -0.6, 1.6), (0.15, -0.1, 1.65), (0.0, 2.3, 1.65), (-0.05, 2.4, 1.7), 26)
+        p = who('papa'); p.place((1.0, 2.25), face=-20); p.talk(1, n, gesture=0.3)
+        cam(n, (0.6, -0.6, 1.6), (0.45, -0.1, 1.65), (0.35, 2.3, 1.65), (0.3, 2.4, 1.7), 26)
     elif shot == 2:     # every clock: the wall clock, and Papa checks his wrist watch
         room()
-        p = who('papa'); p.place((0.6, 1.6), face=-20); p.reach('L', F(0.15), F(0.35), (0.45, 1.25, 1.2), back=F(0.85))
-        p.look(F(0.2), F(0.4), (0.45, 1.25, 1.2))
+        p = who('papa'); p.place((0.6, 1.5), face=-20); p.reach('L', F(0.15), F(0.35), (0.45, 1.15, 1.2), back=F(0.85))
+        p.look(F(0.2), F(0.4), (0.45, 1.15, 1.2))
         cam(n, (-0.6, -0.5, 1.5), (-0.4, -0.3, 1.5), (0.3, 1.8, 1.4), (0.35, 1.8, 1.4), 24)
     elif shot == 3:     # Sunday: Papa secretly pushes the clock's hands forward, looking over his shoulder
         room()
@@ -232,23 +232,23 @@ def build(shot, dur, fps):
     elif shot == 4:     # Rohan sits alone in an empty classroom; the clock says 7:45
         classroom()
         r = who('rohan'); r.place((-0.3, 1.5), face=0); r.sit(1, n, seat=0.46, clip='wait')
-        r.look(F(0.2), F(0.5), (-1.8, 3.9, 2.4))
+        r.look(F(0.2), F(0.5), (-1.8, 3.9, 1.6))
         cam(n, (0.6, -1.2, 1.35), (0.45, -0.85, 1.35), (-0.3, 1.6, 1.0), (-0.3, 1.6, 1.05), 26)
     elif shot == 5:     # Mummy on the sofa, remote in hand, staring at the TV: her serial hasn't started
         room()
         m = who('mummy'); m.place((-0.3, 2.2), face=-55); m.sit(1, n, seat=0.45, clip='talk')
         m.look(F(0.1), F(0.4), (2.1, 1.0, 0.9))
-        cam(n, (1.2, -0.4, 1.3), (1.0, -0.15, 1.3), (-0.3, 2.1, 0.95), (-0.3, 2.1, 1.0), 24)
+        cam(n, (0.9, -0.4, 1.3), (0.75, -0.15, 1.3), (-0.3, 2.2, 0.95), (-0.3, 2.2, 1.0), 24)
     elif shot == 6:     # kitchen: the cooker whistle goes early; Mummy turns to it
         wh = kitchen()
         for f in range(F(0.3), n, 6):
             key(wh, 'location', f, (0.0, 1.72, 1.36)); key(wh, 'location', f + 3, (0.0, 1.72, 1.39))
-        m = who('mummy'); m.place((-0.9, 1.0), face=-40); m.idle(1, n, clip='talk_b', gesture=0.4)
+        m = who('mummy'); m.place((-0.6, 1.05), face=-30); m.idle(1, n, clip='talk_b', gesture=0.4)
         m.look(F(0.3), F(0.45), (0.0, 1.72, 1.35))
-        cam(n, (0.9, -0.9, 1.5), (0.7, -0.7, 1.45), (-0.3, 1.5, 1.2), (-0.3, 1.5, 1.2), 24)
+        cam(n, (0.5, -1.0, 1.5), (0.35, -0.8, 1.45), (-0.3, 1.3, 1.2), (-0.3, 1.3, 1.2), 22)
     elif shot == 7:     # Papa explains his logic to the family
         room()
-        p = who('papa'); p.place((0.3, 1.9), face=-10); p.talk(1, n, gesture=0.6)
+        p = who('papa'); p.place((0.45, 1.55), face=-10); p.talk(1, n, gesture=0.6)
         r = who('rohan'); r.place((-1.2, 1.2), face=70); r.idle(1, n)
         cam(n, (-0.2, -0.7, 1.55), (-0.1, -0.45, 1.55), (-0.2, 1.7, 1.4), (-0.15, 1.7, 1.4), 22)
     elif shot == 8:     # last year: the family made the wedding train, suitcases in hand
@@ -266,15 +266,15 @@ def build(shot, dur, fps):
     elif shot == 10:    # the whole family ready and standing at 5 by the house clock
         room(night=True, hour=5, minute=0)
         prop('vintage_suitcase', (1.3, 0.2, 0), 90, height=0.5)
-        p = who('papa'); p.place((0.2, 1.5), face=-10); p.idle(1, n)
-        m = who('mummy'); m.place((-0.6, 1.7), face=10); m.idle(1, n, clip='talk')
+        p = who('papa'); p.place((0.2, 1.45), face=-10); p.idle(1, n)
+        m = who('mummy'); m.place((-0.6, 1.5), face=10); m.idle(1, n, clip='talk')
         r = who('rohan'); r.place((0.95, 1.2), face=-30); r.idle(1, n, seed=2)
         cam(n, (0.1, -0.7, 1.6), (0.1, -0.5, 1.6), (0.1, 1.6, 1.35), (0.1, 1.6, 1.38), 20)
     elif shot == 11:    # Papa twirls his moustache, proud: mission successful
         room(night=True)
-        p = who('papa'); p.place((0.2, 1.6), face=-5)
+        p = who('papa'); p.place((0.2, 1.5), face=-5)
         p.reach('R', F(0.1), F(0.3), (0.12, 1.43, 1.53), back=F(0.85)); p.idle(1, n)
-        cam(n, (0.15, 0.1, 1.6), (0.15, 0.35, 1.6), (0.2, 1.6, 1.5), (0.2, 1.6, 1.52), 30)
+        cam(n, (0.15, 0.0, 1.6), (0.15, 0.25, 1.6), (0.2, 1.5, 1.5), (0.2, 1.5, 1.52), 30)
     elif shot == 12:    # but at the station: the platform clock already reads 5:45
         platform()
         p = who('papa'); p.place((0.5, -0.8), face=150); p.idle(1, n)

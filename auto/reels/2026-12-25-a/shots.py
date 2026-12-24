@@ -407,13 +407,13 @@ def build(shot, dur, fps):
         cam(n, (-1.1, 1.1, 1.5), (-0.95, 1.2, 1.5), (1.3, 2.55, 1.4), (1.3, 2.6, 1.45), 22)
     elif shot == 15:    # day 7: the friends come back; the blue door opens and they stop on the threshold
         room(6); blue_door(open_from=F(0.1), open_to=F(0.45), ang=-85)
-        v = who('vicky'); v.place((X1 + 0.45, DOOR_Y - 0.1), face=-90); v.idle(1, n); v.look(F(0.4), F(0.7), (0, 2.5, 1.2))
-        p = who('priya'); p.place((X1 + 0.75, DOOR_Y + 0.35), face=-90); p.idle(1, n)
+        v = who('vicky'); v.place((X1 + 0.85, DOOR_Y + 0.15), face=-90); v.idle(1, n); v.look(F(0.45), F(0.7), (0, 2.5, 1.2))
+        p = who('priya'); p.place((X1 + 1.15, DOOR_Y + 0.45), face=-90); p.idle(1, n)
         cam(n, (-0.9, 2.4, 1.5), (-0.8, 2.2, 1.5), (X1, DOOR_Y, 1.3), (X1, DOOR_Y, 1.35), 24)
     elif shot == 16:    # the old blue door is the only thing they recognise
-        room(6); blue_door(ang=-85)
+        room(6); blue_door(ang=-35)
         s = who('sameer'); s.place((X1 - 0.45, DOOR_Y + 0.15), face=-90); s.talk(1, n, gesture=0.6)
-        s.look(1, F(0.4), (X1, DOOR_Y - 0.5, 1.2))
+        s.look(1, F(0.3), (0.9, 0.5, 1.65))
         light('AREA', (0.4, -0.2, 1.6), 40, (1.0, 0.95, 0.9), 1.0, rot=(math.radians(80), 0, math.radians(-60)))
         cam(n, (0.2, -0.3, 1.35), (0.35, -0.2, 1.4), (X1 - 0.1, DOOR_Y, 1.2), (X1 - 0.2, DOOR_Y, 1.25), 26)
     elif shot == 17:    # the party, inside: everyone seated, cake on the table, lights glowing
