@@ -13,7 +13,8 @@ REEL, OUT = sys.argv[1], sys.argv[2]
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'auto', 'assets', 'fonts', 'Poppins-Bold.ttf')
 spec = json.load(open(os.path.join(REEL, 'reel.json')))
 clips = json.load(open(os.path.join(REEL, 'clips.json')))['clips']
-FLIP = {x['id'] for x in json.load(open(os.path.join(REEL, 'shots.json')))['shots'] if x.get('flip')}
+SHOTS = {x['id']: x for x in json.load(open(os.path.join(REEL, 'shots.json')))['shots']}
+FLIP = {k for k, x in SHOTS.items() if x.get('flip')}
 clip_for = {c['image']: os.path.join(OUT, 'clips', c['id'] + '.mp4') for c in clips if not c.get('reject')}
 B = os.path.join(OUT, 'build'); os.makedirs(B, exist_ok=True)
 
@@ -94,6 +95,8 @@ for i, p in enumerate(spec['phrases']):
 def big(path, scale=1.12, flip=False):
     im = Image.open(path).convert('RGB')
     if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    ct = SHOTS.get(os.path.basename(path)[:-4], {}).get('crop_top', 0)
+    if ct: im = im.crop((int(im.width * ct / 2), int(im.height * ct), int(im.width * (1 - ct / 2)), im.height))
     r = max(W * scale / im.width, H * scale / im.height)
     return im.resize((int(im.width * r + .5), int(im.height * r + .5)), Image.LANCZOS)
 

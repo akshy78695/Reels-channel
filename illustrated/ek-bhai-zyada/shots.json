@@ -184,7 +184,8 @@
     "home"
    ],
    "seed": 74,
-   "prompt": "medium close-up of the young man from image 1 sitting at the dining table, holding a paratha up in ONE hand and biting it, his other hand resting flat on the table beside a steel plate and a steel glass, morning light, room from image 2"
+   "prompt": "medium close-up of the young man from image 1 sitting at the dining table, holding a paratha up in ONE hand and biting it, his other hand resting flat on the table beside a steel plate and a steel glass, morning light, room from image 2",
+   "flip": true
   },
   {
    "id": "s07x",
@@ -194,7 +195,8 @@
     "bedroom"
    ],
    "seed": 77,
-   "prompt": "night, dark blue moonlight through the window grill: the young man in the yellow t-shirt from image 2 lies on his back on the lower bunk with his eyes shut and a blanket to his chest; ONE young man from image 1 with curly hair and a dark green hoodie kneels on the floor beside the bed and leans close to his ear, whispering; only these two people, the room from image 3 at night, deep shadows"
+   "prompt": "night, dark blue moonlight through the window grill: the young man in the yellow t-shirt from image 2 lies on his back on the lower bunk with his eyes shut and a blanket to his chest; ONE young man from image 1 with curly hair and a dark green hoodie kneels on the floor beside the bed and leans close to his ear, whispering; only these two people, the room from image 3 at night, deep shadows",
+   "crop_top": 0.16
   }
  ]
 }
