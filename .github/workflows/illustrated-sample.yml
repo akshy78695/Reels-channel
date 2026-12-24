@@ -8,10 +8,10 @@ on:
         description: folder under illustrated/
         default: ek-bhai-zyada
       stage:
-        description: pictures | voice | clips | speedtest
+        description: pictures | redo | voice | clips | speedtest
         default: pictures
       clips:
-        description: for stage clips, comma list of clip ids
+        description: for stage clips, comma list of clip ids; for stage redo, comma list of shot ids
         default: ''
 permissions:
   contents: write
@@ -84,6 +84,32 @@ jobs:
       - run: python auto/lib/tts.py $D
       - run: python illustrated/transcribe.py $D/build/vo_raw.wav $D/build/vo_transcript.txt
       - run: mkdir -p /tmp/v && cp $D/build/vo_raw.wav $D/build/vo_transcript.txt /tmp/v/ && bash illustrated/publish_out.sh /tmp/v ${{ inputs.reel }}/voice
+
+  redo:
+    if: inputs.stage == 'redo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.43.0 transformers accelerate safetensors pillow
+      - name: Get the character and room pictures
+        run: |
+          git fetch -q --depth 1 origin illustrated-out
+          git --work-tree=/tmp/out checkout FETCH_HEAD -- ${{ inputs.reel }}/img
+          mkdir -p $D/build/img && cp /tmp/out/${{ inputs.reel }}/img/*.png $D/build/img/
+      - run: python illustrated/gen_images.py encode $D
+      - run: python illustrated/gen_images.py render $D ${{ inputs.clips }}
+      - name: Keep only the redone pictures
+        run: |
+          mkdir -p /tmp/r; for i in $(echo "${{ inputs.clips }}" | tr ',' ' '); do cp $D/build/img/$i.png /tmp/r/; done
+          git checkout -- . ; bash illustrated/publish_out.sh /tmp/r ${{ inputs.reel }}/img
 
   clips-encode:
     if: inputs.stage == 'clips'
