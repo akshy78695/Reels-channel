@@ -15,7 +15,68 @@ and signboards on the ground floor.
 import json, math, os, random
 import bpy
 from mathutils import Vector
-from toon import box, cyl, plane, light, sag, MATS
+from mathutils import Matrix, Euler
+from toon import plane, light, sag, MATS, finish
+import bmesh
+
+# Fast versions of toon.box / toon.cyl: they build the mesh directly instead of through bpy.ops, which gets
+# slower with every object already in the scene (a street has thousands of parts).
+
+
+def box(name, loc, size, m, bevel=0.015, outline=0.0, rot=(0, 0, 0)):
+    sx, sy, sz = (size[0] / 2, size[1] / 2, size[2] / 2)
+    v = [(-sx, -sy, -sz), (sx, -sy, -sz), (sx, sy, -sz), (-sx, sy, -sz),
+         (-sx, -sy, sz), (sx, -sy, sz), (sx, sy, sz), (-sx, sy, sz)]
+    f = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.location = loc; o.rotation_euler = rot
+    return finish(o, m, bevel, 0.0)
+
+
+def cyl(name, loc, r, depth, m, rot=(0, 0, 0), verts=24, outline=0.0, bevel=0.0):
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=verts, radius1=r, radius2=r, depth=depth)
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons:
+        p.use_smooth = len(p.vertices) == 4
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.location = loc; o.rotation_euler = rot
+    return finish(o, m, bevel, 0.0)
+
+
+def sph(name, loc, r, m, scale=(1, 1, 1), outline=0.0, rot=(0, 0, 0)):
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=r)
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.location = loc; o.rotation_euler = rot; o.scale = scale
+    if m is not None:
+        me.materials.append(m)
+    return o
+
+
+def torus(name, loc, R, r, m, rot=(0, 0, 0)):
+    import math as _m
+    v, f = [], []
+    nM, nm = 20, 10
+    for i in range(nM):
+        a = 2 * _m.pi * i / nM
+        for j in range(nm):
+            b = 2 * _m.pi * j / nm
+            v.append(((R + r * _m.cos(b)) * _m.cos(a), (R + r * _m.cos(b)) * _m.sin(a), r * _m.sin(b)))
+    for i in range(nM):
+        for j in range(nm):
+            a = i * nm + j; b = ((i + 1) % nM) * nm + j; c = ((i + 1) % nM) * nm + (j + 1) % nm; d = i * nm + (j + 1) % nm
+            f.append((a, b, c, d))
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+    for p in me.polygons:
+        p.use_smooth = True
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.location = loc; o.rotation_euler = rot; me.materials.append(m)
+    return o
 
 # free CC0 Poly Haven models, textures and skies (the "scene-assets" branch, see auto/scene/fetch_ph.py)
 ASSETS = next((p for p in (os.environ.get('SCENE_ASSETS', ''),
@@ -616,7 +677,6 @@ def rickshaw(xy, face=0.0, name='rick'):
     P.append(_round(box(f'{name}_rear', (0.62, 0, 0.82), (0.95, 1.32, 0.68), yellow, bevel=0.2)))
     P.append(_round(box(f'{name}_rearlow', (0.62, 0, 0.5), (0.97, 1.34, 0.18), black, bevel=0.07)))
     P.append(_round(box(f'{name}_cowl', (-0.92, 0, 0.75), (0.3, 0.85, 0.95), yellow, bevel=0.14)))
-    from toon import sph, torus
     P.append(sph(f'{name}_fairing', (-1.0, 0, 0.5), 0.3, black, scale=(1.1, 1.3, 1.0), outline=0))
     P.append(cyl(f'{name}_lamp', (-1.18, 0, 0.92), 0.09, 0.08, head, rot=(0, math.radians(90), 0), outline=0))
     P.append(cyl(f'{name}_lampring', (-1.15, 0, 0.92), 0.11, 0.06, rim, rot=(0, math.radians(90), 0), outline=0))
@@ -661,6 +721,5 @@ def tree(xy, h=6.0, seed=0):
     cyl(f'trunk{seed}', (xy[0], xy[1], h * 0.3), 0.18, h * 0.6, bark, outline=0)
     for i in range(14):
         a = rnd.uniform(0, 6.28); r = rnd.uniform(0.5, 2.2); z = h * rnd.uniform(0.6, 1.0)
-        from toon import sph
         sph(f'clump{seed}_{i}', (xy[0] + r * math.cos(a), xy[1] + r * math.sin(a), z), rnd.uniform(0.7, 1.2),
             rnd.choice([leaf, leaf2]), scale=(1, 1, 0.7), outline=0)
