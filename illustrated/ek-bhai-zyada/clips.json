@@ -17,7 +17,9 @@
    "id": "c03",
    "image": "s03",
    "seed": 43,
-   "prompt": "2D illustrated cartoon animation: the mother sets a steel plate down on the table, the father turns a page of his newspaper, the twins tear paratha and eat, natural small movements, camera slowly pushes in"
+   "prompt": "2D illustrated cartoon animation: the mother sets a steel plate down on the table, the father turns a page of his newspaper, the twins tear paratha and eat, natural small movements, camera slowly pushes in",
+   "max_frames": 22,
+   "note": "twins merge after frame 24 (Dec 24 run); use the first 22 frames"
   },
   {
    "id": "c07",

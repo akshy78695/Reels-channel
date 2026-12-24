@@ -16,6 +16,7 @@ clips = json.load(open(os.path.join(REEL, 'clips.json')))['clips']
 SHOTS = {x['id']: x for x in json.load(open(os.path.join(REEL, 'shots.json')))['shots']}
 FLIP = {k for k, x in SHOTS.items() if x.get('flip')}
 clip_for = {c['image']: os.path.join(OUT, 'clips', c['id'] + '.mp4') for c in clips if not c.get('reject')}
+clip_max = {c['image']: c.get('max_frames') for c in clips}
 B = os.path.join(OUT, 'build'); os.makedirs(B, exist_ok=True)
 
 # ---------- voice: shorten pauses, then time the phrases ----------
@@ -130,6 +131,7 @@ for s in segs:
     if sh not in cache:
         cache[sh] = {'still': big(os.path.join(OUT, 'img', sh + '.png'), flip=sh in FLIP),
                      'clip': clip_frames(clip_for.get(sh, ''), flip=sh in FLIP, ct=SHOTS.get(sh, {}).get('crop_top', 0))}
+        if cache[sh]['clip'] and clip_max.get(sh): cache[sh]['clip'] = cache[sh]['clip'][:clip_max[sh]]
 
 MOVES = ['in', 'left', 'in', 'right', 'up', 'in']
 def ken(im, u, kind):
