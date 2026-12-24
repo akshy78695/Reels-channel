@@ -1,26 +1,26 @@
 name: Check Gemini key
-# Makes one tiny text request with the same key the nightly writer uses and prints only the HTTP status and
-# Google's error reason (never the key), so we know before the 1:17 AM run whether the key still has credit.
+# Picks the key the nightly jobs would pick (paid, or free when the paid credit is used up), then makes one tiny text
+# request and prints only the HTTP status and Google's error reason, never the key.
 on:
   workflow_dispatch:
-    inputs:
-      which:
-        description: 'paid (default) or free'
-        required: false
-        default: 'paid'
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: One small request
+      - uses: actions/checkout@v4
+      - name: Pick the Gemini key
         env:
-          KEY: ${{ inputs.which == 'free' && secrets.GEMINI_API_KEY || secrets.GEMINI_API_KEY_PAID || secrets.GEMINI_API_KEY }}
-          WHICH: ${{ inputs.which == 'free' && 'free' || (secrets.GEMINI_API_KEY_PAID != '' && 'paid' || 'free') }}
+          PAID: ${{ secrets.GEMINI_API_KEY_PAID }}
+          FREE: ${{ secrets.GEMINI_API_KEY }}
+        run: bash .github/scripts/pick-gemini-key.sh
+      - name: One small request with it
         run: |
-          echo "key used: $WHICH"
-          code=$(curl -s -o out.json -w '%{http_code}' -H "x-goog-api-key: $KEY" -H 'Content-Type: application/json' \
-            -d '{"contents":[{"parts":[{"text":"Say ok"}]}]}' \
-            https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent)
-          echo "HTTP $code"
-          python3 -c "import json;d=json.load(open('out.json'));e=d.get('error');print('error:',e.get('status'),'-',e.get('message','')[:300]) if e else print('ok')"
-          [ "$code" = 200 ]
+          for m in gemini-flash-latest gemini-flash-lite-latest; do
+            code=$(curl -s -o out.json -w '%{http_code}' -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' \
+              -d '{"contents":[{"parts":[{"text":"Say ok"}]}]}' \
+              https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent)
+            echo "$GEMINI_KEY_USED key, $m: HTTP $code"
+            python3 -c "import json;d=json.load(open('out.json'));e=d.get('error');print('error:',e.get('status'),'-',e.get('message','')[:200]) if e else print('works')"
+            [ "$code" = 200 ] && exit 0
+          done
+          exit 1

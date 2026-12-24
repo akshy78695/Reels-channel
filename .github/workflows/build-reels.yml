@@ -45,10 +45,13 @@ jobs:
         with: {python-version: '3.13'}
       - run: bash .github/scripts/apt.sh ffmpeg
       - run: pip install -q -r auto/requirements.txt
+      - name: Pick the Gemini key (paid, or free if the paid credit is used up)
+        env:
+          PAID: ${{ secrets.GEMINI_API_KEY_PAID }}
+          FREE: ${{ secrets.GEMINI_API_KEY }}
+        run: bash .github/scripts/pick-gemini-key.sh
       - name: Voice and timing
         id: plan
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PAID || secrets.GEMINI_API_KEY }}
         run: |
           set -o pipefail
           python auto/lib/plan.py --media media \

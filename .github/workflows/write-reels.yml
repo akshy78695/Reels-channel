@@ -41,10 +41,13 @@ jobs:
       - run: bash .github/scripts/apt.sh $APT
       - run: pip install -q -r auto/requirements-render.txt
       - run: bash auto/chars/setup.sh
+      - name: Pick the Gemini key (paid, or free if the paid credit is used up)
+        env:
+          PAID: ${{ secrets.GEMINI_API_KEY_PAID }}
+          FREE: ${{ secrets.GEMINI_API_KEY }}
+        run: bash .github/scripts/pick-gemini-key.sh
       - name: Write and check the reels
         id: write
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PAID || secrets.GEMINI_API_KEY }}
         run: |
           python auto/writer/write.py \
             ${{ inputs.date != '' && format('--date {0}', inputs.date) || '' }} \
