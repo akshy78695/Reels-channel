@@ -24,3 +24,10 @@ jobs:
             [ "$code" = 200 ] && exit 0
           done
           exit 1
+      - name: One short voice line with it
+        run: |
+          code=$(curl -s -o tts.json -w '%{http_code}' -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' \
+            -d '{"contents":[{"parts":[{"text":"नमस्ते"}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Kore"}}}}}' \
+            https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent)
+          echo "$GEMINI_KEY_USED key, voice: HTTP $code"
+          python3 -c "import json;d=json.load(open('tts.json'));e=d.get('error');print('error:',e.get('status'),'-',e.get('message','')[:200]) if e else print('voice works')"
