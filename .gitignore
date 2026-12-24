@@ -1,3 +1,4 @@
 auto/reels/*/build/
 __pycache__/
 *.pyc
+scene-assets/

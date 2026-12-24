@@ -190,6 +190,24 @@ def people_api():
     return '\n\n'.join(out)
 
 
+def city_api():
+    """city.py's public functions (signatures and docstrings) and the names of the free models and textures."""
+    import ast
+    src = read(os.path.join(LIB, 'city.py'))
+    tree = ast.parse(src)
+    out = [ast.get_docstring(tree) or '']
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and not node.name.startswith('_'):
+            doc = ast.get_docstring(node)
+            out.append(f"def {node.name}({ast.unparse(node.args)}):" + (f'\n    """{doc}"""' if doc else ''))
+    idx = os.path.join(AUTO, '..', 'scene-assets', 'index.json')
+    if os.path.exists(idx):
+        j = json.load(open(idx))
+        out.append('Models for prop(): ' + ', '.join(sorted(j['models'])))
+        out.append('Textures for pbr(): ' + ', '.join(sorted(j['textures'])))
+    return '\n\n'.join(out)
+
+
 def prompt(rid, slot, date, others):
     kind, kind_text, voice = kinds_for(date)[slot]
     music = '\n'.join(l for l in read(os.path.join(LIB, 'music.py')).splitlines() if l.strip().startswith('def '))
@@ -221,6 +239,13 @@ Tonight's other reels: {others or '(none yet)'}
 === lib/people.py: real 3D people. Use person(), place(), walk(), idle(), talk(), play(), reach(), hold(),
 grip(), look(), turn(), settle(), free_arm(). Motion clips for play()/idle(clip=...): {', '.join(sorted(people_clips()))} ===
 {people_api()}
+
+=== Animation benchmark: every reel must pass all of it ===
+{read(os.path.join(AUTO, 'ANIMATION-BENCHMARK.md'))}
+
+=== lib/city.py: detailed sets (Mumbai buildings, streets, shops, rickshaws, trees), real photographed
+materials pbr(), real 3D models prop() and real skies sky(). Use these for every set ===
+{city_api()}
 
 === lib/toon.py: helpers for sets, props, lights and the camera (plus bpy, math, random, mathutils.Vector) ===
 {read(os.path.join(LIB, 'toon.py'))}
@@ -257,7 +282,10 @@ grip(), look(), turn(), settle(), free_arm(). Motion clips for play()/idle(clip=
   every action makes sense (umbrella closed indoors, doors open before someone walks through, a person
   reaches only what their arm can reach). Key everything over frames 1..n by fractions of n. Every shot
   must be a visible, lit scene with the camera aimed at the people (2-6 m away; world strength 0.3-0.8).
-  Only use functions that exist in toon.py and people.py, with their exact argument names.
+  Build sets with city.py: `from city import *`, sky() for every shot, pbr() materials on every floor and wall
+  (never a flat colour wall), prop() for furniture and objects, building()/street()/rickshaw() outdoors. Never
+  make a plain box, cone, cylinder or sphere the subject of a shot.
+  Only use functions that exist in toon.py, city.py and people.py, with their exact argument names.
 - Horror: follow the horror look in the channel notes (diya amber vs moonlit blue, glowing eyes made with an
   emis() material, dust, slow push-ins, 2-3 s shots).
 - hooks.md: the 3 hook options and 3 share lines, and which you picked and why.
@@ -407,13 +435,15 @@ def logic_review(d, spec, models, key):
     for p in spec.get('phrases', []):
         if p.get('shot'):
             lines.setdefault(p['shot'], []).append(p.get('cap', ''))
+    bench = read(os.path.join(AUTO, 'ANIMATION-BENCHMARK.md'))
     parts = [{'text': 'These are small test stills of an animated reel, two per shot (early and late in the shot). '
-                      'For each shot, check that what you see makes sense for its lines: the right people and props, '
+                      'Judge them strictly against this animation benchmark, as a first-time viewer would:\n' + bench +
+                      '\nAlso check that what you see makes sense for each shot\'s lines: the right people and props, '
                       'actions that are physically possible (closed umbrella indoors, doors open before someone walks '
-                      'through, hands reach what they touch), natural poses (no arms through the body, no twisted '
-                      'limbs), the subject in frame and lit. Ignore the low quality and grain of the stills. '
+                      'through, hands reach what they touch), natural poses, the subject in frame and lit. Ignore the '
+                      'low resolution and grain of the stills. '
                       'Answer only JSON: {"problems": [{"shot": N, "problem": "...", "fix": "..."}]} with an empty list '
-                      'when everything is fine. Report only problems a viewer would notice.'}]
+                      'when every shot passes. Report every benchmark failure a viewer would notice.'}]
     for f in stills[:40]:
         shot = int(re.search(r'shot(\d+)_', os.path.basename(f)).group(1))
         parts.append({'text': f'Shot {shot}: ' + ' / '.join(lines.get(shot, []))})
@@ -471,7 +501,7 @@ def write_one(rid, slot, date, others, models, key, stills):
                     open(os.path.join(d, f), 'w', encoding='utf8').write(
                         json.dumps(spec, ensure_ascii=False, indent=1) + '\n' if f == 'reel.json' else body)
             err = check_render(d, stills)
-            if not err and stills and round_ < 2:
+            if not err and stills:
                 err = logic_review(d, spec, models, key)
                 if err:
                     log(f'{rid}: logic review found ' + '; '.join(err)[:600])
@@ -485,7 +515,7 @@ def write_one(rid, slot, date, others, models, key, stills):
                      {'role': 'user', 'parts': [{'text': 'The checks found these problems. Fix all of them and send all '
                                                  'four files again in the same format:\n- ' + '\n- '.join(err)}]}]
     shutil.rmtree(d, ignore_errors=True)
-    return None, 'still failing checks after 2 fixes: ' + '; '.join(e.splitlines()[0] for e in last_err)[:400]
+    return None, 'failed the checks or the animation benchmark after 2 fixes: ' + '; '.join(e.splitlines()[0] for e in last_err)[:400]
 
 
 def main():
