@@ -102,7 +102,7 @@ jobs:
       - name: Get the character and room pictures
         run: |
           git fetch -q --depth 1 origin illustrated-out
-          git --work-tree=/tmp/out checkout FETCH_HEAD -- ${{ inputs.reel }}/img
+          mkdir -p /tmp/out && git --work-tree=/tmp/out checkout FETCH_HEAD -- ${{ inputs.reel }}/img
           mkdir -p $D/build/img && cp /tmp/out/${{ inputs.reel }}/img/*.png $D/build/img/
       - run: python illustrated/gen_images.py encode $D
       - run: python illustrated/gen_images.py render $D ${{ inputs.clips }}
@@ -152,7 +152,7 @@ jobs:
       - name: Get the pictures
         run: |
           git fetch -q --depth 1 origin illustrated-out
-          mkdir -p $D/build/img && git --work-tree=/tmp/out checkout FETCH_HEAD -- ${{ inputs.reel }}/img
+          mkdir -p $D/build/img && mkdir -p /tmp/out && git --work-tree=/tmp/out checkout FETCH_HEAD -- ${{ inputs.reel }}/img
           cp /tmp/out/${{ inputs.reel }}/img/*.png $D/build/img/
       - run: python illustrated/wan_clip.py render $D ${{ matrix.clip }}
       - run: bash illustrated/publish_out.sh $D/build/clips ${{ inputs.reel }}/clips

@@ -13,6 +13,7 @@ REEL, OUT = sys.argv[1], sys.argv[2]
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'auto', 'assets', 'fonts', 'Poppins-Bold.ttf')
 spec = json.load(open(os.path.join(REEL, 'reel.json')))
 clips = json.load(open(os.path.join(REEL, 'clips.json')))['clips']
+FLIP = {x['id'] for x in json.load(open(os.path.join(REEL, 'shots.json')))['shots'] if x.get('flip')}
 clip_for = {c['image']: os.path.join(OUT, 'clips', c['id'] + '.mp4') for c in clips}
 B = os.path.join(OUT, 'build'); os.makedirs(B, exist_ok=True)
 
@@ -90,14 +91,16 @@ for i, p in enumerate(spec['phrases']):
     if segs and segs[-1]['shot'] == p['shot']: segs[-1]['b'] = b
     else: segs.append({'shot': p['shot'], 'a': a, 'b': b})
 
-def big(path, scale=1.12):
+def big(path, scale=1.12, flip=False):
     im = Image.open(path).convert('RGB')
+    if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
     r = max(W * scale / im.width, H * scale / im.height)
     return im.resize((int(im.width * r + .5), int(im.height * r + .5)), Image.LANCZOS)
 
-def clip_frames(path):
+def clip_frames(path, flip=False):
     if not os.path.exists(path): return None
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', f'scale={W}:{H}:flags=lanczos', '-f', 'rawvideo',
+    vf = f'scale={W}:{H}:flags=lanczos' + (',hflip' if flip else '')
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', vf, '-f', 'rawvideo',
                           '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
     return [Image.fromarray(f) for f in fr]
@@ -106,7 +109,8 @@ cache = {}
 for s in segs:
     sh = s['shot']
     if sh not in cache:
-        cache[sh] = {'still': big(os.path.join(OUT, 'img', sh + '.png')), 'clip': clip_frames(clip_for.get(sh, ''))}
+        cache[sh] = {'still': big(os.path.join(OUT, 'img', sh + '.png'), flip=sh in FLIP),
+                     'clip': clip_frames(clip_for.get(sh, ''), flip=sh in FLIP)}
 
 MOVES = ['in', 'left', 'in', 'right', 'up', 'in']
 def ken(im, u, kind):
