@@ -156,7 +156,7 @@ def read(path, limit=None):
 
 def used_topics():
     out = []
-    for f in sorted(glob.glob(os.path.join(REELS, '*', 'reel.json'))):
+    for f in sorted(glob.glob(os.path.join(REELS, '*', 'reel.json')) + glob.glob(os.path.join(AUTO, 'rejected', '*', 'reel.json'))):
         if os.path.basename(os.path.dirname(f)).startswith('_'):
             continue
         try:
