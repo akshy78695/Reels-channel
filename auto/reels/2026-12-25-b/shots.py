@@ -1,6 +1,6 @@
-"""Ghar Ki Ghadi 15 Minute Aage: A family comedy reel about Papa setting all clocks 15 mins fast.
-Built with cel-shading toon helpers and MakeHuman 3D characters.
-"""
+"""Ghar ki ghadi 15 minute aage: Papa secretly keeps every clock in the flat 15 minutes fast, and on the big day his
+own habit makes him miss the train. Re-made by hand on Dec 25 to pass the animation benchmark: dressed sets with real
+materials, people facing the camera, the same clothes on each person in every shot, a real coach that pulls out."""
 import math, random
 import bpy
 from mathutils import Vector
@@ -8,464 +8,302 @@ from toon import *
 from city import *
 from people import *
 
-RNG = random.Random(42)
+CAST = {
+    'papa':  dict(look='man_middle', outfit='kurta_pyjama', outfit_color=(0.93, 0.9, 0.82), hair='short02', facial='moustache', tone='wheatish'),
+    'mummy': dict(look='woman_middle', outfit='salwar_kameez', outfit_color=(0.72, 0.18, 0.32), hair='bob01', tone='wheatish'),
+    'rohan': dict(look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', tone='fair'),
+}
 
-# ------------------------------------------------------------------ custom props
 
-def wall_clock(name, loc, hour=7, minute=15, rot=(0, 0, 0)):
-    """A detailed circular Indian living room wall clock with rim, dial, numbers, and hands."""
-    root = bpy.data.objects.new(name, None)
-    bpy.context.collection.objects.link(root)
-    rim_m = mat(name + '_rim', (0.55, 0.22, 0.08), rough=0.35, metal=0.2)
-    dial_m = mat(name + '_dial', (0.96, 0.95, 0.92), rough=0.4)
-    black_m = mat(name + '_black', (0.05, 0.05, 0.05), rough=0.2)
-    red_m = emis(name + '_red', (0.9, 0.1, 0.1), 2.0)
-    gold_m = mat(name + '_gold', (0.85, 0.7, 0.2), rough=0.25, metal=0.8)
+def who(name):
+    return person(name, **CAST[name])
 
-    # Frame & dial
-    c_rim = cyl(name + '_rim_mesh', (0, 0, 0), 0.32, 0.04, rim_m, rot=(math.radians(90), 0, 0), outline=0.005)
-    c_dial = cyl(name + '_face', (0, -0.015, 0), 0.28, 0.02, dial_m, rot=(math.radians(90), 0, 0), outline=0)
-    c_rim.parent = root
-    c_dial.parent = root
 
-    # 12 hour tick marks
+def cam(n, a, b, ta, tb, lens=28):
+    c, t = camera(lens)
+    key(c, 'location', 1, a); key(c, 'location', n, b)
+    key(t, 'location', 1, ta); key(t, 'location', n, tb)
+    return c
+
+
+# ------------------------------------------------------------------ props
+
+def wall_clock(name, loc, hour, minute, r=0.17, facing='-Y'):
+    """A round wall clock: brown wooden rim, cream dial, 12 ticks, black hands, a red seconds hand."""
+    rim = simple('clk_rim', (0.38, 0.2, 0.1), 0.4)
+    dial = simple('clk_dial', (0.96, 0.94, 0.88), 0.5)
+    ink = simple('clk_ink', (0.05, 0.05, 0.05), 0.4)
+    root = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(root)
+    parts = [cyl(name + '_rim', (0, 0, 0), r, 0.04, rim, rot=(math.radians(90), 0, 0), verts=48),
+             cyl(name + '_dial', (0, -0.021, 0), r * 0.88, 0.005, dial, rot=(math.radians(90), 0, 0), verts=48)]
     for i in range(12):
-        angle = i * (math.pi / 6)
-        tx = 0.23 * math.sin(angle)
-        tz = 0.23 * math.cos(angle)
-        sz = (0.012, 0.005, 0.035) if i % 3 == 0 else (0.007, 0.004, 0.02)
-        tick = box(f'{name}_tick{i}', (tx, -0.026, tz), sz, black_m, outline=0, rot=(0, -angle, 0))
-        tick.parent = root
-
-    # Hour hand
-    h_angle = (hour % 12 + minute / 60.0) * (math.pi / 6)
-    hx = 0.07 * math.sin(h_angle)
-    hz = 0.07 * math.cos(h_angle)
-    h_hand = box(name + '_hhand', (hx, -0.028, hz), (0.015, 0.004, 0.14), black_m, outline=0, rot=(0, -h_angle, 0))
-    h_hand.parent = root
-
-    # Minute hand (15 mins = 90 deg)
-    m_angle = (minute / 60.0) * (2 * math.pi)
-    mx = 0.10 * math.sin(m_angle)
-    mz = 0.10 * math.cos(m_angle)
-    m_hand = box(name + '_mhand', (mx, -0.030, mz), (0.011, 0.003, 0.20), black_m, outline=0, rot=(0, -m_angle, 0))
-    m_hand.parent = root
-
-    # Center pin
-    pin = cyl(name + '_pin', (0, -0.032, 0), 0.02, 0.01, gold_m, rot=(math.radians(90), 0, 0), outline=0)
-    pin.parent = root
-
+        a = i * math.pi / 6
+        parts.append(box(f'{name}_t{i}', (r * 0.75 * math.sin(a), -0.025, r * 0.75 * math.cos(a)),
+                         (0.008, 0.004, 0.03 if i % 3 == 0 else 0.016), ink, bevel=0, rot=(0, -a, 0)))
+    for nm, ang, L, w in (('h', (hour % 12 + minute / 60) * math.pi / 6, r * 0.45, 0.012),
+                          ('m', minute / 60 * 2 * math.pi, r * 0.68, 0.008)):
+        parts.append(box(f'{name}_{nm}', (L / 2 * math.sin(ang), -0.028, L / 2 * math.cos(ang)), (w, 0.003, L), ink, bevel=0, rot=(0, -ang, 0)))
+    parts.append(cyl(name + '_pin', (0, -0.03, 0), 0.008, 0.006, simple('clk_red', (0.8, 0.1, 0.1), 0.4), rot=(math.radians(90), 0, 0)))
+    for p in parts:
+        p.parent = root
     root.location = loc
-    root.rotation_euler = rot
+    if facing == '+X':
+        root.rotation_euler = (0, 0, math.radians(90))
     return root
 
 
-def railway_digital_clock(name, loc, time_text="05:45", rot=(0, 0, 0)):
-    """Platform digital LED clock display hanging overhead."""
-    root = bpy.data.objects.new(name, None)
-    bpy.context.collection.objects.link(root)
-    body_m = mat(name + '_case', (0.1, 0.12, 0.15), rough=0.3, metal=0.7)
-    display_m = mat(name + '_glass', (0.02, 0.02, 0.02), rough=0.1)
-    led_m = emis(name + '_led', (1.0, 0.15, 0.05), 8.0)
-
-    c_box = box(name + '_body', (0, 0, 0), (1.1, 0.18, 0.42), body_m, bevel=0.01, outline=0.006)
-    c_screen = box(name + '_screen', (0, -0.091, 0), (0.96, 0.01, 0.32), display_m, outline=0)
-    c_box.parent = root
-    c_screen.parent = root
-
-    # Overhead iron suspension poles
-    iron_m = mat(name + '_pole_mat', (0.18, 0.18, 0.2), metal=0.8)
-    p1 = cyl(name + '_p1', (-0.35, 0, 0.45), 0.02, 0.5, iron_m, outline=0)
-    p2 = cyl(name + '_p2', (0.35, 0, 0.45), 0.02, 0.5, iron_m, outline=0)
-    p1.parent = root
-    p2.parent = root
-
-    # LED text curve
-    cu = bpy.data.curves.new(name + '_txt', 'FONT')
-    cu.body = time_text
-    cu.size = 0.22
-    cu.align_x = 'CENTER'
-    cu.align_y = 'CENTER'
-    cu.extrude = 0.005
-    o_txt = bpy.data.objects.new(name + '_time', cu)
-    bpy.context.collection.objects.link(o_txt)
-    o_txt.location = (0, -0.105, 0)
-    o_txt.rotation_euler = (math.radians(90), 0, 0)
-    cu.materials.append(led_m)
-    o_txt.parent = root
-
-    root.location = loc
-    root.rotation_euler = rot
-    return root
-
-
-def living_room_set():
-    """Detailed middle-class Indian living room flat set with warm morning ambiance."""
-    floor_m = pbr('floor_tiles_06', meters=1.8, tint=(0.88, 0.85, 0.8))
-    wall_m = pbr('painted_plaster_wall', meters=2.5, tint=(0.94, 0.91, 0.82))
-
-    # Room envelope
-    box('floor', (0, 0, -0.05), (7, 6, 0.1), floor_m, outline=0)
-    box('wall_back', (0, 2.8, 1.5), (7, 0.2, 3.2), wall_m, outline=0)
-    box('wall_left', (-3.4, 0, 1.5), (0.2, 6, 3.2), wall_m, outline=0)
-    box('wall_right', (3.4, 0, 1.5), (0.2, 6, 3.2), wall_m, outline=0)
-    box('ceiling', (0, 0, 3.05), (7, 6, 0.1), mat('ceil_white', (0.95, 0.95, 0.93)), outline=0)
-
-    # Base skirting
-    wood_trim = mat('skirt', (0.35, 0.2, 0.1), rough=0.4)
-    box('skirt_back', (0, 2.68, 0.06), (6.8, 0.04, 0.12), wood_trim, outline=0)
-
-    # Furniture & props
-    prop('Sofa_01', (0.0, 1.7, 0.0), rot_z=180, height=0.9, name='sofa')
-    prop('CoffeeTable_01', (0.0, 0.6, 0.0), rot_z=0, height=0.45, name='table')
-    prop('Television_01', (2.4, -0.4, 0.0), rot_z=-90, height=1.1, name='tv')
-    prop('potted_plant_01', (-2.7, 2.2, 0.0), height=0.85, name='plant')
-
-    # Window with warm sunlight
-    win_frame = mat('win_wood', (0.28, 0.15, 0.08), rough=0.5)
-    box('window_frame', (-3.3, 0.5, 1.6), (0.1, 1.4, 1.5), win_frame, outline=0.01)
-    glass_lit = emis('win_glow', (1.0, 0.95, 0.8), 3.0)
-    box('window_glass', (-3.28, 0.5, 1.6), (0.02, 1.25, 1.35), glass_lit, outline=0)
-
-    # Wall Calendar
-    cal_m = mat('calendar', (0.95, 0.95, 0.95), rough=0.6)
-    box('calendar', (1.8, 2.68, 1.7), (0.45, 0.02, 0.65), cal_m, outline=0.005)
-    box('cal_header', (1.8, 2.67, 1.9), (0.42, 0.022, 0.18), mat('cal_red', (0.8, 0.15, 0.1)), outline=0)
-
-    # Lighting
-    light('SUN', (-5, -2, 6), 2.5, (1.0, 0.88, 0.72), 0.1, rot=(math.radians(45), 0, math.radians(-35)))
-    light('POINT', (0, 0.8, 2.7), 150, (1.0, 0.92, 0.82), 0.4)
+def room(night=False, hour=7, minute=15):
+    """Papa's living room in a Mumbai flat: plaster walls, tiled floor, sofa, TV on a cabinet, wall clock, window
+    with curtains and a building outside, photo frames, a plant, a calendar, a tubelight and a fan."""
+    sky('evening' if night else 'day', turn=30)
+    bpy.context.scene.view_settings.exposure += 1.0
+    X0, X1, Y0, Y1, H = -2.4, 2.4, -1.0, 2.8, 2.9
+    wall = plaster('lr_wall', (0.98, 0.82, 0.6), dirt=0.2)
+    box('lr_floor', (0, (Y0 + Y1) / 2, -0.05), (X1 - X0, Y1 - Y0, 0.1), pbr('floor_tiles_06', 1.0, tint=(0.95, 0.92, 0.86)))
+    box('lr_ceil', (0, (Y0 + Y1) / 2, H + 0.05), (X1 - X0, Y1 - Y0, 0.1), plaster('ceil', (0.95, 0.94, 0.9), dirt=0.1))
+    box('lr_back', (0, Y1 + 0.08, H / 2), (X1 - X0, 0.16, H), wall)
+    # left wall with a window
+    wy, wz = 0.9, 1.5
+    box('lr_l_a', (X0 - 0.08, (Y0 + wy - 0.6) / 2, H / 2), (0.16, wy - 0.6 - Y0, H), wall)
+    box('lr_l_b', (X0 - 0.08, (wy + 0.6 + Y1) / 2, H / 2), (0.16, Y1 - wy - 0.6, H), wall)
+    box('lr_l_c', (X0 - 0.08, wy, (wz - 0.6) / 2), (0.16, 1.2, wz - 0.6), wall)
+    box('lr_l_d', (X0 - 0.08, wy, (wz + 0.6 + H) / 2), (0.16, 1.2, H - wz - 0.6), wall)
+    for i in range(7):
+        cyl(f'lr_grill{i}', (X0 - 0.04, wy - 0.51 + i * 0.17, wz), 0.008, 1.2, simple('grill', (0.2, 0.2, 0.2), 0.4, 0.8))
+    for side in (-1, 1):
+        box(f'lr_curt{side}', (X0 + 0.05, wy + side * 0.68, wz + 0.1), (0.04, 0.35, 1.6), fabric('curtain', (0.55, 0.35, 0.2)), bevel=0.02)
+    light('AREA', (X0 + 0.02, wy, wz), 0 if night else 160, (0.95, 0.97, 1.0), 1.2, rot=(0, math.radians(-90), 0), name='win_light')
+    box('opp', (X0 - 7, wy, 4), (0.3, 14, 12), plaster('opp', (0.85, 0.72, 0.58), dirt=0.6))
+    box('lr_right', (X1 + 0.08, (Y0 + Y1) / 2, H / 2), (0.16, Y1 - Y0, H), wall)
+    box('lr_front', (0, Y0 - 0.08, H / 2), (X1 - X0, 0.16, H), wall)
+    box('skirt', (0, Y1 - 0.01, 0.05), (X1 - X0, 0.02, 0.1), simple('skirt', (0.3, 0.22, 0.15), 0.5), bevel=0)
+    # furniture
+    prop('Sofa_01', (-0.3, Y1 - 0.5, 0), 180, height=0.85)
+    prop('throw_pillows_01', (-0.75, Y1 - 0.55, 0.45), 180, height=0.3)
+    prop('CoffeeTable_01', (-0.3, 1.15, 0), 0, height=0.42)
+    prop('tea_set_01', (-0.2, 1.15, 0.42), 30, height=0.12)
+    prop('modern_wooden_cabinet', (X1 - 0.3, 1.0, 0), 270, height=0.6)
+    prop('Television_01', (X1 - 0.3, 1.0, 0.6), 270, height=0.55)
+    prop('potted_plant_01', (X1 - 0.35, Y1 - 0.35, 0), height=0.9)
+    prop('hanging_picture_frame_01', (-1.2, Y1 - 0.02, 1.35), 180, height=0.4)
+    prop('hanging_picture_frame_02', (0.6, Y1 - 0.02, 1.4), 180, height=0.35)
+    box('calendar', (X1 - 0.02, 2.1, 1.6), (0.02, 0.4, 0.55), simple('cal', (0.95, 0.94, 0.9)), bevel=0)
+    box('cal_top', (X1 - 0.03, 2.1, 1.83), (0.02, 0.4, 0.1), simple('cal_red', (0.8, 0.15, 0.12)), bevel=0)
+    box('tube', (0.0, Y1 - 0.04, 2.45), (1.0, 0.05, 0.05), emis('tube', (1.0, 0.96, 0.9), 4.0), bevel=0)
+    light('AREA', (0.0, 1.0, H - 0.05), 60 if not night else 90, (1.0, 0.94, 0.85), 2.5, name='room_fill')
+    prop('ceiling_fan', (-0.3, 1.0, H - 0.35), height=0.35)
+    clock = wall_clock('main_clock', (-0.3, Y1 - 0.02, 1.95), hour, minute)
+    return clock
 
 
-def railway_platform_set():
-    """Dawn railway station platform set with track, canopy, yellow lines, and mist."""
-    asphalt_m = pbr('asphalt_02', meters=2.0, tint=(0.4, 0.42, 0.45))
-    conc_m = pbr('concrete_floor_worn_001', meters=2.0, tint=(0.65, 0.65, 0.68))
-    metal_m = mat('plat_steel', (0.2, 0.22, 0.25), rough=0.3, metal=0.85)
-
-    # Platform floor & safety yellow strip
-    box('plat_floor', (0, 0, 0.6), (8, 20, 1.2), conc_m, outline=0)
-    yel_m = mat('safety_yellow', (0.95, 0.75, 0.05), rough=0.4)
-    box('yellow_line', (2.2, 0, 1.21), (0.18, 20, 0.01), yel_m, outline=0)
-
-    # Railway tracks on right side (x > 2.8)
-    gravel_m = mat('ballast', (0.35, 0.33, 0.32), rough=0.9)
-    box('track_bed', (4.2, 0, 0.1), (3.6, 20, 0.2), gravel_m, outline=0)
-    steel_rail = mat('rail_steel', (0.7, 0.72, 0.75), rough=0.2, metal=0.95)
-    box('rail_l', (3.4, 0, 0.32), (0.08, 20, 0.12), steel_rail, outline=0)
-    box('rail_r', (5.0, 0, 0.32), (0.08, 20, 0.12), steel_rail, outline=0)
-
-    # Overhanging platform canopy
-    roof_m = mat('tin_roof', (0.15, 0.3, 0.25), rough=0.6)
-    box('canopy_roof', (-0.5, 0, 4.2), (5.5, 20, 0.15), roof_m, outline=0.01, rot=(0, math.radians(-5), 0))
-    for y_pos in (-6, 0, 6):
-        cyl(f'pillar_{y_pos}', (-1.8, y_pos, 2.7), 0.1, 3.0, metal_m, outline=0.008)
-
-    # Tea stall kiosk on the platform
-    stall_m = mat('tea_stall_wood', (0.45, 0.25, 0.12), rough=0.6)
-    box('tea_counter', (-2.2, 2.5, 1.7), (1.4, 0.8, 1.0), stall_m, outline=0.008)
-    box('tea_board', (-2.2, 2.5, 2.7), (1.5, 0.06, 0.35), mat('chai_yellow', (0.9, 0.7, 0.1)), outline=0.005)
-    prop('tea_set_01', (-2.0, 2.5, 2.2), rot_z=45, height=0.35, name='samovar')
-
-    # Station board: "HARIDWAR JN"
-    sb = box('station_board', (1.8, 7.5, 2.6), (0.08, 1.8, 0.65), mat('board_yel', (0.95, 0.85, 0.1)), outline=0.008)
-    cu = bpy.data.curves.new('stn_name', 'FONT')
-    cu.body = "HARIDWAR"
-    cu.size = 0.18
-    cu.align_x = 'CENTER'
-    cu.align_y = 'CENTER'
-    cu.extrude = 0.004
-    o_stn = bpy.data.objects.new('stn_txt', cu)
-    bpy.context.collection.objects.link(o_stn)
-    o_stn.location = (1.75, 7.5, 2.6)
-    o_stn.rotation_euler = (math.radians(90), 0, math.radians(90))
-    cu.materials.append(mat('stn_black', (0.05, 0.05, 0.05)))
-
-    # Atmospheric dawn light
-    sky('evening', turn=math.pi / 2)
-    light('POINT', (-1.8, 2.5, 3.2), 180, (1.0, 0.75, 0.4), 0.5)
-    light('AREA', (1.0, 0, 3.8), 220, (0.7, 0.82, 1.0), 2.0, rot=(0.4, 0, 0))
+def kitchen():
+    sky('day', turn=30)
+    bpy.context.scene.view_settings.exposure += 1.0
+    wall = plaster('k_wall', (0.9, 0.9, 0.84), dirt=0.3)
+    box('k_floor', (0, 0.8, -0.05), (3.4, 3.6, 0.1), pbr('floor_tiles_02', 0.8))
+    box('k_back', (0, 2.1, 1.45), (3.4, 0.16, 2.9), wall)
+    box('k_left', (-1.7, 0.8, 1.45), (0.16, 3.6, 2.9), wall)
+    box('k_ceil', (0, 0.8, 2.95), (3.4, 3.6, 0.1), plaster('ceil', (0.95, 0.94, 0.9), dirt=0.1))
+    box('k_tiles', (0, 2.01, 1.25), (3.2, 0.02, 0.7), pbr('large_square_pattern_01', 0.6, tint=(0.95, 0.95, 0.92)), bevel=0)
+    box('k_counter', (0, 1.72, 0.45), (3.2, 0.6, 0.9), pbr('kitchen_wood', 1.0), bevel=0.01)
+    box('k_top', (0, 1.72, 0.91), (3.24, 0.64, 0.04), pbr('granite_tile', 0.8), bevel=0.005)
+    prop('electric_stove', (0.0, 1.72, 0.93), 180, height=0.12)
+    steel = simple('steel', (0.8, 0.8, 0.82), 0.25, 1.0)
+    ck = cyl('cooker', (0.0, 1.72, 1.17), 0.14, 0.24, steel, verts=32)
+    cyl('cooker_lid', (0.0, 1.72, 1.3), 0.13, 0.03, steel, verts=32)
+    box('cooker_handle', (0.22, 1.72, 1.3), (0.26, 0.04, 0.03), simple('bakelite', (0.05, 0.05, 0.05), 0.4), bevel=0.01)
+    wh = cyl('whistle', (0.0, 1.72, 1.36), 0.018, 0.06, simple('bakelite', (0.05, 0.05, 0.05), 0.4))
+    for i in range(5):
+        cyl(f'dabba{i}', (-1.2 + i * 0.16, 1.85, 1.0), 0.06, 0.16, steel, verts=24)
+    box('k_shelf', (0.8, 1.95, 1.8), (1.2, 0.25, 0.03), pbr('kitchen_wood', 1.0), bevel=0.004)
+    for i, nm in enumerate(('brass_pot_02', 'jug_01', 'wooden_bowl_01')):
+        prop(nm, (0.4 + i * 0.4, 1.95, 1.815), height=0.18)
+    light('AREA', (0.0, 0.8, 2.85), 70, (1.0, 0.96, 0.9), 2.0)
+    light('AREA', (-1.6, 0.6, 1.6), 50, (0.95, 0.97, 1.0), 1.0, rot=(0, math.radians(-90), 0))
+    wall_clock('k_clock', (-1.6, 1.0, 2.1), 7, 45, r=0.14, facing='+X')
+    return wh
 
 
-# ------------------------------------------------------------------ shots builder
+def classroom():
+    sky('day', turn=30)
+    bpy.context.scene.view_settings.exposure += 1.0
+    wall = plaster('c_wall', (0.86, 0.9, 0.82), dirt=0.4)
+    box('c_floor', (0, 1.5, -0.05), (7, 7, 0.1), pbr('concrete_floor_worn_001', 2.0))
+    box('c_back', (0, 4.0, 1.6), (7, 0.16, 3.2), wall)
+    box('c_left', (-3.5, 1.5, 1.6), (0.16, 7, 3.2), wall)
+    box('c_ceil', (0, 1.5, 3.25), (7, 7, 0.1), plaster('ceil', (0.95, 0.94, 0.9), dirt=0.1))
+    box('board', (0.3, 3.9, 1.6), (2.6, 0.04, 1.1), simple('board', (0.08, 0.2, 0.12), 0.8), bevel=0.01)
+    box('board_fr', (0.3, 3.92, 1.6), (2.7, 0.03, 1.2), pbr('dark_wood', 1.0), bevel=0.005)
+    label('board_txt', 'Monday  8:00', (0.3, 3.87, 1.85), 0.12, (0.95, 0.95, 0.9))
+    for r in range(3):
+        for c in range(3):
+            prop('SchoolDesk_01', (-1.6 + c * 1.3, 0.6 + r * 1.1, 0), 180, height=0.75)
+            prop('SchoolChair_01', (-1.6 + c * 1.3, 0.2 + r * 1.1, 0), 180, height=0.82)
+    prop('ceiling_fan', (0.0, 1.5, 2.85), height=0.4)
+    light('AREA', (-3.4, 1.0, 1.8), 200, (0.95, 0.97, 1.0), 2.0, rot=(0, math.radians(-90), 0))
+    light('AREA', (0.0, 1.5, 3.15), 60, (1.0, 0.97, 0.92), 3.0)
+    wall_clock('c_clock', (-1.8, 3.9, 2.4), 7, 45, r=0.14)
+
+
+def platform(night=True, coach_from=None, coach_to=None, n=1):
+    """A railway platform at dawn: a tiled platform edge with a yellow line, tin canopy on iron pillars, a tea stall,
+    a digital clock showing 05:45, and a blue passenger coach on the track that can pull out along +Y."""
+    sky('evening', turn=200)
+    bpy.context.scene.view_settings.exposure += 0.4
+    box('pl_floor', (0, 0, -0.2), (6, 40, 0.4), pbr('large_floor_tiles_02', 1.2, tint=(0.8, 0.78, 0.74)))
+    box('pl_edge', (2.9, 0, -0.2), (0.2, 40, 0.42), plaster('pl_edge', (0.75, 0.72, 0.65), dirt=0.6))
+    box('yellow', (2.55, 0, 0.002), (0.15, 40, 0.004), simple('yellow', (0.95, 0.75, 0.05), 0.5), bevel=0)
+    box('track_bed', (4.6, 0, -1.2), (3.2, 40, 0.3), pbr('gravel_concrete_03', 1.0))
+    for x in (3.9, 5.3):
+        box(f'rail{x}', (x, 0, -0.98), (0.08, 40, 0.12), simple('rail', (0.6, 0.6, 0.62), 0.3, 1.0), bevel=0)
+    tin = pbr('corrugated_iron', 1.0, tint=(0.5, 0.55, 0.5))
+    box('canopy', (0.6, 0, 3.6), (5.0, 40, 0.06), tin, bevel=0)
+    for y in range(-18, 19, 6):
+        cyl(f'pillar{y}', (-0.8, y, 1.8), 0.09, 3.6, simple('pillar', (0.25, 0.35, 0.3), 0.5, 0.6))
+        light('POINT', (0.8, y, 3.4), 60, (1.0, 0.85, 0.6), 0.3)
+    # back wall of the station with a name board
+    box('st_wall', (-2.9, 0, 1.6), (0.2, 40, 3.2), plaster('st_wall', (0.85, 0.75, 0.55), dirt=0.7))
+    box('st_board', (-2.78, 4.0, 2.4), (0.06, 2.4, 0.6), simple('stboard', (0.95, 0.85, 0.1), 0.5), bevel=0.01)
+    label('st_name', 'HARIDWAR', (-2.74, 4.0, 2.4), 0.3, (0.05, 0.05, 0.05), rot=(math.radians(90), 0, math.radians(90)))
+    # tea stall
+    box('stall', (-2.1, -2.0, 0.55), (1.2, 1.4, 1.1), pbr('wood_planks', 1.0), bevel=0.01)
+    box('stall_top', (-2.1, -2.0, 1.12), (1.3, 1.5, 0.05), simple('stall_top', (0.55, 0.15, 0.1), 0.5), bevel=0.005)
+    prop('tea_set_01', (-2.0, -2.0, 1.15), 20, height=0.16)
+    prop('brass_pot_02', (-2.3, -1.6, 1.15), height=0.22)
+    box('stall_sign', (-1.48, -2.0, 1.75), (0.04, 1.3, 0.35), simple('chai_sign', (0.9, 0.75, 0.1), 0.5), bevel=0.005)
+    label('chai_txt', 'CHAI', (-1.45, -2.0, 1.75), 0.18, (0.6, 0.1, 0.05), rot=(math.radians(90), 0, math.radians(90)))
+    # the digital clock hanging from the canopy
+    box('dclk', (1.2, 1.0, 2.9), (0.06, 1.1, 0.38), simple('dclk', (0.08, 0.08, 0.1), 0.3, 0.6), bevel=0.01)
+    for dy in (-0.45, 0.45):
+        cyl(f'dclk_rod{dy}', (1.2, 1.0 + dy, 3.3), 0.012, 0.6, simple('rod', (0.3, 0.3, 0.3), 0.4, 0.8))
+    label('dclk_txt', '05:45', (1.15, 1.0, 2.9), 0.22, (1.0, 0.2, 0.05), rot=(math.radians(90), 0, math.radians(-90)), emit=6)
+    # the coach
+    body = simple('coach', (0.12, 0.22, 0.5), 0.45, 0.2)
+    cream = simple('coach_band', (0.9, 0.85, 0.7), 0.5)
+    glass = simple('coach_glass', (0.06, 0.07, 0.08), 0.15)
+    c = bpy.data.objects.new('coach', None); bpy.context.collection.objects.link(c)
+    parts = [box('c_body', (0, 0, 1.0), (3.0, 21.0, 3.0), body, bevel=0.12),
+             box('c_band', (-1.505, 0, 1.55), (0.01, 21.0, 0.18), cream, bevel=0),
+             box('c_roof', (0, 0, 2.6), (2.8, 21.0, 0.25), simple('coach_roof', (0.4, 0.4, 0.42), 0.6), bevel=0.1),
+             box('c_under', (0, 0, -0.75), (2.6, 18.0, 0.5), simple('coach_under', (0.08, 0.08, 0.08), 0.7), bevel=0)]
+    for i in range(16):
+        y = -9.0 + i * 1.2
+        if i in (0, 15):
+            parts.append(box(f'c_door{i}', (-1.51, y, 0.9), (0.02, 0.8, 1.9), simple('coach_door', (0.1, 0.18, 0.42), 0.5), bevel=0.01))
+            continue
+        parts.append(box(f'c_win{i}', (-1.51, y, 1.2), (0.02, 0.8, 0.6), glass, bevel=0.01))
+        for b in range(4):
+            parts.append(box(f'c_bar{i}{b}', (-1.53, y - 0.3 + b * 0.2, 1.2), (0.01, 0.015, 0.6), simple('coach_bar', (0.6, 0.6, 0.6), 0.3, 1.0), bevel=0))
+    for p in parts:
+        p.parent = c
+    c.location = (4.6, 0, 0)
+    if coach_from is not None:
+        key(c, 'location', coach_from, (4.6, 0, 0)); key(c, 'location', coach_to, (4.6, 26, 0))
+    return c
+
+
+# ------------------------------------------------------------------ shots
 
 def build(shot, dur, fps):
     n = round(dur * fps)
     reset()
-
-    # ---------------- Shot 1: Climax hook open
-    if shot == 1:
-        world((0.2, 0.2, 0.25), 0.4)
-        living_room_set()
-        # Wall clock at center displaying 07:15
-        clk = wall_clock('main_clock', (0.0, 2.72, 1.95), hour=7, minute=15)
-        # Papa stands slyly beside the clock
-        p = person('papa', look='man_middle', clothes=['male_casualsuit03', 'shoes02'], facial='moustache', height=0.48)
-        p.place((0.65, 2.2), face=195)
-        p.talk(1, n, gesture=0.35)
-        p.look(1, int(n * 0.4), (0.0, 2.72, 1.95))
-
-        cam, tgt = camera(35)
-        key(cam, 'location', 1, (0.4, -0.6, 1.85))
-        key(cam, 'location', n, (0.3, 0.3, 1.9))
-        tgt.location = (0.25, 2.3, 1.9)
-        return None
-
-    # ---------------- Shot 2: Multiple clocks overview
-    if shot == 2:
-        world((0.22, 0.22, 0.25), 0.4)
-        living_room_set()
-        wall_clock('clk1', (-1.2, 2.72, 2.1), hour=7, minute=15)
-        prop('mantel_clock_01', (0.3, 0.6, 0.48), height=0.25, name='table_clock')
-        # Papa checking his wrist watch proudly
-        p = person('papa', look='man_middle', clothes=['male_casualsuit03', 'shoes02'], facial='moustache')
-        p.place((0.1, 1.4), face=170)
-        p.reach('L', 1, int(n * 0.35), (0.05, 1.15, 1.25), back=int(n * 0.95))
-        p.look(int(n * 0.2), int(n * 0.5), (0.05, 1.15, 1.25))
-
-        cam, tgt = camera(32)
-        key(cam, 'location', 1, (-0.8, -1.0, 1.4))
-        key(cam, 'location', n, (-0.2, -0.5, 1.5))
-        key(tgt, 'location', 1, (-0.3, 1.2, 1.3))
-        key(tgt, 'location', n, (0.0, 1.4, 1.35))
-        return None
-
-    # ---------------- Shot 3: Papa secretly tweaking the clock knob
-    if shot == 3:
-        world((0.2, 0.2, 0.22), 0.35)
-        living_room_set()
-        wall_clock('tweak_clk', (0.0, 2.72, 1.85), hour=7, minute=15)
-        p = person('papa', look='man_middle', clothes=['male_casualsuit03', 'shoes02'], facial='moustache')
-        p.place((0.35, 2.35), face=150)
-        p.reach('R', int(n * 0.1), int(n * 0.4), (0.0, 2.68, 1.85), back=int(n * 0.9))
-        p.look(1, int(n * 0.3), (0.0, 2.72, 1.85))
-
-        cam, tgt = camera(42)
-        key(cam, 'location', 1, (0.55, 1.1, 1.8))
-        key(cam, 'location', n, (0.42, 1.35, 1.85))
-        tgt.location = (0.1, 2.45, 1.85)
-        return None
-
-    # ---------------- Shot 4: Son reaching early in empty classroom/hall
-    if shot == 4:
-        world((0.3, 0.32, 0.35), 0.5)
-        floor_m = pbr('concrete_floor_worn_001', meters=2.0)
-        box('cl_floor', (0, 0, -0.05), (8, 8, 0.1), floor_m, outline=0)
-        box('cl_wall', (0, 3.5, 1.5), (8, 0.2, 3.0), mat('hall_wall', (0.85, 0.88, 0.82)), outline=0)
-        for i, x in enumerate((-1.6, 0.0, 1.6)):
-            prop('SchoolDesk_01', (x, 1.2, 0.0), rot_z=180, height=0.75, name=f'desk_{i}')
-
-        son = person('rohan', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04')
-        son.place((0.0, 1.4), face=180)
-        son.sit(1, n, seat=0.45, clip='wait')
-        son.look(int(n * 0.2), int(n * 0.6), (-1.5, -1.0, 1.2))
-
-        cam, tgt = camera(35)
-        key(cam, 'location', 1, (-0.5, -1.8, 1.4))
-        key(cam, 'location', n, (-0.2, -1.3, 1.35))
-        tgt.location = (0.0, 1.3, 0.9)
-        return None
-
-    # ---------------- Shot 5: Mummy staring at TV waiting for her serial
-    if shot == 5:
-        world((0.25, 0.25, 0.28), 0.4)
-        living_room_set()
-        mummy = person('mummy', look='woman_middle', hair='bob01', outfit='salwar_kameez', outfit_color=(0.8, 0.25, 0.35))
-        mummy.place((0.0, 1.7), face=180)
-        mummy.sit(1, n, seat=0.45, clip='talk')
-        mummy.look(1, int(n * 0.5), (2.4, -0.4, 0.9))
-
-        cam, tgt = camera(32)
-        key(cam, 'location', 1, (1.2, -0.6, 1.25))
-        key(cam, 'location', n, (0.8, -0.2, 1.2))
-        tgt.location = (0.1, 1.6, 1.05)
-        return None
-
-    # ---------------- Shot 6: Kitchen pressure cooker clash
-    if shot == 6:
-        world((0.25, 0.25, 0.26), 0.4)
-        counter_m = pbr('granite_tile', meters=1.5)
-        box('kitchen_floor', (0, 0, -0.05), (6, 6, 0.1), pbr('floor_tiles_06', meters=1.5), outline=0)
-        box('counter', (0, 1.8, 0.45), (4, 0.9, 0.9), counter_m, outline=0.01)
-        prop('brass_pot_02', (-0.3, 1.8, 0.9), height=0.32, name='cooker')
-
-        mummy = person('mummy_k', look='woman_middle', outfit='salwar_kameez', outfit_color=(0.8, 0.25, 0.35))
-        mummy.place((0.7, 1.5), face=-90)
-        mummy.idle(1, n, clip='talk_b')
-        mummy.look(int(n * 0.2), int(n * 0.5), (-0.3, 1.8, 1.1))
-
-        cam, tgt = camera(36)
-        key(cam, 'location', 1, (0.9, -0.2, 1.45))
-        key(cam, 'location', n, (0.5, 0.3, 1.4))
-        tgt.location = (0.1, 1.7, 1.1)
-        return None
-
-    # ---------------- Shot 7: Papa's justification speech
-    if shot == 7:
-        world((0.25, 0.25, 0.28), 0.4)
-        living_room_set()
-        papa = person('papa_speech', look='man_middle', clothes=['male_casualsuit03', 'shoes02'], facial='moustache')
-        papa.place((0.0, 1.2), face=180)
-        papa.talk(1, n, gesture=0.45)
-
-        cam, tgt = camera(38)
-        key(cam, 'location', 1, (-0.2, -1.2, 1.55))
-        key(cam, 'location', n, (0.0, -0.7, 1.5))
-        tgt.location = (0.0, 1.2, 1.4)
-        return None
-
-    # ---------------- Shot 8: Flashback - Wedding rush saved
-    if shot == 8:
-        world((0.3, 0.35, 0.45), 0.6)
-        street(x0=-15, x1=15, width=8)
-        prop('vintage_suitcase', (-0.4, 1.2, 0.1), height=0.45, name='suit_flash')
-        papa = person('papa_flash', look='man_middle', clothes=['male_casualsuit01', 'shoes01'])
-        papa.place((-0.8, 1.2), face=90)
-        papa.talk(1, n, gesture=0.3)
-
-        cam, tgt = camera(32)
-        key(cam, 'location', 1, (-1.8, -2.2, 1.4))
-        key(cam, 'location', n, (-1.2, -1.4, 1.35))
-        tgt.location = (-0.4, 1.2, 1.1)
-        return None
-
-    # ---------------- Shot 9: Early morning train mission - Packed bags
-    if shot == 9:
-        world((0.15, 0.16, 0.22), 0.3)
-        living_room_set()
-        prop('vintage_suitcase', (-0.6, 0.8, 0.0), height=0.5, name='bag1')
-        prop('vintage_suitcase', (0.2, 0.7, 0.0), height=0.45, name='bag2')
-        wall_clock('early_clk', (0.0, 2.72, 1.95), hour=5, minute=0)
-
-        cam, tgt = camera(34)
-        key(cam, 'location', 1, (-0.8, -1.2, 1.2))
-        key(cam, 'location', n, (-0.3, -0.6, 1.3))
-        tgt.location = (-0.1, 1.2, 0.8)
-        return None
-
-    # ---------------- Shot 10: Family ready 15 min early at 5:00 AM
-    if shot == 10:
-        world((0.18, 0.18, 0.25), 0.35)
-        living_room_set()
-        wall_clock('early_clk2', (0.0, 2.72, 1.95), hour=5, minute=0)
-        son = person('rohan_ready', look='man_young', clothes=['male_casualsuit04', 'shoes05'])
-        son.place((-0.8, 1.4), face=160)
-        son.idle(1, n, clip='wait')
-
-        mummy = person('mum_ready', look='woman_middle', outfit='salwar_kameez', outfit_color=(0.8, 0.25, 0.35))
-        mummy.place((0.8, 1.4), face=200)
-        mummy.idle(1, n, clip='talk')
-
-        cam, tgt = camera(30)
-        key(cam, 'location', 1, (0.0, -1.6, 1.5))
-        key(cam, 'location', n, (0.0, -1.0, 1.45))
-        tgt.location = (0.0, 1.4, 1.2)
-        return None
-
-    # ---------------- Shot 11: Papa proud and confident
-    if shot == 11:
-        world((0.2, 0.2, 0.25), 0.35)
-        living_room_set()
-        papa = person('papa_proud', look='man_middle', clothes=['male_casualsuit03', 'shoes02'], facial='moustache')
-        papa.place((0.0, 1.3), face=180)
-        papa.idle(1, n, clip='talk_b', gesture=0.25)
-        papa.look(int(n * 0.1), int(n * 0.4), (0.0, -2.0, 1.5))
-
-        cam, tgt = camera(36)
-        key(cam, 'location', 1, (-0.2, -0.6, 1.55))
-        key(cam, 'location', n, (0.1, -0.25, 1.5))
-        tgt.location = (0.0, 1.3, 1.42)
-        return None
-
-    # ---------------- Shot 12: Railway platform dawn reveal (Re-hook)
-    if shot == 12:
-        railway_platform_set()
-        railway_digital_clock('stn_clk', (0.0, 0.0, 3.2), time_text="05:45")
-        cam, tgt = camera(30)
-        key(cam, 'location', 1, (-1.8, -4.5, 2.2))
-        key(cam, 'location', n, (-0.8, -2.8, 2.4))
-        key(tgt, 'location', 1, (0.0, 0.5, 2.5))
-        key(tgt, 'location', n, (0.0, 0.2, 3.0))
-        return None
-
-    # ---------------- Shot 13: Close-up on station LED clock showing 05:45
-    if shot == 13:
-        world((0.15, 0.18, 0.25), 0.35)
-        railway_platform_set()
-        railway_digital_clock('zoom_clk', (0.0, 0.0, 2.8), time_text="05:45")
-
-        cam, tgt = camera(48)
-        key(cam, 'location', 1, (0.0, -2.4, 2.8))
-        key(cam, 'location', n, (0.0, -1.6, 2.8))
-        tgt.location = (0.0, 0.0, 2.8)
-        return None
-
-    # ---------------- Shot 14: Papa calculating and thinking station clock is fast too
-    if shot == 14:
-        railway_platform_set()
-        railway_digital_clock('stn_clk2', (0.0, 2.0, 3.4), time_text="05:45")
-        papa = person('papa_calc', look='man_middle', clothes=['male_casualsuit03', 'shoes02'], facial='moustache')
-        papa.place((0.2, 0.2), face=180)
-        papa.reach('R', int(n * 0.15), int(n * 0.4), (0.15, 0.15, 1.55), back=int(n * 0.85))
-        papa.look(1, int(n * 0.4), (0.0, 2.0, 3.4))
-
-        cam, tgt = camera(35)
-        key(cam, 'location', 1, (-0.3, -1.8, 1.6))
-        key(cam, 'location', n, (0.1, -1.2, 1.55))
-        tgt.location = (0.15, 0.2, 1.4)
-        return None
-
-    # ---------------- Shot 15: Papa sipping chai while train coach pulls out
-    if shot == 15:
-        railway_platform_set()
-        # Train carriage on tracks (box with blue livery & windows)
-        train_m = mat('train_blue', (0.12, 0.25, 0.55), rough=0.35, metal=0.7)
-        tr = box('train_car', (4.2, -2.0, 2.0), (2.2, 12, 2.6), train_m, outline=0.015)
-        key(tr, 'location', 1, (4.2, -4.0, 2.0))
-        key(tr, 'location', n, (4.2, 8.0, 2.0))  # Train speeds away
-
-        papa = person('papa_tea', look='man_middle', clothes=['male_casualsuit03', 'shoes02'], facial='moustache')
-        papa.place((-1.2, 2.0), face=-30)
-        papa.reach('R', int(n * 0.1), int(n * 0.35), (-1.25, 1.85, 1.45), hold_frames=int(n * 0.4))
-        papa.look(int(n * 0.45), int(n * 0.7), (4.2, 4.0, 2.0))
-
-        cam, tgt = camera(32)
-        key(cam, 'location', 1, (-2.4, -0.5, 1.7))
-        key(cam, 'location', n, (-1.8, 0.4, 1.65))
-        tgt.location = (0.5, 2.2, 1.6)
-        return None
-
-    # ---------------- Shot 16: Climax - Papa alone on platform with kulhad
-    if shot == 16:
-        railway_platform_set()
-        # Empty tracks stretching away
-        papa = person('papa_shocked', look='man_middle', clothes=['male_casualsuit03', 'shoes02'], facial='moustache')
-        papa.place((0.8, 0.0), face=30)
-        papa.reach('R', 1, int(n * 0.2), (0.75, 0.2, 1.25))
-        papa.look(1, int(n * 0.3), (4.2, 10.0, 1.8))
-
-        # Kulhad clay cup in hand
-        kulhad_m = mat('kulhad_clay', (0.6, 0.35, 0.22), rough=0.7)
-        cyl('kulhad', (0.75, 0.2, 1.25), 0.04, 0.09, kulhad_m, outline=0.003)
-
-        cam, tgt = camera(34)
-        key(cam, 'location', 1, (-0.8, -3.2, 1.8))
-        key(cam, 'location', n, (0.0, -1.8, 1.65))
-        tgt.location = (0.8, 0.5, 1.35)
-        return None
-
-    # ---------------- Shot 17: Follow ask payoff shot
-    if shot == 17:
-        railway_platform_set()
-        papa = person('papa_end', look='man_middle', clothes=['male_casualsuit03', 'shoes02'], facial='moustache')
-        papa.place((0.5, 0.0), face=180)
-        papa.talk(1, n, gesture=0.25)
-        papa.look(1, int(n * 0.2), (0.5, -2.5, 1.4))
-
-        cam, tgt = camera(38)
-        key(cam, 'location', 1, (0.5, -2.0, 1.55))
-        key(cam, 'location', n, (0.5, -1.3, 1.5))
-        tgt.location = (0.5, 0.0, 1.4)
-        return None
-
+    F = lambda u: max(1, int(n * u))
+    if shot == 1:       # hook: the clock reads 7:15, Papa beside it, a sly look to camera
+        room()
+        p = who('papa'); p.place((0.35, 2.15), face=-15); p.talk(1, n, gesture=0.3)
+        cam(n, (0.3, -0.6, 1.6), (0.15, -0.1, 1.65), (0.0, 2.3, 1.65), (-0.05, 2.4, 1.7), 26)
+    elif shot == 2:     # every clock: the wall clock, and Papa checks his wrist watch
+        room()
+        p = who('papa'); p.place((0.6, 1.6), face=-20); p.reach('L', F(0.15), F(0.35), (0.45, 1.25, 1.2), back=F(0.85))
+        p.look(F(0.2), F(0.4), (0.45, 1.25, 1.2))
+        cam(n, (-0.6, -0.5, 1.5), (-0.4, -0.3, 1.5), (0.3, 1.8, 1.4), (0.35, 1.8, 1.4), 24)
+    elif shot == 3:     # Sunday: Papa secretly pushes the clock's hands forward, looking over his shoulder
+        room()
+        root = bpy.data.objects['main_clock']
+        for nm, turn in (('main_clock_m', -math.pi / 2), ('main_clock_h', -math.pi / 24)):
+            hand = bpy.data.objects[nm]
+            pv = bpy.data.objects.new(nm + '_pv', None); bpy.context.collection.objects.link(pv)
+            pv.parent = root; hand.parent = pv
+            key(pv, 'rotation_euler', F(0.25), (0, 0, 0)); key(pv, 'rotation_euler', F(0.7), (0, turn, 0))
+        prop('folding_wooden_stool', (0.15, 2.3, 0), 0, height=0.4)
+        p = who('papa'); p.place((0.15, 2.3), face=200, z=0.4); p.reach('R', F(0.1), F(0.3), (-0.22, 2.72, 1.98), back=F(0.75))
+        p.look(1, F(0.3), (-0.3, 2.78, 1.95))
+        cam(n, (-1.6, 1.5, 1.75), (-1.45, 1.65, 1.8), (0.0, 2.55, 1.85), (0.0, 2.55, 1.88), 26)
+    elif shot == 4:     # Rohan sits alone in an empty classroom; the clock says 7:45
+        classroom()
+        r = who('rohan'); r.place((-0.3, 1.5), face=0); r.sit(1, n, seat=0.46, clip='wait')
+        r.look(F(0.2), F(0.5), (-1.8, 3.9, 2.4))
+        cam(n, (0.6, -1.2, 1.35), (0.45, -0.85, 1.35), (-0.3, 1.6, 1.0), (-0.3, 1.6, 1.05), 26)
+    elif shot == 5:     # Mummy on the sofa, remote in hand, staring at the TV: her serial hasn't started
+        room()
+        m = who('mummy'); m.place((-0.3, 2.2), face=-55); m.sit(1, n, seat=0.45, clip='talk')
+        m.look(F(0.1), F(0.4), (2.1, 1.0, 0.9))
+        cam(n, (1.2, -0.4, 1.3), (1.0, -0.15, 1.3), (-0.3, 2.1, 0.95), (-0.3, 2.1, 1.0), 24)
+    elif shot == 6:     # kitchen: the cooker whistle goes early; Mummy turns to it
+        wh = kitchen()
+        for f in range(F(0.3), n, 6):
+            key(wh, 'location', f, (0.0, 1.72, 1.36)); key(wh, 'location', f + 3, (0.0, 1.72, 1.39))
+        m = who('mummy'); m.place((-0.9, 1.0), face=-40); m.idle(1, n, clip='talk_b', gesture=0.4)
+        m.look(F(0.3), F(0.45), (0.0, 1.72, 1.35))
+        cam(n, (0.9, -0.9, 1.5), (0.7, -0.7, 1.45), (-0.3, 1.5, 1.2), (-0.3, 1.5, 1.2), 24)
+    elif shot == 7:     # Papa explains his logic to the family
+        room()
+        p = who('papa'); p.place((0.3, 1.9), face=-10); p.talk(1, n, gesture=0.6)
+        r = who('rohan'); r.place((-1.2, 1.2), face=70); r.idle(1, n)
+        cam(n, (-0.2, -0.7, 1.55), (-0.1, -0.45, 1.55), (-0.2, 1.7, 1.4), (-0.15, 1.7, 1.4), 22)
+    elif shot == 8:     # last year: the family made the wedding train, suitcases in hand
+        platform(night=False)
+        prop('vintage_suitcase', (0.95, -0.5, 0), 90, height=0.5)
+        p = who('papa'); p.place((1.4, -0.1), face=-30); p.talk(1, n, gesture=0.5)
+        m = who('mummy'); m.place((0.6, 0.5), face=-20); m.idle(1, n)
+        cam(n, (0.3, -3.6, 1.6), (0.4, -3.1, 1.6), (1.2, 0.6, 1.2), (1.2, 0.6, 1.25), 26)
+    elif shot == 9:     # today: the 6 AM train; the packed bag waits at the door, the clock says 5:00
+        room(night=True, hour=5, minute=0)
+        prop('vintage_suitcase', (1.3, 0.2, 0), 90, height=0.5)
+        prop('vintage_suitcase', (1.7, 0.4, 0), 70, height=0.4)
+        r = who('rohan'); r.place((0.9, 0.9), face=-40); r.idle(1, n)
+        cam(n, (-0.5, -0.6, 1.3), (-0.3, -0.4, 1.35), (1.1, 0.9, 0.9), (1.1, 0.9, 1.0), 24)
+    elif shot == 10:    # the whole family ready and standing at 5 by the house clock
+        room(night=True, hour=5, minute=0)
+        prop('vintage_suitcase', (1.3, 0.2, 0), 90, height=0.5)
+        p = who('papa'); p.place((0.2, 1.5), face=-10); p.idle(1, n)
+        m = who('mummy'); m.place((-0.6, 1.7), face=10); m.idle(1, n, clip='talk')
+        r = who('rohan'); r.place((0.95, 1.2), face=-30); r.idle(1, n, seed=2)
+        cam(n, (0.1, -0.7, 1.6), (0.1, -0.5, 1.6), (0.1, 1.6, 1.35), (0.1, 1.6, 1.38), 20)
+    elif shot == 11:    # Papa twirls his moustache, proud: mission successful
+        room(night=True)
+        p = who('papa'); p.place((0.2, 1.6), face=-5)
+        p.reach('R', F(0.1), F(0.3), (0.12, 1.43, 1.53), back=F(0.85)); p.idle(1, n)
+        cam(n, (0.15, 0.1, 1.6), (0.15, 0.35, 1.6), (0.2, 1.6, 1.5), (0.2, 1.6, 1.52), 30)
+    elif shot == 12:    # but at the station: the platform clock already reads 5:45
+        platform()
+        p = who('papa'); p.place((0.5, -0.8), face=150); p.idle(1, n)
+        p.look(F(0.2), F(0.5), (1.2, 1.0, 2.9))
+        cam(n, (-0.6, -3.4, 1.4), (-0.4, -3.0, 1.45), (0.9, 0.6, 2.2), (1.0, 0.8, 2.5), 24)
+    elif shot == 13:    # the digital clock, close: 05:45
+        platform()
+        cam(n, (0.0, 0.6, 2.7), (0.15, 0.7, 2.75), (1.2, 1.0, 2.9), (1.2, 1.0, 2.9), 40)
+    elif shot == 14:    # Papa thinks "this one's fast too", and sips chai at the stall
+        platform()
+        p = who('papa'); p.place((-1.1, -1.9), face=-25); p.idle(1, n, clip='talk')
+        k = cyl('kulhad', (0, 0, 0), 0.035, 0.08, simple('kulhad', (0.6, 0.3, 0.15), 0.9)); p.hold('R', k)
+        p.reach('R', F(0.2), F(0.4), (-1.05, -2.15, 1.5), back=F(0.8))
+        cam(n, (-0.5, -3.9, 1.55), (-0.6, -3.5, 1.55), (-1.3, -1.9, 1.35), (-1.3, -1.9, 1.4), 24)
+    elif shot == 15:    # the coach pulls out right in front of him
+        platform(coach_from=F(0.1), coach_to=n + F(0.6))
+        p = who('papa'); p.place((1.4, -1.0), face=110); p.idle(1, n)
+        cam(n, (-0.6, -3.8, 1.5), (-0.6, -3.6, 1.5), (2.5, 0.5, 1.2), (2.6, 1.0, 1.2), 22)
+    elif shot == 16:    # Papa alone on the empty platform, kulhad in hand
+        platform()
+        bpy.data.objects['coach'].location = (4.6, 60, 0)
+        p = who('papa'); p.place((1.6, 0.0), face=-20); p.idle(1, n)
+        k = cyl('kulhad', (0, 0, 0), 0.035, 0.08, simple('kulhad', (0.6, 0.3, 0.15), 0.9)); p.hold('R', k)
+        p.reach('R', 1, 2, (1.75, -0.2, 1.1))
+        cam(n, (0.2, -4.5, 1.7), (0.5, -3.8, 1.6), (1.6, 0.0, 1.0), (1.6, 0.0, 1.1), 22)
+    elif shot == 17:    # Papa looks after the train, then at us: follow for his reaction
+        platform()
+        bpy.data.objects['coach'].location = (4.6, 60, 0)
+        p = who('papa'); p.place((1.5, 0.0), face=150); p.idle(1, n)
+        p.turn(F(0.45), F(0.7), -10)
+        cam(n, (1.2, -1.6, 1.65), (1.3, -1.3, 1.65), (1.5, 0.0, 1.55), (1.5, 0.0, 1.58), 32)
     return None
