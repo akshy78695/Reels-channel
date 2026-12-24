@@ -34,3 +34,8 @@ is framed on the shops with the rickshaw at the side, and the washing sways in t
 - PASS 6: three different angles, each with a slow move.
 - Still weak: people are small in the wide shot; faces can't change expression (handled by the faces rule).
 This level is what the nightly writer now builds with (city.py) and is judged against (ANIMATION-BENCHMARK.md).
+
+## Round 5 and 6 (Dec 24 afternoon)
+- Fixed from the stills review: washing hung by width with gaps (no overlap), panelled two-leaf balcony doors with handles,
+  second shopkeeper in a kurta with different hair and tone, shop stock that fits each shop.
+- Round 6 re-framed the balcony close-up on a middle balcony so the building fills the shot. Passes points 1, 2, 5, 6, 7.
