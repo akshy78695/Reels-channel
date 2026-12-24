@@ -15,7 +15,7 @@ on:
         default: ''
 permissions:
   contents: write
-concurrency: illustrated-${{ inputs.reel }}-${{ inputs.stage }}
+concurrency: illustrated-${{ inputs.reel }}-${{ inputs.stage }}-${{ inputs.clips }}
 env:
   D: illustrated/${{ inputs.reel }}
 jobs:
