@@ -17,3 +17,20 @@ Watched as a first-time viewer, captions off.
 - Plaster is too clean and evenly orange for an old Mumbai building.
 Next round: draped clothes on a line with pegs, signs lit and turned to the street, a rounded rickshaw canopy,
 people doing everyday things in the foreground, black water stains under every slab.
+
+## Round 3 (Dec 24, 12:00 PM IST), the moving 20 s video with 3 shots
+After their "Yes, build on this": draped clothes with pegs, signs lit in front of the band, rounded rickshaw,
+people doing things, sets built 60x faster.
+- PASS 1, 2, 7: building, shops and signs read at once; "PATEL KIRANA STORES" is readable; the rickshaw reads as
+  an auto-rickshaw.
+- FAIL 5: the street-level shot had no person doing anything, and the rickshaw blocked the shop.
+- FAIL: the washing hung perfectly still, so the balcony shot looked like a photo.
+Fixed for round 4: a shopkeeper at the counter, the woman with her bag walks through the street shot, the shot
+is framed on the shops with the rickshaw at the side, and the washing sways in the breeze.
+
+## Round 4 (Dec 24, 12:15 PM IST), 20 s, 3 shots
+- PASS 1, 2, 7: "NEW STAR TAILORS" and "PATEL KIRANA STORES" read at phone size; the street shot shows two
+  shopkeepers at their counters and the woman walking past with her bag; the washing sways.
+- PASS 6: three different angles, each with a slow move.
+- Still weak: people are small in the wide shot; faces can't change expression (handled by the faces rule).
+This level is what the nightly writer now builds with (city.py) and is judged against (ANIMATION-BENCHMARK.md).
