@@ -8,7 +8,7 @@ on:
         description: folder under illustrated/
         default: ek-bhai-zyada
       stage:
-        description: pictures | clips | speedtest
+        description: pictures | voice | clips | speedtest
         default: pictures
       clips:
         description: for stage clips, comma list of clip ids
@@ -61,6 +61,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: speedtest, path: /tmp/o}
+
+  voice:
+    if: inputs.stage == 'voice'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q numpy
+      - name: Use the free Gemini key only (this trial must cost nothing)
+        env:
+          FREE: ${{ secrets.GEMINI_API_KEY }}
+        run: bash .github/scripts/pick-gemini-key.sh
+      - run: python auto/lib/tts.py $D
+      - run: python -I illustrated/transcribe.py $D/build/vo_raw.wav $D/build/vo_transcript.txt
+      - run: mkdir -p /tmp/v && cp $D/build/vo_raw.wav $D/build/vo_transcript.txt /tmp/v/ && bash illustrated/publish_out.sh /tmp/v ${{ inputs.reel }}/voice
 
   encode:
     if: inputs.stage == 'pictures'
