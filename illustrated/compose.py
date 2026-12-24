@@ -100,9 +100,10 @@ def big(path, scale=1.12, flip=False):
     r = max(W * scale / im.width, H * scale / im.height)
     return im.resize((int(im.width * r + .5), int(im.height * r + .5)), Image.LANCZOS)
 
-def clip_frames(path, flip=False):
+def clip_frames(path, flip=False, ct=0):
     if not os.path.exists(path): return None
-    vf = f'scale={W}:{H}:flags=lanczos' + (',hflip' if flip else '')
+    vf = (f'crop=iw*{1 - ct:.3f}:ih*{1 - ct:.3f}:iw*{ct / 2:.3f}:ih*{ct:.3f},' if ct else '') + \
+         f'scale={W}:{H}:flags=lanczos' + (',hflip' if flip else '')
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', vf, '-f', 'rawvideo',
                           '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
@@ -113,7 +114,7 @@ for s in segs:
     sh = s['shot']
     if sh not in cache:
         cache[sh] = {'still': big(os.path.join(OUT, 'img', sh + '.png'), flip=sh in FLIP),
-                     'clip': clip_frames(clip_for.get(sh, ''), flip=sh in FLIP)}
+                     'clip': clip_frames(clip_for.get(sh, ''), flip=sh in FLIP, ct=SHOTS.get(sh, {}).get('crop_top', 0))}
 
 MOVES = ['in', 'left', 'in', 'right', 'up', 'in']
 def ken(im, u, kind):
