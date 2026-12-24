@@ -3,14 +3,19 @@ name: Check Gemini key
 # Google's error reason (never the key), so we know before the 1:17 AM run whether the key still has credit.
 on:
   workflow_dispatch:
+    inputs:
+      which:
+        description: 'paid (default) or free'
+        required: false
+        default: 'paid'
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - name: One small request
         env:
-          KEY: ${{ secrets.GEMINI_API_KEY_PAID || secrets.GEMINI_API_KEY }}
-          WHICH: ${{ secrets.GEMINI_API_KEY_PAID != '' && 'paid' || 'free' }}
+          KEY: ${{ inputs.which == 'free' && secrets.GEMINI_API_KEY || secrets.GEMINI_API_KEY_PAID || secrets.GEMINI_API_KEY }}
+          WHICH: ${{ inputs.which == 'free' && 'free' || (secrets.GEMINI_API_KEY_PAID != '' && 'paid' || 'free') }}
         run: |
           echo "key used: $WHICH"
           code=$(curl -s -o out.json -w '%{http_code}' -H "x-goog-api-key: $KEY" -H 'Content-Type: application/json' \
