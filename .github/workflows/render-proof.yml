@@ -1,0 +1,66 @@
+# Renders one proof scene (auto/proof/<name>) across 16 runners and stores the video on the "proof-media" branch.
+name: Render proof scene
+
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: 'folder in auto/proof', required: true, default: 'mumbai-building'}
+      seconds: {description: 'length', required: true, default: '8'}
+
+permissions:
+  contents: write
+
+env:
+  APT: ffmpeg libgl1 libegl1 libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: scene-assets, path: scene-assets}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip, cache-dependency-path: 'auto/requirements-*.txt'}
+      - run: bash .github/scripts/apt.sh $APT
+      - run: pip install -q -r auto/requirements-render.txt
+      - run: bash auto/chars/setup.sh
+      - name: Render part ${{ matrix.part }}
+        run: |
+          D=auto/proof/${{ inputs.name }}; mkdir -p $D/build
+          python -c "import json;json.dump({'shots':{'1':[0.0,float('${{ inputs.seconds }}')]}},open('$D/build/timing.json','w'))"
+          US=$(python -c "n=round(float('${{ inputs.seconds }}')*30);p=${{ matrix.part }};fs=range(1+p,n+1,16);print(' '.join(f'{(f-1)/(n-1):.6f}' for f in fs))")
+          PCT=66 SAMPLES=12 python auto/lib/shotrun.py $D still 1 $US 2>&1 | grep --line-buffered -E "^still|Error|rror:"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: auto/proof/${{ inputs.name }}/build/stills/*.png
+          retention-days: 2
+
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/scripts/apt.sh ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {path: parts, pattern: 'part-*', merge-multiple: true}
+      - name: Make the video and store it
+        run: |
+          mkdir -p frames out
+          python -c "
+          import glob,os,re,shutil
+          fs=sorted(glob.glob('parts/*.png'),key=lambda p:int(re.search(r'_f(\d+)',p).group(1)))
+          [shutil.copy(p,f'frames/{i:05d}.png') for i,p in enumerate(fs)]
+          print(len(fs),'frames')"
+          ffmpeg -y -loglevel error -framerate 30 -i frames/%05d.png -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 14 -pix_fmt yuv420p out/${{ inputs.name }}.mp4
+          cp frames/00000.png out/${{ inputs.name }}_first.png
+          cd out && git init -q -b proof-media
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Proof ${{ inputs.name }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:proof-media

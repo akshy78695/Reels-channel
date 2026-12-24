@@ -1,0 +1,562 @@
+"""Detailed Mumbai street sets: real-looking apartment buildings and chawls, a street with shops, rickshaws,
+wires and a real sky.
+
+Every building is made of the details people recognise at a glance (see auto/ANIMATION-BENCHMARK.md, point 1):
+stained plaster that darkens under each slab, floor bands, windows with grills and sunshades, small balconies
+with clothes drying and plants, AC boxes, drain pipes, water tanks and antennas on the roof, shops with shutters
+and signboards on the ground floor.
+
+    from city import *
+    sky('evening')                      # 'day', 'evening' or 'night'
+    street(length=40)                    # road, kerb, footpath, lamps, wires
+    b = building((0, 6), floors=7, bays=5, color='peach', seed=1)
+    rickshaw((-3, 1.5), face=90)
+"""
+import json, math, os, random
+import bpy
+from mathutils import Vector
+from toon import box, cyl, plane, light, sag, MATS
+
+# free CC0 Poly Haven models, textures and skies (the "scene-assets" branch, see auto/scene/fetch_ph.py)
+ASSETS = next((p for p in (os.environ.get('SCENE_ASSETS', ''),
+                           os.path.join(os.path.dirname(__file__), '..', '..', 'scene-assets'),
+                           '/home/claude/sa') if p and os.path.exists(os.path.join(p, 'index.json'))), None)
+INDEX = json.load(open(os.path.join(ASSETS, 'index.json'))) if ASSETS else {'models': {}, 'textures': {}, 'hdris': {}}
+
+COLORS = {'peach': (0.86, 0.62, 0.45), 'cream': (0.85, 0.78, 0.62), 'pink': (0.82, 0.55, 0.55),
+          'blue': (0.55, 0.66, 0.74), 'yellow': (0.88, 0.74, 0.40), 'green': (0.58, 0.70, 0.55),
+          'white': (0.84, 0.83, 0.80), 'grey': (0.62, 0.62, 0.62)}
+CLOTH = [(0.75, 0.1, 0.12), (0.1, 0.25, 0.6), (0.95, 0.75, 0.15), (0.15, 0.5, 0.3), (0.9, 0.9, 0.88),
+         (0.55, 0.15, 0.45), (0.95, 0.45, 0.1), (0.2, 0.2, 0.22)]
+
+
+# ------------------------------------------------------------------ materials
+
+def _principled(name):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    return m, nt, b
+
+
+def plaster(name, col, dirt=0.4, scale=1.0):
+    """Painted plaster that has weathered in Mumbai rains: blotchy fading, dark rain streaks running down,
+    darker near the ground, and a slightly rough surface."""
+    key = f'plaster_{name}'
+    if key in MATS:
+        return MATS[key]
+    m, nt, b = _principled(key)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    tex = INDEX['textures'].get('painted_plaster_wall')
+    # blotches
+    n1 = nt.nodes.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 1.6 / scale
+    n1.inputs['Detail'].default_value = 8
+    nt.links.new(tc.outputs['Object'], n1.inputs['Vector'])
+    # vertical rain streaks: noise squashed sideways, stretched down
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (0.7 / scale, 0.7 / scale, 0.08 / scale)
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 3.0; n2.inputs['Detail'].default_value = 4
+    nt.links.new(mp.outputs[0], n2.inputs['Vector'])
+    r2 = nt.nodes.new('ShaderNodeValToRGB'); r2.color_ramp.elements[0].position = 0.4
+    r2.color_ramp.elements[1].position = 0.75
+    nt.links.new(n2.outputs['Fac'], r2.inputs['Fac'])
+    r1 = nt.nodes.new('ShaderNodeValToRGB'); r1.color_ramp.elements[0].position = 0.35
+    r1.color_ramp.elements[1].position = 0.7
+    nt.links.new(n1.outputs['Fac'], r1.inputs['Fac'])
+    base = nt.nodes.new('ShaderNodeRGB'); base.outputs[0].default_value = (*col, 1)
+    dark = nt.nodes.new('ShaderNodeRGB'); dark.outputs[0].default_value = (col[0] * 0.32, col[1] * 0.3, col[2] * 0.27, 1)
+    faded = nt.nodes.new('ShaderNodeRGB'); faded.outputs[0].default_value = (min(1, col[0] * 1.08 + 0.05),
+                                                                             min(1, col[1] * 1.08 + 0.05),
+                                                                             min(1, col[2] * 1.06 + 0.05), 1)
+    mx1 = nt.nodes.new('ShaderNodeMix'); mx1.data_type = 'RGBA'
+    nt.links.new(r1.outputs['Color'], mx1.inputs['Factor']); nt.links.new(base.outputs[0], mx1.inputs[6])
+    nt.links.new(faded.outputs[0], mx1.inputs[7])
+    # streak strength
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = dirt
+    nt.links.new(r2.outputs['Color'], mul.inputs[0])
+    mx2 = nt.nodes.new('ShaderNodeMix'); mx2.data_type = 'RGBA'
+    nt.links.new(mul.outputs[0], mx2.inputs['Factor']); nt.links.new(mx1.outputs[2], mx2.inputs[6])
+    nt.links.new(dark.outputs[0], mx2.inputs[7])
+    final = mx2.outputs[2]
+    if tex:          # real photographed plaster (cracks, patches, brush marks), tinted to the paint colour
+        img = _img_node(nt, tex['color'], tc, 2.5 * scale)
+        hsv = nt.nodes.new('ShaderNodeHueSaturation'); hsv.inputs['Saturation'].default_value = 0.0
+        hsv.inputs['Value'].default_value = 1.35
+        nt.links.new(img.outputs['Color'], hsv.inputs['Color'])
+        mul3 = nt.nodes.new('ShaderNodeMix'); mul3.data_type = 'RGBA'; mul3.blend_type = 'MULTIPLY'
+        mul3.inputs['Factor'].default_value = 1.0
+        nt.links.new(final, mul3.inputs[6]); nt.links.new(hsv.outputs[0], mul3.inputs[7])
+        final = mul3.outputs[2]
+        if 'normal' in tex:
+            nimg = _img_node(nt, tex['normal'], tc, 2.5 * scale, colour=False)
+            nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = 0.8
+            nt.links.new(nimg.outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs[0], b.inputs['Normal'])
+    nt.links.new(final, b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.92
+    if tex and 'normal' in tex:
+        MATS[key] = m
+        return m
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.15
+    n3 = nt.nodes.new('ShaderNodeTexNoise'); n3.inputs['Scale'].default_value = 60; n3.inputs['Detail'].default_value = 6
+    nt.links.new(tc.outputs['Object'], n3.inputs['Vector']); nt.links.new(n3.outputs['Fac'], bump.inputs['Height'])
+    nt.links.new(bump.outputs[0], b.inputs['Normal'])
+    MATS[key] = m
+    return m
+
+
+def _img_node(nt, rel, tc, meters, colour=True):
+    """An image texture projected on all sides of an object (box projection), repeating every `meters`."""
+    im = bpy.data.images.load(os.path.join(ASSETS, rel), check_existing=True)
+    if not colour:
+        im.colorspace_settings.name = 'Non-Color'
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / meters,) * 3
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; t.projection = 'BOX'; t.projection_blend = 0.2
+    nt.links.new(mp.outputs[0], t.inputs['Vector'])
+    return t
+
+
+def pbr(tex_id, meters=2.0, tint=None, name=None):
+    """A real photographed material from the Poly Haven set (e.g. 'floor_tiles_06', 'asphalt_02', 'red_brick',
+    'cracked_concrete_wall', 'wood_floor', 'grey_plaster'), repeating every `meters`, optionally tinted."""
+    key = f'pbr_{name or tex_id}'
+    if key in MATS:
+        return MATS[key]
+    tex = INDEX['textures'].get(tex_id)
+    if not tex:
+        return simple(key, tint or (0.6, 0.6, 0.6), 0.8)
+    m, nt, b = _principled(key)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    c = _img_node(nt, tex['color'], tc, meters)
+    out = c.outputs['Color']
+    if tint:
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
+        mx.inputs['Factor'].default_value = 1.0; mx.inputs[7].default_value = (*tint, 1)
+        nt.links.new(out, mx.inputs[6]); out = mx.outputs[2]
+    nt.links.new(out, b.inputs['Base Color'])
+    if 'rough' in tex:
+        r = _img_node(nt, tex['rough'], tc, meters, colour=False); nt.links.new(r.outputs['Color'], b.inputs['Roughness'])
+    if 'normal' in tex:
+        n = _img_node(nt, tex['normal'], tc, meters, colour=False)
+        nm = nt.nodes.new('ShaderNodeNormalMap'); nt.links.new(n.outputs['Color'], nm.inputs['Color'])
+        nt.links.new(nm.outputs[0], b.inputs['Normal'])
+    MATS[key] = m
+    return m
+
+
+_PROTO = {}
+
+
+def prop(model_id, loc, rot_z=0.0, height=None, name=None, scale=1.0):
+    """Place a real 3D model from the Poly Haven set (see INDEX['models'], e.g. 'plastic_monobloc_chair_01',
+    'exterior_aircon_unit', 'street_lamp_01', 'potted_plant_01', 'Television_01', 'ceiling_fan'), standing on
+    the floor at loc, turned rot_z degrees. height: resize so it is this tall (metres). Returns its empty."""
+    info = INDEX['models'].get(model_id)
+    if not info:
+        print('no such model', model_id); return None
+    if model_id not in _PROTO:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(ASSETS, info['file']))
+        new = [o for o in bpy.data.objects if o not in before]
+        meshes = [o for o in new if o.type == 'MESH']
+        coll = bpy.data.collections.new(f'proto_{model_id}')
+        for o in new:
+            for c in o.users_collection:
+                c.objects.unlink(o)
+            coll.objects.link(o)
+        bpy.context.view_layer.update()
+        lo = Vector((1e9,) * 3); hi = Vector((-1e9,) * 3)
+        for o in meshes:
+            for v in o.bound_box:
+                w = o.matrix_world @ Vector(v); lo = Vector(map(min, lo, w)); hi = Vector(map(max, hi, w))
+        coll.instance_offset = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)
+        _PROTO[model_id] = (coll, hi.z - lo.z)
+    coll, h = _PROTO[model_id]
+    e = bpy.data.objects.new(name or f'{model_id}_i', None); bpy.context.collection.objects.link(e)
+    e.instance_type = 'COLLECTION'; e.instance_collection = coll
+    k = (height / h if height and h > 0 else 1.0) * scale
+    e.scale = (k, k, k); e.location = loc; e.rotation_euler = (0, 0, math.radians(rot_z))
+    return e
+
+
+def simple(name, col, rough=0.6, metal=0.0, emit=0.0, emit_col=None):
+    key = f'c_{name}'
+    if key in MATS:
+        return MATS[key]
+    m, nt, b = _principled(key)
+    b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rough
+    b.inputs['Metallic'].default_value = metal
+    if emit:
+        b.inputs['Emission Color'].default_value = (*(emit_col or col), 1); b.inputs['Emission Strength'].default_value = emit
+    MATS[key] = m
+    return m
+
+
+def asphalt():
+    key = 'asphalt'
+    if key in MATS:
+        return MATS[key]
+    m, nt, b = _principled(key)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 0.8; n.inputs['Detail'].default_value = 10
+    nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
+    r = nt.nodes.new('ShaderNodeValToRGB')
+    r.color_ramp.elements[0].color = (0.05, 0.05, 0.055, 1); r.color_ramp.elements[1].color = (0.16, 0.155, 0.15, 1)
+    nt.links.new(n.outputs['Fac'], r.inputs['Fac']); nt.links.new(r.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.9
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.3
+    n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 300
+    nt.links.new(tc.outputs['Object'], n2.inputs['Vector']); nt.links.new(n2.outputs['Fac'], bump.inputs['Height'])
+    nt.links.new(bump.outputs[0], b.inputs['Normal'])
+    MATS[key] = m
+    return m
+
+
+def striped(name, c1, c2, period, axis=0):
+    """Hard stripes (kerb black/yellow, shutter slats) along world axis 0=x, 1=y, 2=z."""
+    key = f's_{name}'
+    if key in MATS:
+        return MATS[key]
+    m, nt, b = _principled(key)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(tc.outputs['Object'], sep.inputs[0])
+    d = nt.nodes.new('ShaderNodeMath'); d.operation = 'DIVIDE'; d.inputs[1].default_value = period
+    nt.links.new(sep.outputs[axis], d.inputs[0])
+    fr = nt.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'; nt.links.new(d.outputs[0], fr.inputs[0])
+    g = nt.nodes.new('ShaderNodeMath'); g.operation = 'GREATER_THAN'; g.inputs[1].default_value = 0.5
+    nt.links.new(fr.outputs[0], g.inputs[0])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
+    mx.inputs[6].default_value = (*c1, 1); mx.inputs[7].default_value = (*c2, 1)
+    nt.links.new(g.outputs[0], mx.inputs['Factor']); nt.links.new(mx.outputs[2], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.6
+    MATS[key] = m
+    return m
+
+
+def label(name, text, loc, size, col=(1, 1, 1), rot=(math.radians(90), 0, 0), emit=0.0, align='CENTER'):
+    cu = bpy.data.curves.new(name, 'FONT'); cu.body = text; cu.size = size; cu.align_x = align; cu.align_y = 'CENTER'
+    cu.extrude = 0.004
+    o = bpy.data.objects.new(name, cu); bpy.context.collection.objects.link(o)
+    o.location = loc; o.rotation_euler = rot
+    cu.materials.append(simple(f'txt_{name}', col, 0.4, emit=emit))
+    return o
+
+
+# ------------------------------------------------------------------ sky and light
+
+HDRI = {'day': 'kloofendal_48d_partly_cloudy_puresky', 'evening': 'belfast_sunset_puresky', 'night': 'moonless_golf'}
+
+
+def sky(kind='day', sun_angle=None, photo=True, turn=0.0):
+    """A real sky: a photographed Poly Haven sky (photo=True, when the asset set is there) or Blender's physical
+    sky, with a matching sun (day, evening) or a dark blue night with moonlight."""
+    w = bpy.context.scene.world or bpy.data.worlds.new('World')
+    bpy.context.scene.world = w; w.use_nodes = True
+    nt = w.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputWorld'); bg = nt.nodes.new('ShaderNodeBackground')
+    nt.links.new(bg.outputs[0], out.inputs[0])
+    elev = {'day': 50, 'evening': 12, 'night': -10}[kind] if sun_angle is None else sun_angle
+    vs = bpy.context.scene.view_settings
+    vs.exposure = {'day': -0.2, 'evening': 0.0, 'night': 0.6}[kind]
+    for look in ('AgX - Punchy', 'AgX - Medium High Contrast', 'AgX - High Contrast'):
+        try:
+            vs.look = look; break
+        except TypeError:
+            continue
+    try:
+        s = nt.nodes.new('ShaderNodeTexSky')
+        for t in ('NISHITA', 'MULTIPLE_SCATTERING', 'SINGLE_SCATTERING'):
+            try:
+                s.sky_type = t; break
+            except TypeError:
+                continue
+        s.sun_elevation = math.radians(max(elev, 1)); s.sun_rotation = math.radians(200)
+        if hasattr(s, 'altitude'):
+            s.altitude = 50
+        nt.links.new(s.outputs[0], bg.inputs[0])
+        bg.inputs['Strength'].default_value = {'day': 0.06, 'evening': 0.09, 'night': 0.02}[kind]
+    except Exception:
+        bg.inputs['Color'].default_value = {'day': (0.55, 0.7, 0.95, 1), 'evening': (0.95, 0.6, 0.4, 1),
+                                            'night': (0.02, 0.03, 0.08, 1)}[kind]
+        bg.inputs['Strength'].default_value = 0.8
+    hd = INDEX['hdris'].get(HDRI[kind]) if photo else None
+    if hd:
+        env = nt.nodes.new('ShaderNodeTexEnvironment')
+        env.image = bpy.data.images.load(os.path.join(ASSETS, hd['file']), check_existing=True)
+        mp = nt.nodes.new('ShaderNodeMapping'); tc = nt.nodes.new('ShaderNodeTexCoord')
+        mp.inputs['Rotation'].default_value = (0, 0, math.radians(turn))
+        nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']); nt.links.new(mp.outputs[0], env.inputs['Vector'])
+        nt.links.new(env.outputs[0], bg.inputs[0])
+        bg.inputs['Strength'].default_value = {'day': 0.6, 'evening': 0.8, 'night': 1.5}[kind]
+    if kind == 'night':
+        bg.inputs['Strength'].default_value = 0.0 if not hd else bg.inputs['Strength'].default_value
+        if not hd:
+            bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs['Color'].default_value = (0.02, 0.035, 0.09, 1)
+            bg2.inputs['Strength'].default_value = 1.0; nt.links.new(bg2.outputs[0], out.inputs[0])
+        moon = light('SUN', (0, 0, 20), 0.25, (0.55, 0.65, 1.0), rot=(math.radians(55), 0, math.radians(30)))
+        moon.data.angle = math.radians(1)
+    else:
+        col = (1.0, 0.95, 0.88) if kind == 'day' else (1.0, 0.62, 0.35)
+        sun = light('SUN', (0, 0, 20), 1.1 if kind == 'day' else 0.9, col,
+                    rot=(math.radians(90 - max(elev, 5)), 0, math.radians(-55)))   # from the left, raking across the front
+        sun.data.angle = math.radians(1.5)
+    return w
+
+
+# ------------------------------------------------------------------ the building
+
+def building(origin, floors=7, bays=5, bay_w=3.2, depth=9.0, floor_h=3.0, color='peach', seed=0, shops=True,
+             evening_lights=0.3, face=0.0, balconies=0.45, ac=0.35, laundry=0.7):
+    """A Mumbai apartment block (the kind on every street: 1970s-90s, 5 to 9 floors). Its front faces -Y.
+    origin: (x, y) of the front-left ground corner. Returns the parent empty (move or turn the whole building)."""
+    rnd = random.Random(seed)
+    ox, oy = origin
+    W = bays * bay_w; H = floors * floor_h + 1.2
+    root = bpy.data.objects.new(f'bld{seed}', None); bpy.context.collection.objects.link(root)
+    root.location = (ox, oy, 0)
+    kids = []
+
+    def add(o):
+        kids.append(o); return o
+    col = COLORS.get(color, color) if isinstance(color, str) else color
+    wall = plaster(f'{seed}', col)
+    trim = plaster(f'{seed}t', tuple(min(1, c * 1.1 + 0.05) for c in col), dirt=0.4)
+    glass = simple('glass', (0.05, 0.07, 0.09), 0.08, metal=0.0)
+    lit = simple('glass_lit', (1.0, 0.75, 0.45), 0.3, emit=3.0, emit_col=(1.0, 0.72, 0.42))
+    grill = simple(f'grill{seed % 3}', [(0.12, 0.14, 0.16), (0.2, 0.35, 0.3), (0.4, 0.4, 0.42)][seed % 3], 0.45, 0.6)
+    frame = simple('win_frame', (0.82, 0.82, 0.8), 0.5)
+    ac_m = simple('ac', (0.88, 0.88, 0.86), 0.4)
+    ac_fan = simple('ac_fan', (0.1, 0.1, 0.1), 0.6)
+    pipe = simple('pipe', (0.25, 0.25, 0.27), 0.5)
+    tank = simple('tank', (0.06, 0.06, 0.06), 0.55)
+    # main body (slightly set back behind the floor bands)
+    z_body = floor_h if shops else 0.0
+    add(box(f'b{seed}_body', (ox + W / 2, oy + depth / 2, (H + z_body) / 2), (W, depth, H - z_body), wall, bevel=0, outline=0))
+    # floor bands and parapet
+    for f in range(1, floors + 1):
+        add(box(f'b{seed}_band{f}', (ox + W / 2, oy - 0.08, f * floor_h), (W + 0.3, 0.3, 0.22), trim, bevel=0, outline=0))
+    add(box(f'b{seed}_parapet', (ox + W / 2, oy + depth / 2, H + 0.45), (W + 0.3, depth + 0.3, 0.9), trim, bevel=0, outline=0))
+    add(box(f'b{seed}_roof', (ox + W / 2, oy + depth / 2, H + 0.05), (W - 0.3, depth - 0.3, 0.1),
+            simple('roof_tar', (0.18, 0.17, 0.16), 0.9), bevel=0, outline=0))
+    curtains = [simple(f'cur{i}', c, 0.95) for i, c in enumerate([(0.8, 0.3, 0.2), (0.25, 0.4, 0.7), (0.9, 0.85, 0.6),
+                                                                    (0.5, 0.2, 0.4), (0.3, 0.55, 0.35)])]
+    clothes = [simple(f'cloth{i}', c, 0.95) for i, c in enumerate(CLOTH)]
+    plant = simple('leaf', (0.13, 0.38, 0.12), 0.6); pot = simple('pot', (0.55, 0.25, 0.12), 0.8)
+    first = 1 if shops else 0
+    for f in range(first, floors):
+        z0 = f * floor_h
+        for k in range(bays):
+            x = ox + k * bay_w + bay_w / 2
+            is_balc = rnd.random() < balconies
+            if is_balc:
+                # balcony: slab, railing with bars, a door behind, clothes on a line, a plant
+                add(box(f'b{seed}_bs{f}_{k}', (x, oy - 0.55, z0 + 0.1), (bay_w - 0.35, 1.1, 0.16), trim, bevel=0, outline=0))
+                add(box(f'b{seed}_br{f}_{k}', (x, oy - 1.08, z0 + 1.05), (bay_w - 0.35, 0.05, 0.05), grill, bevel=0, outline=0))
+                add(box(f'b{seed}_brb{f}_{k}', (x, oy - 1.08, z0 + 0.25), (bay_w - 0.35, 0.05, 0.05), grill, bevel=0, outline=0))
+                bars = add(box(f'b{seed}_bb{f}_{k}', (x - (bay_w - 0.4) / 2, oy - 1.08, z0 + 0.65), (0.025, 0.025, 0.8), grill,
+                               bevel=0, outline=0))
+                am = bars.modifiers.new('arr', 'ARRAY'); am.use_relative_offset = False; am.use_constant_offset = True
+                am.constant_offset_displace = (0.12, 0, 0); am.count = int((bay_w - 0.4) / 0.12) + 1
+                for s in (-1, 1):
+                    add(box(f'b{seed}_bside{f}_{k}{s}', (x + s * (bay_w - 0.4) / 2, oy - 0.6, z0 + 0.65), (0.04, 1.0, 0.8),
+                            grill, bevel=0, outline=0))
+                lit_here = rnd.random() < evening_lights
+                add(box(f'b{seed}_door{f}_{k}', (x, oy - 0.02, z0 + 1.15), (1.0, 0.06, 2.0), lit if lit_here else glass,
+                        bevel=0, outline=0))
+                add(box(f'b{seed}_dfr{f}_{k}', (x, oy - 0.04, z0 + 1.15), (1.12, 0.05, 2.1), frame, bevel=0, outline=0))
+                if rnd.random() < laundry:
+                    pts = sag(Vector((x - bay_w / 2 + 0.3, oy - 0.9, z0 + 2.2)), Vector((x + bay_w / 2 - 0.3, oy - 0.9, z0 + 2.2)), 0.06)
+                    from toon import wire
+                    add(wire(f'b{seed}_line{f}_{k}', pts, 0.006, simple('rope', (0.85, 0.85, 0.8))))
+                    nclo = rnd.randint(2, 5)
+                    for c in range(nclo):
+                        cx = x - bay_w / 2 + 0.6 + c * (bay_w - 1.2) / max(1, nclo - 1)
+                        hgt = rnd.uniform(0.45, 0.95); wid = rnd.uniform(0.3, 0.6)
+                        o = add(box(f'b{seed}_cl{f}_{k}_{c}', (cx, oy - 0.9, z0 + 2.2 - hgt / 2), (wid, 0.012, hgt),
+                                    rnd.choice(clothes), bevel=0, outline=0, rot=(0, 0, rnd.uniform(-0.15, 0.15))))
+                if rnd.random() < 0.6:
+                    add(cyl(f'b{seed}_pot{f}_{k}', (x + bay_w / 2 - 0.5, oy - 0.85, z0 + 0.32), 0.14, 0.28, pot, outline=0))
+                    for i in range(5):
+                        a = i * 1.3
+                        add(box(f'b{seed}_lf{f}_{k}_{i}', (x + bay_w / 2 - 0.5 + 0.08 * math.cos(a), oy - 0.85 + 0.08 * math.sin(a),
+                                                          z0 + 0.6), (0.06, 0.18, 0.35), plant, bevel=0, outline=0,
+                                rot=(0.4 * math.sin(a), 0.4 * math.cos(a), a)))
+            else:
+                # window: recess, frame, glass (some lit), curtain, grill box, chajja (sunshade) above
+                ww = rnd.choice([1.4, 1.6, 1.8]); wh = 1.35
+                zc = z0 + 1.45
+                lit_here = rnd.random() < evening_lights
+                add(box(f'b{seed}_gl{f}_{k}', (x, oy - 0.01, zc), (ww, 0.04, wh), lit if lit_here else glass, bevel=0, outline=0))
+                if rnd.random() < 0.6:
+                    add(box(f'b{seed}_ct{f}_{k}', (x - ww / 4, oy - 0.03, zc), (ww / 2.2, 0.02, wh * 0.95),
+                            rnd.choice(curtains), bevel=0, outline=0))
+                for dz in (-wh / 2, wh / 2):
+                    add(box(f'b{seed}_wf{f}_{k}{dz:.1f}', (x, oy - 0.05, zc + dz), (ww + 0.12, 0.08, 0.07), frame, bevel=0, outline=0))
+                for dx in (-ww / 2, 0, ww / 2):
+                    add(box(f'b{seed}_wv{f}_{k}{dx:.1f}', (x + dx, oy - 0.05, zc), (0.06, 0.08, wh), frame, bevel=0, outline=0))
+                # grill box sticking out 0.3 m, vertical bars every 10 cm
+                gw = ww + 0.25
+                gb = add(box(f'b{seed}_gv{f}_{k}', (x - gw / 2, oy - 0.32, zc), (0.02, 0.02, wh + 0.1), grill, bevel=0, outline=0))
+                am = gb.modifiers.new('arr', 'ARRAY'); am.use_relative_offset = False; am.use_constant_offset = True
+                am.constant_offset_displace = (0.1, 0, 0); am.count = int(gw / 0.1) + 1
+                for dz in (-(wh + 0.1) / 2, 0, (wh + 0.1) / 2):
+                    add(box(f'b{seed}_gh{f}_{k}{dz:.1f}', (x, oy - 0.32, zc + dz), (gw, 0.03, 0.03), grill, bevel=0, outline=0))
+                for s in (-1, 1):
+                    add(box(f'b{seed}_gs{f}_{k}{s}', (x + s * gw / 2, oy - 0.17, zc), (0.03, 0.3, wh + 0.1), grill, bevel=0, outline=0))
+                add(box(f'b{seed}_gt{f}_{k}', (x, oy - 0.17, zc + (wh + 0.1) / 2), (gw, 0.32, 0.025), grill, bevel=0, outline=0))
+                # chajja: thin concrete sunshade
+                add(box(f'b{seed}_ch{f}_{k}', (x, oy - 0.3, zc + wh / 2 + 0.25), (ww + 0.6, 0.6, 0.07), trim, bevel=0, outline=0))
+                # AC box under some windows
+                if rnd.random() < ac:
+                    axx = x + rnd.choice([-0.45, 0.45]); azz = zc - wh / 2 - 0.65
+                    a = prop('exterior_aircon_unit', (axx, oy - 0.3, azz), 180, height=0.6) if INDEX['models'] else None
+                    if a is None:
+                        add(box(f'b{seed}_ac{f}_{k}', (axx, oy - 0.3, azz + 0.3), (0.8, 0.45, 0.55), ac_m, bevel=0.02, outline=0))
+                    else:
+                        add(a)
+                        add(box(f'b{seed}_acb{f}_{k}', (axx, oy - 0.3, azz - 0.02), (0.9, 0.5, 0.04), grill, bevel=0, outline=0))
+    # drain pipes down the front
+    for k in (0, bays):
+        x = ox + k * bay_w + (0.15 if k == 0 else -0.15)
+        add(cyl(f'b{seed}_pipe{k}', (x, oy - 0.12, H / 2), 0.055, H, pipe, outline=0))
+    # roof: black water tanks, a dish, antennas, a stair room
+    for i in range(rnd.randint(2, 4)):
+        tx = ox + 1.2 + i * 1.5
+        add(cyl(f'b{seed}_tank{i}', (tx, oy + depth - 2.0, H + 0.75), 0.6, 1.3, tank, outline=0))
+        add(cyl(f'b{seed}_tlid{i}', (tx, oy + depth - 2.0, H + 1.45), 0.25, 0.1, tank, outline=0))
+    add(box(f'b{seed}_stair', (ox + W - 2.0, oy + depth / 2, H + 1.3), (3.0, 3.5, 2.6), wall, bevel=0, outline=0))
+    for i in range(3):
+        add(cyl(f'b{seed}_ant{i}', (ox + 2 + i * 3.1, oy + 1.5, H + 1.6), 0.02, 2.2, pipe, outline=0))
+        add(box(f'b{seed}_antx{i}', (ox + 2 + i * 3.1, oy + 1.5, H + 2.5), (0.9, 0.02, 0.02), pipe, bevel=0, outline=0))
+    if shops:
+        shop_front(ox, oy, W, bays, bay_w, floor_h, rnd, seed, add, trim)
+    bpy.context.view_layer.update()
+    inv = root.matrix_world.inverted()
+    for o in kids:
+        o.parent = root; o.matrix_parent_inverse = inv
+    root.rotation_euler = (0, 0, math.radians(face))
+    return root
+
+
+SHOP_NAMES = ['PATEL KIRANA STORES', 'RAJU XEROX & STD', 'MUMBAI CHAI CENTRE', 'NEW STAR TAILORS',
+              'SHAH MOBILE REPAIR', 'JOSHI SWEETS', 'BOMBAY OPTICIANS', 'ANAND HAIR SALOON', 'KUMAR ELECTRICALS',
+              'FRESH FRUIT MART', 'DESAI MEDICAL', 'MAHESH VADA PAV']
+
+
+def shop_front(ox, oy, W, bays, bay_w, floor_h, rnd, seed, add, trim):
+    """Ground-floor shops you can see into: a lit room 2.5 m deep behind each opening, shelves of goods, a
+    counter, a rolling shutter pulled part way down, a signboard and a tin awning; pillars between shops."""
+    shutter = striped(f'shutter{seed % 2}', (0.55, 0.56, 0.58), (0.42, 0.43, 0.45), 0.06, axis=2)
+    inner = simple('shop_wall', (0.93, 0.9, 0.82), 0.8)
+    floor = pbr('floor_tiles_06', 0.8, (0.9, 0.88, 0.85)) if INDEX['textures'] else simple('shop_floor', (0.7, 0.68, 0.62))
+    goods = [simple(f'goods{i}', c, 0.5) for i, c in enumerate([(0.85, 0.2, 0.15), (0.95, 0.8, 0.2), (0.2, 0.5, 0.8),
+                                                                 (0.25, 0.65, 0.3), (0.95, 0.95, 0.9), (0.6, 0.3, 0.6)])]
+    counter_m = simple('counter', (0.45, 0.3, 0.18), 0.6)
+    sign_cols = [(0.75, 0.1, 0.1), (0.1, 0.2, 0.55), (0.95, 0.75, 0.1), (0.1, 0.45, 0.25), (0.95, 0.95, 0.95)]
+    names = SHOP_NAMES[:]; rnd.shuffle(names)
+    d = 2.6
+    add(box(f'b{seed}_shfloor', (ox + W / 2, oy + d / 2, 0.21), (W, d, 0.02), floor, bevel=0, outline=0))
+    add(box(f'b{seed}_shback', (ox + W / 2, oy + d + 0.05, floor_h / 2), (W, 0.1, floor_h), inner, bevel=0, outline=0))
+    add(box(f'b{seed}_shceil', (ox + W / 2, oy + d / 2, floor_h - 0.02), (W, d, 0.04), inner, bevel=0, outline=0))
+    for k in range(bays + 1):
+        x = ox + k * bay_w
+        add(box(f'b{seed}_pil{k}', (x, oy + d / 2, floor_h / 2), (0.35, d + 0.1, floor_h), trim, bevel=0, outline=0))
+    for k in range(bays):
+        x = ox + k * bay_w + bay_w / 2
+        # tube light inside
+        add(box(f'b{seed}_tube{k}', (x, oy + d - 0.1, floor_h - 0.4), (1.2, 0.05, 0.05),
+                simple('tube', (1, 1, 1), 0.3, emit=12, emit_col=(0.95, 0.98, 1.0)), bevel=0, outline=0))
+        lamp = light('POINT', (x, oy + 1.2, floor_h - 0.5), 60, (1.0, 0.93, 0.85), 0.3)
+        # shelves with goods on the back wall
+        for r in range(4):
+            z = 0.5 + r * 0.55
+            add(box(f'b{seed}_shelf{k}_{r}', (x, oy + d - 0.2, z), (bay_w - 0.6, 0.35, 0.03), counter_m, bevel=0, outline=0))
+            nb = int((bay_w - 0.7) / 0.16)
+            for i in range(nb):
+                hgt = rnd.uniform(0.15, 0.35)
+                add(box(f'b{seed}_g{k}_{r}_{i}', (x - (bay_w - 0.7) / 2 + i * 0.16 + 0.08, oy + d - 0.22, z + 0.015 + hgt / 2),
+                        (0.12, 0.2, hgt), rnd.choice(goods), bevel=0.005, outline=0))
+        add(box(f'b{seed}_ctr{k}', (x, oy + 0.6, 0.65), (bay_w - 0.8, 0.5, 0.9), counter_m, bevel=0.01, outline=0))
+        up = rnd.uniform(0.0, 0.25)       # shutter mostly rolled up, a little showing
+        add(box(f'b{seed}_shut{k}', (x, oy - 0.02, floor_h - 0.45 - up * 0.6), (bay_w - 0.35, 0.06, 0.5 + up * 1.2), shutter,
+                bevel=0, outline=0))
+        sc = rnd.choice(sign_cols)
+        add(box(f'b{seed}_sign{k}', (x, oy - 0.12, floor_h + 0.05), (bay_w - 0.2, 0.08, 0.6),
+                simple(f'sign{sign_cols.index(sc)}', sc, 0.5), bevel=0.01, outline=0))
+        tc = (0.05, 0.05, 0.05) if sum(sc) > 2.0 else (1, 1, 1)
+        add(label(f'b{seed}_st{k}', names[k % len(names)], (x, oy - 0.17, floor_h + 0.05), 0.24, tc))
+        add(box(f'b{seed}_awn{k}', (x, oy - 0.55, floor_h - 0.3), (bay_w - 0.1, 1.0, 0.03),
+                simple(f'awn{k % 3}', [(0.25, 0.4, 0.55), (0.6, 0.15, 0.1), (0.3, 0.3, 0.3)][k % 3], 0.5, 0.4),
+                bevel=0, outline=0, rot=(math.radians(-12), 0, 0)))
+
+
+# ------------------------------------------------------------------ street
+
+def street(x0=-30, x1=30, y_front=0.0, width=10.0, lamps=True):
+    """Road along X in front of buildings whose fronts are at y=y_front: footpath with the black-and-yellow kerb,
+    asphalt with worn white lane lines, street lamps, overhead cables."""
+    L = x1 - x0; xc = (x0 + x1) / 2
+    fp = simple('footpath', (0.55, 0.53, 0.5), 0.85)
+    box('footpath', (xc, y_front - 1.5, 0.1), (L, 3.0, 0.2), pbr('large_floor_tiles_02', 1.2, (0.85, 0.8, 0.75)) if INDEX['textures'] else fp, bevel=0, outline=0)
+    box('kerb', (xc, y_front - 3.05, 0.12), (L, 0.18, 0.25), striped('kerb', (0.05, 0.05, 0.05), (0.95, 0.8, 0.1), 0.5, 0),
+        bevel=0.01, outline=0)
+    box('road', (xc, y_front - 3.0 - width / 2, -0.01), (L, width, 0.02), pbr('asphalt_02', 4.0) if INDEX['textures'] else asphalt(), bevel=0, outline=0)
+    lane = simple('lane', (0.85, 0.85, 0.8), 0.6)
+    for i in range(int(L / 4)):
+        box(f'lane{i}', (x0 + 1 + i * 4, y_front - 3.0 - width / 2, 0.005), (2.0, 0.12, 0.01), lane, bevel=0, outline=0)
+    pole = simple('pole', (0.3, 0.32, 0.33), 0.5, 0.6)
+    if lamps:
+        for i, x in enumerate(range(int(x0) + 4, int(x1), 12)):
+            cyl(f'lamp{i}', (x, y_front - 2.8, 4.0), 0.07, 8.0, pole, outline=0)
+            box(f'lamparm{i}', (x, y_front - 3.6, 7.9), (0.08, 1.6, 0.08), pole, bevel=0, outline=0)
+            box(f'lamphead{i}', (x, y_front - 4.35, 7.8), (0.25, 0.5, 0.12), simple('lamphead', (1, 0.9, 0.7), 0.4, emit=4,
+                                                                                    emit_col=(1, 0.8, 0.5)), bevel=0, outline=0)
+    cable = simple('cable', (0.03, 0.03, 0.03), 0.6)
+    from toon import wire
+    for j in range(5):
+        a = Vector((x0, y_front - 2.2 - j * 0.15, 6.5 + j * 0.25)); b = Vector((x1, y_front - 2.0 - j * 0.2, 6.3 + j * 0.3))
+        wire(f'cable{j}', sag(a, b, 0.6 + j * 0.15, n=40), 0.012, cable)
+
+
+def rickshaw(xy, face=0.0, name='rick'):
+    """A Mumbai auto-rickshaw: black lower body, yellow canopy and top, three wheels, a meter, mirrors."""
+    root = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(root)
+    yellow = simple('rick_y', (0.95, 0.72, 0.05), 0.45); black = simple('rick_k', (0.04, 0.05, 0.04), 0.5)
+    green = simple('rick_g', (0.05, 0.35, 0.15), 0.45)
+    tyre = simple('tyre', (0.02, 0.02, 0.02), 0.85); rim = simple('rim', (0.7, 0.7, 0.72), 0.3, 0.9)
+    seat = simple('rick_seat', (0.12, 0.1, 0.09), 0.7)
+    parts = [
+        box(f'{name}_floor', (0, 0, 0.35), (2.0, 1.25, 0.12), black, bevel=0.03, outline=0),
+        box(f'{name}_back', (0.55, 0, 0.75), (0.9, 1.25, 0.75), black, bevel=0.08, outline=0),
+        box(f'{name}_front', (-0.95, 0, 0.8), (0.18, 0.75, 0.9), black, bevel=0.06, outline=0),
+        box(f'{name}_nose', (-1.0, 0, 0.45), (0.25, 0.45, 0.35), green, bevel=0.05, outline=0),
+        box(f'{name}_top', (0.0, 0, 1.68), (2.1, 1.32, 0.08), yellow, bevel=0.04, outline=0),
+        box(f'{name}_canopyb', (0.95, 0, 1.25), (0.08, 1.3, 0.85), yellow, bevel=0.03, outline=0),
+        box(f'{name}_seat', (0.4, 0, 0.62), (0.55, 1.1, 0.12), seat, bevel=0.03, outline=0),
+        box(f'{name}_seatb', (0.68, 0, 0.92), (0.1, 1.1, 0.5), seat, bevel=0.03, outline=0),
+        box(f'{name}_screen', (-0.95, 0, 1.45), (0.04, 0.8, 0.4), simple('glass2', (0.3, 0.35, 0.38), 0.05), bevel=0, outline=0),
+        box(f'{name}_meter', (-0.85, 0.35, 1.25), (0.14, 0.1, 0.16), simple('meter', (0.85, 0.1, 0.1), 0.4), bevel=0.01, outline=0),
+        cyl(f'{name}_hb', (-0.85, 0, 1.15), 0.02, 0.6, rim, rot=(math.radians(90), 0, 0), outline=0),
+    ]
+    for s in (-1, 1):
+        parts.append(cyl(f'{name}_post{s}', (-0.9, s * 0.62, 1.3), 0.025, 0.75, yellow, outline=0))
+        parts.append(cyl(f'{name}_wb{s}', (0.55, s * 0.68, 0.25), 0.25, 0.14, tyre, rot=(math.radians(90), 0, 0), outline=0))
+        parts.append(cyl(f'{name}_rb{s}', (0.55, s * 0.76, 0.25), 0.12, 0.02, rim, rot=(math.radians(90), 0, 0), outline=0))
+        parts.append(box(f'{name}_mir{s}', (-0.95, s * 0.5, 1.75), (0.03, 0.12, 0.08), rim, bevel=0, outline=0))
+    parts.append(cyl(f'{name}_wf', (-1.0, 0, 0.25), 0.25, 0.14, tyre, rot=(math.radians(90), 0, 0), outline=0))
+    for o in parts:
+        o.parent = root
+    root.location = (xy[0], xy[1], 0); root.rotation_euler = (0, 0, math.radians(face))
+    return root
+
+
+def tree(xy, h=6.0, seed=0):
+    """A roadside gulmohar-like tree: trunk, branches and clumps of leaves."""
+    rnd = random.Random(seed)
+    bark = simple('bark', (0.25, 0.18, 0.12), 0.9); leaf = simple('tleaf', (0.12, 0.33, 0.1), 0.7)
+    leaf2 = simple('tleaf2', (0.18, 0.42, 0.12), 0.7)
+    cyl(f'trunk{seed}', (xy[0], xy[1], h * 0.3), 0.18, h * 0.6, bark, outline=0)
+    for i in range(14):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0.5, 2.2); z = h * rnd.uniform(0.6, 1.0)
+        from toon import sph
+        sph(f'clump{seed}_{i}', (xy[0] + r * math.cos(a), xy[1] + r * math.sin(a), z), rnd.uniform(0.7, 1.2),
+            rnd.choice([leaf, leaf2]), scale=(1, 1, 0.7), outline=0)
