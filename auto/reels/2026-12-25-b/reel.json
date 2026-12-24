@@ -1,0 +1,200 @@
+{
+ "id": "2026-12-25-b",
+ "title": "Ghar Ki Ghadi 15 Minute Aage",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "humorous, lively Hindi family storyteller with crisp comic timing",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "इस घर की हर घड़ी पंद्रह मिनट आगे क्यों चलती है?",
+   "cap": "Is ghar ki har ghadi pandrah minute aage kyun chalti hai?",
+   "shot": 1
+  },
+  {
+   "hi": "दीवार घड़ी, ओवन, यहाँ तक कि पापा की कलाई घड़ी भी!",
+   "cap": "Deewar ghadi, oven, yahan tak ki Papa ki kalaai ghadi bhi!",
+   "shot": 2
+  },
+  {
+   "hi": "वजह हैं पापा, जो हर इतवार चुपके से सारी घड़ियाँ आगे कर देते हैं।",
+   "cap": "Wajah hain Papa, jo har itwaar chupke se saari ghadiyan aage kar dete hain.",
+   "shot": 3
+  },
+  {
+   "hi": "पर इस चक्कर में बेटा रोहन रोज़ सुबह आठ बजे खाली कॉलेज पहुँच जाता है!",
+   "cap": "Par is chakkar mein beta Rohan roz subah aath baje khaali college pahunch jaata hai!",
+   "shot": 4
+  },
+  {
+   "hi": "और मम्मी हैरान कि टीवी पर उनका सास-बहू सीरियल शुरू क्यों नहीं हो रहा!",
+   "cap": "Aur Mummy hairaan ki TV par unka saas-bahu serial shuru kyun nahi ho raha!",
+   "shot": 5
+  },
+  {
+   "hi": "किचन में कुकर की सीटी भी वक्त से पंद्रह मिनट पहले बज जाती थी।",
+   "cap": "Kitchen mein cooker ki seeti bhi waqt se pandrah minute pehle baj jaati thi.",
+   "shot": 6
+  },
+  {
+   "hi": "पापा का तर्क सीधा था—इस खानदान में सब हमेशा लेट होते हैं।",
+   "cap": "Papa ka tark seedha tha—is khaandaan mein sab hamesha late hote hain.",
+   "shot": 7
+  },
+  {
+   "hi": "पिछले साल इसी जुगाड़ ने मौसी की शादी की ट्रेन बचाई थी।",
+   "cap": "Pichhle saal isi jugaad ne Mausi ki shaadi ki train bachaai thi.",
+   "shot": 8
+  },
+  {
+   "hi": "आज सुबह छह बजे की हरिद्वार एक्सप्रेस पकड़नी थी।",
+   "cap": "Aaj subah chhah baje ki Haridwar Express pakadni thi.",
+   "shot": 9
+  },
+  {
+   "hi": "घर की घड़ी में जब पाँच बजे, पूरा परिवार स्टेशन के लिए तैयार खड़ा था!",
+   "cap": "Ghar ki ghadi mein jab paanch baje, poora parivaar station ke liye taiyaar khada tha!",
+   "shot": 10
+  },
+  {
+   "hi": "पापा अपनी मूँछों पर ताव देकर मुस्कुरा रहे थे कि मिशन कामयाब हुआ।",
+   "cap": "Papa apni moonchhon par taav dekar muskura rahe the ki mission kaamyaab hua.",
+   "shot": 11
+  },
+  {
+   "hi": "लेकिन ठहरिए, असली ट्विस्ट तो स्टेशन पहुँचकर आना बाकी था!",
+   "cap": "Lekin thehriye, asli twist to station pahunchkar aana baaki tha!",
+   "shot": 12
+  },
+  {
+   "hi": "प्लेटफ़ॉर्म पर डिजिटल घड़ी में पाँच बजके पैंतालीस मिनट दिख रहे थे।",
+   "cap": "Platform par digital ghadi mein paanch bajke paintalees minute dikh rahe the.",
+   "shot": 13
+  },
+  {
+   "hi": "पापा ने पुरानी आदत से सोचा—अरे, ये घड़ी भी पंद्रह मिनट आगे होगी!",
+   "cap": "Papa ne puraani aadat se socha—are, ye ghadi bhi pandrah minute aage hogi!",
+   "shot": 14
+  },
+  {
+   "hi": "आराम से चाय पीने लगे, और ट्रेन सीटी मारकर आँखों के सामने निकल गई!",
+   "cap": "Aaraam se chai peene lage, aur train seeti maarkar aankhon ke saamne nikal gayi!",
+   "shot": 15
+  },
+  {
+   "hi": "पापा चाय का कुल्हड़ हाथ में लिए अकेले प्लैटफ़ॉर्म पर खड़े रह गए!",
+   "cap": "Papa chai ka kulhad haath mein liye akele platform par khade reh gaye!",
+   "shot": 16
+  },
+  {
+   "hi": "पापा का अगला रिएक्शन देखने के लिए फॉलो ज़रूर कीजिए!",
+   "cap": "Papa ka agla reaction dekhne ke liye follow zaroor kijiye!",
+   "shot": 17
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजो जो 'बस पाँच मिनट' बोलकर एक घंटे बाद आता है।",
+   "cap": "Ye reel us dost ko bhejo jo 'bas paanch minute' bolkar ek ghante baad aata hai.",
+   "cta": true
+  },
+  {
+   "hi": "घर की घड़ी आगे रखनी चाहिए या नहीं? कमेंट में बताओ!",
+   "cap": "Ghar ki ghadi aage rakhni chahiye ya nahi? Comment mein batao!",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "GHADI",
+  "PANDRAH",
+  "SECRET",
+  "HARIDWAR",
+  "TWIST",
+  "TRAIN",
+  "KULHAD"
+ ],
+ "overlays": [
+  {
+   "text": "15 MINUTE AAGE?",
+   "from": 0,
+   "to": 0,
+   "kind": "big",
+   "y": 380,
+   "color": "yellow"
+  },
+  {
+   "text": "Papa Ka Secret Plan",
+   "from": 2,
+   "to": 2,
+   "kind": "box",
+   "y": 350,
+   "color": "white"
+  },
+  {
+   "text": "ASLI TWIST!",
+   "from": 11,
+   "to": 11,
+   "kind": "big",
+   "y": 420,
+   "color": "red"
+  },
+  {
+   "text": "TRAIN GAYI!",
+   "from": 14,
+   "to": 14,
+   "kind": "box",
+   "y": 360,
+   "color": "orange"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 16,
+   "to": 16,
+   "kind": "big",
+   "y": 380,
+   "color": "yellow"
+  }
+ ],
+ "end_card": {
+  "question": "Ghar ki ghadi aage rakhni chahiye ya nahi?",
+  "note": "Bhejo jo 'bas 5 min' bolke 1 ghante baad aaye",
+  "helpline": false
+ },
+ "end_seconds": 2.5,
+ "music": "curious",
+ "grade": "warm",
+ "cover": {
+  "shot": 16,
+  "u": 0.5,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Papa Ki 15 Min Fast Ghadi",
+    "white",
+    110
+   ],
+   [
+    "Aur Chhoot Gayi Train!",
+    "yellow",
+    130
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Ghar ki ghadi 15 minute aage kyun hoti hai? ⏰🚂 #shorts",
+   "description": "Har Indian ghar ki aisi kahani jahan Papa chupke se saari ghadiyan 15 minute aage kar dete hain! Par railway station par kya hua? Dekhiye poora kissa.\n\nSubscribe @ek.tha.kissa for more quirky desi stories!",
+   "tags": [
+    "ekthakissa",
+    "familycomedy",
+    "relatable",
+    "indiashorts",
+    "papajugaad"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Is ghar ki har ghadi 15 minute aage kyun chalti hai? ⏰😂\n\nPapa ka masterplan jab khud unpar hi bhaari pad gaya! Bhejo us dost ko jo hamesha 'bas paanch minute' bolke 1 ghante baad aata hai.\n\nComment karo: Aapke ghar mein bhi ghadi aage rehti hai kya?\nFollow @ek.tha.kissa for daily relatable kissas!\n#ekthakissa #familydrama #comedyreels #indianfamily #relatablememes"
+  }
+ }
+}
