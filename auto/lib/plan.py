@@ -7,7 +7,7 @@ usage: python plan.py [--reel ID] [--fake-tts] [--media DIR]
   so a fix to the pictures does not spend a TTS request.
 Writes the shot list as JSON to $GITHUB_OUTPUT (matrix, reels, count) or prints it.
 """
-import hashlib, json, os, shutil, subprocess, sys
+import datetime, re, hashlib, json, os, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REELS = os.path.join(ROOT, 'reels')
@@ -40,6 +40,10 @@ def arg(name, default=None):
     return default
 
 
+OLDEST = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+          - datetime.timedelta(days=1)).strftime('%Y-%m-%d')
+
+
 def main():
     only = arg('--reel'); fake = '--fake-tts' in sys.argv; media = arg('--media')
     todo = []
@@ -51,6 +55,8 @@ def main():
             continue
         if not only and rid.startswith('_'):          # samples build only when asked for by name
             continue
+        if not only and re.match(r'\d{4}-\d\d-\d\d-', rid) and rid[:10] < OLDEST:
+            continue                                  # older nights (posted, rejected or stale) build only by name
         st = os.path.join(d, 'status.json')
         status = json.load(open(st)) if os.path.exists(st) else {}
         if not only and status.get('source_hash') == src_hash(d):
