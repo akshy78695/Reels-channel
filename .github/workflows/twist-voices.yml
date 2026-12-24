@@ -1,0 +1,23 @@
+name: Twist reel voices
+# Runs only on this branch. Free key only, so it can never spend the paid credit.
+on:
+  push:
+    branches: [twist-reel-voices]
+permissions:
+  contents: read
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q numpy
+      - name: Voices
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python auto/voice-lines/make.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: twist-voices, path: auto/voice-lines/out/, retention-days: 7}
