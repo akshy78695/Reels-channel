@@ -42,6 +42,11 @@ setup ("Rohan is 24, his day runs on his phone"), and had one quiet idea stretch
 - Cuts every 3-5 seconds: shots of 2-5 s, mixing close-ups of faces and hands with wide shots; the camera
   always moves a little (push-in, pan, orbit).
 
+## Faces (Dec 24)
+Our 3D people's faces can't change expression. Show feelings with the body, hands, props, light and camera:
+hands to the head, a phone dropping, sitting down slowly, a back in silhouette, a push-in on a prop. Never hold
+a face close-up on a line about a feeling. Wide and medium shots of faces are fine.
+
 ## Animation quality (their notes, Dec 22)
 - Walking must look natural: heel lands first, body rises and falls a little, hips and shoulders turn,
   arms swing opposite to the legs, no sliding feet.

@@ -29,10 +29,12 @@ reasons. A reel passes only when every point passes.
   looks like a student; a mother in a kitchen looks like a mother.
 - FAIL (Dec 24 "AC War"): 40-year-old Sharma ji looks as young as Rahul.
 
-## 4. Faces and hands act the line
-- PASS: the face carries the moment (Pandooba: one very detailed scared face close-up, eyes wide); the speaker's
-  head and hands move with what they say.
-- FAIL: a face with no change of look while the voice says "he was shocked".
+## 4. The body, hands and camera act the line (our 3D faces can't change expression)
+- PASS: the emotion is shown by what a viewer can see change: hands to the head, a phone dropping, someone
+  sitting down slowly, turning away, stopping mid-step; a push-in on hands, a prop or a back in silhouette; a
+  light change; the voice and sound carry the rest (Horror Tales: riders seen from behind or in silhouette).
+- FAIL: a face close-up held on an emotional line ("he was shocked") while the face stays blank.
+- Rule: never put a face close-up on a line about a feeling; use hands, props, backs, silhouettes or a wide.
 
 ## 5. Bodies move naturally and touch things for real
 - PASS: feet stay planted while standing, step when turning, never slide; a hand that holds a phone holds it at

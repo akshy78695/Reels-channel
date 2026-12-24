@@ -302,6 +302,74 @@ def sky(kind='day', sun_angle=None, photo=True, turn=0.0):
     return w
 
 
+# ------------------------------------------------------------------ clothes drying
+
+def cloth(name, top, width, length, mat, kind='towel', seed=0, face=0.0):
+    """A piece of washing hanging from a line at `top` (x, y, z of the middle of its top edge), facing -Y:
+    kind 'towel' (a rectangle with soft folds), 'shirt' (T shape with sleeves), 'saree' (a long cloth folded over
+    the line, hanging on both sides, the ends uneven), 'pants'. Real folds and a little sag, plus two pegs."""
+    import bmesh
+    rnd = random.Random(seed)
+    nx, nz = 10, 12
+    verts, faces = [], []
+
+    def panel(y0, w_at, L, phase):
+        base = len(verts)
+        for j in range(nz + 1):
+            v = j / nz; z = -v * L
+            hw = w_at(v) / 2
+            for i in range(nx + 1):
+                u = i / nx; x = -hw + u * 2 * hw
+                fold = 0.025 * math.sin(u * math.pi * rnd.uniform(2.5, 3.5) + phase) * (0.4 + v)
+                y = y0 + fold + 0.01 * math.sin(v * 7 + u * 3)
+                zz = z - 0.03 * math.sin(u * math.pi) * (1 - v) * 0.5      # top edge sags between the pegs
+                verts.append((x, y, zz))
+        for j in range(nz):
+            for i in range(nx):
+                a = base + j * (nx + 1) + i
+                faces.append((a, a + 1, a + nx + 2, a + nx + 1))
+    if kind == 'shirt':
+        panel(0.0, lambda v: width * (1.6 if v < 0.28 else 1.0), length, 0.3)
+    elif kind == 'pants':
+        panel(0.0, lambda v: width * (1.0 - 0.25 * v), length, 1.1)
+    elif kind == 'saree':
+        panel(-0.015, lambda v: width, length, 0.2)
+        panel(0.015, lambda v: width, length * rnd.uniform(0.6, 0.85), 1.7)
+    else:
+        panel(0.0, lambda v: width, length, rnd.uniform(0, 3))
+    me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.location = top; o.rotation_euler = (0, 0, math.radians(face))
+    me.materials.append(mat)
+    so = o.modifiers.new('th', 'SOLIDIFY'); so.thickness = 0.004
+    peg = simple(f'peg{seed % 3}', [(0.9, 0.2, 0.2), (0.2, 0.5, 0.9), (0.95, 0.85, 0.2)][seed % 3], 0.4)
+    out = [o]
+    for dx in (-width / 2 + 0.03, width / 2 - 0.03):
+        out.append(box(f'{name}_peg{dx:.2f}', (top[0] + dx, top[1], top[2] + 0.01), (0.015, 0.02, 0.06), peg, bevel=0, outline=0))
+    return out
+
+
+def fabric(name, col):
+    """Cotton cloth: the colour with a faint woven bump and soft sheen."""
+    key = f'fab_{name}'
+    if key in MATS:
+        return MATS[key]
+    m, nt, b = _principled(key)
+    b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = 0.85
+    try:
+        b.inputs['Sheen Weight'].default_value = 0.5
+    except KeyError:
+        pass
+    tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 400
+    nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.2
+    nt.links.new(n.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs[0], b.inputs['Normal'])
+    MATS[key] = m
+    return m
+
+
 # ------------------------------------------------------------------ the building
 
 def building(origin, floors=7, bays=5, bay_w=3.2, depth=9.0, floor_h=3.0, color='peach', seed=0, shops=True,
@@ -367,12 +435,16 @@ def building(origin, floors=7, bays=5, bay_w=3.2, depth=9.0, floor_h=3.0, color=
                     pts = sag(Vector((x - bay_w / 2 + 0.3, oy - 0.9, z0 + 2.2)), Vector((x + bay_w / 2 - 0.3, oy - 0.9, z0 + 2.2)), 0.06)
                     from toon import wire
                     add(wire(f'b{seed}_line{f}_{k}', pts, 0.006, simple('rope', (0.85, 0.85, 0.8))))
-                    nclo = rnd.randint(2, 5)
-                    for c in range(nclo):
-                        cx = x - bay_w / 2 + 0.6 + c * (bay_w - 1.2) / max(1, nclo - 1)
-                        hgt = rnd.uniform(0.45, 0.95); wid = rnd.uniform(0.3, 0.6)
-                        o = add(box(f'b{seed}_cl{f}_{k}_{c}', (cx, oy - 0.9, z0 + 2.2 - hgt / 2), (wid, 0.012, hgt),
-                                    rnd.choice(clothes), bevel=0, outline=0, rot=(0, 0, rnd.uniform(-0.15, 0.15))))
+                    nclo = rnd.randint(2, 4)
+                    xs = sorted(rnd.uniform(x - bay_w / 2 + 0.5, x + bay_w / 2 - 0.5) for _ in range(nclo))
+                    for c, cx in enumerate(xs):
+                        kind = rnd.choice(['towel', 'shirt', 'saree', 'pants', 'towel'])
+                        wid = {'towel': 0.5, 'shirt': 0.45, 'saree': 0.7, 'pants': 0.4}[kind] * rnd.uniform(0.85, 1.15)
+                        L = {'towel': 0.75, 'shirt': 0.7, 'saree': 1.3, 'pants': 0.95}[kind] * rnd.uniform(0.85, 1.1)
+                        col = rnd.choice(CLOTH)
+                        for o in cloth(f'b{seed}_cl{f}_{k}_{c}', (cx, oy - 0.9, z0 + 2.2), wid, L,
+                                       fabric(f'{CLOTH.index(col)}', col), kind, seed * 100 + f * 10 + k + c):
+                            add(o)
                 if rnd.random() < 0.6:
                     add(cyl(f'b{seed}_pot{f}_{k}', (x + bay_w / 2 - 0.5, oy - 0.85, z0 + 0.32), 0.14, 0.28, pot, outline=0))
                     for i in range(5):
@@ -480,11 +552,14 @@ def shop_front(ox, oy, W, bays, bay_w, floor_h, rnd, seed, add, trim):
         add(box(f'b{seed}_shut{k}', (x, oy - 0.02, floor_h - 0.45 - up * 0.6), (bay_w - 0.35, 0.06, 0.5 + up * 1.2), shutter,
                 bevel=0, outline=0))
         sc = rnd.choice(sign_cols)
-        add(box(f'b{seed}_sign{k}', (x, oy - 0.12, floor_h + 0.05), (bay_w - 0.2, 0.08, 0.6),
-                simple(f'sign{sign_cols.index(sc)}', sc, 0.5), bevel=0.01, outline=0))
+        # signboard hung in front of the floor band, facing the street, lit by its own tube light
+        add(box(f'b{seed}_sign{k}', (x, oy - 0.3, floor_h - 0.02), (bay_w - 0.25, 0.06, 0.75),
+                simple(f'sign{sign_cols.index(sc)}', sc, 0.5, emit=0.6, emit_col=sc), bevel=0.01, outline=0))
         tc = (0.05, 0.05, 0.05) if sum(sc) > 2.0 else (1, 1, 1)
-        add(label(f'b{seed}_st{k}', names[k % len(names)], (x, oy - 0.17, floor_h + 0.05), 0.24, tc))
-        add(box(f'b{seed}_awn{k}', (x, oy - 0.55, floor_h - 0.3), (bay_w - 0.1, 1.0, 0.03),
+        nm = names[k % len(names)]
+        add(label(f'b{seed}_st{k}', nm, (x, oy - 0.34, floor_h - 0.02), min(0.34, (bay_w - 0.5) / (0.62 * len(nm))), tc,
+                  emit=0.8 if tc[0] > 0.5 else 0.0))
+        add(box(f'b{seed}_awn{k}', (x, oy - 0.85, floor_h - 0.5), (bay_w - 0.1, 1.0, 0.03),
                 simple(f'awn{k % 3}', [(0.25, 0.4, 0.55), (0.6, 0.15, 0.1), (0.3, 0.3, 0.3)][k % 3], 0.5, 0.4),
                 bevel=0, outline=0, rot=(math.radians(-12), 0, 0)))
 
@@ -517,33 +592,62 @@ def street(x0=-30, x1=30, y_front=0.0, width=10.0, lamps=True):
         wire(f'cable{j}', sag(a, b, 0.6 + j * 0.15, n=40), 0.012, cable)
 
 
+def _round(o, segs=6, smooth=True):
+    """Make a bevelled box soft and rounded (more bevel segments, smooth shading)."""
+    if 'bv' in o.modifiers:
+        o.modifiers['bv'].segments = segs; o.modifiers['bv'].limit_method = 'NONE'
+    if smooth:
+        for p in o.data.polygons:
+            p.use_smooth = True
+    return o
+
+
 def rickshaw(xy, face=0.0, name='rick'):
-    """A Mumbai auto-rickshaw: black lower body, yellow canopy and top, three wheels, a meter, mirrors."""
+    """A Mumbai auto-rickshaw, its nose toward -X: rounded black-and-yellow body, the curved black-yellow hood on
+    two posts, a round headlight on the front fairing, a handlebar, a bench seat, three wheels with hubs."""
     root = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(root)
-    yellow = simple('rick_y', (0.95, 0.72, 0.05), 0.45); black = simple('rick_k', (0.04, 0.05, 0.04), 0.5)
-    green = simple('rick_g', (0.05, 0.35, 0.15), 0.45)
-    tyre = simple('tyre', (0.02, 0.02, 0.02), 0.85); rim = simple('rim', (0.7, 0.7, 0.72), 0.3, 0.9)
-    seat = simple('rick_seat', (0.12, 0.1, 0.09), 0.7)
-    parts = [
-        box(f'{name}_floor', (0, 0, 0.35), (2.0, 1.25, 0.12), black, bevel=0.03, outline=0),
-        box(f'{name}_back', (0.55, 0, 0.75), (0.9, 1.25, 0.75), black, bevel=0.08, outline=0),
-        box(f'{name}_front', (-0.95, 0, 0.8), (0.18, 0.75, 0.9), black, bevel=0.06, outline=0),
-        box(f'{name}_nose', (-1.0, 0, 0.45), (0.25, 0.45, 0.35), green, bevel=0.05, outline=0),
-        box(f'{name}_top', (0.0, 0, 1.68), (2.1, 1.32, 0.08), yellow, bevel=0.04, outline=0),
-        box(f'{name}_canopyb', (0.95, 0, 1.25), (0.08, 1.3, 0.85), yellow, bevel=0.03, outline=0),
-        box(f'{name}_seat', (0.4, 0, 0.62), (0.55, 1.1, 0.12), seat, bevel=0.03, outline=0),
-        box(f'{name}_seatb', (0.68, 0, 0.92), (0.1, 1.1, 0.5), seat, bevel=0.03, outline=0),
-        box(f'{name}_screen', (-0.95, 0, 1.45), (0.04, 0.8, 0.4), simple('glass2', (0.3, 0.35, 0.38), 0.05), bevel=0, outline=0),
-        box(f'{name}_meter', (-0.85, 0.35, 1.25), (0.14, 0.1, 0.16), simple('meter', (0.85, 0.1, 0.1), 0.4), bevel=0.01, outline=0),
-        cyl(f'{name}_hb', (-0.85, 0, 1.15), 0.02, 0.6, rim, rot=(math.radians(90), 0, 0), outline=0),
-    ]
-    for s in (-1, 1):
-        parts.append(cyl(f'{name}_post{s}', (-0.9, s * 0.62, 1.3), 0.025, 0.75, yellow, outline=0))
-        parts.append(cyl(f'{name}_wb{s}', (0.55, s * 0.68, 0.25), 0.25, 0.14, tyre, rot=(math.radians(90), 0, 0), outline=0))
-        parts.append(cyl(f'{name}_rb{s}', (0.55, s * 0.76, 0.25), 0.12, 0.02, rim, rot=(math.radians(90), 0, 0), outline=0))
-        parts.append(box(f'{name}_mir{s}', (-0.95, s * 0.5, 1.75), (0.03, 0.12, 0.08), rim, bevel=0, outline=0))
-    parts.append(cyl(f'{name}_wf', (-1.0, 0, 0.25), 0.25, 0.14, tyre, rot=(math.radians(90), 0, 0), outline=0))
-    for o in parts:
+    yellow = simple('rick_y', (0.95, 0.72, 0.04), 0.35); black = simple('rick_k', (0.03, 0.04, 0.03), 0.4)
+    hood_m = simple('rick_hood', (0.03, 0.035, 0.03), 0.8)
+    tyre = simple('tyre', (0.02, 0.02, 0.02), 0.85); rim = simple('rim', (0.75, 0.75, 0.77), 0.25, 0.9)
+    seat = simple('rick_seat', (0.12, 0.1, 0.09), 0.7); glass = simple('glass2', (0.3, 0.35, 0.38), 0.05)
+    head = simple('headlamp', (1, 0.95, 0.8), 0.2, emit=2.0)
+    P = []
+    P.append(_round(box(f'{name}_floor', (0.05, 0, 0.42), (2.05, 1.3, 0.22), black, bevel=0.09)))
+    P.append(_round(box(f'{name}_rear', (0.62, 0, 0.82), (0.95, 1.32, 0.68), yellow, bevel=0.2)))
+    P.append(_round(box(f'{name}_rearlow', (0.62, 0, 0.5), (0.97, 1.34, 0.18), black, bevel=0.07)))
+    P.append(_round(box(f'{name}_cowl', (-0.92, 0, 0.75), (0.3, 0.85, 0.95), yellow, bevel=0.14)))
+    from toon import sph, torus
+    P.append(sph(f'{name}_fairing', (-1.0, 0, 0.5), 0.3, black, scale=(1.1, 1.3, 1.0), outline=0))
+    P.append(cyl(f'{name}_lamp', (-1.18, 0, 0.92), 0.09, 0.08, head, rot=(0, math.radians(90), 0), outline=0))
+    P.append(cyl(f'{name}_lampring', (-1.15, 0, 0.92), 0.11, 0.06, rim, rot=(0, math.radians(90), 0), outline=0))
+    # the hood: a flattened half-cylinder along X, black with a yellow band
+    hood = cyl(f'{name}_hood', (0.05, 0, 1.6), 0.7, 2.05, hood_m, rot=(0, math.radians(90), 0), verts=40, outline=0)
+    hood.dimensions = (0.55, 1.38, 2.05)       # local x is height after the turn, z its length
+    for p in hood.data.polygons:
+        p.use_smooth = True
+    P.append(hood)
+    P.append(_round(box(f'{name}_band', (0.05, 0, 1.36), (2.08, 1.39, 0.1), yellow, bevel=0.03)))
+    P.append(_round(box(f'{name}_hoodback', (1.02, 0, 1.15), (0.06, 1.3, 0.7), hood_m, bevel=0.03)))
+    P.append(_round(box(f'{name}_seat', (0.4, 0, 0.66), (0.55, 1.1, 0.14), seat, bevel=0.05)))
+    P.append(_round(box(f'{name}_seatb', (0.66, 0, 0.98), (0.12, 1.1, 0.5), seat, bevel=0.05)))
+    P.append(_round(box(f'{name}_driver', (-0.5, 0, 0.72), (0.35, 0.4, 0.12), seat, bevel=0.04)))
+    P.append(box(f'{name}_screen', (-0.95, 0, 1.38), (0.03, 0.85, 0.42), glass, bevel=0, outline=0))
+    P.append(cyl(f'{name}_hb', (-0.78, 0, 1.1), 0.02, 0.75, rim, rot=(math.radians(90), 0, 0), outline=0))
+    P.append(_round(box(f'{name}_meter', (-0.82, 0.32, 1.22), (0.12, 0.1, 0.15), simple('meter', (0.85, 0.1, 0.1), 0.4), bevel=0.02)))
+    for sd in (-1, 1):
+        P.append(cyl(f'{name}_post{sd}', (-0.88, sd * 0.62, 1.32), 0.02, 0.7, rim, outline=0))
+        P.append(torus(f'{name}_tb{sd}', (0.6, sd * 0.68, 0.25), 0.19, 0.075, tyre))
+        P[-1].rotation_euler = (math.radians(90), 0, 0)
+        P.append(cyl(f'{name}_hubb{sd}', (0.6, sd * 0.7, 0.25), 0.12, 0.05, rim, rot=(math.radians(90), 0, 0), outline=0))
+        P.append(_round(box(f'{name}_mir{sd}', (-0.9, sd * 0.5, 1.72), (0.03, 0.13, 0.09), rim, bevel=0.02)))
+        P.append(_round(box(f'{name}_mudg{sd}', (0.6, sd * 0.68, 0.48), (0.55, 0.12, 0.06), black, bevel=0.03)))
+    P.append(torus(f'{name}_tf', (-1.0, 0, 0.25), 0.19, 0.075, tyre)); P[-1].rotation_euler = (math.radians(90), 0, 0)
+    P.append(cyl(f'{name}_hubf', (-1.0, 0, 0.25), 0.12, 0.17, rim, rot=(math.radians(90), 0, 0), outline=0))
+    P.append(label(f'{name}_plate', 'MH 02 AB 4512', (-1.25, 0, 0.42), 0.07, (0.05, 0.05, 0.05),
+                   rot=(math.radians(90), 0, math.radians(-90))))
+    P.append(box(f'{name}_platebg', (-1.24, 0, 0.42), (0.01, 0.42, 0.11), simple('plate', (0.95, 0.95, 0.92), 0.4),
+                 bevel=0, outline=0))
+    for o in P:
         o.parent = root
     root.location = (xy[0], xy[1], 0); root.rotation_euler = (0, 0, math.radians(face))
     return root

@@ -1,26 +1,23 @@
-"""Proof scene for the animation benchmark (Dec 24): a Mumbai street at golden hour, with apartment blocks that
-read as Mumbai buildings without captions. One shot: the camera starts at a rickshaw on the street and rises up
-the front of the main building to its roof tanks."""
+"""Proof scenes for the animation benchmark (Dec 24): a Mumbai street at golden hour.
+shot 1: the camera rises from the street up the front of a 7-floor apartment block.
+shot 2: street level close-up: a rickshaw waiting, a chai counter, people doing everyday things.
+shot 3: a balcony close-up: clothes drying on the line, plants, grills, AC box."""
 import math
 from toon import *
 from city import *
 from people import *
 
 
-def build(shot, dur, fps):
-    n = max(2, round(dur * fps))
-    reset()
+def street_set(n, people=True):
     sky('evening')
     street(-28, 28, 0.0, 10.0)
     building((-8.0, 0.0), floors=7, bays=5, color='peach', seed=1)
     building((8.4, 0.0), floors=6, bays=4, color='blue', seed=2)
     building((-22.6, 0.0), floors=8, bays=4, color='cream', seed=3)
     building((21.6, 0.0), floors=5, bays=3, color='pink', seed=4)
-    # across the road, seen only when the camera looks back
-    rickshaw((-2.0, -5.2), face=180, name='rick1')
+    rickshaw((-2.0, -4.6), face=180, name='rick1')
     rickshaw((4.5, -9.5), face=0, name='rick2')
     tree((14.5, -2.0), 6.5, 1)
-    # street life: plastic chairs and crates outside the shops, a utility box, a dustbin, plants
     for i, (x, r) in enumerate(((0.8, 20), (1.5, -15), (5.9, 160))):
         prop('plastic_monobloc_chair_01', (x, -2.2, 0.2), r, height=0.82)
     prop('wooden_crate_01', (-4.5, -0.7, 0.2), 10, height=0.45)
@@ -28,15 +25,37 @@ def build(shot, dur, fps):
     prop('utility_box_01', (7.6, -0.5, 0.2), 0, height=1.3)
     prop('metal_trash_can', (-6.2, -2.5, 0.2), 0, height=0.9)
     prop('potted_plant_01', (-1.8, -0.6, 0.2), 0, height=0.9)
-    # people on the footpath
-    a = person('a', 'man_young', clothes=['male_casualsuit02', 'shoes05'], hair='short04', tone='wheatish')
-    a.place((-1.0, -1.6), face=90); a.walk(1, n, (4.0, -1.6))
-    b = person('b', 'man_middle', outfit='kurta_pyjama', facial='moustache', hair='short02', tone='brown')
-    b.place((2.6, -0.9), face=0); b.idle(1, n, seed=2)
-    c = person('c', 'woman_middle', outfit='salwar_kameez', outfit_color=(0.6, 0.2, 0.35), hair='braid01', tone='wheatish')
-    c.place((3.3, -1.0), face=300); c.talk(1, n, seed=1)
+    if not people:
+        return
+    # everyday life in the foreground: a man reading on a plastic chair, a woman walking past with a bag,
+    # a shopkeeper at his counter, two neighbours chatting
+    a = person('a', 'man_middle', outfit='kurta_pyjama', facial='moustache', hair='short02', tone='brown')
+    a.place((1.5, -2.0), face=200); a.sit(1, n, seat=0.6, seed=1)
+    w = person('w', 'woman_middle', outfit='salwar_kameez', outfit_color=(0.6, 0.2, 0.35), hair='braid01', tone='wheatish')
+    w.place((-5.0, -1.4), face=90); w.walk(1, n, (3.5, -1.4))
+    k = person('k', 'man_young', clothes=['male_casualsuit02', 'shoes05'], hair='short04', tone='wheatish')
+    k.place((-3.3, 1.2), face=0); k.talk(1, n, seed=2)
+    c = person('c', 'man_middle', clothes=['male_casualsuit02', 'shoes05'], hair='short02', tone='brown')
+    c.place((6.6, -1.6), face=250); c.talk(1, n, seed=1)
+
+
+def build(shot, dur, fps):
+    n = max(2, round(dur * fps))
+    reset()
     cam, tgt = camera(24)
-    # three-quarter view from across the road: buildings recede down the street, shops at eye level
-    key(cam, 'location', 1, (-7.0, -10.5, 1.7)); key(cam, 'location', n, (-4.0, -12.5, 6.5))
-    key(tgt, 'location', 1, (3.0, 1.0, 4.5)); key(tgt, 'location', n, (2.0, 1.0, 11.0))
+    if shot == 1:
+        street_set(n)
+        key(cam, 'location', 1, (-7.0, -10.5, 1.7)); key(cam, 'location', n, (-4.0, -12.5, 6.5))
+        key(tgt, 'location', 1, (3.0, 1.0, 4.5)); key(tgt, 'location', n, (2.0, 1.0, 11.0))
+    elif shot == 2:
+        street_set(n)
+        cam.data.lens = 30
+        key(cam, 'location', 1, (-6.5, -7.8, 1.45)); key(cam, 'location', n, (-5.2, -7.2, 1.5))
+        key(tgt, 'location', 1, (-1.8, -2.5, 1.1)); key(tgt, 'location', n, (-0.6, -2.2, 1.2))
+    else:
+        street_set(n, people=False)
+        cam.data.lens = 35
+        # third floor balcony of the main block (bay 2): z0 = 9 m
+        key(cam, 'location', 1, (-1.2, -6.0, 10.4)); key(cam, 'location', n, (-0.3, -5.2, 10.6))
+        key(tgt, 'location', 1, (0.0, -0.9, 10.6)); key(tgt, 'location', n, (0.2, -0.9, 10.7))
     return None

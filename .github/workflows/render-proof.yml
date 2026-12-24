@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       name: {description: 'folder in auto/proof', required: true, default: 'mumbai-building'}
-      seconds: {description: 'length', required: true, default: '8'}
+      shots: {description: 'shot:seconds list', required: true, default: '1:8'}
 
 permissions:
   contents: write
@@ -32,10 +32,8 @@ jobs:
       - run: bash auto/chars/setup.sh
       - name: Render part ${{ matrix.part }}
         run: |
-          D=auto/proof/${{ inputs.name }}; mkdir -p $D/build
-          python -c "import json;json.dump({'shots':{'1':[0.0,float('${{ inputs.seconds }}')]}},open('$D/build/timing.json','w'))"
-          US=$(python -c "n=round(float('${{ inputs.seconds }}')*30);p=${{ matrix.part }};fs=range(1+p,n+1,16);print(' '.join(f'{(f-1)/(n-1):.6f}' for f in fs))")
-          PCT=66 SAMPLES=12 python auto/lib/shotrun.py $D still 1 $US 2>&1 | grep --line-buffered -E "^still|Error|rror:"
+          D=auto/proof/${{ inputs.name }}
+          PCT=66 SAMPLES=12 python auto/proof/render_part.py $D "${{ inputs.shots }}" ${{ matrix.part }} 16 2>&1 | grep --line-buffered -E "^still|Error|rror:"
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part }}
@@ -55,7 +53,7 @@ jobs:
           mkdir -p frames out
           python -c "
           import glob,os,re,shutil
-          fs=sorted(glob.glob('parts/*.png'),key=lambda p:int(re.search(r'_f(\d+)',p).group(1)))
+          fs=sorted(glob.glob('parts/*.png'),key=lambda p:[int(x) for x in re.search(r'shot(\d+)_f(\d+)',p).groups()])
           [shutil.copy(p,f'frames/{i:05d}.png') for i,p in enumerate(fs)]
           print(len(fs),'frames')"
           ffmpeg -y -loglevel error -framerate 30 -i frames/%05d.png -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 14 -pix_fmt yuv420p out/${{ inputs.name }}.mp4
