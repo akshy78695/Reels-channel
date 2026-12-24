@@ -109,6 +109,21 @@ def clip_frames(path, flip=False, ct=0):
     fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
     return [Image.fromarray(f) for f in fr]
 
+def card_variants(path):
+    # the hospital card: our own text drawn ON the paper (tilted like the card), revealed one line at a time
+    base = Image.open(path).convert('RGBA'); out = []
+    lines = [('TWINS  -  2 BOYS', 34), ('Name 1:  Rohan', 30), ('Name 2:  __________', 30)]
+    for n in range(len(lines) + 1):
+        layer = Image.new('RGBA', (400, 360), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+        y = 95
+        for txt, sz in lines[:n]:
+            d.text((70, y), txt, font=font(sz), fill=(55, 38, 28, 235)); y += 62
+        layer = layer.rotate(13.5, resample=Image.BICUBIC, expand=True)
+        im = base.copy(); im.alpha_composite(layer, (392 - layer.width // 2, 640 - layer.height // 2))
+        im = im.convert('RGB'); r = max(W * 1.12 / im.width, H * 1.12 / im.height)
+        out.append(im.resize((int(im.width * r + .5), int(im.height * r + .5)), Image.LANCZOS))
+    return out
+
 cache = {}
 for s in segs:
     sh = s['shot']
@@ -177,7 +192,8 @@ def sweat(img, u, x, y):
     d.ellipse((x - 14, yy - 6, x + 14, yy + 28), fill=(210, 235, 255, 190), outline=(255, 255, 255, 230), width=3)
     d.polygon([(x - 11, yy + 4), (x, yy - 26), (x + 11, yy + 4)], fill=(210, 235, 255, 190))
 
-NIGHT = {'s07', 's08'}
+NIGHT = {'s07', 's07x', 's08'}
+CARD = card_variants(os.path.join(OUT, 'img', 's12.png'))
 def frame(t):
     if t >= DUR_VO + 0.5:                                     # end card
         u = (t - DUR_VO - 0.5) / END_CARD
@@ -199,7 +215,9 @@ def frame(t):
             img = lastf.resize((W, H), Image.BILINEAR, box=(W * (1 - 1 / z) / 2, H * (1 - 1 / z) / 2, W - W * (1 - 1 / z) / 2, H - H * (1 - 1 / z) / 2))
     else:
         img = ken(c['still'], u, MOVES[idx % len(MOVES)])
-    if s['shot'] == 's12': card_text(img, u)
+    if s['shot'] == 's12':
+        k = 0 if u < 0.12 else 1 if u < 0.30 else 2 if u < 0.48 else 3
+        img = ken(CARD[k], u, MOVES[idx % len(MOVES)])
     if s['shot'] in ('s02', 's08'): sweat(img, (u * 1.4) % 1, int(W * 0.60), int(H * 0.30))
     if s['shot'] in NIGHT:                                 # moonlight flicker
         f = 0.92 + 0.08 * math.sin(t * 9) * math.sin(t * 2.3)
