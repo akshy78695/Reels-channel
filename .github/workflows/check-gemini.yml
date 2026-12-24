@@ -1,0 +1,21 @@
+name: Check Gemini key
+# Makes one tiny text request with the same key the nightly writer uses and prints only the HTTP status and
+# Google's error reason (never the key), so we know before the 1:17 AM run whether the key still has credit.
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: One small request
+        env:
+          KEY: ${{ secrets.GEMINI_API_KEY_PAID || secrets.GEMINI_API_KEY }}
+          WHICH: ${{ secrets.GEMINI_API_KEY_PAID != '' && 'paid' || 'free' }}
+        run: |
+          echo "key used: $WHICH"
+          code=$(curl -s -o out.json -w '%{http_code}' -H "x-goog-api-key: $KEY" -H 'Content-Type: application/json' \
+            -d '{"contents":[{"parts":[{"text":"Say ok"}]}]}' \
+            https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent)
+          echo "HTTP $code"
+          python3 -c "import json;d=json.load(open('out.json'));e=d.get('error');print('error:',e.get('status'),'-',e.get('message','')[:300]) if e else print('ok')"
+          [ "$code" = 200 ]
