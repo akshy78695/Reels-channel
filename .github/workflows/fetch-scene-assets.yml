@@ -1,0 +1,28 @@
+# One-off helper: downloads free CC0 models, textures and HDRI skies from Poly Haven for detailed sets, and stores
+# them on the "scene-assets" branch so builds don't download them each time.
+name: Fetch scene assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Download from Poly Haven
+        run: python auto/scene/fetch_ph.py out && du -sh out && find out -size +90M
+      - name: Store on the scene-assets branch
+        run: |
+          cd out
+          find . -size +95M -delete
+          git init -q -b scene-assets
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Poly Haven assets (CC0)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:scene-assets
