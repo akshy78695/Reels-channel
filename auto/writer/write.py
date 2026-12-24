@@ -36,10 +36,22 @@ KINDS = [
 ]
 
 
+def night_plan(date):
+    """An optional plan for one night, auto/nightly/plan-<date>.json: {"a": {"kind": "makeover", "brief": "..."}}.
+    It picks the slot's kind (one of KINDS) and gives the writer a brief drawn from the latest viral study."""
+    p = os.path.join(NIGHTLY, f'plan-{date}.json')
+    return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
+
+
 def kinds_for(date):
-    """Three different kinds for the night, rotating day by day."""
+    """Three different kinds for the night, rotating day by day, unless that night's plan names them."""
     doy = datetime.date.fromisoformat(date).timetuple().tm_yday
-    return {slot: KINDS[(doy * 3 + i) % len(KINDS)] for i, slot in enumerate('abc')}
+    out = {slot: KINDS[(doy * 3 + i) % len(KINDS)] for i, slot in enumerate('abc')}
+    by = {k[0]: k for k in KINDS}
+    for slot, p in night_plan(date).items():
+        if p.get('kind') in by:
+            out[slot] = by[p['kind']]
+    return out
 
 
 FILES = ('reel.json', 'shots.py', 'hooks.md', 'sources.md')
@@ -219,6 +231,7 @@ a pipeline makes the Hindi voice (Gemini voice "{voice}"), renders your Blender 
 This reel: folder id "{rid}", posts {date} at {SLOTS[slot]} India time.
 Kind of story for this slot: {kind_text}.
 Pick a fresh topic that is not in the lists below and not the same as tonight's other reels.
+{('Brief for this slot (from this week\'s study of viral Hindi Shorts; follow it, write your own lines): ' + night_plan(date)[slot]['brief']) if night_plan(date).get(slot, {}).get('brief') else ''}
 
 === Rules for writing reels (follow all of them) ===
 {read(os.path.join(AUTO, 'NIGHTLY.md'))}

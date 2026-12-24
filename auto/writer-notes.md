@@ -74,6 +74,19 @@ a face close-up on a line about a feeling. Wide and medium shots of faces are fi
 - Not working: the 3D lift riddle (Dec 22) lost 49.7% of viewers in the first 3 s and kept them 10 s on average;
   the 1RK makeover (opened on a life moment, usable tips) lost 22.5% and kept them 47 s.
 
+## Latest viral study (Dec 24, many Hindi Shorts with lakhs to crores of views)
+- Line 1 is the danger, the taunt or the odd act, spoken from frame 1; never a setup line. Slow openings stayed under 5K
+  even with scary titles.
+- Makeovers that won: people mock the place, each fix answers one taunt, something breaks around 70%, the mockers come
+  back and can't recognise it except for one fixed landmark (a tree, a blue door). Deadline (party, storm) helps.
+- "Kyun?" stories: one odd act by a clever person, the reason at about 40%, the plan works, then his own trick hits him
+  back. Exact rupees and minutes make jokes land.
+- Repeat a short line from the first quarter as the last line, with roles swapped.
+- Horror: one rule in line 1, voices on a phone or intercom do the work (few body movements), a flip at 50%, show the
+  scary thing only in part. Ideas now used up: lift/13th floor, last local train, "the one beside you isn't real".
+- Leave the last 2-3 seconds of a joke to the picture (a face reaction, the finished room) with no words.
+- Put the full payoff in Part 1: Part 2s get far fewer views.
+
 ## Facts
 - "What if" science reels must be correct science, checked against a real science source. Never retell viral
   myths such as "if oxygen vanished for 5 seconds the sky turns black and concrete turns to dust".
