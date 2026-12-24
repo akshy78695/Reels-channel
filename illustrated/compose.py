@@ -89,8 +89,8 @@ segs = []
 for i, p in enumerate(spec['phrases']):
     a = 0.0 if i == 0 else ph[i][0] - 0.12
     b = ph[i + 1][0] - 0.12 if i + 1 < n else DUR_VO + 0.5
-    if segs and segs[-1]['shot'] == p['shot']: segs[-1]['b'] = b
-    else: segs.append({'shot': p['shot'], 'a': a, 'b': b})
+    if segs and segs[-1]['shot'] == p['shot'] and segs[-1]['still'] == bool(p.get('still')): segs[-1]['b'] = b
+    else: segs.append({'shot': p['shot'], 'a': a, 'b': b, 'still': bool(p.get('still'))})
 
 def big(path, scale=1.12, flip=False):
     im = Image.open(path).convert('RGB')
@@ -191,7 +191,7 @@ def frame(t):
     s = next(x for x in segs if x['a'] <= t < x['b'] + 1e-6) if t < segs[-1]['b'] else segs[-1]
     u = (t - s['a']) / max(0.01, s['b'] - s['a']); c = cache[s['shot']]
     idx = segs.index(s)
-    if c['clip']:
+    if c['clip'] and not s['still']:
         k = int((t - s['a']) * FPS)
         if k < len(c['clip']): img = c['clip'][k].copy()
         else:                                              # hold the last clip frame with a slow push
