@@ -1,5 +1,5 @@
 {
-  "size": [480, 832], "frames": 49, "steps": 20, "guidance": 5.0,
+  "size": [480, 832], "frames": 49, "steps": 16, "guidance": 5.0,
   "clips": [
     {"id": "c01", "image": "s01", "seed": 41, "prompt": "2D illustrated cartoon animation: the two identical young men lean further over the edge of the top bunk, tilt their heads at the same moment and speak, mouths moving together, the curtain sways a little, camera still"},
     {"id": "c03", "image": "s03", "seed": 43, "prompt": "2D illustrated cartoon animation: the mother sets a steel plate down on the table, the father turns a page of his newspaper, the twins tear paratha and eat, natural small movements, camera slowly pushes in"},
