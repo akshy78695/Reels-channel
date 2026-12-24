@@ -1,23 +1,107 @@
 {
-  "title": "Ek bhai zyada, Part 1",
-  "voice": {"name": "Charon", "style": "tense, quiet storyteller"},
-  "phrases": [
-    {"hi": "सुबह आँख खुली, तो मेरा छोटा भाई दो था।", "shot": "s01"},
-    {"hi": "दोनों एक साथ बोले, उठ भैया, नाश्ता ठंडा हो रहा है।", "shot": "s01"},
-    {"hi": "और घर में किसी को ये अजीब नहीं लग रहा था।", "shot": "s02"},
-    {"hi": "नाश्ते पर मम्मी ने चुपचाप पाँच थालियाँ लगाईं। पापा अख़बार पढ़ते रहे।", "shot": "s03"},
-    {"hi": "तभी मैंने देखा, एक रोहन उल्टे हाथ से खा रहा था।", "shot": "s04"},
-    {"hi": "मेरा रोहन तो हमेशा सीधे हाथ से खाता है।", "shot": "s05"},
-    {"hi": "मैंने भी वही किया जो सब कर रहे थे। कुछ नहीं।", "shot": "s05"},
-    {"hi": "तीसरी रात, उल्टे हाथ वाला मेरे बिस्तर के पास बैठा, और धीरे से बोला, तुझे दिखता है ना?", "shot": "s07"},
-    {"hi": "मैंने आँखें बंद रखीं। साँस तक नहीं ली।", "shot": "s08"},
-    {"hi": "अगली सुबह दोनों मेरे सामने बैठ गए। भैया, मेरा नाम बताओ।", "shot": "s09"},
-    {"hi": "एक नाम लेता, तो मान लेता कि वो दो हैं। मैंने दोनों को देखकर कहा, रोहन।", "shot": "s10"},
-    {"hi": "दोनों मुस्कुराए। और असली झटका अभी बाकी था।", "shot": "s09"},
-    {"hi": "मम्मी के पुराने बक्से में एक अस्पताल का कार्ड मिला। इक्कीस साल पुराना।", "shot": "s11"},
-    {"hi": "जुड़वाँ, दो बेटे। और नाम सिर्फ़ एक।", "shot": "s12"},
-    {"hi": "पीछे से मम्मी की आवाज़ आई, तुझे पता चल गया? ठीक है। बस उसे मत बताना।", "shot": "s13"},
-    {"hi": "किसे? मम्मी बोलीं, जो सीधे हाथ से खाता है। वो आज ही आया है।", "shot": "s14"},
-    {"hi": "तो इक्कीस साल से मेरे साथ कौन रह रहा था? कमेंट में लिखो, पार्ट टू।", "shot": "s15"}
-  ]
+ "title": "Ek bhai zyada, Part 1",
+ "voice": {
+  "name": "Charon",
+  "style": "tense, quiet storyteller"
+ },
+ "phrases": [
+  {
+   "hi": "सुबह आँख खुली, तो मेरा छोटा भाई दो था।",
+   "shot": "s01",
+   "en": "Subah aankh khuli, toh mera chhota bhai do tha."
+  },
+  {
+   "hi": "दोनों एक साथ बोले, उठ भैया, नाश्ता ठंडा हो रहा है।",
+   "shot": "s01",
+   "en": "Dono ek saath bole, uth bhaiya, naashta thanda ho raha hai."
+  },
+  {
+   "hi": "और घर में किसी को ये अजीब नहीं लग रहा था।",
+   "shot": "s02",
+   "en": "Aur ghar mein kisi ko ye ajeeb nahi lag raha tha."
+  },
+  {
+   "hi": "नाश्ते पर मम्मी ने चुपचाप पाँच थालियाँ लगाईं। पापा अख़बार पढ़ते रहे।",
+   "shot": "s03",
+   "en": "Naashte par mummy ne chupchaap paanch thaaliyan lagaayin. Papa akhbaar padhte rahe."
+  },
+  {
+   "hi": "तभी मैंने देखा, एक रोहन उल्टे हाथ से खा रहा था।",
+   "shot": "s04",
+   "en": "Tabhi maine dekha, ek Rohan ulte haath se kha raha tha."
+  },
+  {
+   "hi": "मेरा रोहन तो हमेशा सीधे हाथ से खाता है।",
+   "shot": "s05",
+   "en": "Mera Rohan toh hamesha seedhe haath se khaata hai."
+  },
+  {
+   "hi": "मैंने भी वही किया जो सब कर रहे थे। कुछ नहीं।",
+   "shot": "s05",
+   "en": "Maine bhi wahi kiya jo sab kar rahe the. Kuch nahi."
+  },
+  {
+   "hi": "तीसरी रात, उल्टे हाथ वाला मेरे बिस्तर के पास बैठा, और धीरे से बोला, तुझे दिखता है ना?",
+   "shot": "s07",
+   "en": "Teesri raat, ulte haath wala mere bistar ke paas baitha, aur dheere se bola, tujhe dikhta hai na?"
+  },
+  {
+   "hi": "मैंने आँखें बंद रखीं। साँस तक नहीं ली।",
+   "shot": "s08",
+   "en": "Maine aankhein band rakhin. Saans tak nahi li."
+  },
+  {
+   "hi": "अगली सुबह दोनों मेरे सामने बैठ गए। भैया, मेरा नाम बताओ।",
+   "shot": "s09",
+   "en": "Agli subah dono mere saamne baith gaye. Bhaiya, mera naam batao."
+  },
+  {
+   "hi": "एक नाम लेता, तो मान लेता कि वो दो हैं। मैंने दोनों को देखकर कहा, रोहन।",
+   "shot": "s10",
+   "en": "Ek naam leta, toh maan leta ki woh do hain. Maine dono ko dekhkar kaha, Rohan."
+  },
+  {
+   "hi": "दोनों मुस्कुराए। और असली झटका अभी बाकी था।",
+   "shot": "s09",
+   "en": "Dono muskuraaye. Aur asli jhatka abhi baaki tha."
+  },
+  {
+   "hi": "मम्मी के पुराने बक्से में एक अस्पताल का कार्ड मिला। इक्कीस साल पुराना।",
+   "shot": "s11",
+   "en": "Mummy ke purane bakse mein ek aspatal ka card mila. Ikkees saal purana."
+  },
+  {
+   "hi": "जुड़वाँ, दो बेटे। और नाम सिर्फ़ एक।",
+   "shot": "s12",
+   "en": "Judwaan, do bete. Aur naam sirf ek."
+  },
+  {
+   "hi": "पीछे से मम्मी की आवाज़ आई, तुझे पता चल गया? ठीक है। बस उसे मत बताना।",
+   "shot": "s13",
+   "en": "Peeche se mummy ki aawaaz aayi, tujhe pata chal gaya? Theek hai. Bas use mat batana."
+  },
+  {
+   "hi": "किसे? मम्मी बोलीं, जो सीधे हाथ से खाता है। वो आज ही आया है।",
+   "shot": "s14",
+   "en": "Kise? Mummy boli, jo seedhe haath se khaata hai. Woh aaj hi aaya hai."
+  },
+  {
+   "hi": "तो इक्कीस साल से मेरे साथ कौन रह रहा था? कमेंट में लिखो, पार्ट टू।",
+   "shot": "s15",
+   "en": "Toh ikkees saal se mere saath kaun reh raha tha? Comment mein likho, Part 2."
+  }
+ ],
+ "red_words": [
+  "do",
+  "ajeeb",
+  "ulte",
+  "dikhta",
+  "naam",
+  "jhatka",
+  "judwaan",
+  "mat",
+  "aaj",
+  "kaun",
+  "part"
+ ]
 }

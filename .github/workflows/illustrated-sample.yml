@@ -23,9 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       groups: ${{ steps.g.outputs.groups }}
+      clips: ${{ steps.g.outputs.clips }}
     steps:
       - uses: actions/checkout@v4
       - id: g
+        env:
+          CLIPS: ${{ inputs.clips }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
@@ -34,6 +37,8 @@ jobs:
           n = 5
           groups = [','.join(ids[i::n]) for i in range(n)]
           print('groups=' + json.dumps([g for g in groups if g]))
+          c = [x.strip() for x in os.environ.get('CLIPS', '').split(',') if x.strip()]
+          print('clips=' + json.dumps(c or ['none']))
           PY
 
   speedtest:
@@ -79,6 +84,52 @@ jobs:
       - run: python auto/lib/tts.py $D
       - run: python -I illustrated/transcribe.py $D/build/vo_raw.wav $D/build/vo_transcript.txt
       - run: mkdir -p /tmp/v && cp $D/build/vo_raw.wav $D/build/vo_transcript.txt /tmp/v/ && bash illustrated/publish_out.sh /tmp/v ${{ inputs.reel }}/voice
+
+  clips-encode:
+    if: inputs.stage == 'clips'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.43.0 transformers accelerate safetensors sentencepiece ftfy imageio imageio-ffmpeg pillow
+      - run: mkdir -p $D/build && python illustrated/wan_clip.py encode $D
+      - uses: actions/upload-artifact@v4
+        with: {name: wan-embeds, path: '${{ env.D }}/build/wan_embeds.pt'}
+
+  clips:
+    needs: [setup, clips-encode]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        clip: ${{ fromJson(needs.setup.outputs.clips) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.43.0 transformers accelerate safetensors sentencepiece ftfy imageio imageio-ffmpeg pillow
+      - uses: actions/download-artifact@v4
+        with: {name: wan-embeds, path: '${{ env.D }}/build'}
+      - name: Get the pictures
+        run: |
+          git fetch -q --depth 1 origin illustrated-out
+          mkdir -p $D/build/img && git --work-tree=/tmp/out checkout FETCH_HEAD -- ${{ inputs.reel }}/img
+          cp /tmp/out/${{ inputs.reel }}/img/*.png $D/build/img/
+      - run: python illustrated/wan_clip.py render $D ${{ matrix.clip }}
+      - run: bash illustrated/publish_out.sh $D/build/clips ${{ inputs.reel }}/clips
 
   encode:
     if: inputs.stage == 'pictures'
