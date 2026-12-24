@@ -394,8 +394,8 @@ def cloth(name, top, width, length, mat, kind='towel', seed=0, face=0.0):
     elif kind == 'pants':
         panel(0.0, lambda v: width * (1.0 - 0.25 * v), length, 1.1)
     elif kind == 'saree':
-        panel(-0.015, lambda v: width, length, 0.2)
-        panel(0.015, lambda v: width, length * rnd.uniform(0.6, 0.85), 1.7)
+        panel(-0.03, lambda v: width, length, 0.2)
+        panel(0.03, lambda v: width * 0.98, length * rnd.uniform(0.6, 0.85), 0.2)
     else:
         panel(0.0, lambda v: width, length, rnd.uniform(0, 3))
     me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update()
@@ -441,6 +441,38 @@ def fabric(name, col):
     nt.links.new(n.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs[0], b.inputs['Normal'])
     MATS[key] = m
     return m
+
+
+# ------------------------------------------------------------------ doors
+
+DOOR_PAINT = [(0.42, 0.26, 0.14), (0.55, 0.36, 0.2), (0.2, 0.32, 0.38), (0.75, 0.72, 0.66), (0.35, 0.2, 0.12)]
+
+
+def balcony_door(name, base, lit, rnd):
+    """A balcony door as built in Mumbai flats: a painted wooden frame, two leaves each with a frosted glass panel
+    on top and a raised wooden panel below, a brass handle; when the room light is on the glass glows warm.
+    base: (x, y, z) of the middle of the door's foot on the wall face (wall at y)."""
+    x, y, z = base
+    paint = simple(f'doorpaint{rnd.randint(0, len(DOOR_PAINT) - 1)}', DOOR_PAINT[rnd.randint(0, len(DOOR_PAINT) - 1)], 0.55)
+    glass = (simple('door_glass_lit', (1.0, 0.8, 0.55), 0.4, emit=2.5, emit_col=(1.0, 0.75, 0.45)) if lit
+             else simple('door_glass', (0.55, 0.6, 0.62), 0.25))
+    brass = simple('brass', (0.8, 0.6, 0.25), 0.3, 0.9)
+    W, H = 1.1, 2.05
+    out = [box(f'{name}_frame', (x, y - 0.03, z + H / 2), (W + 0.16, 0.06, H + 0.08), paint, bevel=0.01, outline=0),
+           box(f'{name}_dark', (x, y - 0.035, z + H / 2), (W, 0.06, H), simple('door_gap', (0.05, 0.04, 0.03), 0.9),
+               bevel=0, outline=0)]
+    lw = W / 2 - 0.01
+    for i, sx in enumerate((-1, 1)):
+        cx = x + sx * W / 4
+        out.append(box(f'{name}_leaf{i}', (cx, y - 0.07, z + H / 2), (lw, 0.04, H - 0.02), paint, bevel=0.006, outline=0))
+        out.append(box(f'{name}_gl{i}', (cx, y - 0.092, z + H * 0.7), (lw - 0.14, 0.01, H * 0.42), glass, bevel=0, outline=0))
+        for j, zz in enumerate((H * 0.47, H * 0.25)):
+            out.append(box(f'{name}_pn{i}{j}', (cx, y - 0.095, z + zz), (lw - 0.16, 0.012, H * 0.17), paint, bevel=0.012,
+                           outline=0))
+        out.append(box(f'{name}_mid{i}', (cx, y - 0.093, z + H * 0.48), (lw - 0.1, 0.012, 0.05), paint, bevel=0.004, outline=0))
+    out.append(cyl(f'{name}_handle', (x - 0.06, y - 0.12, z + 1.0), 0.012, 0.16, brass, outline=0))
+    out.append(cyl(f'{name}_handle2', (x + 0.06, y - 0.12, z + 1.0), 0.012, 0.16, brass, outline=0))
+    return out
 
 
 # ------------------------------------------------------------------ the building
@@ -501,23 +533,27 @@ def building(origin, floors=7, bays=5, bay_w=3.2, depth=9.0, floor_h=3.0, color=
                     add(box(f'b{seed}_bside{f}_{k}{s}', (x + s * (bay_w - 0.4) / 2, oy - 0.6, z0 + 0.65), (0.04, 1.0, 0.8),
                             grill, bevel=0, outline=0))
                 lit_here = rnd.random() < evening_lights
-                add(box(f'b{seed}_door{f}_{k}', (x, oy - 0.02, z0 + 1.15), (1.0, 0.06, 2.0), lit if lit_here else glass,
-                        bevel=0, outline=0))
-                add(box(f'b{seed}_dfr{f}_{k}', (x, oy - 0.04, z0 + 1.15), (1.12, 0.05, 2.1), frame, bevel=0, outline=0))
+                for o in balcony_door(f'b{seed}_door{f}_{k}', (x, oy, z0 + 0.2), lit_here, rnd):
+                    add(o)
                 if rnd.random() < laundry:
                     pts = sag(Vector((x - bay_w / 2 + 0.3, oy - 0.9, z0 + 2.2)), Vector((x + bay_w / 2 - 0.3, oy - 0.9, z0 + 2.2)), 0.06)
                     from toon import wire
                     add(wire(f'b{seed}_line{f}_{k}', pts, 0.006, simple('rope', (0.85, 0.85, 0.8))))
-                    nclo = rnd.randint(2, 4)
-                    xs = sorted(rnd.uniform(x - bay_w / 2 + 0.5, x + bay_w / 2 - 0.5) for _ in range(nclo))
-                    for c, cx in enumerate(xs):
+                    # hang pieces left to right with a gap between them, so no two ever pass through each other
+                    cx = x - bay_w / 2 + 0.35; c = 0; used = []
+                    while c < 4:
                         kind = rnd.choice(['towel', 'shirt', 'saree', 'pants', 'towel'])
                         wid = {'towel': 0.5, 'shirt': 0.45, 'saree': 0.7, 'pants': 0.4}[kind] * rnd.uniform(0.85, 1.15)
                         L = {'towel': 0.75, 'shirt': 0.7, 'saree': 1.3, 'pants': 0.95}[kind] * rnd.uniform(0.85, 1.1)
-                        col = rnd.choice(CLOTH)
+                        span = wid * (1.6 if kind == 'shirt' else 1.0)
+                        if cx + span > x + bay_w / 2 - 0.35:
+                            break
+                        cx += span / 2
+                        col = rnd.choice([cc for cc in CLOTH if cc not in used] or CLOTH); used.append(col)
                         for o in cloth(f'b{seed}_cl{f}_{k}_{c}', (cx, oy - 0.9, z0 + 2.2), wid, L,
                                        fabric(f'{CLOTH.index(col)}', col), kind, seed * 100 + f * 10 + k + c):
                             add(o)
+                        cx += span / 2 + rnd.uniform(0.08, 0.2); c += 1
                 if rnd.random() < 0.6:
                     add(cyl(f'b{seed}_pot{f}_{k}', (x + bay_w / 2 - 0.5, oy - 0.85, z0 + 0.32), 0.14, 0.28, pot, outline=0))
                     for i in range(5):
@@ -587,6 +623,85 @@ SHOP_NAMES = ['PATEL KIRANA STORES', 'RAJU XEROX & STD', 'MUMBAI CHAI CENTRE', '
               'FRESH FRUIT MART', 'DESAI MEDICAL', 'MAHESH VADA PAV']
 
 
+def _packet_mats():
+    return [simple(f'pk{i}', c, 0.45) for i, c in enumerate([(0.85, 0.15, 0.12), (0.95, 0.75, 0.1), (0.1, 0.35, 0.75),
+                                                              (0.2, 0.6, 0.25), (0.95, 0.5, 0.1), (0.55, 0.2, 0.55),
+                                                              (0.9, 0.9, 0.85), (0.2, 0.2, 0.22)])]
+
+
+def shop_stock(name, shop, x, y, bay_w, shelf_m, rnd, add):
+    """Fill a shop's back wall with what it sells, so a kirana, a tailor, a medical shop and a sweet shop each look
+    like themselves: packets and steel dabbas and sacks; rolls of cloth; small white medicine boxes; trays of
+    round sweets; fruit in crates; phones and covers; bulbs and wire coils."""
+    s = shop.upper(); w = bay_w - 0.7
+    kind = ('tailor' if 'TAILOR' in s else 'medical' if 'MEDICAL' in s or 'OPTIC' in s else 'sweets' if 'SWEET' in s or 'VADA' in s
+            else 'fruit' if 'FRUIT' in s else 'mobile' if 'MOBILE' in s or 'XEROX' in s else 'electric' if 'ELECTRIC' in s
+            else 'salon' if 'SALOON' in s or 'SALON' in s else 'chai' if 'CHAI' in s else 'kirana')
+    pk = _packet_mats(); steel = simple('steel2', (0.78, 0.78, 0.8), 0.25, 1.0)
+    rows = 4 if kind != 'salon' else 0
+    for r in range(rows):
+        z = 0.5 + r * 0.55
+        add(box(f'{name}_shelf{r}', (x, y, z), (bay_w - 0.6, 0.35, 0.03), shelf_m, bevel=0, outline=0))
+        i = 0; px = x - w / 2
+        while px < x + w / 2 - 0.1:
+            if kind == 'kirana':
+                c = rnd.random()
+                if c < 0.25:
+                    o = cyl(f'{name}_d{r}_{i}', (px + 0.06, y, z + 0.11), 0.06, 0.2, steel, outline=0); step = 0.14
+                elif c < 0.4 and r == 0:
+                    o = box(f'{name}_sack{i}', (px + 0.15, y, z + 0.2), (0.3, 0.28, 0.38), simple('sack', (0.8, 0.72, 0.55), 0.95),
+                            bevel=0.08, outline=0); o.modifiers['bv'].segments = 4; step = 0.34
+                else:
+                    h = rnd.uniform(0.12, 0.3); o = box(f'{name}_p{r}_{i}', (px + 0.05, y, z + h / 2 + 0.015), (0.09, 0.16, h),
+                                                        rnd.choice(pk), bevel=0.004, outline=0); step = 0.11
+            elif kind == 'tailor':
+                col = rnd.choice(CLOTH)
+                o = cyl(f'{name}_bolt{r}_{i}', (px + 0.08, y, z + 0.09), 0.075, 0.3, fabric(f'{CLOTH.index(col)}', col),
+                        rot=(math.radians(90), 0, 0), outline=0); step = 0.17
+            elif kind == 'medical':
+                h = rnd.uniform(0.05, 0.1)
+                o = box(f'{name}_m{r}_{i}', (px + 0.04, y, z + h / 2 + 0.015), (0.07, 0.12, h),
+                        simple(f'med{i % 3}', [(0.95, 0.95, 0.95), (0.9, 0.95, 1.0), (0.95, 0.92, 0.85)][i % 3], 0.4),
+                        bevel=0.003, outline=0); step = 0.085
+            elif kind == 'sweets':
+                o = box(f'{name}_tray{r}_{i}', (px + 0.2, y, z + 0.03), (0.38, 0.3, 0.03), steel, bevel=0.005, outline=0)
+                sw = rnd.choice([(0.95, 0.7, 0.2), (0.85, 0.85, 0.75), (0.95, 0.55, 0.15), (0.6, 0.35, 0.15)])
+                for a in range(6):
+                    add(sph(f'{name}_sw{r}_{i}_{a}', (px + 0.07 + (a % 3) * 0.12, y - 0.06 + (a // 3) * 0.12, z + 0.08), 0.045,
+                            simple(f'sweet{sw[0]:.2f}', sw, 0.5)))
+                step = 0.42
+            elif kind == 'fruit':
+                o = box(f'{name}_crate{r}_{i}', (px + 0.2, y, z + 0.08), (0.38, 0.3, 0.14), simple('crate', (0.6, 0.45, 0.28), 0.8),
+                        bevel=0.005, outline=0)
+                fc = rnd.choice([(0.95, 0.5, 0.05), (0.8, 0.1, 0.1), (0.3, 0.6, 0.15), (0.95, 0.85, 0.2)])
+                for a in range(8):
+                    add(sph(f'{name}_fr{r}_{i}_{a}', (px + 0.06 + (a % 4) * 0.09, y - 0.06 + (a // 4) * 0.12, z + 0.17), 0.05,
+                            simple(f'fruit{fc[0]:.2f}', fc, 0.45)))
+                step = 0.42
+            elif kind == 'mobile':
+                o = box(f'{name}_ph{r}_{i}', (px + 0.04, y + 0.1, z + 0.09), (0.07, 0.01, 0.15),
+                        simple(f'cover{i % 4}', [(0.05, 0.05, 0.05), (0.7, 0.1, 0.2), (0.1, 0.3, 0.7), (0.85, 0.85, 0.85)][i % 4], 0.4),
+                        bevel=0.004, outline=0); step = 0.11
+            elif kind == 'electric':
+                if i % 2:
+                    o = sph(f'{name}_bulb{r}_{i}', (px + 0.06, y, z + 0.08), 0.055, simple('bulb', (0.95, 0.95, 0.9), 0.2, emit=0.5))
+                else:
+                    o = torus(f'{name}_coil{r}_{i}', (px + 0.08, y, z + 0.1), 0.07, 0.022,
+                              simple(f'wire{i % 3}', [(0.8, 0.1, 0.1), (0.1, 0.1, 0.8), (0.1, 0.6, 0.2)][i % 3], 0.4))
+                    o.rotation_euler = (math.radians(90), 0, 0)
+                step = 0.17
+            else:   # chai: glasses and kettles
+                o = cyl(f'{name}_gls{r}_{i}', (px + 0.04, y, z + 0.06), 0.03, 0.1, simple('chai_glass', (0.75, 0.55, 0.3), 0.1),
+                        outline=0); step = 0.08
+            add(o); px += step; i += 1
+    if kind == 'salon':
+        add(box(f'{name}_mirror', (x, y + 0.12, 1.5), (bay_w - 0.8, 0.02, 1.0), simple('mirror', (0.85, 0.88, 0.9), 0.02, 1.0),
+                bevel=0, outline=0))
+        o = prop('BarberShopChair_01', (x, y - 0.9, 0.2), 180, height=1.1)
+        if o:
+            add(o)
+
+
 def shop_front(ox, oy, W, bays, bay_w, floor_h, rnd, seed, add, trim):
     """Ground-floor shops you can see into: a lit room 2.5 m deep behind each opening, shelves of goods, a
     counter, a rolling shutter pulled part way down, a signboard and a tin awning; pillars between shops."""
@@ -611,15 +726,8 @@ def shop_front(ox, oy, W, bays, bay_w, floor_h, rnd, seed, add, trim):
         add(box(f'b{seed}_tube{k}', (x, oy + d - 0.1, floor_h - 0.4), (1.2, 0.05, 0.05),
                 simple('tube', (1, 1, 1), 0.3, emit=12, emit_col=(0.95, 0.98, 1.0)), bevel=0, outline=0))
         lamp = light('POINT', (x, oy + 1.2, floor_h - 0.5), 60, (1.0, 0.93, 0.85), 0.3)
-        # shelves with goods on the back wall
-        for r in range(4):
-            z = 0.5 + r * 0.55
-            add(box(f'b{seed}_shelf{k}_{r}', (x, oy + d - 0.2, z), (bay_w - 0.6, 0.35, 0.03), counter_m, bevel=0, outline=0))
-            nb = int((bay_w - 0.7) / 0.16)
-            for i in range(nb):
-                hgt = rnd.uniform(0.15, 0.35)
-                add(box(f'b{seed}_g{k}_{r}_{i}', (x - (bay_w - 0.7) / 2 + i * 0.16 + 0.08, oy + d - 0.22, z + 0.015 + hgt / 2),
-                        (0.12, 0.2, hgt), rnd.choice(goods), bevel=0.005, outline=0))
+        # shelves on the back wall, stocked for what this shop sells
+        shop_stock(f'b{seed}_g{k}', names[k % len(names)], x, oy + d - 0.2, bay_w, counter_m, rnd, add)
         add(box(f'b{seed}_ctr{k}', (x, oy + 0.6, 0.65), (bay_w - 0.8, 0.5, 0.9), counter_m, bevel=0.01, outline=0))
         up = rnd.uniform(0.0, 0.25)       # shutter mostly rolled up, a little showing
         add(box(f'b{seed}_shut{k}', (x, oy - 0.02, floor_h - 0.45 - up * 0.6), (bay_w - 0.35, 0.06, 0.5 + up * 1.2), shutter,

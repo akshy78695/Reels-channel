@@ -22,12 +22,17 @@ reasons. A reel passes only when every point passes.
 - PASS: a room has a real floor and wall texture (tiles, plaster), skirting, a switchboard, curtains, at least 8
   props that fit the place (steel dabbas, a calendar, shoes by the door), and light from a real source.
 - FAIL (Dec 24 "Roommates AC War", "PG Room Makeover"): bare rooms, flat coloured walls, a rod floating in the air.
-- Rule: no flat untextured wall in frame; nothing floats; every prop rests on something.
+- FAIL (Dec 24 proof, round 4): blank white slabs for doors; shelves of plain coloured blocks; a tailor stocked like a
+  kirana; two cloths on a line passing through each other.
+- Rule: no flat untextured wall in frame; nothing floats; every prop rests on something; no two objects pass
+  through each other; a shop's stock matches what it sells; doors have frames, panels and handles.
 
 ## 3. People look their age and role
 - PASS: a 40-year-old has a heavier build, a moustache or grey at the temples, and dresses like it; a student
   looks like a student; a mother in a kitchen looks like a mother.
 - FAIL (Dec 24 "AC War"): 40-year-old Sharma ji looks as young as Rahul.
+- FAIL (Dec 24 proof, round 4): two shopkeepers who look like the same man in the same blue shirt. No two people
+  in a shot share the same clothes, hair and build.
 
 ## 4. The body, hands and camera act the line (our 3D faces can't change expression)
 - PASS: the emotion is shown by what a viewer can see change: hands to the head, a phone dropping, someone

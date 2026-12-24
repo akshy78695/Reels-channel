@@ -3,6 +3,7 @@ shot 1: the camera rises from the street up the front of a 7-floor apartment blo
 shot 2: street level close-up: a rickshaw waiting, a chai counter, people doing everyday things.
 shot 3: a balcony close-up: clothes drying on the line, plants, grills, AC box."""
 import math
+import bpy
 from toon import *
 from city import *
 from people import *
@@ -38,7 +39,7 @@ def street_set(n, people=True):
     c = person('c', 'man_middle', clothes=['male_casualsuit02', 'shoes05'], hair='short02', tone='brown')
     c.place((6.6, -1.6), face=250); c.talk(1, n, seed=1)
     # the shopkeeper behind the Patel Kirana counter
-    sk = person('sk', 'man_middle', clothes=['male_casualsuit02', 'shoes05'], hair='short02', tone='brown')
+    sk = person('sk', 'man_middle', outfit='kurta_pyjama', outfit_color=(0.85, 0.8, 0.6), hair='short04', tone='wheatish')
     sk.place((-5.6, 1.1), face=0); sk.talk(1, n, seed=3)
     breeze(n)
 
@@ -61,7 +62,11 @@ def build(shot, dur, fps):
     else:
         street_set(n, people=False); breeze(n, 7.0)
         cam.data.lens = 35
-        # third floor balcony of the main block (bay 2): z0 = 9 m
-        key(cam, 'location', 1, (-1.2, -6.0, 10.4)); key(cam, 'location', n, (-0.3, -5.2, 10.6))
-        key(tgt, 'location', 1, (0.0, -0.9, 10.6)); key(tgt, 'location', n, (0.2, -0.9, 10.7))
+        # the lowest balcony of the main block that has washing on its line
+        bpy.context.view_layer.update()
+        c = sorted((o for o in bpy.data.objects if o.name.startswith('b1_cl') and o.type == 'MESH'),
+                   key=lambda o: o.matrix_world.translation.z)[0]
+        p = c.matrix_world.translation
+        key(cam, 'location', 1, (p.x - 1.0, p.y - 5.0, p.z - 0.2)); key(cam, 'location', n, (p.x - 0.2, p.y - 4.3, p.z))
+        key(tgt, 'location', 1, (p.x, p.y + 0.6, p.z - 0.6)); key(tgt, 'location', n, (p.x + 0.2, p.y + 0.6, p.z - 0.5))
     return None
