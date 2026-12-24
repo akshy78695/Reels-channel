@@ -1,12 +1,55 @@
 {
-  "size": [480, 832], "frames": 49, "steps": 16, "guidance": 5.0,
-  "clips": [
-    {"id": "c01", "image": "s01", "seed": 41, "prompt": "2D illustrated cartoon animation: the two identical young men lean further over the edge of the top bunk, tilt their heads at the same moment and speak, mouths moving together, the curtain sways a little, camera still"},
-    {"id": "c03", "image": "s03", "seed": 43, "prompt": "2D illustrated cartoon animation: the mother sets a steel plate down on the table, the father turns a page of his newspaper, the twins tear paratha and eat, natural small movements, camera slowly pushes in"},
-    {"id": "c07", "image": "s07", "seed": 47, "prompt": "2D illustrated cartoon animation at night: the kneeling young man slowly leans closer to the sleeping man's ear and whispers, lips moving, the sleeping man stays still, moonlight, very slow camera push in"},
-    {"id": "c09", "image": "s09", "seed": 49, "prompt": "2D illustrated cartoon animation: the two identical young men on the sofa lean forward together, tilt their heads to the same side and smile wider at the same time, camera slowly pushes in"},
-    {"id": "c11", "image": "s11", "seed": 51, "prompt": "2D illustrated cartoon animation: the kneeling man pulls the old tin trunk toward himself and lifts an old card out of it with one hand, looks at it, lamp light flickers softly"},
-    {"id": "c13", "image": "s13", "seed": 53, "prompt": "2D illustrated cartoon animation: the mother takes one slow step forward into the room and folds her hands, the end of her saree moves, her face stays calm, camera slowly pushes in"},
-    {"id": "c14", "image": "s14", "seed": 54, "prompt": "2D illustrated cartoon animation: the two identical young men in the doorway glance at each other and back, the one on the right raises the steel glass in his right hand and sips, camera still"}
-  ]
+ "size": [
+  480,
+  832
+ ],
+ "frames": 49,
+ "steps": 16,
+ "guidance": 5.0,
+ "clips": [
+  {
+   "id": "c01",
+   "image": "s01",
+   "seed": 41,
+   "prompt": "2D illustrated cartoon animation: the two identical young men lean further over the edge of the top bunk, tilt their heads at the same moment and speak, mouths moving together, the curtain sways a little, camera still"
+  },
+  {
+   "id": "c03",
+   "image": "s03",
+   "seed": 43,
+   "prompt": "2D illustrated cartoon animation: the mother sets a steel plate down on the table, the father turns a page of his newspaper, the twins tear paratha and eat, natural small movements, camera slowly pushes in"
+  },
+  {
+   "id": "c07",
+   "image": "s07",
+   "seed": 47,
+   "prompt": "2D illustrated cartoon animation at night: the kneeling young man slowly leans closer to the sleeping man's ear and whispers, lips moving, the sleeping man stays still, moonlight, very slow camera push in"
+  },
+  {
+   "id": "c09",
+   "image": "s09",
+   "seed": 49,
+   "prompt": "2D illustrated cartoon animation: the two identical young men on the sofa lean forward together, tilt their heads to the same side and smile wider at the same time, camera slowly pushes in"
+  },
+  {
+   "id": "c11",
+   "image": "s11",
+   "seed": 51,
+   "prompt": "2D illustrated cartoon animation: the kneeling man pulls the old tin trunk toward himself and lifts an old card out of it with one hand, looks at it, lamp light flickers softly"
+  },
+  {
+   "id": "c13",
+   "image": "s13",
+   "seed": 53,
+   "prompt": "2D illustrated cartoon animation: the mother takes one slow step forward into the room and folds her hands, the end of her saree moves, her face stays calm, camera slowly pushes in",
+   "reject": "face drifts: mother loses her glasses and grey hair after half a second"
+  },
+  {
+   "id": "c14",
+   "image": "s14",
+   "seed": 54,
+   "prompt": "2D illustrated cartoon animation: the two identical young men in the doorway glance at each other and back, the one on the right raises the steel glass in his right hand and sips, camera still",
+   "note": "GitHub machine was lost mid-render on Dec 24"
+  }
+ ]
 }

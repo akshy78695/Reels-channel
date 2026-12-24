@@ -14,7 +14,7 @@ FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'auto', 'a
 spec = json.load(open(os.path.join(REEL, 'reel.json')))
 clips = json.load(open(os.path.join(REEL, 'clips.json')))['clips']
 FLIP = {x['id'] for x in json.load(open(os.path.join(REEL, 'shots.json')))['shots'] if x.get('flip')}
-clip_for = {c['image']: os.path.join(OUT, 'clips', c['id'] + '.mp4') for c in clips}
+clip_for = {c['image']: os.path.join(OUT, 'clips', c['id'] + '.mp4') for c in clips if not c.get('reject')}
 B = os.path.join(OUT, 'build'); os.makedirs(B, exist_ok=True)
 
 # ---------- voice: shorten pauses, then time the phrases ----------
