@@ -1,0 +1,252 @@
+{
+ "id": "2026-12-25-a",
+ "title": "Party Andar Ya Balcony Mein",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "warm, playful young Hindi storyteller",
+  "tempo": 1.05
+ },
+ "keywords": [
+  "PARTY",
+  "BALCONY",
+  "TAANA",
+  "BENCH",
+  "LIGHTS",
+  "AAINA",
+  "SHELF",
+  "NEELA DARWAAZA"
+ ],
+ "overlays": [
+  {
+   "text": "PARTY ANDAR YA BALCONY?",
+   "from": 0,
+   "to": 0,
+   "kind": "big",
+   "y": 380,
+   "color": "yellow"
+  },
+  {
+   "text": "7 DIN",
+   "from": 5,
+   "to": 5,
+   "kind": "box",
+   "y": 360,
+   "color": "white"
+  },
+  {
+   "text": "TAANA 1: BAITHENGE KAHAN?",
+   "from": 6,
+   "to": 6,
+   "kind": "box",
+   "y": 350,
+   "color": "white"
+  },
+  {
+   "text": "Rs 1200",
+   "from": 6,
+   "to": 7,
+   "kind": "box",
+   "y": 470,
+   "color": "yellow"
+  },
+  {
+   "text": "TAANA 2: ANDHERA",
+   "from": 8,
+   "to": 8,
+   "kind": "box",
+   "y": 350,
+   "color": "white"
+  },
+  {
+   "text": "Rs 400",
+   "from": 8,
+   "to": 9,
+   "kind": "box",
+   "y": 470,
+   "color": "yellow"
+  },
+  {
+   "text": "TAANA 3: GEELE KAPDE",
+   "from": 10,
+   "to": 10,
+   "kind": "box",
+   "y": 350,
+   "color": "white"
+  },
+  {
+   "text": "TAANA 4: KHAANA KAHAN?",
+   "from": 11,
+   "to": 11,
+   "kind": "box",
+   "y": 350,
+   "color": "white"
+  },
+  {
+   "text": "ASLI TWIST!",
+   "from": 12,
+   "to": 12,
+   "kind": "big",
+   "y": 420,
+   "color": "red"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 18,
+   "to": 18,
+   "kind": "big",
+   "y": 380,
+   "color": "yellow"
+  }
+ ],
+ "end_card": {
+  "question": "Party andar ya balcony mein?",
+  "note": "Bhejo us dost ko jo har kamre ko chhota bolta hai",
+  "helpline": false
+ },
+ "end_seconds": 2.5,
+ "music": "warm",
+ "grade": "warm",
+ "cover": {
+  "shot": 17,
+  "u": 0.5,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Dost Hanse Chhote Kamre Par",
+    "white",
+    105
+   ],
+   [
+    "7 Din Baad...",
+    "yellow",
+    130
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Dost hanse chhote kamre par... 7 din baad? 🏠🎉 #shorts",
+   "description": "Rohan ke chhote se kamre par dost hanse. Har taane ka jawab ek sasta idea: fold hone wali bench, peeli lights aur aaina, chhat wala kapde ka stand, deewar wali table. Aap bhi try kar sakte hain!\n\nFollow @ek.tha.kissa for more desi kissas.",
+   "tags": [
+    "ekthakissa",
+    "roommakeover",
+    "smallroom",
+    "1rk",
+    "mumbai",
+    "hindistory"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Party andar hogi ya balcony mein? 😂🏠\n\nRohan ke chhote kamre par dost hanse... aur har taane ka jawab ek sasta idea bana. Bench Rs 1200, lights Rs 400, aaina, chhat wala stand, fold table.\n\nBhejo us dost ko jo har kamre ko chhota bolta hai!\nAap hote to party kahan karte, andar ya balcony? Comment karo 👇\n#ekthakissa #roommakeover #smallroomideas #1rk #mumbai"
+  }
+ },
+ "phrases": [
+  {
+   "hi": "पार्टी अंदर होगी या बालकनी में?",
+   "cap": "Party andar hogi ya balcony mein?",
+   "shot": 1
+  },
+  {
+   "hi": "रोहन के बर्थडे में सात दिन बचे थे, और दोस्त उसका छोटा सा कमरा देखकर हँस रहे थे।",
+   "cap": "Rohan ke birthday mein saat din bache the, aur dost uska chhota sa kamra dekhkar hans rahe the.",
+   "shot": 2
+  },
+  {
+   "hi": "बैठेंगे कहाँ? यहाँ तो एक कुर्सी भी नहीं!",
+   "cap": "Baithenge kahan? Yahan to ek kursi bhi nahi!",
+   "shot": 3
+  },
+  {
+   "hi": "और इतना अँधेरा, मोमबत्ती लेकर आऊँ क्या?",
+   "cap": "Aur itna andhera, mombatti lekar aaun kya?",
+   "shot": 4
+  },
+  {
+   "hi": "ऊपर से ये गीले कपड़े, कमरा है या धोबी घाट?",
+   "cap": "Upar se ye geele kapde, kamra hai ya dhobi ghaat?",
+   "shot": 5
+  },
+  {
+   "hi": "रोहन बस मुस्कुराया, और बोला, सात दिन बाद आना।",
+   "cap": "Rohan bas muskuraya, aur bola, saat din baad aana.",
+   "shot": 6
+  },
+  {
+   "hi": "पहला ताना, बैठेंगे कहाँ? दीवार पर मुड़ने वाली बेंच, बारह सौ रुपये की।",
+   "cap": "Pehla taana, baithenge kahan? Deewar par mudne wali bench, 1200 rupaye ki.",
+   "shot": 7
+  },
+  {
+   "hi": "चार दोस्त आराम से, और नीचे जूतों की जगह भी।",
+   "cap": "Chaar dost aaraam se, aur neeche jooton ki jagah bhi.",
+   "shot": 8
+  },
+  {
+   "hi": "दूसरा ताना, अँधेरा। दीवार पर हल्का पीला रंग, और चार सौ रुपये की पीली लाइटें।",
+   "cap": "Doosra taana, andhera. Deewar par halka peela rang, aur 400 rupaye ki peeli lights.",
+   "shot": 9
+  },
+  {
+   "hi": "सामने एक बड़ा आईना, और कमरा दुगुना बड़ा दिखने लगा।",
+   "cap": "Saamne ek bada aaina, aur kamra duguna bada dikhne laga.",
+   "shot": 10
+  },
+  {
+   "hi": "तीसरा ताना, गीले कपड़े। छत वाला स्टैंड, रस्सी खींचो और कपड़े ऊपर।",
+   "cap": "Teesra taana, geele kapde. Chhat wala stand, rassi kheencho aur kapde upar.",
+   "shot": 11
+  },
+  {
+   "hi": "चौथा, खाना कहाँ रखोगे? दीवार से खुलने वाली टेबल।",
+   "cap": "Chautha, khaana kahan rakhoge? Deewar se khulne wali table.",
+   "shot": 12
+  },
+  {
+   "hi": "पर असली ट्विस्ट तो पार्टी से एक रात पहले आया।",
+   "cap": "Par asli twist to party se ek raat pehle aaya.",
+   "shot": 13
+  },
+  {
+   "hi": "एक पेंच ढीला था, और पूरी शेल्फ़ किताबों समेत नीचे!",
+   "cap": "Ek pench dheela tha, aur poori shelf kitaabon samet neeche!",
+   "shot": 13
+  },
+  {
+   "hi": "रोहन ने हार नहीं मानी। लोहे के ब्रैकेट लगाए, और शेल्फ़ पहले से मज़बूत।",
+   "cap": "Rohan ne haar nahi maani. Lohe ke bracket lagaye, aur shelf pehle se mazboot.",
+   "shot": 14
+  },
+  {
+   "hi": "सातवें दिन दोस्त आए, और दरवाज़े पर ही रुक गए।",
+   "cap": "Saatve din dost aaye, aur darwaaze par hi ruk gaye.",
+   "shot": 15
+  },
+  {
+   "hi": "भाई, ग़लत कमरे में तो नहीं आ गए? बस ये नीला दरवाज़ा वही था।",
+   "cap": "Bhai, galat kamre mein to nahi aa gaye? Bas ye neela darwaaza wahi tha.",
+   "shot": 16
+  },
+  {
+   "hi": "पार्टी अंदर ही हुई, और बालकनी में कोई नहीं गया।",
+   "cap": "Party andar hi hui, aur balcony mein koi nahi gaya.",
+   "shot": 17
+  },
+  {
+   "hi": "अगले पार्ट में रोहन की रसोई की बारी है, फ़ॉलो कीजिए।",
+   "cap": "Agle part mein Rohan ki rasoi ki baari hai, follow kijiye.",
+   "shot": 17
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजिए जो हर कमरे को छोटा बोलता है।",
+   "cap": "Ye reel us dost ko bhejiye jo har kamre ko chhota bolta hai.",
+   "cta": true
+  },
+  {
+   "hi": "आप होते तो पार्टी कहाँ करते, अंदर या बालकनी में?",
+   "cap": "Aap hote to party kahan karte, andar ya balcony mein?",
+   "cta": true
+  }
+ ]
+}
