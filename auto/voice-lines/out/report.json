@@ -1,0 +1,23 @@
+{
+ "padlock-en": {
+  "model": "gemini-3.8-flash-tts",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "transcript": "[ 0m0s110ms - 0m3s240ms ] Why does your padlock have a second hole that fits no key?\n[ 0m4s380ms - 0m5s60ms ] It's an emergency exit.\n[ 0m6s320ms - 0m6s580ms ] For rain.\n[ 0m7s350ms - 0m8s300ms ] Rain gets in from the top.\n[ 0m8s920ms - 0m11s600ms ] And with no way out, it sits there for days.\n[ 0m12s20ms - 0m14s350ms ] and the inside rusts shut.\n[ 0m15s90ms - 0m17s540ms ] So the tiny hole lets it drip right out.\n[ 0m18s310ms - 0m19s10ms ] Good news.\n[ 0m19s400ms - 0m20s770ms ] Your lock can survive the rain.\n[ 0m21s630ms - 0m22s230ms ] Bad news.\n[ 0m23s220ms - 0m24s80ms ] You locked the key inside.\n[ 0m25s280ms - 0m25s860ms ] Easy fix.\n[ 0m26s640ms - 0m27s660ms ] Plug the hole.\n[ 0m28s490ms - 0m29s440ms ] And wait 40 years.\n[ 0m30s330ms - 0m31s70ms ] Here's your key.\n[ 0m31s930ms - 0m34s130ms ] Now, you just need a lock."
+ },
+ "padlock-hi": {
+  "model": "gemini-3.8-flash-tts",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "transcript": "[ 0m0s110ms - 0m3s560ms ] आपके ता"
+ },
+ "octopus-en": {
+  "model": "gemini-3.8-flash-tts",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "transcript": "[ 0m"
+ },
+ "octopus-hi": {
+  "gemini-3.8-flash-tts": "generateContent: HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.g",
+  "model": "gemini-3.8-flash-lite-tts",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "transcript": "[ 0m0s110ms - 0m7s740ms ] ये ऑक्टोपस एक्वेरियम से भाग गया था, सच में 2016 की एक रात, ढक्कन थोड़ा सा खुला रह गया, वो चुपके से बाहर निकला, कुछ नहीं हुआ, फिर ड्रेन पाइप में घुस गया।\n[ 0m11s120ms - 0m15s480ms ] 50 मीटर बाद समुद्र, वो फिर कभी नहीं मिला।\n[ 0m16s88ms - 0m18s128ms ] गुड न्यूज: समुद्र बहुत बड़ा है।\n[ 0m18s248ms - 0m21s88ms ] बैड न्यूज: शार्क भी बहुत बड़ी है।\n[ 0m21s318ms - 0m25s38ms ] सिंपल है, घर चलो और ढक्कन पर ताला लगाओ।\n[ 0m25s388ms - 0m28s198ms ] अब अंदर कोई नहीं आएगा, ना बाहर जाएगा।"
+ }
+}
