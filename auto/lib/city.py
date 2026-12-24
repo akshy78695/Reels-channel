@@ -412,6 +412,18 @@ def cloth(name, top, width, length, mat, kind='towel', seed=0, face=0.0):
     return out
 
 
+def breeze(n, amount=5.0, seed=0):
+    """Let every piece of washing in the scene sway gently in the wind over frames 1..n (each on its own beat)."""
+    rnd = random.Random(seed)
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.modifiers.get('th') and '_cl' in o.name:
+            ph = rnd.uniform(0, 6.28); per = rnd.uniform(40, 70); a = math.radians(amount * rnd.uniform(0.6, 1.2))
+            base = o.rotation_euler.copy()
+            for f in range(1, n + 1, 6):
+                o.rotation_euler = (base.x + a * math.sin(f / per * 6.28 + ph), base.y, base.z + 0.3 * a * math.sin(f / per * 4 + ph))
+                o.keyframe_insert('rotation_euler', frame=f)
+
+
 def fabric(name, col):
     """Cotton cloth: the colour with a faint woven bump and soft sheen."""
     key = f'fab_{name}'

@@ -37,6 +37,10 @@ def street_set(n, people=True):
     k.place((-3.3, 1.2), face=0); k.talk(1, n, seed=2)
     c = person('c', 'man_middle', clothes=['male_casualsuit02', 'shoes05'], hair='short02', tone='brown')
     c.place((6.6, -1.6), face=250); c.talk(1, n, seed=1)
+    # the shopkeeper behind the Patel Kirana counter
+    sk = person('sk', 'man_middle', clothes=['male_casualsuit02', 'shoes05'], hair='short02', tone='brown')
+    sk.place((-5.6, 1.1), face=0); sk.talk(1, n, seed=3)
+    breeze(n)
 
 
 def build(shot, dur, fps):
@@ -49,11 +53,13 @@ def build(shot, dur, fps):
         key(tgt, 'location', 1, (3.0, 1.0, 4.5)); key(tgt, 'location', n, (2.0, 1.0, 11.0))
     elif shot == 2:
         street_set(n)
-        cam.data.lens = 30
-        key(cam, 'location', 1, (-6.5, -7.8, 1.45)); key(cam, 'location', n, (-5.2, -7.2, 1.5))
-        key(tgt, 'location', 1, (-1.8, -2.5, 1.1)); key(tgt, 'location', n, (-0.6, -2.2, 1.2))
+        cam.data.lens = 28
+        # across the road at eye level: the rickshaw in front, the kirana shop and its shopkeeper behind it,
+        # the woman walking past with her bag
+        key(cam, 'location', 1, (-7.8, -7.4, 1.5)); key(cam, 'location', n, (-6.8, -7.1, 1.55))
+        key(tgt, 'location', 1, (-3.6, -0.5, 1.9)); key(tgt, 'location', n, (-2.6, -0.5, 1.95))
     else:
-        street_set(n, people=False)
+        street_set(n, people=False); breeze(n, 7.0)
         cam.data.lens = 35
         # third floor balcony of the main block (bay 2): z0 = 9 m
         key(cam, 'location', 1, (-1.2, -6.0, 10.4)); key(cam, 'location', n, (-0.3, -5.2, 10.6))
