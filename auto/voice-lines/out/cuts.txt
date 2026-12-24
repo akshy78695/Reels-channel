@@ -1,0 +1,7 @@
+c0.wav: समुद्र बहुत बड़ा है।
+c1.wav: bad news
+c2.wav: shark
+c3.wav: भी बहुत बड़ी है।
+c4.wav: bad news
+c5.wav: the lid
+c6.wav: bad news
