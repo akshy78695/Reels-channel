@@ -62,10 +62,11 @@ def build(shot, dur, fps):
     else:
         street_set(n, people=False); breeze(n, 7.0)
         cam.data.lens = 35
-        # the lowest balcony of the main block that has washing on its line
+        # a low balcony near the middle of the main block that has washing on its line (not a corner one,
+        # so the building fills the frame)
         bpy.context.view_layer.update()
         c = sorted((o for o in bpy.data.objects if o.name.startswith('b1_cl') and o.type == 'MESH'),
-                   key=lambda o: o.matrix_world.translation.z)[0]
+                   key=lambda o: abs(o.matrix_world.translation.x) * 2 + o.matrix_world.translation.z)[0]
         p = c.matrix_world.translation
         key(cam, 'location', 1, (p.x - 1.0, p.y - 5.0, p.z - 0.2)); key(cam, 'location', n, (p.x - 0.2, p.y - 4.3, p.z))
         key(tgt, 'location', 1, (p.x, p.y + 0.6, p.z - 0.6)); key(tgt, 'location', n, (p.x + 0.2, p.y + 0.6, p.z - 0.5))
