@@ -1,0 +1,23 @@
+name: Makeover reel voices
+# Runs only on this branch, only when the lines change. Free Gemini key: one voice request per clip, one check each.
+on:
+  push:
+    branches: [makeover-reel]
+    paths: ['auto/makeover/voices/lines.json']
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q numpy
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python auto/makeover/voices/make.py
+      - run: |
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f auto/makeover/voices/out && git commit -qm "Voice clips for the makeover reel" && git push -qf origin HEAD:makeover-voices-out
