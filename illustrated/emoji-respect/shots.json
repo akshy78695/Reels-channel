@@ -730,6 +730,32 @@
     "s06a@40,380,420,760"
    ],
    "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the expression: sad and embarrassed, inner eyebrows tilted up, eyes looking down, closed mouth with a small frown; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s13a": {
+   "style": "edit",
+   "size": [
+    768,
+    1344
+   ],
+   "ref_size": 1344,
+   "seed": 5,
+   "refs": [
+    "s08a@0,0,768,1344"
+   ],
+   "prompt": "the exact same picture from image 1, same phone, same bright green screen, same left hand with the cream sleeve holding the phone, same street, but the pointing hand and arm on the right side are removed completely: the whole green screen is visible and nothing covers it, only one hand in the picture"
+  },
+  "s13b": {
+   "style": "edit",
+   "size": [
+    768,
+    1344
+   ],
+   "ref_size": 1344,
+   "seed": 6,
+   "refs": [
+    "s08a@0,0,768,1344"
+   ],
+   "prompt": "the exact same picture from image 1, same phone, same bright green screen, same left hand with the cream sleeve holding the phone, same street, but the pointing hand and arm on the right side are removed completely: the whole green screen is visible and nothing covers it, only one hand in the picture"
   }
  }
 }
