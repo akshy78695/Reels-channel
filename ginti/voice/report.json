@@ -1,0 +1,38 @@
+{
+ "kabir": {
+  "voice_requests": [
+   "gemini-3.8-flash-lite-tts"
+  ],
+  "errors": [],
+  "model": "gemini-3.8-flash-lite-tts",
+  "heard": "[ 0m0s110ms - 0m7s740ms ] हमारे घर में चार लोग हैं, पर उस रात गिनती पांच तक गई।\n[ 0m9s270ms - 0m13s830ms ] चार, मैंने तो मुंह खोला ही नहीं था।\n[ 0m15s930ms - 0m17s330ms ] चार, पांच।\nACCENT: Indian, male, 30s\nDELIVERY: Hesitant, whispering, quiet, natural.\nPRONUNCIATION: None.",
+  "heard_by": "gemini-flash-lite-latest"
+ },
+ "papa": {
+  "voice_requests": [
+   "gemini-3.8-flash-lite-tts"
+  ],
+  "errors": [],
+  "model": "gemini-3.8-flash-lite-tts",
+  "heard": "[ 0m0s680ms - 0m3s350ms ] light gay sub ginti bolo.\n[ 0m4s930ms - 0m6s100ms ] ek.\n[ 0m7s750ms - 0m10s270ms ] fir se bolo dheere se.\n[ 0m12s250ms - 0m15s460ms ] ek panch.\nACCENT: Indian, male, 30s\nDELIVERY: Whisper, tense, natural.\nPRONUNCIATION: None.",
+  "heard_by": "gemini-flash-lite-latest"
+ },
+ "maa": {
+  "voice_requests": [
+   "gemini-3.8-flash-lite-tts"
+  ],
+  "errors": [],
+  "model": "gemini-3.8-flash-lite-tts",
+  "heard": "[ 0m0s633ms - 0m10s423ms ] तो तो पीता तू चुप हो जा बस एक बार गिनती चार हो जाएगी तो वो चला जाएगा पांच।\nACCENT: Indian, female, middle-aged\nDELIVERY: Whispering, calm, natural\nPRONUNCIATION: None",
+  "heard_by": "gemini-flash-lite-latest"
+ },
+ "didi": {
+  "voice_requests": [
+   "gemini-3.8-flash-lite-tts"
+  ],
+  "errors": [],
+  "model": "gemini-3.8-flash-lite-tts",
+  "heard": "[ 0m0s634ms - 0m0s884ms ] तीन।\n[ 0m1s714ms - 0m3s274ms ] तीन।\n[ 0m4s334ms - 0m5s634ms ] पांच।\n[ 0m5s634ms - 0m5s634ms ] आह।\nACCENT: Indian-accented English, female, young adult.\nDELIVERY: Soft whisper, gentle, natural.\nPRONUNCIATION: None.",
+  "heard_by": "gemini-flash-lite-latest"
+ }
+}
