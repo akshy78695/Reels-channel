@@ -572,6 +572,10 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
         for u, amt in (OUTFITS[outfit].get('over', {}) if outfit else {}).items():
             if u in n:           # a garment worn over another, pushed out a little so the one under never pokes through
                 d = o.modifiers.new('over', 'DISPLACE'); d.strength = amt; d.mid_level = 0.0
+        if outfit:
+            for g, tgt in OUTFITS[outfit].get('hug', {}).items():
+                if g in n:
+                    _hug(o, rig, tgt)
         for c, rgb in (colors or {}).items():
             if c in n:
                 if c in flat:
@@ -602,9 +606,12 @@ OUTFITS = {
                       'tint': {'wdg_mycenaean_tunic': 'main', 'toigo_harem_pants': (0.95, 0.94, 0.9)}},
     # a long kurta with full sleeves: a plain knit top under a knee-length shift, both one cloth colour (the old
     # tunic had short puffy sleeves and gaps at the neck and shoulders)
-    'kurta_pyjama':  {'under': ['toigo_harem_pants'], 'over': {'toigo_shift_dress': 0.018}, 'smooth': ['fisherman_sweater'],
-                      'clothes': ['toigo_fisherman_sweater', 'toigo_shift_dress', 'toigo_harem_pants', 'shoes06'], 'color': (0.92, 0.9, 0.84),
-                      'tint': {'fisherman_sweater': 'main', 'toigo_shift_dress': 'main', 'toigo_harem_pants': (0.95, 0.94, 0.9)}},
+    'kurta_pyjama':  {'under': [], 'over': {'toigo_shift_dress': 0.02}, 'smooth': ['male_casualsuit02'],
+                      'hug': {'toigo_shift_dress': 'male_casualsuit02'},
+                      # a fitted long-sleeve top and trousers (MakeHuman casual suit) under a knee-length shift = a plain
+                      # kurta with full sleeves; the chunky fisherman sweater made the chest and arms look padded
+                      'clothes': ['male_casualsuit02', 'toigo_shift_dress', 'shoes06'], 'color': (0.92, 0.9, 0.84),
+                      'tint': {'male_casualsuit02': 'main', 'toigo_shift_dress': 'main'}},
     'salwar_kameez': {'under': ['toigo_harem_pants'], 'over': {'toigo_shift_dress': 0.018}, 'smooth': ['fisherman_sweater'],
                       'clothes': ['toigo_fisherman_sweater', 'toigo_shift_dress', 'toigo_harem_pants', 'shoes04'], 'color': (0.75, 0.2, 0.35),
                       'tint': {'fisherman_sweater': 'main', 'toigo_shift_dress': 'main', 'toigo_harem_pants': (0.95, 0.85, 0.6)}},
@@ -715,6 +722,27 @@ def _drape(p, kind, rgb):
     am = ob.modifiers.new('arm', 'ARMATURE'); am.object = p.rig
     ob.modifiers.move(len(ob.modifiers) - 1, 0)
     return ob
+
+
+def _hug(o, rig, target_name, lo=0.55, hi=0.62):
+    """Make the top of a loose garment (a women's shift dress used as a kurta) follow the garment under it, so the chest
+    and shoulders don't balloon; below the waist it hangs loose. lo/hi: share of the body's height where the hug
+    fades out (below lo: loose, above hi: hugging)."""
+    tgt = next((x for x in rig.children_recursive if x.type == 'MESH' and target_name in x.name.lower()), None)
+    if tgt is None or not o.data.vertices:
+        return
+    mw = o.matrix_world
+    body = next((x for x in rig.children_recursive if x.type == 'MESH' and x.name.endswith('_body')), tgt)
+    bz = [(body.matrix_world @ v.co).z for v in body.data.vertices]; z0, z1 = min(bz), max(bz)
+    vg = o.vertex_groups.new(name='hug')
+    for v in o.data.vertices:
+        f = ((mw @ v.co).z - z0) / max(1e-6, z1 - z0)
+        w = min(1.0, max(0.0, (f - lo) / (hi - lo)))
+        w = w * w * (3 - 2 * w)
+        if w > 0:
+            vg.add([v.index], w, 'REPLACE')
+    m = o.modifiers.new('hug', 'SHRINKWRAP'); m.target = tgt; m.vertex_group = 'hug'
+    m.wrap_method = 'NEAREST_SURFACEPOINT'; m.wrap_mode = 'OUTSIDE_SURFACE'; m.offset = 0.009
 
 
 def _flat(obj, rgb):

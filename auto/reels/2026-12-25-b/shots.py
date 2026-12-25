@@ -235,7 +235,7 @@ def build(shot, dur, fps):
         r.look(F(0.2), F(0.5), (-1.8, 3.9, 1.6))
         cam(n, (0.6, -1.2, 1.35), (0.45, -0.85, 1.35), (-0.3, 1.6, 1.0), (-0.3, 1.6, 1.05), 26)
     elif shot == 5:     # Mummy on the sofa, remote in hand, staring at the TV: her serial hasn't started
-        room()
+        room(night=True, hour=9, minute=0)          # the fast clock says 9:00, the serial starts at 9
         m = who('mummy'); m.place((-0.3, 2.2), face=-55); m.sit(1, n, seat=0.45, clip='talk')
         m.look(F(0.1), F(0.4), (2.1, 1.0, 0.9))
         cam(n, (0.9, -0.4, 1.3), (0.75, -0.15, 1.3), (-0.3, 2.2, 0.95), (-0.3, 2.2, 1.0), 24)
@@ -247,7 +247,7 @@ def build(shot, dur, fps):
         m.look(F(0.3), F(0.45), (0.0, 1.72, 1.35))
         cam(n, (0.5, -1.0, 1.5), (0.35, -0.8, 1.45), (-0.3, 1.3, 1.2), (-0.3, 1.3, 1.2), 22)
     elif shot == 7:     # Papa explains his logic to the family
-        room()
+        room(hour=7, minute=40)
         p = who('papa'); p.place((0.45, 1.55), face=-10); p.talk(1, n, gesture=0.6)
         r = who('rohan'); r.place((-1.2, 1.2), face=70); r.idle(1, n)
         cam(n, (-0.2, -0.7, 1.55), (-0.1, -0.45, 1.55), (-0.2, 1.7, 1.4), (-0.15, 1.7, 1.4), 22)
@@ -266,15 +266,15 @@ def build(shot, dur, fps):
     elif shot == 10:    # the whole family ready and standing at 5 by the house clock
         room(night=True, hour=5, minute=0)
         prop('vintage_suitcase', (1.3, 0.2, 0), 90, height=0.5)
-        p = who('papa'); p.place((0.2, 1.45), face=-10); p.idle(1, n)
-        m = who('mummy'); m.place((-0.6, 1.5), face=10); m.idle(1, n, clip='talk')
+        p = who('papa'); p.place((0.4, 1.75), face=-10); p.idle(1, n)          # behind the coffee table, not in it
+        m = who('mummy'); m.place((-0.65, 1.8), face=10); m.idle(1, n, clip='talk')
         r = who('rohan'); r.place((0.95, 1.2), face=-30); r.idle(1, n, seed=2)
         cam(n, (0.1, -0.7, 1.6), (0.1, -0.5, 1.6), (0.1, 1.6, 1.35), (0.1, 1.6, 1.38), 20)
     elif shot == 11:    # Papa twirls his moustache, proud: mission successful
-        room(night=True)
+        room(night=True, hour=5, minute=5)
         p = who('papa'); p.place((0.2, 1.5), face=-5)
-        p.reach('R', F(0.1), F(0.3), (0.12, 1.43, 1.53), back=F(0.85)); p.idle(1, n)
-        cam(n, (0.15, 0.0, 1.6), (0.15, 0.25, 1.6), (0.2, 1.5, 1.5), (0.2, 1.5, 1.52), 30)
+        p.talk(1, n, gesture=0.5)    # proud; no hand to the face (the arm folded through the head)
+        cam(n, (0.15, -0.1, 1.6), (0.15, 0.15, 1.6), (0.2, 1.5, 1.45), (0.2, 1.5, 1.47), 26)
     elif shot == 12:    # but at the station: the platform clock already reads 5:45
         platform()
         p = who('papa'); p.place((0.5, -0.8), face=150); p.idle(1, n)
