@@ -309,11 +309,11 @@
     640
    ],
    "ref_size": 640,
-   "seed": 8,
+   "seed": 7,
    "refs": [
     "s09b@180,400,660,880"
    ],
-   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the mouth is wide open while talking loudly, saying AAA, upper teeth visible, dark inside with a tongue"
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the mouth is open wide in the middle of speaking, one row of clean plain white upper teeth, dark inside with a small tongue, no writing on the teeth"
   },
   "s09b_fU": {
    "style": "edit",
@@ -353,6 +353,84 @@
     "s09b@180,400,660,880"
    ],
    "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the expression: a huge happy open grin with teeth, eyebrows raised"
+  },
+  "s03b_fX": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 7,
+   "refs": [
+    "s03b@137,360,617,840"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the mouth is closed with a soft small smile"
+  },
+  "s03b_fH": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 8,
+   "refs": [
+    "s03b@137,360,617,840"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the lips are slightly parted while talking, a little of the upper teeth visible"
+  },
+  "s03b_fO": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 9,
+   "refs": [
+    "s03b@137,360,617,840"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the mouth is open wide in the middle of speaking, one row of clean plain white upper teeth, dark inside with a small tongue, no writing on the teeth"
+  },
+  "s03b_fU": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 10,
+   "refs": [
+    "s03b@137,360,617,840"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the lips are pushed forward into a small round open circle, whistling"
+  },
+  "s03b_fB": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 11,
+   "refs": [
+    "s03b@137,360,617,840"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the eyes: both eyes are gently closed, eyelids fully down, relaxed"
+  },
+  "s03b_fQ": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 12,
+   "refs": [
+    "s03b@137,360,617,840"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the expression: puzzled, one eyebrow raised, mouth slightly open"
   }
  }
 }
