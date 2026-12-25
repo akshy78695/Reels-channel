@@ -363,6 +363,17 @@ def sky(kind='day', sun_angle=None, photo=True, turn=0.0):
     return w
 
 
+def face_fill(target, strength=60, side=-1):
+    """A soft fill light from the camera side onto a person's face and front, so nobody reads as a silhouette even
+    in a dark or night shot. target: (x, y, z) of the face; side -1 puts it left of the camera, +1 right."""
+    x, y, z = target
+    o = light('AREA', (x + side * 1.2, y - 2.2, z + 0.4), strength, (1.0, 0.95, 0.88), 1.2)
+    c = o.constraints.new('TRACK_TO'); e = bpy.data.objects.new('face_fill_t', None)
+    bpy.context.collection.objects.link(e); e.location = target; c.target = e
+    c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
+    return o
+
+
 # ------------------------------------------------------------------ clothes drying
 
 def cloth(name, top, width, length, mat, kind='towel', seed=0, face=0.0):

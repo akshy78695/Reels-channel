@@ -49,6 +49,12 @@ reasons. A reel passes only when every point passes.
   framing, silhouettes against one light, a new camera angle every 2 to 4 s.
 
 ## 6. Camera and light tell the story
+- PASS: the first 3 seconds move: the camera pushes in or cuts within about 1.5 s, and the first face is close
+  enough to read (head and shoulders, or a medium shot), never one still wide shot with small faces.
+- FAIL (Dec 25 first builds): one wide, almost unchanging shot for 3 s with small faces.
+- PASS: every person who speaks or reacts is lit from the front (a lamp, window or fill light), even in a dark scene.
+- FAIL (Dec 25 "Party"): a friend in black reads as a silhouette in the taunt shots; the "andhera" shot so dark that
+  little can be seen. Dark means moody, not invisible: keep faces and the subject readable.
 - PASS: a new angle every 2 to 5 s (close-up, insert of a hand or prop, wide), slow push-ins on the important
   moment, one strong light source (window, lamp, headlight, diya) with deep shadows, a real sky (HDRI).
 - FAIL (Dec 24 "PG Room Makeover"): opens on a man's back; flat even light; one angle held too long.
@@ -56,8 +62,14 @@ reasons. A reel passes only when every point passes.
 ## 7. Text is readable and whole
 - PASS: every caption fits inside the frame with a margin, in a font that has every letter.
 - FAIL (Dec 24 "AC War"): a broken symbol box in the title; the share line cut off at both edges.
+- PASS: captions are 3 or 4 words at a time on one line, low on the screen, so faces, bodies and the action stay clear.
+- FAIL (Dec 25 first builds): whole sentences in 4 to 5 lines of heavy capitals covering the people.
+- PASS: the end card's share line is big enough to read on a phone at a glance (it is the line that brings shares).
+- FAIL (Dec 25 first builds): the share line in small thin text at the bottom of the end card.
 
 ## 8. The story looks true to itself
+- PASS: clocks, calendars and screens show the time the story says at that moment.
+- FAIL (Dec 25 "Ghar ki ghadi"): the living-room clock shows about 5:15 in shots meant to be different times.
 - PASS: what we see is what the voice says, at the moment it says it (a room makeover shows the room change).
 - FAIL (Dec 24 "PG Room Makeover"): the voice says the room changed, but it barely does.
 

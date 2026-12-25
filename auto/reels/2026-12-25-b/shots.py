@@ -39,10 +39,10 @@ def wall_clock(name, loc, hour, minute, r=0.17, facing='-Y'):
     for i in range(12):
         a = i * math.pi / 6
         parts.append(box(f'{name}_t{i}', (r * 0.75 * math.sin(a), -0.025, r * 0.75 * math.cos(a)),
-                         (0.008, 0.004, 0.03 if i % 3 == 0 else 0.016), ink, bevel=0, rot=(0, -a, 0)))
+                         (0.008, 0.004, 0.03 if i % 3 == 0 else 0.016), ink, bevel=0, rot=(0, a, 0)))
     for nm, ang, L, w in (('h', (hour % 12 + minute / 60) * math.pi / 6, r * 0.45, 0.012),
                           ('m', minute / 60 * 2 * math.pi, r * 0.68, 0.008)):
-        parts.append(box(f'{name}_{nm}', (L / 2 * math.sin(ang), -0.028, L / 2 * math.cos(ang)), (w, 0.003, L), ink, bevel=0, rot=(0, -ang, 0)))
+        parts.append(box(f'{name}_{nm}', (L / 2 * math.sin(ang), -0.028, L / 2 * math.cos(ang)), (w, 0.003, L), ink, bevel=0, rot=(0, ang, 0)))
     parts.append(cyl(name + '_pin', (0, -0.03, 0), 0.008, 0.006, simple('clk_red', (0.8, 0.1, 0.1), 0.4), rot=(math.radians(90), 0, 0)))
     for p in parts:
         p.parent = root
@@ -220,7 +220,7 @@ def build(shot, dur, fps):
     elif shot == 3:     # Sunday: Papa secretly pushes the clock's hands forward, looking over his shoulder
         room()
         root = bpy.data.objects['main_clock']
-        for nm, turn in (('main_clock_m', -math.pi / 2), ('main_clock_h', -math.pi / 24)):
+        for nm, turn in (('main_clock_m', math.pi / 2), ('main_clock_h', math.pi / 24)):
             hand = bpy.data.objects[nm]
             pv = bpy.data.objects.new(nm + '_pv', None); bpy.context.collection.objects.link(pv)
             pv.parent = root; hand.parent = pv

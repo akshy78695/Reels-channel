@@ -483,7 +483,11 @@ def _tint(obj, rgb, amount=1.0):
             continue
         nt = m.node_tree
         bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
-        if bsdf is None:
+        if bsdf is None:       # some garments use their own shader group: give them a plain cloth material
+            nm = bpy.data.materials.new(f'{obj.name}_flat'); nm.use_nodes = True
+            b2 = nm.node_tree.nodes['Principled BSDF']
+            b2.inputs['Base Color'].default_value = (*rgb, 1); b2.inputs['Roughness'].default_value = 0.8
+            nm['tinted'] = 1; slot.material = nm
             continue
         inp = bsdf.inputs['Base Color']
         mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
@@ -558,6 +562,16 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
             _tint(o, (0.2, 0.17, 0.15))
         if any(u in n for u in under):
             d = o.modifiers.new('under', 'DISPLACE'); d.strength = -0.012; d.mid_level = 0.0
+        if outfit and any(u in n for u in OUTFITS[outfit].get('smooth', [])):
+            for slot in o.material_slots:       # plain cotton sleeves, not chunky knit (the knit bumps read grey)
+                if slot.material and slot.material.use_nodes:
+                    bs = next((x for x in slot.material.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'), None)
+                    if bs:
+                        for l in list(bs.inputs['Normal'].links):
+                            slot.material.node_tree.links.remove(l)
+        for u, amt in (OUTFITS[outfit].get('over', {}) if outfit else {}).items():
+            if u in n:           # a garment worn over another, pushed out a little so the one under never pokes through
+                d = o.modifiers.new('over', 'DISPLACE'); d.strength = amt; d.mid_level = 0.0
         for c, rgb in (colors or {}).items():
             if c in n:
                 if c in flat:
@@ -584,11 +598,17 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
 # Indian outfits from the CC0 community packs (see auto/chars/trim_assets.py). 'main' takes outfit_color.
 OUTFITS = {
     # 'under': garments worn under a long top, pulled in a little so they never poke through it
-    'kurta_pyjama':  {'under': ['toigo_harem_pants'], 'clothes': ['wdg_mycenaean_tunic', 'toigo_harem_pants', 'shoes06'], 'color': (0.92, 0.9, 0.84),
+    'kurta_tunic':   {'under': ['toigo_harem_pants'], 'clothes': ['wdg_mycenaean_tunic', 'toigo_harem_pants', 'shoes06'], 'color': (0.92, 0.9, 0.84),
                       'tint': {'wdg_mycenaean_tunic': 'main', 'toigo_harem_pants': (0.95, 0.94, 0.9)}},
-    'salwar_kameez': {'under': ['toigo_harem_pants'], 'clothes': ['toigo_shift_dress', 'toigo_harem_pants', 'shoes04'], 'color': (0.75, 0.2, 0.35),
-                      'tint': {'toigo_shift_dress': 'main', 'toigo_harem_pants': (0.95, 0.85, 0.6)},
-                      'drape': 'dupatta'},
+    # a long kurta with full sleeves: a plain knit top under a knee-length shift, both one cloth colour (the old
+    # tunic had short puffy sleeves and gaps at the neck and shoulders)
+    'kurta_pyjama':  {'under': ['toigo_harem_pants'], 'over': {'toigo_shift_dress': 0.018}, 'smooth': ['fisherman_sweater'],
+                      'clothes': ['toigo_fisherman_sweater', 'toigo_shift_dress', 'toigo_harem_pants', 'shoes06'], 'color': (0.92, 0.9, 0.84),
+                      'tint': {'fisherman_sweater': 'main', 'toigo_shift_dress': 'main', 'toigo_harem_pants': (0.95, 0.94, 0.9)}},
+    'salwar_kameez': {'under': ['toigo_harem_pants'], 'over': {'toigo_shift_dress': 0.018}, 'smooth': ['fisherman_sweater'],
+                      'clothes': ['toigo_fisherman_sweater', 'toigo_shift_dress', 'toigo_harem_pants', 'shoes04'], 'color': (0.75, 0.2, 0.35),
+                      'tint': {'fisherman_sweater': 'main', 'toigo_shift_dress': 'main', 'toigo_harem_pants': (0.95, 0.85, 0.6)}},
+                      # no dupatta for now: the band read as a stiff lump on the chest (Dec 25 review)
     'saree':         {'under': [], 'clothes': ['toigo_long_full_skirt', 'toigo_basic_tucked_t-shirt', 'shoes04'], 'color': (0.8, 0.25, 0.1),
                       'tint': {'toigo_long_full_skirt': 'main', 'toigo_basic_tucked_t-shirt': 'main'},
                       'drape': 'pallu'},
@@ -705,7 +725,11 @@ def _flat(obj, rgb):
             continue
         nt = m.node_tree
         bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
-        if bsdf is None:
+        if bsdf is None:       # some garments use their own shader group: give them a plain cloth material
+            nm = bpy.data.materials.new(f'{obj.name}_flat'); nm.use_nodes = True
+            b2 = nm.node_tree.nodes['Principled BSDF']
+            b2.inputs['Base Color'].default_value = (*rgb, 1); b2.inputs['Roughness'].default_value = 0.8
+            nm['tinted'] = 1; slot.material = nm
             continue
         inp = bsdf.inputs['Base Color']
         for l in list(inp.links):

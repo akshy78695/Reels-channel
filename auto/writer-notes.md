@@ -74,6 +74,14 @@ a face close-up on a line about a feeling. Wide and medium shots of faces are fi
 - Not working: the 3D lift riddle (Dec 22) lost 49.7% of viewers in the first 3 s and kept them 10 s on average;
   the 1RK makeover (opened on a life moment, usable tips) lost 22.5% and kept them 47 s.
 
+## Look rules from the Dec 25 review
+- Shot 1 opens close: head and shoulders or a medium shot of the person saying or hearing the hook, and the camera
+  moves (push-in) or cuts by 1.5 s. Captions and the share line are drawn by the pipeline (short and big); keep each
+  phrase's "cap" a natural sentence and keep the end_card "note" under about 60 characters.
+- Light every face from the front, even at night: call face_fill((x, y, face height)) for each speaking person in a
+  dark shot. Don't dress a main character in black in a dark room.
+- Any clock, watch or screen shows the time the story says at that moment.
+
 ## Latest viral study (Dec 24, many Hindi Shorts with lakhs to crores of views)
 - Line 1 is the danger, the taunt or the odd act, spoken from frame 1; never a setup line. Slow openings stayed under 5K
   even with scary titles.
