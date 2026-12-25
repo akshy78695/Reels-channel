@@ -17,6 +17,14 @@ on:
         description: 'JSON list of shots to render again, e.g. [{"reel":"2026-12-25-a","shot":"7"}]. Empty list = none.'
         required: false
         default: '[]'
+      new_from:
+        description: 'Optional: another Recompose run whose newly rendered shots (new-shot-*) to use in place of the old ones'
+        required: false
+        default: ''
+      frame:
+        description: 'Optional JSON: an ffmpeg filter per reel and shot, e.g. {"2026-12-25-a":{"5":"crop=iw/1.5:ih/1.5:(iw-iw/1.5)/2:0,scale=iw*1.5:ih*1.5"}}'
+        required: false
+        default: '{}'
 
 permissions:
   contents: write
@@ -85,6 +93,16 @@ jobs:
           pattern: new-shot-${{ matrix.reel }}-*
           path: newshots
           merge-multiple: true
+      - name: Newly rendered shots from another run, if given
+        if: inputs.new_from != ''
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: new-shot-${{ matrix.reel }}-*
+          path: newshots
+          merge-multiple: true
+          run-id: ${{ inputs.new_from }}
+          github-token: ${{ github.token }}
       - name: Put the new shots in place of the old ones
         run: |
           ls newshots 2>/dev/null && cp -fv newshots/*.mp4 auto/reels/${{ matrix.reel }}/build/shots/ || echo "no new shots"
@@ -92,6 +110,19 @@ jobs:
         with: {python-version: '3.13'}
       - run: bash .github/scripts/apt.sh ffmpeg
       - run: pip install -q -r auto/requirements.txt
+      - name: Re-frame chosen shots (closer framing without a new render)
+        env:
+          FRAME: ${{ inputs.frame }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          fr = json.loads(os.environ.get('FRAME') or '{}').get('${{ matrix.reel }}', {})
+          d = 'auto/reels/${{ matrix.reel }}/build/shots'
+          for shot, vf in fr.items():
+              src = f'{d}/shot_{shot}.mp4'; tmp = f'{d}/shot_{shot}.tmp.mp4'
+              subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', vf, '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', '-an', tmp], check=True)
+              os.replace(tmp, src); print('re-framed shot', shot, vf)
+          PY
       - name: Captions, sound, cover
         run: |
           python auto/lib/compose.py auto/reels/${{ matrix.reel }}
