@@ -232,7 +232,7 @@ def light_eve(k=1.0):
     world((.20, .22, .38), .8, (.012, .018, .045)); area((-.2, -3.6, 2.9), (0, .2, .9), 78 * k, 2.4, (1, .80, .58)); area((0, 0, H - .04), (0, 0, 0), 26 * k, 1.6, (1, .78, .52)); area((R + .5, -.2, 1.6), (0, 0, .8), 16 * k, 1.0, (.5, .65, 1))
 
 def s09a(n):
-    Q = five(n); d = make('dadi', mouth_corner_puller=1.0, eyebrows_up=.4); d.place((LX - .10, .46), 90); sit_pose(d, 2, lap=False); bend(d, LeftArm=(25, 0, 16), RightArm=(24, 0, -16), LeftForeArm=(38, 0, 0), RightForeArm=(44, 0, 0)); seat_at(d, .48); breathe(d, n + 5)
+    Q = five(n); d = make('dadi', mouth_corner_puller=1.0, eyebrows_up=.4); d.place((LX - .10, -.86), 62); sit_pose(d, 2, lap=False); bend(d, LeftArm=(25, 0, 16), RightArm=(24, 0, -16), LeftForeArm=(38, 0, 0), RightForeArm=(44, 0, 0)); seat_at(d, .48); breathe(d, n + 5)
     cam([(1, (.55, -4.0, 1.85), (0, .3, 1.25)), (n, (.42, -3.3, 1.70), (-.02, .3, 1.20))], 24)
 
 def s09b(n):
@@ -312,7 +312,7 @@ def pile(n, wake=False):
     g = Q['gudiya'] = make('gudiya', eye_closure=1, mouth_corner_puller=.5); g.place((0, 0)); static(g); rest(g); curl(g, .45); lie(g, (R + .17, -.42), 0, -70, z); breathe(g, n, phase=.3)
     d = Q['dadi'] = make('dadi', eye_closure=1); d.place((R + .20, WY[0] + .26), 180); static(d); rest(d); belly(d); bend(d, LeftUpLeg=(93, 0, 3), RightUpLeg=(93, 0, -3), LeftLeg=(-5, 0, 0), RightLeg=(-5, 0, 0)); seat_at(d, z - .02); clamp_floor(d, z); breathe(d, n, phase=.6); nod(d, [(1, 24, 12, 0), (n * .5, 32, 15, 0), (n, 26, 12, 0)])
     bk = blanket('pbk', [m, g, d], (R + .01, R + WD - .02, WY[0] + .52, -.12), z, stripe('q_maa', COL['maa'], (.85, .66, .30), 6, 1), n + 5)
-    c = Q['chhotu'] = make('chhotu', eye_closure=1, mouth_open=.4); c.place((0, 0)); static(c); rest(c); curl(c, .8); lie(c, (R + .42, -.80), 78, 20, z + .17); breathe(c, n, phase=.5)
+    c = Q['chhotu'] = make('chhotu', eye_closure=1, mouth_open=.4); c.place((0, 0)); static(c); rest(c); curl(c, 1.4); lie(c, (R + .36, -.50), 176, 62, z + .16); breathe(c, n, phase=.5)
     p = Q['papa'] = make('papa', eye_closure=1, mouth_open=.7); p.place((R - .22, -.10), -90); static(p); rest(p); bend(p, LeftUpLeg=(93, 0, 10), RightUpLeg=(93, 0, -8), LeftLeg=(-5, 0, 0), RightLeg=(-5, 0, 0), LeftArm=(27, 0, 6), RightArm=(27, 0, -6), LeftForeArm=(50, 0, 4), RightForeArm=(56, 0, -4), Spine=(-6, 0, 0)); seat_at(p, .0); breathe(p, n, 2.6, 72); nod(p, [(1, -26, 10, 0), (n * .5, -32, 12, 0), (n, -26, 10, 0)])
     r = Q['rohan'] = make('rohan', eye_closure=1); r.place((R - .22, -.66), -90); static(r); rest(r); bend(r, LeftUpLeg=(128, 0, 8), RightUpLeg=(94, 0, -10), LeftLeg=(-90, 0, 0), RightLeg=(-5, 0, 0), LeftArm=(26, 0, 14), RightArm=(26, 0, -14), LeftForeArm=(40, 0, 8), RightForeArm=(40, 0, -8), Spine=(2, 0, 0)); seat_at(r, .0); breathe(r, n, phase=.8); nod(r, [(1, 10, 30, 0), (n, 13, 34, 0)])
     return Q
@@ -327,7 +327,7 @@ def s14(n):
     for kb in m.mesh.data.shape_keys.key_blocks:
         if 'closure' in kb.name:
             for f, v in ((1, 1), (int(n * .45), 1), (int(n * .52), .15), (n, .1)): kb.value = v; kb.keyframe_insert('value', frame=f)
-    cam([(1, (-.12, -1.62, 2.02), (1.52, -.34, .70)), (int(n * .40), (.10, -1.42, 1.98), (1.60, -.26, .74)), (int(n * .66), (.86, -.62, 1.86), (1.98, .10, .84)), (n, (.98, -.52, 1.82), (1.99, .13, .85))], 24)
+    cam([(1, (-.12, -1.62, 2.02), (1.52, -.34, .70)), (int(n * .40), (.02, -1.38, 2.06), (1.56, -.40, .62)), (int(n * .75), (.28, -1.08, 2.12), (1.66, -.44, .58)), (n, (.30, -1.05, 2.12), (1.66, -.44, .58))], 23)
 
 SH = {k: v for k, v in globals().items() if k[0] == 's' and k[1:3].isdigit()}
 

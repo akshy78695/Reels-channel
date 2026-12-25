@@ -543,7 +543,7 @@ def lie(p, at, head_yaw, roll=0, z=0.0):
 def verts(p, dep=None):
     dep = dep or bpy.context.evaluated_depsgraph_get(); out = []
     for o in [p.mesh] + [x for x in p.rig.children_recursive if x.type == 'MESH']:
-        if o.hide_render: continue
+        if o.hide_render or o.get('acc'): continue
         e = o.evaluated_get(dep); m = e.to_mesh(); n = len(m.vertices); a = np.empty(n * 3); m.vertices.foreach_get('co', a); e.to_mesh_clear()
         M = np.array(o.matrix_world); out.append(a.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])
     return np.concatenate(out)

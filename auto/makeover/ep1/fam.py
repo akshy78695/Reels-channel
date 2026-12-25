@@ -155,12 +155,34 @@ def face(p, **w):
             except Exception as e: print('refit', n, e)
 
 
+def shape(p, **w):
+    """Set head-shape sliders by name (both sides), e.g. shape(p, head_round=.4, eye_scale_incr=.4)."""
+    TS = importlib.import_module('bl_ext.user_default.mpfb.services.targetservice').TargetService
+    CS = importlib.import_module('bl_ext.user_default.mpfb.services.clothesservice').ClothesService
+    LS = importlib.import_module('bl_ext.user_default.mpfb.services.locationservice').LocationService
+    base = LS.get_mpfb_data('targets'); D = [os.path.join(base, d, f) for d in ('head', 'chin', 'cheek', 'eyes', 'mouth', 'nose', 'neck', 'forehead', 'eyebrows') for f in sorted(os.listdir(os.path.join(base, d)))]
+    for k, v in w.items():
+        k = k.replace('_', '-'); hit = [f for f in D if os.path.basename(f).split('.')[0] in (k, 'l-' + k, 'r-' + k)]
+        if not hit: print('Error: no slider', k)
+        for f in hit: TS.load_target(p.mesh, f, weight=v)
+    for o in p.rig.children_recursive:
+        if o.type == 'MESH' and any(q in o.name.lower() for q in ('eyelash', 'eyebrow', 'low-poly', 'teeth', 'tongue')):
+            try: CS.fit_clothes_to_human(o, p.mesh)
+            except Exception as e: print('refit', o.name, e)
+
+
+SHAPE = {'maa': dict(head_round=.35, head_fat_incr=.25, chin_width_decr=.45, chin_height_decr=.35, chin_prominent_decr=.3, eye_scale_incr=.55, mouth_lowerlip_volume_incr=.7, mouth_upperlip_volume_incr=.7, cheek_volume_incr=.25, neck_scale_horiz_decr=.6, nose_scale_horiz_decr=.3)}
+
+
 def make(who, **face_w):
     s = dict(SPEC[who]); p = person(who, **s)
+    if who in SHAPE: shape(p, **SHAPE[who])
     if face_w: face(p, **face_w)
     if who in SUIT: two_piece(p, *SUIT[who])
-    if who == 'maa': saree(p, COL['maa'], (0.55, 0.30, 0.04))
-    if who == 'dadi': saree(p, COL['dadi'], (0.80, 0.76, 0.86)); grey(p)
+    if who in ('maa', 'dadi'):
+        import attire
+        if who == 'maa': attire.dress(p, COL['maa'], (0.55, 0.30, 0.04))
+        else: grey(p); attire.dress(p, COL['dadi'], (0.80, 0.76, 0.86), (.62, .58, .66), (.42, .41, .40), plait=False, sindoor=False, chain=False, bangles=((.80, .78, .74), (.8, .55, .2)))
     for o in p.rig.children_recursive:
         for m in getattr(o, 'modifiers', []):
             if m.type == 'ARMATURE': m.use_deform_preserve_volume = False
