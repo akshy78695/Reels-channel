@@ -1,0 +1,201 @@
+{
+ "id": "2026-12-25-c",
+ "title": "Flat 703 Ka Intercom Mystery",
+ "style": "blender",
+ "voice": {
+  "name": "Charon",
+  "style": "dark eerie Hindi horror storyteller, tense whispers and suspense",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "फ्लैट सात सौ तीन दो साल से बंद है... तो हर रात दो बजकर तेरह मिनट पर इंटरकॉम कौन करता है?",
+   "cap": "Flat saat sau teen do saal se band hai... to har raat do baj kar terah minute par intercom kaun karta hai?",
+   "shot": 1
+  },
+  {
+   "hi": "मुंबई की इस पुरानी सोसाइटी में ठीक दो बजकर तेरह मिनट पर केबिन की घंटी बजती है।",
+   "cap": "Mumbai ki is purani society mein theek do baj kar terah minute par cabin ki ghanti bajti hai.",
+   "shot": 2
+  },
+  {
+   "hi": "चौकीदार मोहन जब स्क्रीन पर देखता है, तो पैरों तले ज़मीन खिसक जाती है... फ्लैट सात सौ तीन।",
+   "cap": "Chowkidar Mohan jab screen par dekhta hai, to pairon tale zameen khisak jaati hai... Flat saat sau teen.",
+   "shot": 3
+  },
+  {
+   "hi": "कांपते हाथों से फोन उठाते ही दूसरी तरफ से एक धीमी फुसफुसाहट आती है: लिफ्ट की तरफ मत देखना।",
+   "cap": "Kaanpte haathon se phone uthate hi doosri taraf se ek dheemi fusfusahat aati hai: Lift ki taraf mat dekhna.",
+   "shot": 4
+  },
+  {
+   "hi": "और ठीक उसी पल, बंद लॉबी की लिफ्ट अपने आप सातवें माले पर जाकर रुकती है!",
+   "cap": "Aur theek usi pal, band lobby ki lift apne aap saatvein maale par jaakar rukti hai!",
+   "shot": 5
+  },
+  {
+   "hi": "अगली रात मोहन ने सोचा फोन नहीं उठाएगा, पर ठीक उसी मिनट फिर वही घंटी बजी।",
+   "cap": "Agli raat Mohan ne socha phone nahi uthayega, par theek usi minute phir wahi ghanti baji.",
+   "shot": 6
+  },
+  {
+   "hi": "इस बार आवाज़ और पास से आई: मेन गेट की लाइट बंद कर दो मोहन, उसे रोशनी पसंद नहीं।",
+   "cap": "Is baar aawaaz aur paas se aayi: Main gate ki light band kar do Mohan, use roshni pasand nahi.",
+   "shot": 7
+  },
+  {
+   "hi": "मोहन ने डरते हुए बाहर की बत्ती बुझाई, और पूरा कम्पाउंड सर्द नीले अंधेरे में डूब गया।",
+   "cap": "Mohan ne darte hue baahar ki batti bujhai, aur poora compound sard neele andhere mein doob gaya.",
+   "shot": 8
+  },
+  {
+   "hi": "तभी सीढ़ियों से किसी के भारी, गीले कदमों की आवाज़ धीरे-धीरे नीचे उतरने लगी।",
+   "cap": "Tabhi seedhiyon se kisi ke bhaari, geele kadmon ki aawaaz dheere-dheere neeche utarne lagi.",
+   "shot": 9
+  },
+  {
+   "hi": "घबराकर मोहन ने इंटरकॉम की केबल चेक करने के लिए नीचे हाथ डाला।",
+   "cap": "Ghabraakar Mohan ne intercom ki cable check karne ke liye neeche haath daala.",
+   "shot": 10
+  },
+  {
+   "hi": "पर झटका तब लगा जब उसने देखा, सात सौ तीन की वायर तो छह महीने पहले ही कटी पड़ी थी!",
+   "cap": "Par jhatka tab laga jab usne dekha, saat sau teen ki wire to chheh mahine pehle hi kati padi thi!",
+   "shot": 11
+  },
+  {
+   "hi": "यानी यह कॉल सातवें फ्लोर से नहीं, बल्कि ठीक उसकी कुर्सी के पीछे दीवार पर लटके पुराने इंटरकॉम से आ रही थी!",
+   "cap": "Yaani yeh call saatvein floor se nahi, balki theek uski kursi ke peeche deewar par latke purane intercom se aa rahi thi!",
+   "shot": 12
+  },
+  {
+   "hi": "रुकिए, असली ट्विस्ट तो अब सामने आने वाला है।",
+   "cap": "Rukiye, asli twist to ab saamne aane wala hai.",
+   "shot": 13
+  },
+  {
+   "hi": "जैसे ही मोहन ने पीछे मुड़कर देखा, सीढ़ियों के काले अंधेरे में दो पीली आँखें उसे घूर रही थीं!",
+   "cap": "Jaise hi Mohan ne peeche mudkar dekha, seedhiyon ke kaale andhere mein do peeli aankhein use ghoor rahi thi!",
+   "shot": 14
+  },
+  {
+   "hi": "और कटे हुए फोन से फुसफुसाहट गूंजी: तुमने बत्ती बुझाकर मुझे अंदर बुला लिया मोहन।",
+   "cap": "Aur kate hue phone se fusfusahat goonji: Tumne batti bujhaakar mujhe andar bula liya Mohan.",
+   "shot": 15
+  },
+  {
+   "hi": "फ्लैट सात सौ तीन में दो साल पहले कौन रहता था? पार्ट दो के लिए अभी फॉलो कीजिए।",
+   "cap": "Flat saat sau teen mein do saal pehle kaun rehta tha? Part 2 ke liye abhi follow kijiye.",
+   "shot": 16
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजो जो हमेशा कहता है, भूत-वूत कुछ नहीं होता।",
+   "cap": "Ye reel us dost ko bhejo jo hamesha kehta hai, bhoot-vhoot kuch nahi hota.",
+   "cta": true
+  },
+  {
+   "hi": "अगर आप उस रात चौकीदार की जगह होते, तो फोन उठाते या नहीं? कमेंट में बताओ।",
+   "cap": "Agar aap us raat chowkidar ki jagah hote, to phone uthate ya nahi? Comment mein batao.",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "SAAT SAU TEEN",
+  "INTERCOM",
+  "LIFT",
+  "ROSHNI",
+  "ANDHERE",
+  "WIRE",
+  "KATI",
+  "ASLI TWIST",
+  "AANKHEIN",
+  "PART 2",
+  "BHOOT"
+ ],
+ "overlays": [
+  {
+   "text": "FLAT 703 KA RAAZ",
+   "from": 0,
+   "to": 1,
+   "kind": "big",
+   "y": 340,
+   "color": "yellow"
+  },
+  {
+   "text": "2:13 AM CALL",
+   "from": 2,
+   "to": 2,
+   "kind": "box",
+   "y": 320,
+   "color": "red"
+  },
+  {
+   "text": "WIRE DISCONNECTED!",
+   "from": 10,
+   "to": 10,
+   "kind": "box",
+   "y": 320,
+   "color": "orange"
+  },
+  {
+   "text": "ASLI TWIST",
+   "from": 12,
+   "to": 12,
+   "kind": "big",
+   "y": 380,
+   "color": "red"
+  },
+  {
+   "text": "FOLLOW FOR PART 2",
+   "from": 15,
+   "to": 15,
+   "kind": "big",
+   "y": 360,
+   "color": "yellow"
+  }
+ ],
+ "end_card": {
+  "question": "Aap phone uthate ya nahi?",
+  "note": "Bhejo us dost ko jo kehta hai bhoot nahi hota",
+  "helpline": false
+ },
+ "end_seconds": 2.5,
+ "music": "thriller",
+ "grade": "dark",
+ "cover": {
+  "shot": 14,
+  "u": 0.5,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Flat 703 Ka Raaz",
+    "white",
+    90
+   ],
+   [
+    "Andhere Mein Kaun Tha?",
+    "yellow",
+    140
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Flat 703 Raat 2:13 AM Intercom Mystery? 🏢📞 #shorts",
+   "description": "Mumbai ki ek purani society mein flat 703 do saal se band pada hai, par har raat 2:13 AM par chowkidar ke cabin mein intercom bajta hai. Jab chowkidar Mohan ne wire check ki, to uske hosh ud gaye! Bhejo us dost ko jo kehta hai 'bhoot vhoot kuch nahi hota'. Follow @ek.tha.kissa for Part 2!\n\n#shorts #horrorstories #hindihorror #mumbai #ekthakissa #mystery",
+   "tags": [
+    "horror stories",
+    "hindi horror",
+    "ekthakissa",
+    "mumbai horror",
+    "shorts",
+    "paranormal",
+    "flat 703"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Flat 703 do saal se band hai... to har raat 2:13 AM par intercom kaun karta hai? 🏢📞😱\n\nChowkidar Mohan ne jab dekha ki phone ka taar to kab ka kata hua tha, to uski saans atak gayi...\n\nAap uski jagah hote to phone uthate ya bhaag jaate? Comment karo!\n\nBhejo us dost ko jo hamesha kehta hai 'bhoot kuch nahi hota'.\nFollow @ek.tha.kissa for Part 2!\n\n#ekthakissa #hindihorror #horrorstories #mumbaistories #shortfilm #thriller #ghoststory"
+  }
+ }
+}

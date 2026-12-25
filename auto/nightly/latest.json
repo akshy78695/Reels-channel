@@ -1,20 +1,13 @@
 {
  "date": "2026-12-25",
- "started_at": "2026-12-24T17:20:33+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51633110583",
- "written": [
-  {
-   "id": "2026-12-25-b",
-   "title": "Ghar Ki Ghadi 15 Minute Aage",
-   "youtube_title": "Ghar ki ghadi 15 minute aage kyun hoti hai? ⏰🚂 #shorts"
-  }
+ "started_at": "2026-12-24T23:48:51+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51688881339",
+ "written": [],
+ "skipped": [
+  "2026-12-25-a",
+  "2026-12-25-b"
  ],
- "skipped": [],
  "failed": [
-  {
-   "id": "2026-12-25-a",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 1: Floating cloth at the top and set lacks required prop dressing. (fix: Remove floating mesh and dress the room with standard domestic props.); shot 2: Wall texture abruptly shifts to distressed plaster, breaking visual continuity. (fix: Maintain consistent wall materials across shots.); shot 4: Static face close-up held on an expressive line without facial articulation. (fix: Frame from beh"
-  },
   {
    "id": "2026-12-25-c",
    "reason": "Gemini gave no answer (free daily limit used up, or the key is missing or wrong)"
@@ -26,5 +19,5 @@
   "gemini-3.8-flash",
   "gemini-3.7-flash"
  ],
- "finished_at": "2026-12-24T18:06:56+00:00"
+ "finished_at": "2026-12-25T00:00:23+00:00"
 }
