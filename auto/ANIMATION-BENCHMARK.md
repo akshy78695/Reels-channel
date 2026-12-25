@@ -51,6 +51,7 @@ reasons. A reel passes only when every point passes.
   through the other side or the front of the jeans; legs passing through a folding table; seated friends folding
   forward with their heads down at the party. Any limb through the body, a limb or body through furniture or a
   wall, or a head folding down without a story reason is a FAIL, however short.
+  Hands in pockets count too: fingers coming out through the shirt at the waist is a FAIL.
 - How to check: step through every shot at 4 frames a second or more (not a few stills), at full size, and look
   at each person's arms, hands, legs and head in every frame. Note the second of each FAIL.
 
