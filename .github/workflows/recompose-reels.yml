@@ -21,6 +21,10 @@ on:
         description: 'Optional: another Recompose run whose newly rendered shots (new-shot-*) to use in place of the old ones'
         required: false
         default: ''
+      out_from:
+        description: 'Optional: publish the finished videos (out-*) of another Recompose run, without composing again'
+        required: false
+        default: ''
       frame:
         description: 'Optional JSON: an ffmpeg filter per reel and shot, e.g. {"2026-12-25-a":{"5":"crop=iw/1.5:ih/1.5:(iw-iw/1.5)/2:0,scale=iw*1.5:ih*1.5"}}'
         required: false
@@ -68,7 +72,7 @@ jobs:
 
   compose:
     needs: [render]
-    if: always() && needs.render.result != 'failure' && needs.render.result != 'cancelled'
+    if: always() && inputs.out_from == '' && needs.render.result != 'failure' && needs.render.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -136,12 +140,17 @@ jobs:
 
   publish:
     needs: [compose]
+    if: always() && (needs.compose.result == 'success' || inputs.out_from != '')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        if: inputs.out_from == ''
         with: {pattern: 'out-*', path: outs}
+      - uses: actions/download-artifact@v4
+        if: inputs.out_from != ''
+        with: {pattern: 'out-*', path: outs, run-id: '${{ inputs.out_from }}', github-token: '${{ github.token }}'}
       - name: Name the outputs by reel
         run: |
           mkdir -p outs2; for d in outs/out-*; do [ -d "$d" ] && mv "$d" "outs2/${d#outs/out-}"; done; ls outs2
