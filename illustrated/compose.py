@@ -21,6 +21,7 @@ for c in clips:  # first clip per picture that exists and isn't rejected wins
     if not c.get('reject') and os.path.exists(f):
         clip_for.setdefault(c['image'], f)
 clip_max = {c['image']: c.get('max_frames') for c in clips if clip_for.get(c['image']) == os.path.join(OUT, 'clips', c['id'] + '.mp4')}
+clip_pp = {c['image']: c.get('pingpong_secs') for c in clips if clip_for.get(c['image']) == os.path.join(OUT, 'clips', c['id'] + '.mp4')}
 B = os.path.join(OUT, 'build'); os.makedirs(B, exist_ok=True)
 
 # ---------- voice: shorten pauses, then time the phrases ----------
@@ -135,6 +136,10 @@ for s in segs:
         cache[sh] = {'still': big(os.path.join(OUT, 'img', sh + '.png'), flip=sh in FLIP),
                      'clip': clip_frames(clip_for.get(sh, ''), flip=sh in FLIP, ct=SHOTS.get(sh, {}).get('crop_top', 0))}
         if cache[sh]['clip'] and clip_max.get(sh): cache[sh]['clip'] = cache[sh]['clip'][:clip_max[sh]]
+        if cache[sh]['clip'] and clip_pp.get(sh):  # forward, back, forward... so a short good stretch fills the shot
+            f = cache[sh]['clip']; loop = f + f[-2:0:-1]; out = []
+            while len(out) < FPS * clip_pp[sh]: out += loop
+            cache[sh]['clip'] = out[:FPS * clip_pp[sh]]
 
 MOVES = ['in', 'left', 'in', 'right', 'up', 'in']
 def ken(im, u, kind):

@@ -19,7 +19,9 @@
    "seed": 141,
    "prompt": "2D illustrated cartoon animation: the two identical young men lean further over the edge of the top bunk, tilt their heads at the same moment and speak, mouths moving together, the curtain sways a little, camera still",
    "frames": 41,
-   "note": "backup for c01 (three c01 runs lost to slow or dropped machines)"
+   "note": "heads rise and tilt; faces start to change shape after frame 14 (mole moves, one eye droops), use first 14",
+   "max_frames": 14,
+   "pingpong_secs": 4
   },
   {
    "id": "c03",
