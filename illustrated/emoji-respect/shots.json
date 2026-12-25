@@ -6,7 +6,8 @@
  "styles": {
   "shot": "2D illustrated cartoon film still, clean cel-shaded digital painting with bold dark outlines, expressive large glossy eyes, warm brown Indian skin tones, detailed lived-in Mumbai street, warm golden evening light, correct hands with five fingers, vertical 9:16, no text, no letters, no watermark, no logo",
   "ref": "2D illustrated cartoon character design, clean cel-shaded digital painting with bold dark outlines, expressive large glossy eyes, warm brown Indian skin tone, plain light grey background, no text",
-  "edit": ""
+  "edit": "",
+  "meme": "funny colourful 2D illustrated cartoon, clean cel shading, bold dark outlines, bright simple background, no text, no letters"
  },
  "items": {
   "hero": {
@@ -233,6 +234,60 @@
     "lane"
    ],
    "prompt": "medium full shot, the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sits slumped on the parked dark blue motorcycle from image 2, blue jeans, white sneakers, shoulders drooping, sad face with eyebrows tilted up and a small frown, the smartphone hanging low in one hand on his knee, lonely, dusk light, the lane from image 2 behind"
+  },
+  "m1": {
+   "style": "meme",
+   "size": [
+    512,
+    768
+   ],
+   "seed": 31,
+   "prompt": "a goat wearing sunglasses riding a scooter through an Indian market, very funny"
+  },
+  "m2": {
+   "style": "meme",
+   "size": [
+    512,
+    768
+   ],
+   "seed": 32,
+   "prompt": "a grey pigeon in a tiny office tie yelling into an old telephone at a desk, very funny"
+  },
+  "m3": {
+   "style": "meme",
+   "size": [
+    512,
+    768
+   ],
+   "seed": 33,
+   "prompt": "a monkey taking a selfie with a stolen smartphone, huge toothy grin, very funny"
+  },
+  "m4": {
+   "style": "meme",
+   "size": [
+    512,
+    768
+   ],
+   "seed": 34,
+   "prompt": "a fat orange cat sleeping inside a steel tiffin box full of rotis, very funny"
+  },
+  "m5": {
+   "style": "meme",
+   "size": [
+    512,
+    768
+   ],
+   "seed": 35,
+   "prompt": "a buffalo relaxing in an inflatable swimming pool holding a coconut drink, very funny"
+  },
+  "m6": {
+   "style": "meme",
+   "size": [
+    512,
+    768
+   ],
+   "seed": 36,
+   "prompt": "an uncle with a big moustache dancing wildly on a dining table at an Indian wedding, very funny"
   }
  }
 }
