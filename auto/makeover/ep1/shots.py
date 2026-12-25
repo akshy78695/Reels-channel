@@ -294,8 +294,8 @@ def s11(n):
     cam([(1, (-.75, -1.75, 1.62), (1.75, -.35, 1.05)), (c, (-.35, -1.45, 1.55), (1.80, -.40, 1.05)), (n, (-.05, -1.25, 1.50), (1.85, -.42, 1.08))], 24)
     x = R - .06; dim((x, WY[1] - .02, WZ[0] + .22), (x, WY[0] + .02, WZ[0] + .22), '6 FEET', a, c - 4, (x - .02, -.80, WZ[0] + .40), .20, .009); dim((R + .0, -.17, WZ[0] + .26), (R + WD - .02, -.17, WZ[0] + .26), '2.5 FEET', b, c - 4, (R + .44, -.17, WZ[0] + .60), .19, .009)
 
-def maa_sleep(n, z=WZ[0] + .15, x=R + .36, roll=0, **w):
-    p = make('maa', **dict(dict(eye_closure=1, mouth_corner_puller=.75), **w)); p.place((0, 0)); static(p); rest(p); belly(p); bend(p, LeftUpLeg=(9, 0, 4), LeftLeg=(-15, 0, 0), RightUpLeg=(5, 0, -2), RightLeg=(-9, 0, 0)); [setattr(o, 'hide_render', True) for o in p.rig.children_recursive if 'skirt' in o.name.lower()]; lie(p, (x, -.38), 0, roll, z); breathe(p, n + 5, 2.4, 105); return p
+def maa_sleep(n, z=WZ[0] + .15, x=R + .36, roll=0, y=-.38, yaw=0, **w):
+    p = make('maa', **dict(dict(eye_closure=1, mouth_corner_puller=.75), **w)); p.place((0, 0)); static(p); rest(p); belly(p); bend(p, LeftUpLeg=(9, 0, 4), LeftLeg=(-15, 0, 0), RightUpLeg=(5, 0, -2), RightLeg=(-9, 0, 0)); [setattr(o, 'hide_render', True) for o in p.rig.children_recursive if 'skirt' in o.name.lower()]; lie(p, (x, y), yaw, roll, z); breathe(p, n + 5, 2.4, 105); return p
 
 def s12(n):
     shell(True, 'big', True); finished(False, False, False); city(True); P = window_bed(); [setattr(x, 'hide_render', True) for x in P['quilt'] + P['pillow'][1:]]; world((.12, .17, .36), .8, (.012, .02, .06))
@@ -306,28 +306,31 @@ def s12(n):
     p = maa_sleep(n); nod(p, [(1, 4, 0, -20), (n, 6, 3, -24)]); blanket('wbk', [p], (R + .01, R + WD - .02, WY[0] + .03, -.16), WZ[0] + .15, stripe('q_maa', COL['maa'], (.85, .66, .30), 6, 1), n + 5)
     cam([(1, (-.55, -1.70, 1.75), (1.78, -.30, .98)), (n, (.62, -.72, 1.55), (1.86, .10, .88))], 26)
 
-def pile(n, wake=False):
+def pile(n, wake=0):
     shell(True, 'big', True); finished(False, False, False); city(False); light_day(.9); P = window_bed(); [setattr(x, 'hide_render', True) for x in P['quilt'] + P['plants'] + P['pillow'][1:]]; z = WZ[0] + .15; Q = {}
-    m = Q['maa'] = maa_sleep(n, z, R + .50); nod(m, [(1, 6, 0, -16), (n, 8, 2, -18)])
-    g = Q['gudiya'] = make('gudiya', eye_closure=1, mouth_corner_puller=.5); g.place((0, 0)); static(g); rest(g); curl(g, .45); lie(g, (R + .17, -.42), 0, -70, z); breathe(g, n, phase=.3)
-    d = Q['dadi'] = make('dadi', eye_closure=1); d.place((R + .20, WY[0] + .26), 180); static(d); rest(d); belly(d); bend(d, LeftUpLeg=(93, 0, 3), RightUpLeg=(93, 0, -3), LeftLeg=(-5, 0, 0), RightLeg=(-5, 0, 0)); seat_at(d, z - .02); clamp_floor(d, z); breathe(d, n, phase=.6); nod(d, [(1, 24, 12, 0), (n * .5, 32, 15, 0), (n, 26, 12, 0)])
-    bk = blanket('pbk', [m, g, d], (R + .01, R + WD - .02, WY[0] + .52, -.12), z, stripe('q_maa', COL['maa'], (.85, .66, .30), 6, 1), n + 5)
-    c = Q['chhotu'] = make('chhotu', eye_closure=1, mouth_open=.4); c.place((0, 0)); static(c); rest(c); curl(c, 1.4); lie(c, (R + .36, -.50), 176, 62, z + .16); breathe(c, n, phase=.5)
-    p = Q['papa'] = make('papa', eye_closure=1, mouth_open=.7); p.place((R - .22, -.10), -90); static(p); rest(p); bend(p, LeftUpLeg=(93, 0, 10), RightUpLeg=(93, 0, -8), LeftLeg=(-5, 0, 0), RightLeg=(-5, 0, 0), LeftArm=(27, 0, 6), RightArm=(27, 0, -6), LeftForeArm=(50, 0, 4), RightForeArm=(56, 0, -4), Spine=(-6, 0, 0)); seat_at(p, .0); breathe(p, n, 2.6, 72); nod(p, [(1, -26, 10, 0), (n * .5, -32, 12, 0), (n, -26, 10, 0)])
-    r = Q['rohan'] = make('rohan', eye_closure=1); r.place((R - .22, -.66), -90); static(r); rest(r); bend(r, LeftUpLeg=(128, 0, 8), RightUpLeg=(94, 0, -10), LeftLeg=(-90, 0, 0), RightLeg=(-5, 0, 0), LeftArm=(26, 0, 14), RightArm=(26, 0, -14), LeftForeArm=(40, 0, 8), RightForeArm=(40, 0, -8), Spine=(2, 0, 0)); seat_at(r, .0); breathe(r, n, phase=.8); nod(r, [(1, 10, 30, 0), (n, 13, 34, 0)])
+    m = Q['maa'] = maa_sleep(n, z, R + .51, y=-.28, yaw=9); nod(m, [(1, 6, 0, -20), (n, 8, 2, -24)] if not wake else [(1, 8, 2, -24), (wake - 8, 8, 2, -24), (wake + 14, 34, 0, -40), (n, 32, -3, -44)])
+    blanket('pbk', [m], (R + .31, R + WD - .02, WY[0] + .03, .0), z, stripe('q_maa', COL['maa'], (.85, .66, .30), 6, 1), n + 5)
+    # the other five sit in a row along the edge of her bed, asleep, each leaning a little on the next
+    def edge(who, y, x, lean, tilt, fwd, ph, knees=80, arms=(27, 50, 56), sp=4, **w):
+        p = Q[who] = make(who, eye_closure=1, **w); p.place((R + x, y), -90); static(p); rest(p)
+        bend(p, LeftUpLeg=(88, 0, sp), RightUpLeg=(88, 0, -sp), LeftLeg=(-knees, 0, 0), RightLeg=(-knees + 6, 0, 0), Spine=(lean, 0, 0), LeftArm=(arms[0], 0, 8), RightArm=(arms[0], 0, -8), LeftForeArm=(arms[1], 0, 5), RightForeArm=(arms[2], 0, -5)); seat_at(p, z); breathe(p, n, 2.2, 90, ph)
+        nod(p, [(1, fwd, tilt, 0), (n * .5, fwd + 5, tilt * 1.15, 0), (n, fwd, tilt, 0)]); return p
+    edge('papa', -1.11, .17, -6, 14, -26, 0, mouth_open=.6, arms=(33, 8, 8), sp=9); edge('rohan', -.64, .15, -3, 30, 4, .6, arms=(33, 8, 8), sp=9); edge('dadi', -.21, .16, 3, 22, 16, .3, arms=(33, 34, 38))
+    g = edge('gudiya', -1.11, -.045, -4, -20, 6, .2, knees=70, arms=(33, 40, 44), mouth_corner_puller=.5); c = edge('chhotu', -.69, -.065, -3, -22, 10, .5, knees=70, arms=(33, 34, 38), mouth_open=.3)
+    for q in (g, c): q.rig.location.z += .125                              # the children sleep on their father's and brother's laps
     return Q
 
 def s13(n):
     k = cue('s13', 1) - 4; Q = pile(n)
     for w in ('papa', 'rohan'): show(Q[w].rig, k)
-    o = cam([(1, (.75, -1.2, 1.95), (-.85, .1, 1.55)), (k - 1, (.55, -1.5, 1.75), (-.55, .5, .80)), (k, (-.30, -1.90, 2.05), (1.48, -.36, .66)), (n, (-.12, -1.62, 2.02), (1.52, -.34, .70))], 24); cut_cam(o, k - 1)
+    o = cam([(1, (.75, -1.2, 1.95), (-.85, .1, 1.55)), (k - 1, (.55, -1.5, 1.75), (-.55, .5, .80)), (k, (-.62, -.62, 2.25), (1.50, -.42, .74)), (n, (-.44, -.52, 2.24), (1.52, -.42, .76))], 24); cut_cam(o, k - 1)
 
 def s14(n):
-    Q = pile(n); m = Q['maa']
+    Q = pile(n, int(n * .48)); m = Q['maa']
     for kb in m.mesh.data.shape_keys.key_blocks:
         if 'closure' in kb.name:
             for f, v in ((1, 1), (int(n * .45), 1), (int(n * .52), .15), (n, .1)): kb.value = v; kb.keyframe_insert('value', frame=f)
-    cam([(1, (-.12, -1.62, 2.02), (1.52, -.34, .70)), (int(n * .40), (.02, -1.38, 2.06), (1.56, -.40, .62)), (int(n * .75), (.28, -1.08, 2.12), (1.66, -.44, .58)), (n, (.30, -1.05, 2.12), (1.66, -.44, .58))], 23)
+    cam([(1, (-.44, -.52, 2.24), (1.52, -.42, .76)), (int(n * .70), (-.20, -.18, 2.20), (1.58, -.44, .80)), (n, (-.17, -.16, 2.20), (1.58, -.44, .80))], 24)
 
 SH = {k: v for k, v in globals().items() if k[0] == 's' and k[1:3].isdigit()}
 
