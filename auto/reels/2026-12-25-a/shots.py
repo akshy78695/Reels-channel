@@ -349,7 +349,7 @@ def build(shot, dur, fps):
         hg = rig['bench']
         key(hg, 'rotation_euler', 1, (0, math.radians(90), 0)); key(hg, 'rotation_euler', F(0.25), (0, math.radians(90), 0))
         key(hg, 'rotation_euler', F(0.6), (0, 0, 0))
-        r = who('rohan'); r.place((1.0, 1.55), face=225); r.reach('L', F(0.12), F(0.3), (X1 - 0.12, 1.95, 0.95), back=F(0.62))
+        r = who('rohan'); r.place((0.95, 1.5), face=150); r.idle(1, n)    # stands and watches it come down (no reach: the arm went through his body)
         r.look(F(0.1), F(0.4), (X1 - 0.2, 2.5, 0.7))
         cam(n, (-0.8, 2.95, 1.4), (-0.7, 2.8, 1.35), (1.2, 1.95, 0.8), (1.2, 1.95, 0.75), 22)
     elif shot == 8:     # four can sit: Rohan sits on the bench, shoes below
@@ -403,7 +403,8 @@ def build(shot, dur, fps):
         cam(n, (-1.25, 0.8, 1.5), (-1.15, 0.9, 1.45), (1.0, 2.5, 1.2), (1.05, 2.55, 1.15), 20)
     elif shot == 14:    # fixed: bigger iron brackets, the shelf straight and stronger
         room(5); blue_door()
-        r = who('rohan'); r.place((0.95, 2.7), face=95); r.reach('R', F(0.1), F(0.3), (X1 - 0.08, 3.0, 1.52), back=F(0.6))
+        r = who('rohan'); r.place((1.0, 2.25), face=120); r.idle(1, n)    # in front of the table, not inside it
+        r.look(F(0.1), F(0.35), (X1 - 0.08, 3.0, 1.52))
         cam(n, (-1.1, 1.1, 1.5), (-0.95, 1.2, 1.5), (1.3, 2.55, 1.4), (1.3, 2.6, 1.45), 22)
     elif shot == 15:    # day 7: the friends come back; the blue door opens and they stop on the threshold
         room(6); blue_door(open_from=F(0.1), open_to=F(0.45), ang=-85)
@@ -422,10 +423,10 @@ def build(shot, dur, fps):
         prop('carrot_cake', (0.5, Y1 - 0.32, 0.79), height=0.14)
         prop('tea_set_01', (0.8, Y1 - 0.25, 0.79), 10, height=0.15)
         r = who('rohan'); r.place((X1 - 0.3, 2.2), face=270); r.sit(1, n, seat=0.52, clip='talk')
-        v = who('vicky'); v.place((X1 - 0.3, 2.75), face=270); v.sit(1, n, seat=0.52, clip='sit_relax', seed=1)
+        v = who('vicky'); v.place((X1 - 0.3, 2.75), face=270); v.sit(1, n, seat=0.52, clip='wait', seed=1)
         prop('folding_wooden_stool', (0.55, 1.45, 0), 20, height=0.45)
         p = who('priya'); p.place((0.55, 1.45), face=150); p.sit(1, n, seat=0.45, clip='talk', seed=2)
         prop('plastic_monobloc_chair_01', (-0.45, 2.15, 0), 0, height=0.82)
-        s = who('sameer'); s.place((-0.45, 2.15), face=90); s.sit(1, n, seat=0.44, clip='sit_relax', seed=3)
+        s = who('sameer'); s.place((-0.45, 2.15), face=90); s.sit(1, n, seat=0.44, clip='talk_b', seed=3)
         cam(n, (-1.3, -0.35, 1.6), (-1.15, -0.2, 1.55), (0.75, 2.3, 0.9), (0.75, 2.3, 0.92), 21)
     return None
