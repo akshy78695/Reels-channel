@@ -1,0 +1,20 @@
+{
+ "ladka": {
+  "voice_requests": [
+   "gemini-3.8-flash-tts"
+  ],
+  "errors": [],
+  "model": "gemini-3.8-flash-tts",
+  "heard": "[ 0m0s110ms - 0m7s740ms ] अरे, वह फिर से हंसने वाला रिएक्शन, मैं जो भी रील्स भेजता हूं ना, सबको बहुत पसंद आती हैं, सब हंसने वाला रिएक्ट करते हैं।\n[ 0m9s90ms - 0m12s650ms ] अरे, कुछ नहीं बस सोच रहा था, अपना ह्यूमर कितना अच्छा है यार।\n[ 0m13s970ms - 0m14s350ms ] मतलब?\n[ 0m15s470ms - 0m17s10ms ] ओ अच्छा।\nACCENT: Indian, male, 30s\nDELIVERY: natural, casual, friendly, high energy\nPRONUNCIATION: none",
+  "heard_by": "gemini-flash-lite-latest"
+ },
+ "dost": {
+  "voice_requests": [
+   "gemini-3.8-flash-tts"
+  ],
+  "errors": [],
+  "model": "gemini-3.8-flash-tts",
+  "heard": "[ 0m0s110ms - 0m3s250ms ] क्या ओ भाई, बहुत खुश लग रहा है, क्या बात है?\n[ 0m3s910ms - 0m5s40ms ] अरे वाह भाई, दिखाना?\n[ 0m5s40ms - 0m10s470ms ] अरे भाई, ये तो नॉर्मल वाला इमोजी है।\n[ 0m10s880ms - 0m13s380ms ] ये तो बस तेरी रिस्पेक्ट रखने के लिए भेजते हैं।\n[ 0m13s630ms - 0m18s960ms ] मतलब जब वो टेढ़े मुंह वाला लाफिंग इमोजी आए ना, तभी समझना कि रील्स सच्ची में पसंद आई है।\n[ 0m19s390ms - 0m22s230ms ] और ये देख, इतनी सारी रील्स पे तो सिर्फ लाइक मिला है।\n[ 0m22s380ms - 0m24s480ms ] लाइक तो रीड के बराबर है भाई।\n[ 0m25s780ms - 0m29s130ms ] ये रील उसको भेजो जिसको लगता है उसका ह्यूमर टॉप नॉच है।\nACCENT: Indian Hindi, male, 2",
+  "heard_by": "gemini-flash-lite-latest"
+ }
+}
