@@ -18,8 +18,8 @@
    "image": "s03",
    "seed": 43,
    "prompt": "2D illustrated cartoon animation: the mother sets a steel plate down on the table, the father turns a page of his newspaper, the twins tear paratha and eat, natural small movements, camera slowly pushes in",
-   "max_frames": 32,
-   "note": "new s03 (younger mummy): twins merge into one after frame 34, use first 32"
+   "max_frames": 24,
+   "note": "new s03 (younger mummy): twins start to overlap after frame 26, use first 24"
   },
   {
    "id": "c07",
