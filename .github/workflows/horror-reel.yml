@@ -39,6 +39,19 @@ jobs:
         run: python $D/voice.py $D
       - if: always()
         run: bash illustrated/publish_out.sh $D/out ginti/voice
+  listen:
+    needs: setup
+    if: contains(needs.setup.outputs.stage, 'listen')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python $D/listen.py $D
+      - run: bash illustrated/publish_out.sh $D/out ginti/voice
   pictures:
     needs: setup
     if: contains(needs.setup.outputs.stage, 'pictures')
