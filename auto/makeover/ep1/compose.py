@@ -45,6 +45,8 @@ def count_at(f):
 hook = text_img('6 LOG', 120), text_img('1 PALANG', 120)
 endc = [text_img('Us MAA ko bhejo jo hamesha ADJUST karti hai', 80), None, text_img('Follow: @ek.tha.kissa', 46, stroke=6), text_img('Tumhare ghar mein sabse kam jagah KISKI hai?', 58, stroke=7)]
 p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(30 / step), '-i', '-', '-i', H + '/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+NIGHT = {'s01', 's02', 's03a', 's03b', 's03c', 's03d', 's04a', 's12'}; L_ = np.arange(256) / 255.
+LUT = {False: (255 * (L_ ** 1.06)).astype(np.float32), True: (255 * np.clip(1.06 * L_ ** .80, 0, 1)).astype(np.float32)}   # lift the night shots so faces read on a phone
 miss = []; last = None; yy, xx = np.mgrid[0:HH, 0:W]; vig = (1 - .16 * np.clip((((xx / W - .5) * 1.5) ** 2 + ((yy / HH - .5) * 1.5) ** 2) - .25, 0, 1))[..., None].astype(np.float32); g = 0
 for s, n in T.items():
     for i in range(1, n + 1):
@@ -53,7 +55,7 @@ for s, n in T.items():
         q = next((x for x in (f'{fd}/{s}_{i:04d}.jpg', f'{fd}/{s}_{i:04d}.png') if os.path.exists(x)), None)
         if q: last = Image.open(q).convert('RGB').resize((W, HH), Image.LANCZOS)
         else: miss.append((s, i))
-        im = Image.fromarray((np.asarray(last, np.float32) * vig).clip(0, 255).astype(np.uint8))
+        im = Image.fromarray((LUT[s in NIGHT][np.asarray(last)] * vig).clip(0, 255).astype(np.uint8))
         for a, b, c in caps:
             if a - 1 <= f < b + 7 and not any(a2 - 1 <= f for a2, _, _ in caps if a2 > a): k = f - a + 1; paste(im, c, W / 2, 1400, .72 + .28 * min(1, k / 3) + (.05 * np.exp(-((k - 4) / 1.5) ** 2)))
         if s == 's02':
@@ -68,6 +70,6 @@ for s, n in T.items():
                 k = f - a - j * 14
                 if k >= 0: paste(im, e, W / 2, y, 1 + .2 * np.exp(-k / 3), min(1, k / 4 + .3))
             k = f - fr_of('s14', 1, True) - 4
-            if k >= 0: paste(im, endc[3], W / 2, 1400, 1 + .15 * np.exp(-k / 3)); paste(im, endc[2], W / 2, 1580)
+            if k >= 0: paste(im, endc[3], W / 2, 1400, 1 + .15 * np.exp(-k / 3)); paste(im, endc[2], W / 2, 500)
         p.stdin.write(im.tobytes()); g += 1
 p.stdin.close(); p.wait(); print(g, 'frames written; missing', len(miss), miss[:12])
