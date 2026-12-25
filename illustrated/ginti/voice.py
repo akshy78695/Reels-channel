@@ -28,7 +28,7 @@ def find(o):
             if r: return r
 
 def voice(c, rep):
-    for m in MODELS:
+    for m in c.get('models') or MODELS:
         body = {'model': m, 'input': [{'type': 'user_input', 'content': c['content']}],
                 'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': c['speech_config']}}
         for attempt in range(2):
