@@ -860,6 +860,84 @@
     "s10b@120,380,640,900"
    ],
    "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the lips are slightly parted while talking, a little of the upper teeth visible; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s05a_lh": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 7,
+   "refs": [
+    "s05a@250,310,530,590"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the lips are slightly parted while talking, a little of the upper teeth visible; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s05a_lo": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 8,
+   "refs": [
+    "s05a@250,310,530,590"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the mouth is open wide in the middle of speaking, one row of clean plain white upper teeth, dark inside with a small tongue, no writing on the teeth; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s05a_lu": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 9,
+   "refs": [
+    "s05a@250,310,530,590"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the lips are pushed forward into a small round open circle, whistling; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s05a_lb": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 10,
+   "refs": [
+    "s05a@250,310,530,590"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the eyes: both eyes are gently closed, eyelids fully down, relaxed; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s05a_hN": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 7,
+   "refs": [
+    "s05a@260,670,560,970"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the hand: the open hand resting on his chest is a natural human hand with a thumb and four fingers, all four fingers side by side and clearly visible"
+  },
+  "s05a_gN": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 7,
+   "refs": [
+    "s05a@260,670,560,970"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the hand: the open hand resting on his chest is a natural human hand with a thumb and four fingers, all four fingers side by side and clearly visible"
   }
  }
 }
