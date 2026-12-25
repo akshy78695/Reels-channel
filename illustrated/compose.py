@@ -15,8 +15,12 @@ spec = json.load(open(os.path.join(REEL, 'reel.json')))
 clips = json.load(open(os.path.join(REEL, 'clips.json')))['clips']
 SHOTS = {x['id']: x for x in json.load(open(os.path.join(REEL, 'shots.json')))['shots']}
 FLIP = {k for k, x in SHOTS.items() if x.get('flip')}
-clip_for = {c['image']: os.path.join(OUT, 'clips', c['id'] + '.mp4') for c in clips if not c.get('reject')}
-clip_max = {c['image']: c.get('max_frames') for c in clips}
+clip_for = {}
+for c in clips:  # first clip per picture that exists and isn't rejected wins
+    f = os.path.join(OUT, 'clips', c['id'] + '.mp4')
+    if not c.get('reject') and os.path.exists(f):
+        clip_for.setdefault(c['image'], f)
+clip_max = {c['image']: c.get('max_frames') for c in clips if clip_for.get(c['image']) == os.path.join(OUT, 'clips', c['id'] + '.mp4')}
 B = os.path.join(OUT, 'build'); os.makedirs(B, exist_ok=True)
 
 # ---------- voice: shorten pauses, then time the phrases ----------

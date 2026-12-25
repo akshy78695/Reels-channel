@@ -14,6 +14,14 @@
    "prompt": "2D illustrated cartoon animation: the two identical young men lean further over the edge of the top bunk, tilt their heads at the same moment and speak, mouths moving together, the curtain sways a little, camera still"
   },
   {
+   "id": "c01b",
+   "image": "s01",
+   "seed": 141,
+   "prompt": "2D illustrated cartoon animation: the two identical young men lean further over the edge of the top bunk, tilt their heads at the same moment and speak, mouths moving together, the curtain sways a little, camera still",
+   "frames": 41,
+   "note": "backup for c01 (three c01 runs lost to slow or dropped machines)"
+  },
+  {
    "id": "c03",
    "image": "s03",
    "seed": 43,
