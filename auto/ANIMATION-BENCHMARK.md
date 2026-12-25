@@ -47,6 +47,12 @@ reasons. A reel passes only when every point passes.
 - FAIL (Dec 23 "Papa ka WiFi password"): a free arm flapping during a call, feet twisting on the floor.
 - Rule: when movement is hard, hide it the way viral 3D horror does: seated or riding people, half-body
   framing, silhouettes against one light, a new camera angle every 2 to 4 s.
+- FAIL (Dec 25 review of "Party andar ya balcony mein"): an arm bending behind the body and the hand coming out
+  through the other side or the front of the jeans; legs passing through a folding table; seated friends folding
+  forward with their heads down at the party. Any limb through the body, a limb or body through furniture or a
+  wall, or a head folding down without a story reason is a FAIL, however short.
+- How to check: step through every shot at 4 frames a second or more (not a few stills), at full size, and look
+  at each person's arms, hands, legs and head in every frame. Note the second of each FAIL.
 
 ## 6. Camera and light tell the story
 - PASS: the first 3 seconds move: the camera pushes in or cuts within about 1.5 s, and the first face is close

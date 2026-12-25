@@ -401,8 +401,18 @@ class Person:
         return bn[B + sd + 'Arm'].length + bn[B + sd + 'ForeArm'].length
 
     def reach(self, side, f0, f1, point, back=None, hold_frames=8):
-        """Move hand `side` ('L'/'R') to a world point between f0 and f1; return it by frame `back` if given."""
+        """Move hand `side` ('L'/'R') to a world point between f0 and f1; return it by frame `back` if given.
+        A reach that would put the arm through the body is skipped (the hand stays as the clip has it): a point
+        behind the person, across the body on the other hand's side, or at the person's own head or face."""
         h = self.ctrl[f'hand{side}']
+        loc = self.rig.matrix_world.inverted() @ Vector(point)
+        rest = self.ctrl[f'hand{side}_rest']
+        out = 1 if rest.x >= 0 else -1                     # which side of the body this hand is on (rig space)
+        fwd = -loc.y                                      # people face -Y in their own rig space
+        if fwd < 0.08 or (loc.x * out < -0.12 and fwd < 0.35) or (loc.z > 1.35 and abs(loc.x) < 0.2 and fwd < 0.3):
+            print(f'reach skipped for {self.name} {side}: point {tuple(round(c, 2) for c in loc)} would bend the arm '
+                  'through the body (behind, across, or at the face)')
+            return
         if not self._on[side]:
             self._ik(side, f0, 0.0)
         self._ik(side, f1, 1.0)

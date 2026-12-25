@@ -81,6 +81,12 @@ a face close-up on a line about a feeling. Wide and medium shots of faces are fi
 - Light every face from the front, even at night: call face_fill((x, y, face height)) for each speaking person in a
   dark shot. Don't dress a main character in black in a dark room.
 - Any clock, watch or screen shows the time the story says at that moment.
+- Safe motion only (Dec 25 review): standing: idle() with clip 'wait', 'talk' or 'talk_b', or talk(); sitting:
+  sit() with clip 'wait', 'talk' or 'talk_b' only (never 'sit_relax' or 'sit_think': people fold over).
+  reach() only to a point in front of the person, on that hand's side, at arm's length (about 0.4 to 0.7 m), never
+  behind them, across their body or to their own face (people.py now skips such reaches). Keep people at least
+  0.3 m from tables, benches and walls they don't touch. Don't use a hand-to-face gesture (moustache, chin):
+  show pride or thinking with talk() and the camera instead.
 
 ## Latest viral study (Dec 24, many Hindi Shorts with lakhs to crores of views)
 - Line 1 is the danger, the taunt or the odd act, spoken from frame 1; never a setup line. Slow openings stayed under 5K
