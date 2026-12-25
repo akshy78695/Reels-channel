@@ -168,9 +168,10 @@ def ease(o, path, keys, interp='BEZIER'):
                     if abs(kp.co.x - k[0]) < .5: kp.interpolation = k[2] if len(k) > 2 else interp
 
 
+CUES = []
 def drop(o, f, d=(0, 0, 1.1), dur=8, spin=0.0):
     """The piece flies in along d and lands on frame f with a tiny bounce."""
-    f = max(3, int(f)); s = max(1, f - dur); L = o.location.copy(); d = Vector(d); n = d.normalized()
+    f = max(3, int(f)); CUES.append(('soft' if any(k in o.name for k in ('mat', 'dm', 'lm', 'wm', 'wq', 'wp', 'lq', 'lp', 'dp', 'fmat')) else 'wood', f)); s = max(1, f - dur); L = o.location.copy(); d = Vector(d); n = d.normalized()
     show(o, s)
     ease(o, 'location', [(s, L + d, 'QUAD'), (f, L.copy(), 'SINE'), (f + 2, L + n * .014, 'SINE'), (f + 5, L.copy())])
     for c in fc(o):
@@ -184,7 +185,7 @@ def drop(o, f, d=(0, 0, 1.1), dur=8, spin=0.0):
 
 
 def pop(o, f, dur=6):
-    S = o.scale.copy(); show(o, f); ease(o, 'scale', [(f, S * .05), (f + dur, S * 1.12), (f + dur + 3, S.copy())]); o.scale = S; return o
+    CUES.append(('pop', f)); S = o.scale.copy(); show(o, f); ease(o, 'scale', [(f, S * .05), (f + dur, S * 1.12), (f + dur + 3, S.copy())]); o.scale = S; return o
 
 
 # ------------------------------------------------------------------ the shell
@@ -595,3 +596,17 @@ def cam(keys, lens=24, dof=None, shake=0.0):
             for kp in cc.keyframe_points: kp.interpolation = 'SINE'; kp.easing = 'EASE_IN_OUT'
     if dof: c.dof.use_dof = True; c.dof.focus_object = t; c.dof.aperture_fstop = dof
     return o
+
+
+# ------------------------------------------------------------------ measurements drawn in the room
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'fonts', 'Poppins-Bold.ttf')
+def dim(a, b, text, f0, f1, at=None, size=.16, r=.006, col=(1, 1, 1)):
+    """A white measuring line from a to b with end ticks and its size, always facing the camera, growing from a at frame f0."""
+    a, b = Vector(a), Vector(b); m = plain('dimw', col, .5, 0, 2.2); L = (b - a).length; d = (b - a).normalized()
+    e = link(bpy.data.objects.new('dim', None)); e.location = a; e.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+    c = cyl('dl', (0, 0, 0), (0, 0, L), r, m, 8); c.parent = e
+    for z in (0, L): s = cyl('dt', (-.05, 0, z), (.05, 0, z), r, m, 8); s.parent = e; s = cyl('dt', (0, -.05, z), (0, .05, z), r, m, 8); s.parent = e
+    ease(e, 'scale', [(f0, (1, 1, .02)), (f0 + 9, (1, 1, 1))]); show(e, f0, f1)
+    cu = bpy.data.curves.new('dtxt', 'FONT'); cu.body = text; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.font = bpy.data.fonts.load(FONT, check_existing=True); cu.extrude = .002
+    t = link(bpy.data.objects.new('dtxt', cu)); t.location = at or (a + b) / 2 + Vector((0, 0, .13)); cu.materials.append(m)
+    k = t.constraints.new('COPY_ROTATION'); k.target = bpy.context.scene.camera; show(t, f0 + 4, f1); CUES.append(('pop', f0 + 4)); return e

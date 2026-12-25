@@ -78,6 +78,7 @@ ALL = ['maa', 'dadi', 'gudiya', 'chhotu', 'papa', 'rohan']
 def s02(n):
     P = crowded(ALL, n); nod(P['maa'], [(1, 40, 14, -10), (n * .5, 44, 16, -8), (n + 5, 40, 12, -10)])
     cam([(1, (-.35, -4.9, 2.05), (0, .3, 1.30)), (n, (.10, -4.1, 1.95), (0, .3, 1.28))], 25)
+    a = cue('s02', 0) + 6; dim((-R, -R - .05, .05), (R, -R - .05, .05), '10 FEET', a, n + 9, (0, -R - .05, .24), .24, .010); dim((R - .06, -R, .05), (R - .06, R - .05, .05), '10 FEET', a + 9, n + 9, (R - .55, .1, .22), .20, .010)
 
 def s03a(n):
     crowded(['dadi', 'gudiya'], n); [setattr(x, 'hide_render', True) for o in bpy.data.objects if o.name.startswith(('wash', 'rope')) for x in [o]]; area((-.3, -.3, 2.6), (-.9, 1.0, .8), 26, .8, (1, .82, .62))
@@ -174,6 +175,7 @@ def s05(n):
     seq(P['rod'], b - 4, 1, d=(.9, 0, 0)); c = P['curtain'][0]; show(c, b + 2); ease(c, 'scale', [(b + 2, (1, 1, .04)), (b + 11, (1, 1, 1.05)), (b + 15, (1, 1, 1))])
     k = e - 5; r = on_loft('rohan', -.46, n); ck = on_loft('chhotu', .42, n, .3); show(r.rig, k); show(ck.rig, k); nod(r, [(1, 0, 0, 10), (k + 12, 0, 0, 34), (n, 4, 0, 30)]); nod(ck, [(1, 0, 0, -10), (k + 16, 0, 0, -36), (n, 6, 0, -30)])
     o = cam([(1, (1.15, -2.7, 1.75), (-.55, .15, 1.35)), (k - 1, (.95, -2.0, 2.15), (-.80, .15, 1.62)), (k, (1.35, -.55, 2.0), (-.85, -.02, 1.92)), (n, (1.10, -.40, 1.98), (-.85, -.02, 1.94))], 24); cut_cam(o, k - 1)
+    dim((LX + .10, -.50, .01), (LX + .10, -.50, LOFT - .14), '5 FEET', 26, 64, (LX + .42, -.50, .80), .17)
 
 def s06(n):
     shell(True, 'old'); city(False); light_day(); built('loft'); P = dadi_bed(); g = cue('s06', 1); h = cue('s06', 2)
@@ -282,6 +284,7 @@ def s11(n):
     shell(True, 'big'); finished(False, False, False); city(False); light_day(); P = window_bed(); a = cue('s11', 0); b = cue('s11', 1); c = cue('s11', 2)
     seq(P['mat'], a + 4, 1, d=(-1.2, 0, .5)); seq(P['quilt'], a + 14, 1, d=(-1.0, 0, .6)); seq(P['pillow'], b, 5, d=(-1.0, 0, .5)); pop(P['plants'][0], b + 14); pop(P['plants'][1], b + 18); pop(P['radio'][0], b + 23); show(P['fairy'][0], c)
     cam([(1, (-.75, -1.75, 1.62), (1.75, -.35, 1.05)), (c, (-.35, -1.45, 1.55), (1.80, -.40, 1.05)), (n, (-.05, -1.25, 1.50), (1.85, -.42, 1.08))], 24)
+    x = R - .06; dim((x, WY[1] - .02, WZ[0] + .22), (x, WY[0] + .02, WZ[0] + .22), '6 FEET', a, c - 4, (x - .02, -.44, WZ[0] + .42), .20, .009); dim((R + .02, WY[0] + .10, WZ[0] + .26), (R + WD, WY[0] + .10, WZ[0] + .26), '2.5 FEET', b, c - 4, (R + .34, WY[0] + .14, WZ[0] + .50), .17, .009)
 
 def maa_sleep(n, z=WZ[0] + .15, x=R + .36, roll=0, **w):
     p = make('maa', **dict(dict(eye_closure=1, mouth_corner_puller=.75), **w)); p.place((0, 0)); static(p); rest(p); belly(p); bend(p, LeftUpLeg=(9, 0, 4), LeftLeg=(-15, 0, 0), RightUpLeg=(5, 0, -2), RightLeg=(-9, 0, 0)); [setattr(o, 'hide_render', True) for o in p.rig.children_recursive if 'skirt' in o.name.lower()]; lie(p, (x, -.38), 0, roll, z); breathe(p, n + 5, 2.4, 105); return p
@@ -323,6 +326,8 @@ if __name__ == '__main__':
     s.view_settings.look = 'AgX - Medium High Contrast' if False else 'AgX - High Contrast'; s.view_settings.exposure = .35
     s.render.use_motion_blur = os.environ.get('BLUR', '1') == '1'; s.cycles.diffuse_bounces = 2; s.cycles.max_bounces = 5; s.cycles.adaptive_threshold = .03
     t = time.time(); globals()[shot](n); print('SETUP', shot, round(time.time() - t, 1), flush=True)
+    if fr == 'cues':
+        json.dump(sorted(CUES, key=lambda c: c[1]), open(os.path.join(out, shot + '.json'), 'w')); sys.exit()
     fs = [f for part in fr.split(',') for f in (range(int(part.split('-')[0]), min(n, int(part.split('-')[1].split('/')[0])) + 1, int(part.split('/')[1])) if '-' in part else [int(part) if '.' not in part else max(1, round(float(part) * n))])]
     os.makedirs(out, exist_ok=True)
     for f in fs:
