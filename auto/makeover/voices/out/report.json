@@ -1,0 +1,7 @@
+{
+ "narrator_end": {
+  "model": "gemini-3.8-flash-tts",
+  "check_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
+  "transcript": "[ 0m0s694ms - 0m3s354ms ] और सुबह छह के छह मां के बिस्तर पर।\n[ 0m3s834ms - 0m6s324ms ] यह रील उसको भेजो जिसकी मां लेडीज है।"
+ }
+}
