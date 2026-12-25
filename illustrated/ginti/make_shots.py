@@ -56,4 +56,9 @@ def face(k, src, box, p, seed): items[k] = {'style': 'edit', 'size': [768, 768],
 TB = (250, 300, 690, 740)
 face('thing_grin', 'thing_b', TB, 'the mouth: the lips are stretched into an impossibly wide terrifying grin reaching almost to the ears, rows of long thin wet yellow teeth, deep creases in the cheeks, realistic and disturbing, not cartoonish', 21)
 face('thing_jaw', 'thing_b', TB, 'the mouth: the jaw hangs open unnaturally far, a long black empty hole of a mouth with thin wet strands across it, realistic and disturbing, not cartoonish', 22)
+# mouths and eyes for the four people round the fire
+MB = (250, 320, 650, 720)
+face('maa_o', 'cu_maa_a', MB, 'her mouth: the lips are open and rounded in the middle of saying "do", dark gap between the lips, scared', 101)
+face('maa_e', 'cu_maa_a', MB, 'her eyes: opened much wider in fear, small pupils, eyes looking sideways to the right edge of the picture, lips slightly parted', 102)
+
 json.dump({'size': [896, 1584], 'styles': {'shot': FILM, 'ref': REF, 'edit': ''}, 'items': items}, open('shots.json', 'w'), indent=1)

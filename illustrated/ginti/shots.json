@@ -329,6 +329,32 @@
     "thing_b@250,300,690,740"
    ],
    "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except the mouth: the jaw hangs open unnaturally far, a long black empty hole of a mouth with thin wet strands across it, realistic and disturbing, not cartoonish"
+  },
+  "maa_o": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 101,
+   "refs": [
+    "cu_maa_a@250,320,650,720"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except her mouth: the lips are open and rounded in the middle of saying \"do\", dark gap between the lips, scared"
+  },
+  "maa_e": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 102,
+   "refs": [
+    "cu_maa_a@250,320,650,720"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except her eyes: opened much wider in fear, small pupils, eyes looking sideways to the right edge of the picture, lips slightly parted"
   }
  }
 }
