@@ -243,8 +243,8 @@ def build(shot, dur, fps):
         wh = kitchen()
         for f in range(F(0.3), n, 6):
             key(wh, 'location', f, (0.0, 1.72, 1.36)); key(wh, 'location', f + 3, (0.0, 1.72, 1.39))
-        m = who('mummy'); m.place((-0.6, 1.05), face=-30); m.idle(1, n, clip='talk_b', gesture=0.4)
-        m.look(F(0.3), F(0.45), (0.0, 1.72, 1.35))
+        m = who('mummy'); m.place((-0.6, 1.05), face=-30); m.idle(1, n, clip='talk', gesture=0.4)
+        # no look() here: aiming her head at the cooker folded it down or tipped it back
         cam(n, (0.5, -1.0, 1.5), (0.35, -0.8, 1.45), (-0.3, 1.3, 1.2), (-0.3, 1.3, 1.2), 22)
     elif shot == 7:     # Papa explains his logic to the family
         room(hour=7, minute=40)
@@ -261,20 +261,20 @@ def build(shot, dur, fps):
         room(night=True, hour=5, minute=0)
         prop('vintage_suitcase', (1.3, 0.2, 0), 90, height=0.5)
         prop('vintage_suitcase', (1.7, 0.4, 0), 70, height=0.4)
-        r = who('rohan'); r.place((0.9, 0.9), face=-40); r.idle(1, n)
+        r = who('rohan'); r.place((0.9, 0.9), face=-40); r.idle(1, n, arms='')     # arms hang: hands in pockets went through the shirt
         cam(n, (-0.5, -0.6, 1.3), (-0.3, -0.4, 1.35), (1.1, 0.9, 0.9), (1.1, 0.9, 1.0), 24)
     elif shot == 10:    # the whole family ready and standing at 5 by the house clock
         room(night=True, hour=5, minute=0)
         prop('vintage_suitcase', (1.3, 0.2, 0), 90, height=0.5)
-        p = who('papa'); p.place((0.4, 1.75), face=-10); p.idle(1, n)          # behind the coffee table, not in it
+        p = who('papa'); p.place((0.4, 1.75), face=-10); p.idle(1, n, arms='')          # behind the coffee table, not in it
         m = who('mummy'); m.place((-0.65, 1.8), face=10); m.idle(1, n, clip='talk')
-        r = who('rohan'); r.place((0.95, 1.2), face=-30); r.idle(1, n, seed=2)
+        r = who('rohan'); r.place((0.95, 1.2), face=-30); r.idle(1, n, seed=2, arms='')
         cam(n, (0.1, -0.7, 1.6), (0.1, -0.5, 1.6), (0.1, 1.6, 1.35), (0.1, 1.6, 1.38), 20)
     elif shot == 11:    # Papa twirls his moustache, proud: mission successful
         room(night=True, hour=5, minute=5)
         p = who('papa'); p.place((0.2, 1.5), face=-5)
         p.talk(1, n, gesture=0.5)    # proud; no hand to the face (the arm folded through the head)
-        cam(n, (0.15, -0.1, 1.6), (0.15, 0.15, 1.6), (0.2, 1.5, 1.45), (0.2, 1.5, 1.47), 26)
+        cam(n, (0.15, -0.7, 1.6), (0.15, -0.45, 1.6), (0.2, 1.5, 1.4), (0.2, 1.5, 1.42), 24)
     elif shot == 12:    # but at the station: the platform clock already reads 5:45
         platform()
         p = who('papa'); p.place((0.5, -0.8), face=150); p.idle(1, n)
@@ -285,9 +285,9 @@ def build(shot, dur, fps):
         cam(n, (0.0, 0.6, 2.7), (0.15, 0.7, 2.75), (1.2, 1.0, 2.9), (1.2, 1.0, 2.9), 40)
     elif shot == 14:    # Papa thinks "this one's fast too", and sips chai at the stall
         platform()
-        p = who('papa'); p.place((-1.1, -1.9), face=-25); p.idle(1, n, clip='talk')
+        p = who('papa'); p.place((-1.1, -1.9), face=-25); p.idle(1, n, clip='talk', arms='L')
         k = cyl('kulhad', (0, 0, 0), 0.035, 0.08, simple('kulhad', (0.6, 0.3, 0.15), 0.9)); p.hold('R', k)
-        p.reach('R', F(0.2), F(0.4), (-1.05, -2.15, 1.5), back=F(0.8))
+        # kulhad held low in the right hand (the sip put the hand through his face)
         cam(n, (-0.5, -3.9, 1.55), (-0.6, -3.5, 1.55), (-1.3, -1.9, 1.35), (-1.3, -1.9, 1.4), 24)
     elif shot == 15:    # the coach pulls out right in front of him
         platform(coach_from=F(0.1), coach_to=n + F(0.6))
@@ -303,7 +303,7 @@ def build(shot, dur, fps):
     elif shot == 17:    # Papa looks after the train, then at us: follow for his reaction
         platform()
         bpy.data.objects['coach'].location = (4.6, 60, 0)
-        p = who('papa'); p.place((1.5, 0.0), face=150); p.idle(1, n)
+        p = who('papa'); p.place((1.5, 0.0), face=150); p.idle(1, n, arms='')
         p.turn(F(0.45), F(0.7), -10)
-        cam(n, (1.2, -1.6, 1.65), (1.3, -1.3, 1.65), (1.5, 0.0, 1.55), (1.5, 0.0, 1.58), 32)
+        cam(n, (1.15, -2.3, 1.6), (1.25, -2.0, 1.6), (1.5, 0.0, 1.35), (1.5, 0.0, 1.4), 26)
     return None

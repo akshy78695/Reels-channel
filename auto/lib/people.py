@@ -734,7 +734,7 @@ def _drape(p, kind, rgb):
     return ob
 
 
-def _hug(o, rig, target_name, lo=0.55, hi=0.62):
+def _hug(o, rig, target_name, lo=0.55, hi=0.62, top=0.78):
     """Make the top of a loose garment (a women's shift dress used as a kurta) follow the garment under it, so the chest
     and shoulders don't balloon; below the waist it hangs loose. lo/hi: share of the body's height where the hug
     fades out (below lo: loose, above hi: hugging)."""
@@ -751,6 +751,11 @@ def _hug(o, rig, target_name, lo=0.55, hi=0.62):
         w = w * w * (3 - 2 * w)
         if w > 0:
             vg.add([v.index], w, 'REPLACE')
+    keep = o.vertex_groups.new(name='keep')       # the shift's own neckline tears when hugged: cut it off above the
+    for v in o.data.vertices:                     # chest and let the fitted top under it be the kurta's yoke and neck
+        if ((mw @ v.co).z - z0) / max(1e-6, z1 - z0) <= top:
+            keep.add([v.index], 1.0, 'REPLACE')
+    mk = o.modifiers.new('neck', 'MASK'); mk.vertex_group = 'keep'
     m = o.modifiers.new('hug', 'SHRINKWRAP'); m.target = tgt; m.vertex_group = 'hug'
     m.wrap_method = 'NEAREST_SURFACEPOINT'; m.wrap_mode = 'OUTSIDE_SURFACE'; m.offset = 0.009
 
