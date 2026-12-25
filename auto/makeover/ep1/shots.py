@@ -315,8 +315,8 @@ def pile(n, wake=0):
         p = Q[who] = make(who, eye_closure=1, **w); p.place((R + x, y), -90); static(p); rest(p)
         bend(p, LeftUpLeg=(88, 0, sp), RightUpLeg=(88, 0, -sp), LeftLeg=(-knees, 0, 0), RightLeg=(-knees + 6, 0, 0), Spine=(lean, 0, 0), LeftArm=(arms[0], 0, 8), RightArm=(arms[0], 0, -8), LeftForeArm=(arms[1], 0, 5), RightForeArm=(arms[2], 0, -5)); seat_at(p, z); breathe(p, n, 2.2, 90, ph)
         nod(p, [(1, fwd, tilt, 0), (n * .5, fwd + 5, tilt * 1.15, 0), (n, fwd, tilt, 0)]); return p
-    edge('papa', -1.11, .17, -6, 14, -26, 0, mouth_open=.6, arms=(33, 8, 8), sp=9); edge('rohan', -.64, .15, -3, 30, 4, .6, arms=(33, 8, 8), sp=9); edge('dadi', -.21, .16, 3, 22, 16, .3, arms=(33, 34, 38))
-    g = edge('gudiya', -1.11, -.045, -4, -20, 6, .2, knees=70, arms=(33, 40, 44), mouth_corner_puller=.5); c = edge('chhotu', -.69, -.065, -3, -22, 10, .5, knees=70, arms=(33, 34, 38), mouth_open=.3)
+    pp = edge('papa', -1.05, .17, -6, 14, -26, 0, mouth_open=.6, arms=(33, 8, 8), sp=9); bend(pp, LeftArm=(9, 0, 6), LeftForeArm=(14, 0, 0)); edge('rohan', -.60, .15, -3, 30, 4, .6, arms=(33, 8, 8), sp=9); edge('dadi', -.18, .16, 3, 22, 16, .3, arms=(33, 34, 38))
+    g = edge('gudiya', -1.05, -.045, -4, -20, 6, .2, knees=70, arms=(33, 40, 44), mouth_corner_puller=.5); c = edge('chhotu', -.65, -.065, -3, -22, 10, .5, knees=70, arms=(33, 34, 38), mouth_open=.3)
     for q in (g, c): q.rig.location.z += .125                              # the children sleep on their father's and brother's laps
     return Q
 
