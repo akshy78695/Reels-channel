@@ -204,7 +204,7 @@ jobs:
               if rid.startswith('_'):
                   continue
               s = json.load(open(f))
-              reels[rid] = {k: s.get(k) for k in ('built_at', 'seconds', 'fake_voice', 'video_url', 'raw_video_url', 'approved')}
+              reels[rid] = {k: s.get(k) for k in ('built_at', 'seconds', 'fake_voice', 'video_url', 'raw_video_url', 'approved', 'benchmark', 'fail_reason') if k in s or k in ('built_at', 'seconds', 'fake_voice', 'video_url', 'raw_video_url', 'approved')}
           rep = {'finished_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
                  'run_url': f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
                  'jobs': {k: v.get('result') for k, v in needs.items()},

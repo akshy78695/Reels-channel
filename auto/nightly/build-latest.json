@@ -27,7 +27,9 @@
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-25-a/reel.mp4",
    "raw_video_url": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media/2026-12-25-a/reel.mp4",
-   "approved": false
+   "approved": false,
+   "benchmark": "fail",
+   "fail_reason": "closer review: bench shot arm passes through body (hand pokes out at the front), legs through the folding table, seated friends fold over in the last party shot; being re-rendered"
   },
   "2026-12-25-b": {
    "built_at": "2026-12-25T00:21:59+00:00",
@@ -35,7 +37,9 @@
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-25-b/reel.mp4",
    "raw_video_url": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media/2026-12-25-b/reel.mp4",
-   "approved": false
+   "approved": false,
+   "benchmark": "fail",
+   "fail_reason": "closer review: living-room clock shows the wrong time, old kurta and dupatta; being re-rendered"
   }
  }
 }
