@@ -420,6 +420,32 @@
     "cu_kabir_b@245,680,665,1100"
    ],
    "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except his eyes: both eyes are closed, eyelids down, a blink"
+  },
+  "did_i": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 131,
+   "refs": [
+    "cu_didi_a@250,280,670,700"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except her mouth: the lips are open and stretched sideways in the middle of saying \"teen\", a small dark gap with the edges of the teeth, scared"
+  },
+  "did_c": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 132,
+   "refs": [
+    "cu_didi_a@250,280,670,700"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except her eyes: both eyes are closed, eyelids down, a blink"
   }
  }
 }
