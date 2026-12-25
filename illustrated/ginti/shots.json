@@ -259,6 +259,50 @@
     "ext_b"
    ],
    "prompt": "the exact same picture from image 1, same camera, same drawing, every object and person in exactly the same place, nothing moved, only the light changed: power cut at night, all lamps and windows are off and black, a huge lightning flash lights the whole scene with harsh cold white-blue light, bright wet walls and shining wet stones, hard black shadows, a white lightning bolt in the sky, the small orange fire still glows"
+  },
+  "ext_fam": {
+   "style": "edit",
+   "size": [
+    1024,
+    768
+   ],
+   "ref_size": 1024,
+   "seed": 9,
+   "refs": [
+    "ext_b@300,900,660,1170"
+   ],
+   "prompt": "the same picture from image 1, same camera, same iron gates, same windows, same burning brazier, same wet stone floor, same painted style and light, but the people are replaced: exactly four adults and no children, sitting on low stools around the fire: on the left a heavy father with a moustache in a cream kurta and brown shawl and beside him a mother in a dark green saree with a grey shawl, on the right a thin young man in a maroon hoodie and beside him a young woman with a long black braid in a mustard yellow kurta and blue shawl"
+  },
+  "ext_fam2": {
+   "style": "edit",
+   "size": [
+    1024,
+    768
+   ],
+   "ref_size": 1024,
+   "seed": 10,
+   "refs": [
+    "ext_b@300,900,660,1170"
+   ],
+   "prompt": "the same picture from image 1, same camera, same iron gates, same windows, same burning brazier, same wet stone floor, same painted style and light, but the people are replaced: exactly four adults and no children, sitting on low stools around the fire: on the left a heavy father with a moustache in a cream kurta and brown shawl and beside him a mother in a dark green saree with a grey shawl, on the right a thin young man in a maroon hoodie and beside him a young woman with a long black braid in a mustard yellow kurta and blue shawl"
+  },
+  "fig_a": {
+   "seed": 91,
+   "refs": [],
+   "size": [
+    768,
+    1344
+   ],
+   "prompt": "full body of a very tall unnaturally thin ghostly figure standing completely still facing us, soaked long black hair hanging over the face, long thin arms hanging straight down past the knees, long bony fingers, torn wet dark cloth, bare feet, pure black silhouette with only a faint cold blue rim light, on a plain flat light grey background, head to toe visible, centred"
+  },
+  "fig_b": {
+   "seed": 92,
+   "refs": [],
+   "size": [
+    768,
+    1344
+   ],
+   "prompt": "full body of a very tall unnaturally thin ghostly figure standing completely still facing us, soaked long black hair hanging over the face, long thin arms hanging straight down past the knees, long bony fingers, torn wet dark cloth, bare feet, pure black silhouette with only a faint cold blue rim light, on a plain flat light grey background, head to toe visible, centred"
   }
  }
 }
