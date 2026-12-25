@@ -118,7 +118,12 @@ class Reel:
         amp = 2.5
         dx = amp * (math.sin(t * 7.3) * 0.6 + math.sin(t * 17.1 + 1) * 0.4)
         dy = amp * (math.sin(t * 5.9 + 2) * 0.6 + math.sin(t * 13.7) * 0.4)
-        z = 1.02 + 0.01 * (t - self.shot_start(t)); a = 1 / z
+        st = self.shot_start(t)
+        if st == 0.0 and self.cuts and t < self.cuts[0]:
+            z = 1.02 + 0.075 * t        # the opening shot pushes in, so the first seconds are never a still wide shot
+        else:
+            z = 1.02 + 0.01 * (t - st)
+        a = 1 / z
         im = Image.fromarray(img)
         return im.transform((W, H), Image.AFFINE, (a, 0, W / 2 - a * W / 2 + dx, 0, a, H / 2 - a * H / 2 + dy), Image.BICUBIC)
 
@@ -151,7 +156,9 @@ class Reel:
                 self.text(dr, W / 2, y, s, o.get('size', 32), c if o.get('color') else (235, 235, 235), 0.9 * a,
                           weight='Medium', stroke=4)
 
-    def captions(self, dr, t, y=1520, size=78):
+    def captions(self, dr, t, y=1590, size=74):
+        """Short captions: the spoken line in chunks of 3 or 4 words, one line, low on the screen, so the picture
+        (people, faces, the action) stays clear. The word being said is yellow, story keywords red."""
         if t >= self.END:
             return
         cur = None
@@ -164,7 +171,7 @@ class Reel:
         if cur is None:
             return
         a, b = self.times[cur]; s = self.ph[cur].get('cap', '')
-        words = s.upper().split()
+        words = s.split()
         if not words:
             return
         lens = [len(w.strip('.,:?!')) + 1 for w in words]; tot = sum(lens)
@@ -173,22 +180,27 @@ class Reel:
             acc += L / tot
             if k < acc:
                 idx = j; break
-        f = font(size); sp = f.getlength(' ') + 6
-        lines, curl = [], []
-        for wd in words:
-            if curl and f.getlength(' '.join(curl + [wd])) > 940:
-                lines.append(curl); curl = [wd]
-            else:
-                curl.append(wd)
-        lines.append(curl)
-        lh = size * 1.18; y0 = y - (len(lines) - 1) * lh / 2
-        alpha = pop(t, a - 0.05, 0.15); n = 0
-        for li, line in enumerate(lines):
-            ws = [f.getlength(w) for w in line]; x = (W - sum(ws) - sp * (len(line) - 1)) / 2
-            for w, wd in zip(ws, line):
-                c = COL['yellow'] if n == idx else (COL['red'] if wd.strip('.,:?!') in self.keys else COL['white'])
-                self.text(dr, x, y0 + li * lh, wd, size, c, alpha, stroke=12, anchor='ls')
-                x += w + sp; n += 1
+        # chunks of up to 4 words, breaking early after punctuation
+        chunks, cur_c = [], []
+        for j, wd in enumerate(words):
+            cur_c.append(j)
+            if len(cur_c) >= 4 or (len(cur_c) >= 2 and wd[-1:] in ',.?!:') or j == len(words) - 1:
+                chunks.append(cur_c); cur_c = []
+        if cur_c:
+            chunks.append(cur_c)
+        ch = next(c for c in chunks if idx in c)
+        line = [words[j] for j in ch]
+        sz = size
+        f = font(sz); sp = f.getlength(' ') + 4
+        while sz > 44 and sum(f.getlength(w) for w in line) + sp * (len(line) - 1) > 960:
+            sz -= 4; f = font(sz); sp = f.getlength(' ') + 4
+        alpha = pop(t, a - 0.05, 0.12)
+        ws = [f.getlength(w) for w in line]; x = (W - sum(ws) - sp * (len(line) - 1)) / 2
+        for w, j in zip(ws, ch):
+            wd = words[j]
+            c = COL['yellow'] if j == idx else (COL['red'] if wd.upper().strip('.,:?!') in self.keys else COL['white'])
+            self.text(dr, x, y, wd, sz, c, alpha, stroke=8, anchor='ls')
+            x += w + sp
 
     def end_card(self, dr, t):
         ec = self.spec.get('end_card', {}); E = self.END
@@ -201,7 +213,18 @@ class Reel:
         dr.text((W / 2, 1000), 'Follow @ek.tha.kissa', font=font(50), fill=(255, 255, 255, int(242 * b)), anchor='ms')
         dd = pop(t, E + 1.0, 0.4)
         if ec.get('note'):
-            dr.text((W / 2, 1330), ec['note'], font=font(38, 'Medium'), fill=(255, 255, 255, int(205 * dd)), anchor='ms')
+            # the share line is what brings shares, so it is big and easy to read on a phone (up to 2 lines)
+            words, lines, cur = ec['note'].split(), [], []
+            f = font(62)
+            for wd in words:
+                if cur and f.getlength(' '.join(cur + [wd])) > 940:
+                    lines.append(cur); cur = [wd]
+                else:
+                    cur.append(wd)
+            lines.append(cur)
+            for li, ln in enumerate(lines[:3]):
+                txt = ' '.join(ln)
+                self.text(dr, W / 2, 1220 + li * 82, txt, fit(txt, 62, 960), COL['white'], dd, stroke=8)
         if ec.get('helpline'):
             dr.rounded_rectangle((90, 1420, W - 90, 1590), 24, fill=(13, 20, 31, int(217 * dd)),
                                  outline=(140, 217, 255, int(255 * dd)), width=4)

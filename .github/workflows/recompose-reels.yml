@@ -1,0 +1,82 @@
+# Re-does captions, sound and the end card for reels already rendered by an earlier "Build reels" run, using that
+# run's rendered shots, so a change to compose.py doesn't need a new 3D render. Nothing is posted from here.
+name: Recompose reels
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'The Build reels run whose rendered shots to use'
+        required: true
+      reels:
+        description: 'JSON list of reel folders, e.g. ["2026-12-25-a","2026-12-25-b"]'
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  APT: ffmpeg
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        reel: ${{ fromJSON(inputs.reels) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: auto/reels, run-id: '${{ inputs.run_id }}', github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shot-${{ matrix.reel }}-*
+          path: auto/reels/${{ matrix.reel }}/build/shots
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: bash .github/scripts/apt.sh ffmpeg
+      - run: pip install -q -r auto/requirements.txt
+      - name: Captions, sound, cover
+        run: |
+          python auto/lib/compose.py auto/reels/${{ matrix.reel }}
+          b=auto/reels/${{ matrix.reel }}/build
+          cp $b/vo_raw.wav $b/voice_hash.txt $b/timing.json $b/source_hash.txt $b/out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.reel }}
+          path: auto/reels/${{ matrix.reel }}/build/out/
+          retention-days: 7
+
+  publish:
+    needs: [compose]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'out-*', path: outs}
+      - name: Name the outputs by reel
+        run: |
+          mkdir -p outs2; for d in outs/out-*; do [ -d "$d" ] && mv "$d" "outs2/${d#outs/out-}"; done; ls outs2
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: bash .github/scripts/apt.sh ffmpeg
+      - name: Update the media branch and status files
+        run: |
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth 1 origin media && git worktree add --detach media origin/media
+          python auto/lib/publish.py outs2 media
+          cd media
+          git checkout -q --orphan "media-$GITHUB_RUN_ID"
+          git add -A && git commit -qm "Reels media recomposed $(date -u +%F)"
+          git push -f origin HEAD:refs/heads/media
+          cd ..
+          git add auto/reels/*/status.json
+          git commit -qm "Recomposed reels: ${{ join(fromJSON(inputs.reels), ', ') }}" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
