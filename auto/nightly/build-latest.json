@@ -26,7 +26,8 @@
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-25-a/reel.mp4",
    "raw_video_url": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media/2026-12-25-a/reel.mp4",
-   "approved": false
+   "approved": false,
+   "benchmark": "pass"
   },
   "2026-12-25-b": {
    "built_at": "2026-12-25T02:38:59+00:00",
@@ -34,7 +35,8 @@
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-25-b/reel.mp4",
    "raw_video_url": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media/2026-12-25-b/reel.mp4",
-   "approved": false
+   "approved": false,
+   "benchmark": "pass"
   }
  }
 }

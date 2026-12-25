@@ -9,6 +9,6 @@
  "mb": 38.1,
  "fake_voice": false,
  "approved": false,
- "benchmark": "fail",
- "fail_reason": "closer review: living-room clock shows the wrong time, old kurta and dupatta; being re-rendered"
+ "benchmark": "pass",
+ "review_note": "re-checked at 4 frames a second after the Dec 25 review: new full-sleeve kurta, clock shows the story's time, kitchen head, chai-stall hand, hands in pockets and the last shot fixed; a tiny collar mark shows only when zoomed in; ready for the Dec 26 preview"
 }
