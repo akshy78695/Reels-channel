@@ -1,0 +1,132 @@
+[
+ {
+  "name": "ladka",
+  "content": [
+   {
+    "type": "text",
+    "text": "अरे वाह! फिर से हँसने वाला रिएक्शन! <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 21-year-old Indian college boy speaking natural everyday Hindi to himself or a close friend, casual and real, never like an announcer; delighted surprise, bright and quick"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "मैं जो भी रील्स भेजता हूँ ना... सबको बहुत पसंद आती हैं। सब हँसने वाला रिएक्ट करते हैं! <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 21-year-old Indian college boy speaking natural everyday Hindi to himself or a close friend, casual and real, never like an announcer; smug, very pleased with himself, smiling while talking"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "अरे कुछ नहीं... बस सोच रहा था, अपना ह्यूमर कितना अच्छा है यार! <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 21-year-old Indian college boy speaking natural everyday Hindi to himself or a close friend, casual and real, never like an announcer; fake modest, then proudly showing off"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "मतलब? <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 21-year-old Indian college boy speaking natural everyday Hindi to himself or a close friend, casual and real, never like an announcer; confused, smile fading, a short question"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "ओह... अच्छा। <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 21-year-old Indian college boy speaking natural everyday Hindi to himself or a close friend, casual and real, never like an announcer; crushed, quiet, slow, embarrassed and a little sad"
+     }
+    ]
+   }
+  ],
+  "speech_config": [
+   {
+    "voice": "Puck"
+   }
+  ]
+ },
+ {
+  "name": "dost",
+  "content": [
+   {
+    "type": "text",
+    "text": "क्या हुआ भाई? बहुत खुश लग रहा है, क्या बात है? <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 22-year-old Indian man teasing his best friend in natural everyday Hindi, relaxed, witty, real, never like an announcer; curious and friendly, walking up to him"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "अरे वाह भाई, दिखा ना! <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 22-year-old Indian man teasing his best friend in natural everyday Hindi, relaxed, witty, real, never like an announcer; excited, eager to see"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "हा हा हा हा! अरे भाई... ये तो नॉर्मल वाला इमोजी है! ये तो बस तेरी रिस्पेक्ट रखने के लिए भेजते हैं। <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 22-year-old Indian man teasing his best friend in natural everyday Hindi, relaxed, witty, real, never like an announcer; bursts into real laughter, then explains while still chuckling"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "मतलब... जब वो टेढ़े मुँह वाला लाफिंग इमोजी आए ना, तभी समझना कि रील सच्ची में पसंद आई है। <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 22-year-old Indian man teasing his best friend in natural everyday Hindi, relaxed, witty, real, never like an announcer; explaining like an expert sharing a secret, amused"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "और ये देख... इतनी सारी रील्स पे तो सिर्फ़ लाइक मिला है। लाइक तो रीड के बराबर है भाई! <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 22-year-old Indian man teasing his best friend in natural everyday Hindi, relaxed, witty, real, never like an announcer; discovering something even funnier, trying not to laugh, punchline at the end"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "ये रील उसको भेजो... जिसको लगता है उसका ह्यूमर टॉप नॉच है। <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 22-year-old Indian man teasing his best friend in natural everyday Hindi, relaxed, witty, real, never like an announcer; turning to the audience, sly and playful"
+     }
+    ]
+   }
+  ],
+  "speech_config": [
+   {
+    "voice": "Sadachbia"
+   }
+  ]
+ }
+]

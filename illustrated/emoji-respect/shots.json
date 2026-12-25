@@ -1,0 +1,238 @@
+{
+ "size": [
+  768,
+  1344
+ ],
+ "styles": {
+  "shot": "2D illustrated cartoon film still, clean cel-shaded digital painting with bold dark outlines, expressive large glossy eyes, warm brown Indian skin tones, detailed lived-in Mumbai street, warm golden evening light, correct hands with five fingers, vertical 9:16, no text, no letters, no watermark, no logo",
+  "ref": "2D illustrated cartoon character design, clean cel-shaded digital painting with bold dark outlines, expressive large glossy eyes, warm brown Indian skin tone, plain light grey background, no text",
+  "edit": ""
+ },
+ "items": {
+  "hero": {
+   "style": "ref",
+   "size": [
+    768,
+    768
+   ],
+   "seed": 11,
+   "prompt": "character sheet portrait of a 21-year-old Indian college boy, short side-swept black hair with a fade, faint thin moustache, big expressive eyes, thick eyebrows, cheerful open face, bright red varsity jacket with cream sleeves over a plain white t-shirt, front view, head and shoulders, smiling proudly"
+  },
+  "friend": {
+   "style": "ref",
+   "size": [
+    768,
+    768
+   ],
+   "seed": 12,
+   "prompt": "character sheet portrait of a lanky 22-year-old Indian man, thick curly black hair, thin round metal glasses, light stubble, long face, sly smirk, plain teal-green t-shirt, front view, head and shoulders"
+  },
+  "lane": {
+   "style": "shot",
+   "size": [
+    768,
+    1344
+   ],
+   "seed": 15,
+   "prompt": "empty quiet Mumbai residential lane in golden evening light, a dark blue Indian commuter motorcycle parked on its side stand seen from the side, an old yellow compound wall with a bougainvillea bush, a small tea stall with a string of warm bulbs in the background, apartment building balconies with clothes drying, no people, 2D illustrated background painting"
+  },
+  "s01a": {
+   "seed": 21,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "over-the-shoulder close-up from behind the shoulder of the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt), his two brown hands hold a black smartphone upright in the centre of the picture, the phone is large and faces the viewer straight on, the phone screen is one plain flat solid bright green rectangle, blurred parked motorcycle and lane from image 2 behind it"
+  },
+  "s01b": {
+   "seed": 121,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "over-the-shoulder close-up from behind the shoulder of the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt), his two brown hands hold a black smartphone upright in the centre of the picture, the phone is large and faces the viewer straight on, the phone screen is one plain flat solid bright green rectangle, blurred parked motorcycle and lane from image 2 behind it"
+  },
+  "s02a": {
+   "seed": 22,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "medium full shot, the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sits relaxed sideways on the parked dark blue motorcycle from image 2, blue jeans, white sneakers, holds a black smartphone in both hands in front of his chest and looks down at it with a big happy grin, the lane from image 2 behind"
+  },
+  "s02b": {
+   "seed": 122,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "medium full shot, the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sits relaxed sideways on the parked dark blue motorcycle from image 2, blue jeans, white sneakers, holds a black smartphone in both hands in front of his chest and looks down at it with a big happy grin, the lane from image 2 behind"
+  },
+  "s03a": {
+   "seed": 23,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "close-up, head and shoulders, front three-quarter view of the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt), grinning proudly with raised eyebrows while looking down at a smartphone whose top edge is visible at the bottom of the picture, softly blurred lane from image 2 behind"
+  },
+  "s03b": {
+   "seed": 123,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "close-up, head and shoulders, front three-quarter view of the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt), grinning proudly with raised eyebrows while looking down at a smartphone whose top edge is visible at the bottom of the picture, softly blurred lane from image 2 behind"
+  },
+  "s04a": {
+   "seed": 24,
+   "refs": [
+    "hero",
+    "friend",
+    "lane"
+   ],
+   "prompt": "medium shot of two friends: on the left the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sits on the parked motorcycle holding a smartphone and smiling; on the right the young man from image 2 (curly black hair, round glasses, teal-green t-shirt) has just walked up and stands beside him, one hand resting on the motorcycle seat, looking at him with a curious friendly smile, the lane from image 3 behind"
+  },
+  "s04b": {
+   "seed": 124,
+   "refs": [
+    "hero",
+    "friend",
+    "lane"
+   ],
+   "prompt": "medium shot of two friends: on the left the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sits on the parked motorcycle holding a smartphone and smiling; on the right the young man from image 2 (curly black hair, round glasses, teal-green t-shirt) has just walked up and stands beside him, one hand resting on the motorcycle seat, looking at him with a curious friendly smile, the lane from image 3 behind"
+  },
+  "s05a": {
+   "seed": 25,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "medium close-up of the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sitting on the motorcycle, one hand resting proudly on his own chest, chin up, eyes looking to the right side, very smug happy smile, the lane from image 2 softly blurred behind"
+  },
+  "s05b": {
+   "seed": 125,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "medium close-up of the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sitting on the motorcycle, one hand resting proudly on his own chest, chin up, eyes looking to the right side, very smug happy smile, the lane from image 2 softly blurred behind"
+  },
+  "s06a": {
+   "seed": 26,
+   "refs": [
+    "hero",
+    "friend",
+    "lane"
+   ],
+   "prompt": "medium close-up of two friends side by side facing the viewer, heads close together: on the left the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) holds a smartphone up between them, we see only the plain black back of the phone, and smiles hopefully; on the right the young man from image 2 (curly black hair, round glasses, teal-green t-shirt) leans in and looks at the phone, amused; the lane from image 3 softly blurred behind"
+  },
+  "s06b": {
+   "seed": 126,
+   "refs": [
+    "hero",
+    "friend",
+    "lane"
+   ],
+   "prompt": "medium close-up of two friends side by side facing the viewer, heads close together: on the left the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) holds a smartphone up between them, we see only the plain black back of the phone, and smiles hopefully; on the right the young man from image 2 (curly black hair, round glasses, teal-green t-shirt) leans in and looks at the phone, amused; the lane from image 3 softly blurred behind"
+  },
+  "s07a": {
+   "seed": 27,
+   "refs": [
+    "friend",
+    "lane"
+   ],
+   "prompt": "close-up of the young man from image 1 (curly black hair, round glasses, teal-green t-shirt) laughing out loud, eyes squeezed shut, mouth wide open, head tipped back a little, the lane from image 2 softly blurred behind"
+  },
+  "s07b": {
+   "seed": 127,
+   "refs": [
+    "friend",
+    "lane"
+   ],
+   "prompt": "close-up of the young man from image 1 (curly black hair, round glasses, teal-green t-shirt) laughing out loud, eyes squeezed shut, mouth wide open, head tipped back a little, the lane from image 2 softly blurred behind"
+  },
+  "s08a": {
+   "seed": 28,
+   "refs": [
+    "hero",
+    "friend"
+   ],
+   "prompt": "close-up of a black smartphone held upright by one brown hand with a cream jacket sleeve on the left, the phone is large and faces the viewer straight on, its screen is one plain flat solid bright green rectangle, on the right another brown hand with a bare arm points one index finger toward the edge of the screen, warm blurred evening street background"
+  },
+  "s08b": {
+   "seed": 128,
+   "refs": [
+    "hero",
+    "friend"
+   ],
+   "prompt": "close-up of a black smartphone held upright by one brown hand with a cream jacket sleeve on the left, the phone is large and faces the viewer straight on, its screen is one plain flat solid bright green rectangle, on the right another brown hand with a bare arm points one index finger toward the edge of the screen, warm blurred evening street background"
+  },
+  "s09a": {
+   "seed": 29,
+   "refs": [
+    "friend",
+    "lane"
+   ],
+   "prompt": "medium close-up of the young man from image 1 (curly black hair, round glasses, teal-green t-shirt) explaining something like an expert, one index finger raised beside his face, sly smile with closed lips, looking slightly to the left, the lane from image 2 softly blurred behind"
+  },
+  "s09b": {
+   "seed": 129,
+   "refs": [
+    "friend",
+    "lane"
+   ],
+   "prompt": "medium close-up of the young man from image 1 (curly black hair, round glasses, teal-green t-shirt) explaining something like an expert, one index finger raised beside his face, sly smile with closed lips, looking slightly to the left, the lane from image 2 softly blurred behind"
+  },
+  "s10a": {
+   "seed": 30,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "close-up, head and shoulders, front view of the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt), shocked: eyes wide open, eyebrows raised high, small open mouth, staring straight ahead, softly blurred lane from image 2 behind"
+  },
+  "s10b": {
+   "seed": 130,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "close-up, head and shoulders, front view of the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt), shocked: eyes wide open, eyebrows raised high, small open mouth, staring straight ahead, softly blurred lane from image 2 behind"
+  },
+  "s11a": {
+   "seed": 31,
+   "refs": [
+    "hero",
+    "friend",
+    "lane"
+   ],
+   "prompt": "in front on the right, medium close-up of the young man from image 2 (curly black hair, round glasses, teal-green t-shirt), looking straight at the viewer with a cheeky grin and pointing one index finger at the viewer; behind him on the left and smaller, the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sits on the motorcycle with drooping shoulders looking sadly down at his phone; the lane from image 3"
+  },
+  "s11b": {
+   "seed": 131,
+   "refs": [
+    "hero",
+    "friend",
+    "lane"
+   ],
+   "prompt": "in front on the right, medium close-up of the young man from image 2 (curly black hair, round glasses, teal-green t-shirt), looking straight at the viewer with a cheeky grin and pointing one index finger at the viewer; behind him on the left and smaller, the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sits on the motorcycle with drooping shoulders looking sadly down at his phone; the lane from image 3"
+  },
+  "s12a": {
+   "seed": 32,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "medium full shot, the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sits slumped on the parked dark blue motorcycle from image 2, blue jeans, white sneakers, shoulders drooping, sad face with eyebrows tilted up and a small frown, the smartphone hanging low in one hand on his knee, lonely, dusk light, the lane from image 2 behind"
+  },
+  "s12b": {
+   "seed": 132,
+   "refs": [
+    "hero",
+    "lane"
+   ],
+   "prompt": "medium full shot, the young man from image 1 (short side-swept black hair, faint moustache, red varsity jacket over a white t-shirt) sits slumped on the parked dark blue motorcycle from image 2, blue jeans, white sneakers, shoulders drooping, sad face with eyebrows tilted up and a small frown, the smartphone hanging low in one hand on his knee, lonely, dusk light, the lane from image 2 behind"
+  }
+ }
+}

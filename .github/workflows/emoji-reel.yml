@@ -1,0 +1,71 @@
+name: Emoji reel (pictures and voices for review)
+# Runs only on the branch emoji-reel, only when illustrated/emoji-respect/run.json changes. Free Gemini key only.
+# Results go to the branch illustrated-out, folder emoji-respect. Posts nothing.
+on:
+  push:
+    branches: [emoji-reel]
+    paths: ['illustrated/emoji-respect/run.json']
+permissions:
+  contents: write
+env:
+  D: illustrated/emoji-respect
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      stage: ${{ steps.g.outputs.stage }}
+      groups: ${{ steps.g.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          r = json.load(open(os.environ['D'] + '/run.json'))
+          print('stage=' + r['stage'])
+          print('groups=' + json.dumps([','.join(g) for g in r.get('groups', [['none']])]))
+          PY
+  voice:
+    needs: setup
+    if: contains(needs.setup.outputs.stage, 'voice')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python $D/voice.py $D
+      - if: always()
+        run: bash illustrated/publish_out.sh $D/out emoji-respect/voice
+  pictures:
+    needs: setup
+    if: contains(needs.setup.outputs.stage, 'pictures')
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJson(needs.setup.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.43.0 transformers accelerate safetensors pillow
+      - name: Get the pictures made so far
+        run: |
+          mkdir -p $D/build/img /tmp/out
+          git fetch -q --depth 1 origin illustrated-out && git --work-tree=/tmp/out checkout FETCH_HEAD -- emoji-respect/img && cp /tmp/out/emoji-respect/img/*.png $D/build/img/ || true
+          git reset -q
+      - run: python $D/gen.py encode $D ${{ matrix.group }}
+      - run: python $D/gen.py render $D ${{ matrix.group }}
+      - if: always()
+        run: |
+          mkdir -p /tmp/r; for i in $(echo "${{ matrix.group }}" | tr ',' ' '); do cp $D/build/img/$i.png /tmp/r/ || true; done
+          sleep $((RANDOM % 20)); bash illustrated/publish_out.sh /tmp/r emoji-respect/img
