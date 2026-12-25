@@ -113,12 +113,11 @@ def clip_frames(path, flip=False, ct=0):
 def card_variants(path):
     # the hospital card: our own text drawn ON the paper (tilted like the card), revealed one line at a time
     base = Image.open(path).convert('RGBA'); out = []
-    lines = [('TWINS  -  2 BOYS', 34), ('Name 1:  Rohan', 30), ('Name 2:  __________', 30)]
+    lines = [('TWINS  -  2 BOYS', 32, 80), ('Name 1:  Rohan', 30, 157), ('Name 2:  ______', 30, 219)]
     for n in range(len(lines) + 1):
         layer = Image.new('RGBA', (400, 360), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-        y = 95
-        for txt, sz in lines[:n]:
-            d.text((70, y), txt, font=font(sz), fill=(55, 38, 28, 235)); y += 62
+        for txt, sz, y in lines[:n]:
+            d.text((70, y), txt, font=font(sz), fill=(55, 38, 28, 235))
         layer = layer.rotate(13.5, resample=Image.BICUBIC, expand=True)
         im = base.copy(); im.alpha_composite(layer, (392 - layer.width // 2, 640 - layer.height // 2))
         im = im.convert('RGB'); r = max(W * 1.12 / im.width, H * 1.12 / im.height)
