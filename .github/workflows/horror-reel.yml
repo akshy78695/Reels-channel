@@ -62,7 +62,7 @@ jobs:
         run: |
           mkdir -p $D/build/img /tmp/out
           need=$(python3 -c "import json,sys;i=json.load(open('$D/shots.json'))['items'];g='${{ matrix.group }}'.split(',');print(' '.join(sorted({r.split('@')[0] for k in g for r in i[k].get('refs',[])}-set(g))))")
-          for n in $(seq 1 60); do
+          for n in $(seq 1 150); do
             git fetch -q --depth 1 origin illustrated-out && git --work-tree=/tmp/out checkout FETCH_HEAD -- ginti/img && cp /tmp/out/ginti/img/*.png $D/build/img/ || true
             miss=0; for r in $need; do [ -f $D/build/img/$r.png ] || miss=1; done
             [ $miss = 0 ] && break; sleep 20

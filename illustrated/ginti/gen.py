@@ -34,4 +34,4 @@ else:
         with torch.inference_mode():
             img = pipe(image=refs or None, prompt_embeds=emb[k], height=h, width=w, num_inference_steps=4, guidance_scale=1.0,
                        generator=torch.Generator('cpu').manual_seed(it.get('seed', 7))).images[0]
-        img.save(IMG + k + '.png'); print(k, w, h, len(refs), 'refs', round(time.time() - t), 's', flush=True); gc.collect()
+        img.save(IMG + k + '.png'); os.makedirs('/tmp/r_' + k, exist_ok=True); img.save(f'/tmp/r_{k}/{k}.png'); os.system(f'bash illustrated/publish_out.sh /tmp/r_{k} ginti/img'); print(k, w, h, len(refs), 'refs', round(time.time() - t), 's', flush=True); gc.collect()
