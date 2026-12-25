@@ -127,7 +127,7 @@ def s04a(n):
     c = cue('s04a', 1, True) - 2                       # she lands on "gayi"
     P = crowded(['maa', 'chhotu'], n); m = P['maa']; nod(m, [(1, 30, 6, -8), (c * .55, 46, 24, -6), (c, 50, 34, -4)])
     r = m.rig.rotation_euler.copy(); L = m.rig.location.copy()
-    ease(m.rig, 'rotation_euler', [(1, r), (c * .55, (r.x, r.y - .10, r.z)), (c, (r.x, r.y - .62, r.z))]); ease(m.rig, 'location', [(1, L), (c * .55, L), (c, L + Vector((-.22, .06, -.05)))]); show(m.rig, None, c)
+    ease(m.rig, 'rotation_euler', [(1, r), (c * .30, r), (c * .58, (r.x, r.y - .08, r.z)), (c, (r.x, r.y - .62, r.z))]); fw = Vector((math.sin(r.z), -math.cos(r.z), 0)); ease(m.rig, 'location', [(1, L), (c * .28, L), (c * .56, L + fw * .20), (c, L + fw * .30 + Vector((-.20, .0, -.05)))]); show(m.rig, None, c)
     ch = P['chair']; cr = ch.rotation_euler.copy(); ease(ch, 'rotation_euler', [(1, cr), (c * .6, cr), (c, (cr.x, cr.y - .30, cr.z))]); show(ch, None, c)
     c2 = prop('plastic_monobloc_chair_01', (1.10, -.42, .30), 62, 1.0, (0, -1.45)); show(c2, c)
     q = make('maa', eyebrows_inner_up=.9, mouth_open=.25); q.place((.45, .10), -12); static(q); rest(q); bend(q, LeftUpLeg=(93, 0, 12), RightUpLeg=(122, 0, -8), LeftLeg=(-5, 0, 0), RightLeg=(-86, 0, 0), Spine=(6, 0, 0), LeftArm=(-6, 0, -34), RightArm=(26, 0, -30), RightForeArm=(56, 0, -10)); seat_at(q, .0); clamp_floor(q); show(q.rig, c)

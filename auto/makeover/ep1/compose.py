@@ -14,6 +14,8 @@ def wrap(words, f, mw):
     for w in words:
         if L[-1] and f.getlength(' '.join(L[-1] + [w])) > mw: L.append([])
         L[-1].append(w)
+    if len(L) == 2:                       # two lines: split them as evenly as possible
+        k = min(range(1, len(words)), key=lambda i: max(f.getlength(' '.join(words[:i])), f.getlength(' '.join(words[i:])))); L = [words[:k], words[k:]]
     return L
 def text_img(txt, size, mw=900, base=WHITE, hi=YEL, stroke=9):
     f = font(size); L = wrap(txt.split(), f, mw); lh = int(size * 1.18); im = Image.new('RGBA', (W, lh * len(L) + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im); sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
@@ -41,7 +43,7 @@ def count_at(f):
     if not (S0['s05'] <= f < S0['s09b'] or S0['s10a'] <= f < S0['s12']): return None
     a, n = [u for u in ups if u[0] <= f][-1]; k = f - a; return CI[n][1 if n and k < 14 else 0], 1 + (.22 * np.exp(-k / 4) if n else 0)
 hook = text_img('6 LOG', 120), text_img('1 PALANG', 120)
-endc = [text_img('Us maa ko bhejo', 84), text_img('jo hamesha ADJUST karti hai', 78), text_img('Follow: @ek.tha.kissa', 46, stroke=6), text_img('Tumhare ghar mein sabse kam jagah KISKI hai?', 58, stroke=7)]
+endc = [text_img('Us MAA ko bhejo jo hamesha ADJUST karti hai', 80), None, text_img('Follow: @ek.tha.kissa', 46, stroke=6), text_img('Tumhare ghar mein sabse kam jagah KISKI hai?', 58, stroke=7)]
 p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(30 / step), '-i', '-', '-i', H + '/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 miss = []; last = None; yy, xx = np.mgrid[0:HH, 0:W]; vig = (1 - .16 * np.clip((((xx / W - .5) * 1.5) ** 2 + ((yy / HH - .5) * 1.5) ** 2) - .25, 0, 1))[..., None].astype(np.float32); g = 0
 for s, n in T.items():
@@ -62,7 +64,7 @@ for s, n in T.items():
         if r: paste(im, r[0], W / 2, 235, r[1])
         if s == 's14':
             a = fr_of('s14', 0) + 6
-            for j, (e, y) in enumerate(zip(endc[:2], (235, 345))):
+            for j, (e, y) in enumerate(zip(endc[:1], (290,))):
                 k = f - a - j * 14
                 if k >= 0: paste(im, e, W / 2, y, 1 + .2 * np.exp(-k / 3), min(1, k / 4 + .3))
             k = f - fr_of('s14', 1, True) - 4
