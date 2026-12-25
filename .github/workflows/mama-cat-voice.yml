@@ -4,11 +4,13 @@ name: Mama Cat voice
 on:
   push:
     branches: [mama-cat-voice]
-    paths: ['job.json']
+    paths: ['job.json', 'fetch.txt']
 permissions:
-  contents: read
+  contents: write   # only to store a finished clip as a loose file object, on no branch
+  actions: read
 jobs:
   voice:
+    if: "!contains(github.event.head_commit.message, '[hand over only]')"
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -21,3 +23,16 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: voice, path: out, retention-days: 1, if-no-files-found: ignore}
+      - name: Hand over the finished files (kept off every branch)
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash hand_over.sh
+  hand-over:
+    # makes no voice request: takes the clips an earlier run already made (run number in fetch.txt)
+    if: "contains(github.event.head_commit.message, '[hand over only]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh run download "$(cat fetch.txt)" -n voice -D out && bash hand_over.sh
