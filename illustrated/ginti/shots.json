@@ -233,6 +233,32 @@
     896
    ],
    "prompt": "one long bony grey-blue dead hand with wet skin, long dirty cracked nails, reaching forward and down over an edge, fingers spread as if about to rest on a shoulder, water dripping, lit by a cold blue light from the side, plain pure black background, realistic, disturbing"
+  },
+  "ext_dark": {
+   "style": "edit",
+   "size": [
+    896,
+    1584
+   ],
+   "ref_size": 1584,
+   "seed": 5,
+   "refs": [
+    "ext_b"
+   ],
+   "prompt": "the exact same picture from image 1, same camera, same drawing, every object and person in exactly the same place, nothing moved, only the light changed: total power cut at night, the street lamp is switched off, every window is completely dark and black, the hanging bulb is off, only the small orange fire in the brazier still glows on the people around it and on the wet stones near it, everything else is very dark with faint cold blue moonlight, rain"
+  },
+  "ext_flash": {
+   "style": "edit",
+   "size": [
+    896,
+    1584
+   ],
+   "ref_size": 1584,
+   "seed": 6,
+   "refs": [
+    "ext_b"
+   ],
+   "prompt": "the exact same picture from image 1, same camera, same drawing, every object and person in exactly the same place, nothing moved, only the light changed: power cut at night, all lamps and windows are off and black, a huge lightning flash lights the whole scene with harsh cold white-blue light, bright wet walls and shining wet stones, hard black shadows, a white lightning bolt in the sky, the small orange fire still glows"
   }
  }
 }

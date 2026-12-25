@@ -40,4 +40,9 @@ TH = ('a terrifying ghostly figure emerging from pure black darkness, soaking we
 for s, k in ((71, 'thing_a'), (72, 'thing_b'), (73, 'thing_c')): shot(k, TH, s, size=(896, 1152))
 HD = ('one long bony grey-blue dead hand with wet skin, long dirty cracked nails, reaching forward and down over an edge, fingers spread as if about to rest on a shoulder, water dripping, lit by a cold blue light from the side, plain pure black background, realistic, disturbing')
 shot('hand_a', HD, 81, size=(896, 896)); shot('hand_b', HD, 82, size=(896, 896))
+
+def edit(k, src, p, seed, size=(896, 1584), box=None, rs=None): items[k] = {'style': 'edit', 'size': list(size), 'ref_size': rs or max(size), 'seed': seed, 'refs': [src + ('@' + ','.join(map(str, box)) if box else '')], 'prompt': p}
+SAME = 'the exact same picture from image 1, same camera, same drawing, every object and person in exactly the same place, nothing moved, only the light changed: '
+edit('ext_dark', 'ext_b', SAME + 'total power cut at night, the street lamp is switched off, every window is completely dark and black, the hanging bulb is off, only the small orange fire in the brazier still glows on the people around it and on the wet stones near it, everything else is very dark with faint cold blue moonlight, rain', 5)
+edit('ext_flash', 'ext_b', SAME + 'power cut at night, all lamps and windows are off and black, a huge lightning flash lights the whole scene with harsh cold white-blue light, bright wet walls and shining wet stones, hard black shadows, a white lightning bolt in the sky, the small orange fire still glows', 6)
 json.dump({'size': [896, 1584], 'styles': {'shot': FILM, 'ref': REF, 'edit': ''}, 'items': items}, open('shots.json', 'w'), indent=1)

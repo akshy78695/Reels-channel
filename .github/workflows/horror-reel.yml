@@ -74,3 +74,19 @@ jobs:
         run: |
           mkdir -p /tmp/r; for i in $(echo "${{ matrix.group }}" | tr ',' ' '); do cp $D/build/img/$i.png /tmp/r/ || true; done
           sleep $((RANDOM % 20)); bash illustrated/publish_out.sh /tmp/r ginti/img
+  depth:
+    needs: setup
+    if: contains(needs.setup.outputs.stage, 'depth')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers pillow
+          mkdir -p $D/build/img /tmp/out
+          git fetch -q --depth 1 origin illustrated-out && git --work-tree=/tmp/out checkout FETCH_HEAD -- ginti/img && cp /tmp/out/ginti/img/*.png $D/build/img/; git reset -q
+          python $D/depth.py $D "$(python3 -c "import json;print(','.join(json.load(open('$D/run.json'))['depth']))")"
+          bash illustrated/publish_out.sh $D/build/depth ginti/depth
