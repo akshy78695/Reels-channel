@@ -808,6 +808,58 @@
     "s11a@350,330,750,730"
    ],
    "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the eyes: both eyes are gently closed, eyelids fully down, relaxed; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s10b_ld": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 7,
+   "refs": [
+    "s10b@120,380,640,900"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the expression: sad and embarrassed, inner eyebrows tilted up, eyes looking down, closed mouth with a small frown; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s10b_ls": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 8,
+   "refs": [
+    "s10b@120,380,640,900"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the expression: sad and embarrassed, inner eyebrows tilted up, eyes looking down, mouth slightly open while mumbling; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s10b_lu": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 7,
+   "refs": [
+    "s10b@120,380,640,900"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the lips are pushed forward into a small round open circle, whistling; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
+  },
+  "s10b_lh": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 8,
+   "refs": [
+    "s10b@120,380,640,900"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the lips are slightly parted while talking, a little of the upper teeth visible; his thin wispy moustache above the lips stays clearly visible exactly as in image 1"
   }
  }
 }
