@@ -8,5 +8,7 @@
  "seconds": 76.24,
  "mb": 37.9,
  "fake_voice": false,
- "approved": false
+ "approved": false,
+ "benchmark": "fail",
+ "fail_reason": "closer review: living-room clock shows the wrong time, old kurta and dupatta; being re-rendered"
 }

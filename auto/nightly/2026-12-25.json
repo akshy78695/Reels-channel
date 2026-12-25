@@ -23,13 +23,13 @@
  "review": {
   "2026-12-25-a": {
    "title": "Party Andar Ya Balcony Mein",
-   "benchmark": "pass",
-   "note": "written by hand (Claude), checked in moving video twice; faces cannot show expressions"
+   "benchmark": "fail",
+   "note": "closer review: bench shot arm passes through body (hand pokes out at the front), legs through the folding table, seated friends fold over in the last party shot; being re-rendered"
   },
   "2026-12-25-b": {
    "title": "Ghar Ki Ghadi 15 Minute Aage",
-   "benchmark": "pass",
-   "note": "story by Gemini, scenes re-made by hand, checked in moving video twice; some station shots show Papa from behind"
+   "benchmark": "fail",
+   "note": "closer review: living-room clock shows the wrong time, old kurta and dupatta; being re-rendered"
   },
   "2026-12-25-c": {
    "benchmark": "not made",

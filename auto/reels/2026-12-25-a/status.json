@@ -8,5 +8,7 @@
  "seconds": 82.13,
  "mb": 43.2,
  "fake_voice": false,
- "approved": false
+ "approved": false,
+ "benchmark": "fail",
+ "fail_reason": "closer review: bench shot arm passes through body (hand pokes out at the front), legs through the folding table, seated friends fold over in the last party shot; being re-rendered"
 }
