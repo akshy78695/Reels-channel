@@ -36,3 +36,18 @@ Weak spots: the opening loop is a short back-and-forth, so the bobbing repeats a
 rounder and softer than the pictures; breakfast clip only gives 1 s before the twins start to overlap; mother may
 now look young next to a grey-haired father (55). c01 at 49 frames still rendering; swap in if it holds faces longer.
 Free GitHub machines: c01 lost 3 runs (two 6-hour timeouts, one dropped machine), c07 one timeout.
+
+# Sample 3 (Dec 25, 2026): AI clips dropped
+
+Close checks at 4 frames a second showed every AI clip changes faces: opening (eyebrows go solid black, specks,
+twins stop matching), breakfast (faces melt, papa and food change), whisper (face blurs after frame 12), sofa (arm
+turns into a green blob), trunk (lid doubles, papers jump). All rejected. Instead the clean pictures are moved in
+place (puppet.py + puppet.json): a part of the picture bends a few pixels or turns a few degrees and fades out at
+its edge, eyelids are drawn in the face's own skin colour, mouths open with the narration's loudness.
+Moving now: opening (both heads rise, tilt, blink, mouths talk on "uth bhaiya, naashta thanda ho raha hai"),
+breakfast (mummy lowers the plate and tilts her head, twins bob and chew, papa's newspaper shakes, all blink),
+whisper (he leans toward the ear, lips move on "tujhe dikhta hai na", sleeper breathes), sofa (twins lean in and
+tilt their heads at the same moment, blink together), trunk (head turns, hand lifts the papers).
+Checked at 4 frames a second, close up: faces identical frame to frame, twins match. Movement is small (a few
+degrees), so it reads as alive rather than as full animation. Still pictures with only a camera move: s02, s04x,
+s05, s08, s10, s12, s13, s14, s15.
