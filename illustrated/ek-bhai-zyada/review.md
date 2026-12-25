@@ -19,3 +19,20 @@ Weak spots: clip shots are softer than the pictures (made at 480x832 and enlarge
 where the lid looks doubled; colour shifts slightly when a clip starts.
 Voice (Charon, free key): transcript matches the script word for word; Gemini's own listening notes call
 "do tha" and "judwaan" a little choppy. Needs a human listen.
+
+# Sample 2 review (Dec 25, 2026)
+
+Changes after feedback on sample 1: the opening bunk shot moves for its whole 8 s (twins' heads rise and tilt,
+mouths open; first 14 frames of clip c01b played forward and back, because faces change shape after that); the
+hospital card text sits on the card's printed lines; mother redrawn at about 45 (black hair, one grey streak, no
+glasses) in the breakfast and doorway shots; whisper shot (c07) and breakfast shot (c03) now move.
+
+| # | Point | Result |
+| --- | --- | --- |
+| 1-4, 6-8 | as sample 1 | PASS; card text fixed; mother no longer looks like a grandmother |
+| 5 | Bodies move naturally | PARTLY: 5 of 14 shots move (opening bunk, breakfast for 1 s, whisper, sofa, trunk). Waking face, left-hand eating, scared Aman, eyes shut, card, mother in doorway, twins with glass and the ending are still pictures with a camera move |
+
+Weak spots: the opening loop is a short back-and-forth, so the bobbing repeats about every 1.2 s; clip faces are
+rounder and softer than the pictures; breakfast clip only gives 1 s before the twins start to overlap; mother may
+now look young next to a grey-haired father (55). c01 at 49 frames still rendering; swap in if it holds faces longer.
+Free GitHub machines: c01 lost 3 runs (two 6-hour timeouts, one dropped machine), c07 one timeout.
