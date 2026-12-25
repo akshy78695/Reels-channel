@@ -25,7 +25,9 @@
    "id": "c07",
    "image": "s07x",
    "seed": 47,
-   "prompt": "2D illustrated cartoon animation at night: the kneeling young man slowly leans closer to the sleeping man's ear and whispers, lips moving, the sleeping man stays still, moonlight, very slow camera push in"
+   "prompt": "2D illustrated cartoon animation at night: the kneeling young man slowly leans closer to the sleeping man's ear and whispers, lips moving, the sleeping man stays still, moonlight, very slow camera push in",
+   "max_frames": 32,
+   "note": "lean-in whisper works; face turns into an odd grin after frame 36, use first 32"
   },
   {
    "id": "c09",
