@@ -1,0 +1,59 @@
+name: Makeover reel frames
+# Runs only on the makeover-reel branch, when render.json changes. Renders the frames on free runners and stores them as JPEGs
+# on the makeover-frames branch (one folder per shot).
+on:
+  push:
+    branches: [makeover-reel]
+    paths: ['auto/makeover/ep1/render.json']
+permissions:
+  contents: write
+concurrency: {group: makeover-render, cancel-in-progress: true}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: '${{ steps.p.outputs.m }}', pct: '${{ steps.p.outputs.pct }}', samples: '${{ steps.p.outputs.samples }}', blur: '${{ steps.p.outputs.blur }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          cd auto/makeover/ep1
+          echo "m=$(python3 plan.py $(jq -r .per_job render.json) "$(jq -r .shots render.json)")" >> $GITHUB_OUTPUT
+          echo "pct=$(jq -r .pct render.json)" >> $GITHUB_OUTPUT; echo "samples=$(jq -r .samples render.json)" >> $GITHUB_OUTPUT; echo "blur=$(jq -r .blur render.json)" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {job: '${{ fromJson(needs.plan.outputs.m) }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: scene-assets, path: scene-assets}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip, cache-dependency-path: 'auto/requirements-render.txt'}
+      - run: bash .github/scripts/apt.sh ffmpeg libgl1 libegl1 libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3
+      - run: pip install -q -r auto/requirements-render.txt
+      - run: bash auto/chars/setup.sh
+      - name: Render
+        env: {PCT: '${{ needs.plan.outputs.pct }}', SAMPLES: '${{ needs.plan.outputs.samples }}', BLUR: '${{ needs.plan.outputs.blur }}', ASSETS: '${{ github.workspace }}/scene-assets', SHOT: '${{ matrix.job.shot }}', FR: '${{ matrix.job.frames }}'}
+        run: |
+          cd auto/makeover/ep1
+          python shots.py "$SHOT" "$RUNNER_TEMP/f" "$FR" 2>&1 | grep --line-buffered -E "^SETUP|^FRAME|Error|rror:|File .*shots|File .*room"
+          cd "$RUNNER_TEMP/f"; for p in *.png; do ffmpeg -y -loglevel error -i "$p" -q:v 1 -qmin 1 "${p%.png}.jpg" && rm "$p"; done; ls | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.job.shot }}-${{ matrix.job.part }}', path: '${{ runner.temp }}/f/*.jpg', retention-days: 5}
+  store:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: new, merge-multiple: true}
+      - run: |
+          mkdir out; cd out; git init -q -b makeover-frames
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 "$U" makeover-frames && git checkout -q FETCH_HEAD -- . || true
+          cp ../new/*.jpg . ; ls | wc -l
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Makeover reel frames" && git push -qf "$U" HEAD:makeover-frames
