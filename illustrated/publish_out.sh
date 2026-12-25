@@ -5,7 +5,7 @@ src=$(realpath "$1"); dest="$2"
 git config user.name "reels-bot"; git config user.email "reels-bot@users.noreply.github.com"
 tmp=$(mktemp -d); git worktree add -q --detach "$tmp" HEAD
 cd "$tmp"
-if git fetch -q origin illustrated-out 2>/dev/null; then git checkout -q -B illustrated-out FETCH_HEAD
+if git fetch -q origin illustrated-out 2>/dev/null; then git checkout -q --ignore-other-worktrees -B illustrated-out FETCH_HEAD
 else git checkout -q --orphan illustrated-out; git rm -rqf . ; fi
 mkdir -p "$dest"; cp -r "$src"/. "$dest"/
 git add "$dest"; git commit -qm "Trial output: $dest [skip ci]" || { echo nothing new; exit 0; }
