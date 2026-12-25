@@ -1,0 +1,24 @@
+name: Cat reel voices
+# Runs only on this branch. One free-key voice request for the Hafta vasooli cat reel, plus one transcript check.
+on:
+  push:
+    branches: [cat-voices]
+    paths: ['auto/cat-voices/lines.json', 'auto/cat-voices/make.py']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q numpy
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python auto/cat-voices/make.py
+      - if: always()
+        run: |
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f auto/cat-voices/out && git commit -qm "Hafta vasooli cat voice" && git push -q origin HEAD:cat-voices || true
