@@ -4,13 +4,13 @@ name: Mama Cat voice
 on:
   push:
     branches: [mama-cat-voice]
-    paths: ['job.json', 'fetch.txt']
+    paths: ['job.json', 'fetch.txt', 'cuts.json']
 permissions:
   contents: write   # only to store a finished clip as a loose file object, on no branch
   actions: read
 jobs:
   voice:
-    if: "!contains(github.event.head_commit.message, '[hand over only]')"
+    if: "!contains(github.event.head_commit.message, ' only]')"
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -36,3 +36,15 @@ jobs:
       - uses: actions/checkout@v4
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: gh run download "$(cat fetch.txt)" -n voice -D out && bash hand_over.sh
+  check:
+    # makes no voice request: cuts an earlier run's recordings into lines and transcribes them (2 small text requests)
+    if: "contains(github.event.head_commit.message, '[check only]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c 'import numpy' 2>/dev/null || pip install -q --break-system-packages numpy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: gh run download "$(cat fetch.txt)" -n voice -D out && mkdir lines && python3 cut.py out lines && python3 check.py

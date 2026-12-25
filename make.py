@@ -43,23 +43,27 @@ def voice(c, rep):
                 break
     return None
 
-rep = {}
-for c in json.load(open('job.json', encoding='utf8')):
-    r = rep[c['name']] = {'voice_requests': [], 'errors': []}
-    a = voice(c, r)
-    if a:
-        p = f"out/{c['name']}.wav"
-        if a[0][:4] == b'RIFF': open(p, 'wb').write(a[0])
-        else:
-            w = wave.open(p, 'wb'); w.setnchannels(1); w.setsampwidth(2)
-            w.setframerate(int(a[1].split('rate=')[1].split(';')[0]) if 'rate=' in a[1] else 24000); w.writeframes(a[0]); w.close()
-        body = {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/wav', 'data': base64.b64encode(open(p, 'rb').read()).decode()}},
-            {'text': 'Transcribe every spoken word in this audio exactly, from the first sound to the last, one sentence per line with '
-                     'start and end seconds. Leave nothing out. Then a line starting ACCENT: with the accent you hear, and a line '
-                     'starting DELIVERY: with how it sounds (volume, mood, natural or robotic).'}]}]}
-        for m in CHECK:
-            try: r['heard'] = post(f'{API}/models/{m}:generateContent', body)['candidates'][0]['content']['parts'][0]['text']; r['heard_by'] = m; break
-            except Exception as e: r['errors'].append(f'check {m}: {err(e)[:600]}')
-    print(json.dumps({c['name']: r}, ensure_ascii=False, indent=1), flush=True)
-json.dump(rep, open('out/report.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-sys.exit(0 if all('model' in r for r in rep.values()) else 1)
+def main():
+    rep = {}
+    for c in json.load(open('job.json', encoding='utf8')):
+        r = rep[c['name']] = {'voice_requests': [], 'errors': []}
+        a = voice(c, r)
+        if a:
+            p = f"out/{c['name']}.wav"
+            if a[0][:4] == b'RIFF': open(p, 'wb').write(a[0])
+            else:
+                w = wave.open(p, 'wb'); w.setnchannels(1); w.setsampwidth(2)
+                w.setframerate(int(a[1].split('rate=')[1].split(';')[0]) if 'rate=' in a[1] else 24000); w.writeframes(a[0]); w.close()
+            body = {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/wav', 'data': base64.b64encode(open(p, 'rb').read()).decode()}},
+                {'text': 'Transcribe every spoken word in this audio exactly, from the first sound to the last, one sentence per line with '
+                         'start and end seconds. Leave nothing out. Then a line starting ACCENT: with the accent you hear, and a line '
+                         'starting DELIVERY: with how it sounds (volume, mood, natural or robotic).'}]}]}
+            for m in CHECK:
+                try: r['heard'] = post(f'{API}/models/{m}:generateContent', body)['candidates'][0]['content']['parts'][0]['text']; r['heard_by'] = m; break
+                except Exception as e: r['errors'].append(f'check {m}: {err(e)[:600]}')
+        print(json.dumps({c['name']: r}, ensure_ascii=False, indent=1), flush=True)
+    json.dump(rep, open('out/report.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    sys.exit(0 if all('model' in r for r in rep.values()) else 1)
+
+if __name__ == '__main__':
+    main()
