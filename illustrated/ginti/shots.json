@@ -303,6 +303,32 @@
     1344
    ],
    "prompt": "full body of a very tall unnaturally thin ghostly figure standing completely still facing us, soaked long black hair hanging over the face, long thin arms hanging straight down past the knees, long bony fingers, torn wet dark cloth, bare feet, pure black silhouette with only a faint cold blue rim light, on a plain flat light grey background, head to toe visible, centred"
+  },
+  "thing_grin": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 21,
+   "refs": [
+    "thing_b@250,300,690,740"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except the mouth: the lips are stretched into an impossibly wide terrifying grin reaching almost to the ears, rows of long thin wet yellow teeth, deep creases in the cheeks, realistic and disturbing, not cartoonish"
+  },
+  "thing_jaw": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 22,
+   "refs": [
+    "thing_b@250,300,690,740"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except the mouth: the jaw hangs open unnaturally far, a long black empty hole of a mouth with thin wet strands across it, realistic and disturbing, not cartoonish"
   }
  }
 }

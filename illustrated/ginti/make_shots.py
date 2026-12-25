@@ -50,4 +50,10 @@ items['ext_fam'] = {'style': 'edit', 'size': [1024, 768], 'ref_size': 1024, 'see
 items['ext_fam2'] = dict(items['ext_fam'], seed=10)
 SIL = 'full body of a very tall unnaturally thin ghostly figure standing completely still facing us, soaked long black hair hanging over the face, long thin arms hanging straight down past the knees, long bony fingers, torn wet dark cloth, bare feet, pure black silhouette with only a faint cold blue rim light, on a plain flat light grey background, head to toe visible, centred'
 shot('fig_a', SIL, 91, size=(768, 1344)); shot('fig_b', SIL, 92, size=(768, 1344))
+
+KEEP = 'the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except '
+def face(k, src, box, p, seed): items[k] = {'style': 'edit', 'size': [768, 768], 'ref_size': 768, 'seed': seed, 'refs': [src + '@' + ','.join(map(str, box))], 'prompt': KEEP + p}
+TB = (250, 300, 690, 740)
+face('thing_grin', 'thing_b', TB, 'the mouth: the lips are stretched into an impossibly wide terrifying grin reaching almost to the ears, rows of long thin wet yellow teeth, deep creases in the cheeks, realistic and disturbing, not cartoonish', 21)
+face('thing_jaw', 'thing_b', TB, 'the mouth: the jaw hangs open unnaturally far, a long black empty hole of a mouth with thin wet strands across it, realistic and disturbing, not cartoonish', 22)
 json.dump({'size': [896, 1584], 'styles': {'shot': FILM, 'ref': REF, 'edit': ''}, 'items': items}, open('shots.json', 'w'), indent=1)
