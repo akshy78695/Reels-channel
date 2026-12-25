@@ -60,5 +60,8 @@ face('thing_jaw', 'thing_b', TB, 'the mouth: the jaw hangs open unnaturally far,
 MB = (250, 320, 650, 720)
 face('maa_o', 'cu_maa_a', MB, 'her mouth: the lips are open and rounded in the middle of saying "do", dark gap between the lips, scared', 101)
 face('maa_e', 'cu_maa_a', MB, 'her eyes: opened much wider in fear, small pupils, eyes looking sideways to the right edge of the picture, lips slightly parted', 102)
+PB = (280, 440, 700, 860)
+face('papa_a', 'cu_papa_a', PB, 'his mouth: he is shouting a word, the mouth is wide open below the moustache, dark inside of the mouth, lower teeth just visible, the jaw is dropped lower', 111)
+face('papa_m', 'cu_papa_a', PB, 'his mouth: the lips are slightly open below the moustache in the middle of a word, a small dark gap', 112)
 
 json.dump({'size': [896, 1584], 'styles': {'shot': FILM, 'ref': REF, 'edit': ''}, 'items': items}, open('shots.json', 'w'), indent=1)

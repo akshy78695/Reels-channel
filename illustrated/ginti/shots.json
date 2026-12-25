@@ -355,6 +355,32 @@
     "cu_maa_a@250,320,650,720"
    ],
    "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except her eyes: opened much wider in fear, small pupils, eyes looking sideways to the right edge of the picture, lips slightly parted"
+  },
+  "papa_a": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 111,
+   "refs": [
+    "cu_papa_a@280,440,700,860"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except his mouth: he is shouting a word, the mouth is wide open below the moustache, dark inside of the mouth, lower teeth just visible, the jaw is dropped lower"
+  },
+  "papa_m": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 112,
+   "refs": [
+    "cu_papa_a@280,440,700,860"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except his mouth: the lips are slightly open below the moustache in the middle of a word, a small dark gap"
   }
  }
 }
