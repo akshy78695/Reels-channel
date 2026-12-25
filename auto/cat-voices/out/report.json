@@ -1,0 +1,5 @@
+{
+ "hafta-vasooli": {
+  "gemini-3.8-flash-lite-tts": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Multi-speaker generation requests must specify speech_metadata.speaker for each text part in the contents.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+ }
+}
