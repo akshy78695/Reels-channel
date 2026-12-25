@@ -305,5 +305,5 @@ def build(shot, dur, fps):
         bpy.data.objects['coach'].location = (4.6, 60, 0)
         p = who('papa'); p.place((1.5, 0.0), face=150); p.idle(1, n, arms='')
         p.turn(F(0.45), F(0.7), -10)
-        cam(n, (1.15, -2.3, 1.6), (1.25, -2.0, 1.6), (1.5, 0.0, 1.35), (1.5, 0.0, 1.4), 26)
+        cam(n, (1.0, -3.2, 1.6), (1.1, -2.9, 1.6), (1.5, 0.0, 1.2), (1.5, 0.0, 1.25), 24)    # wide: the kurta's collar shows skin up close
     return None

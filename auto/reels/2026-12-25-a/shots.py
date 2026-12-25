@@ -349,7 +349,7 @@ def build(shot, dur, fps):
         hg = rig['bench']
         key(hg, 'rotation_euler', 1, (0, math.radians(90), 0)); key(hg, 'rotation_euler', F(0.25), (0, math.radians(90), 0))
         key(hg, 'rotation_euler', F(0.6), (0, 0, 0))
-        r = who('rohan'); r.place((0.95, 1.5), face=150); r.idle(1, n, arms='')    # stands and watches it come down; arms hang (no reach, no hands in pockets: both went through his body)
+        r = who('rohan'); r.place((0.95, 1.5), face=95); r.idle(1, n, arms='')    # faces the bench and watches it come down; arms hang on the far side of his body (hands in front of the jeans read badly)
         r.look(F(0.1), F(0.4), (X1 - 0.2, 2.5, 0.7))
         cam(n, (-0.8, 2.95, 1.4), (-0.7, 2.8, 1.35), (1.2, 1.95, 0.8), (1.2, 1.95, 0.75), 22)
     elif shot == 8:     # four can sit: Rohan sits on the bench, shoes below

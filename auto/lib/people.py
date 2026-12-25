@@ -577,8 +577,9 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
                 if slot.material and slot.material.use_nodes:
                     bs = next((x for x in slot.material.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'), None)
                     if bs:
-                        for l in list(bs.inputs['Normal'].links):
+                        for l in list(bs.inputs['Normal'].links) + list(bs.inputs['Alpha'].links):
                             slot.material.node_tree.links.remove(l)
+                        bs.inputs['Alpha'].default_value = 1.0     # its see-through neck opening showed skin as a patch
         for u, amt in (OUTFITS[outfit].get('over', {}) if outfit else {}).items():
             if u in n:           # a garment worn over another, pushed out a little so the one under never pokes through
                 d = o.modifiers.new('over', 'DISPLACE'); d.strength = amt; d.mid_level = 0.0

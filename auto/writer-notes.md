@@ -88,6 +88,8 @@ a face close-up on a line about a feeling. Wide and medium shots of faces are fi
   behind them, across their body or to their own face (people.py now skips such reaches). Keep people at least
   0.3 m from tables, benches and walls they don't touch. Don't use a hand-to-face gesture (moustache, chin):
   show pride or thinking with talk() and the camera instead.
+  No close-ups of anyone in a kurta (kurta_pyjama) or salwar kameez: keep them in medium or wide shots, the collar
+  shows skin up close. Hanging hands must not rest in front of the jeans in view: turn the person or frame higher.
 
 ## Latest viral study (Dec 24, many Hindi Shorts with lakhs to crores of views)
 - Line 1 is the danger, the taunt or the odd act, spoken from frame 1; never a setup line. Slow openings stayed under 5K
