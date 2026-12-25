@@ -235,7 +235,12 @@ def frame(t):
             acts.append(act)
         img = puppet.render(c['still'], acts, t - s['a'], lambda tt: loud_at(tt + s['a']), flip=s['shot'] in FLIP,
                              crop_top=SHOTS.get(s['shot'], {}).get('crop_top', 0))
-        img = ken(img, u, MOVES[idx % len(MOVES)])
+        cam = next((a['cam'] for a in PUP[s['shot']] if 'cam' in a), None)
+        if cam:
+            sc = c['still'].width / (768 * (1 - SHOTS.get(s['shot'], {}).get('crop_top', 0)))
+            img = img.resize((W, H), Image.LANCZOS, box=puppet.cam_box(cam, t - s['a'], sc, SHOTS.get(s['shot'], {}).get('crop_top', 0)))
+        else:
+            img = ken(img, u, MOVES[idx % len(MOVES)])
     elif c['clip'] and not s['still']:
         k = int((t - s['a']) * FPS)
         if k < len(c['clip']): img = c['clip'][k].copy()
@@ -246,7 +251,8 @@ def frame(t):
         img = ken(c['still'], u, MOVES[idx % len(MOVES)])
     if s['shot'] == 's12':
         k = 0 if u < 0.12 else 1 if u < 0.30 else 2 if u < 0.48 else 3
-        img = ken(CARD[k], u, MOVES[idx % len(MOVES)])
+        cimg = puppet.render(CARD[k], PUP['s12'], t - s['a'], lambda tt: 0.0) if 's12' in PUP else CARD[k]
+        img = ken(cimg, u, MOVES[idx % len(MOVES)])
     if s['shot'] in ('s02', 's08'): sweat(img, (u * 1.4) % 1, int(W * 0.60), int(H * 0.30))
     if s['shot'] in NIGHT:                                 # moonlight flicker
         f = 0.92 + 0.08 * math.sin(t * 9) * math.sin(t * 2.3)
