@@ -51,3 +51,19 @@ tilt their heads at the same moment, blink together), trunk (head turns, hand li
 Checked at 4 frames a second, close up: faces identical frame to frame, twins match. Movement is small (a few
 degrees), so it reads as alive rather than as full animation. Still pictures with only a camera move: s02, s04x,
 s05, s08, s10, s12, s13, s14, s15.
+
+# Sample 4 (Dec 25, 2026): every shot moves
+
+Opening rebuilt as a reveal: close on one brother while "Subah aankh khuli, toh mera chhota bhai" plays, then on
+"do" (2.97 s) the camera swings right and the second brother pops up, then pulls back to both by 4.4 s; they blink
+and talk together on "uth bhaiya". Empty-rail start not done: there is no clean wall behind the second twin to
+show before he appears, and a painted one would show seams. Breakfast plate now moves further toward the table;
+roti goes away from and back to the mouth in his left hand. One action added to each other shot: waking (head
+lifts off the pillow), left-hand eating (bite, chew, blink), scared Aman (hand at mouth shakes, head turns, blinks),
+eyes shut (face trembles, brows twitch), Aman sitting (turns his head, breathes, blinks), card (hands tremble),
+mummy in doorway (head tilts, blinks, lips move on her line), twins with glass (heads turn to each other and back,
+glass lifts, blink together), ending (hands shake with the card, head pulls back, one blink).
+Eyelids redrawn: soft edge, colour from the skin around the eye, kept off the wall behind a face's edge. Waking
+shot and mummy's breakfast blinks removed (eyes too slanted / at the face edge to cover cleanly).
+Checked at 4 frames a second close up on every face: no shape changes, twins match. Weak spots: movements are
+small, the left-twin close-up at the start is softer (picture enlarged about 3x), mouths are simple drawn shapes.
