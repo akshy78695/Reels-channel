@@ -381,6 +381,45 @@
     "cu_papa_a@280,440,700,860"
    ],
    "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except his mouth: the lips are slightly open below the moustache in the middle of a word, a small dark gap"
+  },
+  "kab_a": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 121,
+   "refs": [
+    "cu_kabir_b@245,680,665,1100"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except his mouth: open in the middle of saying \"chaar\", dark gap and a hint of the upper teeth, jaw slightly dropped"
+  },
+  "kab_s": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 122,
+   "refs": [
+    "cu_kabir_b@245,680,665,1100"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except his eyes: both irises have moved all the way to the left corner of the eyes, he looks sideways to the left edge of the picture without turning his head, eyes very wide open in terror"
+  },
+  "kab_c": {
+   "style": "edit",
+   "size": [
+    768,
+    768
+   ],
+   "ref_size": 768,
+   "seed": 123,
+   "refs": [
+    "cu_kabir_b@245,680,665,1100"
+   ],
+   "prompt": "the exact same picture from image 1, same face, same wet hair, same head position, same camera, same colours, same lines and same lighting, nothing changed except his eyes: both eyes are closed, eyelids down, a blink"
   }
  }
 }

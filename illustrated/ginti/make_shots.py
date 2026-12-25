@@ -63,5 +63,9 @@ face('maa_e', 'cu_maa_a', MB, 'her eyes: opened much wider in fear, small pupils
 PB = (280, 440, 700, 860)
 face('papa_a', 'cu_papa_a', PB, 'his mouth: he is shouting a word, the mouth is wide open below the moustache, dark inside of the mouth, lower teeth just visible, the jaw is dropped lower', 111)
 face('papa_m', 'cu_papa_a', PB, 'his mouth: the lips are slightly open below the moustache in the middle of a word, a small dark gap', 112)
+KB = (245, 680, 665, 1100)
+face('kab_a', 'cu_kabir_b', KB, 'his mouth: open in the middle of saying "chaar", dark gap and a hint of the upper teeth, jaw slightly dropped', 121)
+face('kab_s', 'cu_kabir_b', KB, 'his eyes: both irises have moved all the way to the left corner of the eyes, he looks sideways to the left edge of the picture without turning his head, eyes very wide open in terror', 122)
+face('kab_c', 'cu_kabir_b', KB, 'his eyes: both eyes are closed, eyelids down, a blink', 123)
 
 json.dump({'size': [896, 1584], 'styles': {'shot': FILM, 'ref': REF, 'edit': ''}, 'items': items}, open('shots.json', 'w'), indent=1)
