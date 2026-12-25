@@ -15,8 +15,8 @@ def save(p, audio, mime):
     tts.write_wav(p, audio, rate)
 for name, c in spec.items():
     r = rep[name] = {}
-    text = '\n'.join(f'{s}: {t}' for s, t in c['lines'])
-    body = {'contents': [{'parts': [{'text': text}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {
+    parts = [{'text': t, 'speechMetadata': {'speaker': s}} for s, t in c['lines']]
+    body = {'contents': [{'role': 'user', 'parts': parts}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {
         'multiSpeakerVoiceConfig': {'speakerVoiceConfigs': [
             {'speaker': s, 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': v}}} for s, v in c['speakers'].items()]}}}}
     audio = None
