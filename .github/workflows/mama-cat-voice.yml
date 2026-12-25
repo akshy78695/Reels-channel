@@ -1,0 +1,23 @@
+name: Mama Cat voice
+# Runs only on this branch, only when job.json changes. Uses only the free Gemini key. Audio goes to a short-lived
+# artifact, never into the repository.
+on:
+  push:
+    branches: [mama-cat-voice]
+    paths: ['job.json']
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python make.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: voice, path: out, retention-days: 1, if-no-files-found: ignore}

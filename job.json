@@ -1,0 +1,4 @@
+[{"name": "line01-test",
+  "content": [{"type": "text", "text": "Ah ah! You said you are WHAT? Not hungry?",
+    "annotations": [{"type": "speech_metadata", "style": "Loud, warm, funny Nigerian mum with a strong Nigerian English accent, shocked and playfully offended, big energy on WHAT"}]}],
+  "speech_config": [{"voice": "Kore"}]}]
