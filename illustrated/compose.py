@@ -23,6 +23,10 @@ for c in clips:  # first clip per picture that exists and isn't rejected wins
 clip_max = {c['image']: c.get('max_frames') for c in clips if clip_for.get(c['image']) == os.path.join(OUT, 'clips', c['id'] + '.mp4')}
 clip_pp = {c['image']: c.get('pingpong_secs') for c in clips if clip_for.get(c['image']) == os.path.join(OUT, 'clips', c['id'] + '.mp4')}
 B = os.path.join(OUT, 'build'); os.makedirs(B, exist_ok=True)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import puppet
+PF = os.path.join(REEL, 'puppet.json')
+PUP = {k: v for k, v in (json.load(open(PF)).items() if os.path.exists(PF) else []) if not k.startswith('_')}
 
 # ---------- voice: shorten pauses, then time the phrases ----------
 w = wave.open(os.path.join(OUT, 'voice', 'vo_raw.wav')); sr = w.getframerate()
@@ -86,6 +90,11 @@ for i in range(n):
     b = ends[path[i]]
     ph.append((new_time(a), new_time(b)))
 END_CARD = 2.6
+_e = np.sqrt(np.convolve(vo ** 2, np.ones(sr // 33) / (sr // 33), 'same'))[::sr // 100]
+LOUD = np.clip(_e / (np.percentile(_e, 95) + 1e-9), 0, 1) ** 0.7
+def loud_at(t_abs):
+    i = int(t_abs * 100)
+    return float(LOUD[i]) if 0 <= i < len(LOUD) else 0.0
 TOTAL = DUR_VO + 0.5 + END_CARD
 print('voice', round(len(v) / sr, 1), 's ->', round(DUR_VO, 1), 's; reel', round(TOTAL, 1), 's')
 for p, (a, b) in zip(spec['phrases'], ph): print(f'  {a:5.1f}-{b:5.1f} {p["shot"]} {p["en"][:50]}')
@@ -217,7 +226,17 @@ def frame(t):
     s = next(x for x in segs if x['a'] <= t < x['b'] + 1e-6) if t < segs[-1]['b'] else segs[-1]
     u = (t - s['a']) / max(0.01, s['b'] - s['a']); c = cache[s['shot']]
     idx = segs.index(s)
-    if c['clip'] and not s['still']:
+    if s['shot'] in PUP and not s['still']:
+        acts = []
+        for act in PUP[s['shot']]:
+            if 'talk_phrase' in act:
+                i, f0, f1 = act['talk_phrase']; pa, pb = ph[i]
+                act = dict(act, talk=[[pa + f0 * (pb - pa) - s['a'], pa + f1 * (pb - pa) - s['a']]])
+            acts.append(act)
+        img = puppet.render(c['still'], acts, t - s['a'], lambda tt: loud_at(tt + s['a']), flip=s['shot'] in FLIP,
+                             crop_top=SHOTS.get(s['shot'], {}).get('crop_top', 0))
+        img = ken(img, u, MOVES[idx % len(MOVES)])
+    elif c['clip'] and not s['still']:
         k = int((t - s['a']) * FPS)
         if k < len(c['clip']): img = c['clip'][k].copy()
         else:                                              # hold the last clip frame with a slow push
