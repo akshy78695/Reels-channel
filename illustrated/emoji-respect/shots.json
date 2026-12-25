@@ -288,6 +288,71 @@
    ],
    "seed": 36,
    "prompt": "an uncle with a big moustache dancing wildly on a dining table at an Indian wedding, very funny"
+  },
+  "s09b_fH": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 7,
+   "refs": [
+    "s09b@180,400,660,880"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the lips are slightly parted while talking, a little of the upper teeth visible"
+  },
+  "s09b_fO": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 8,
+   "refs": [
+    "s09b@180,400,660,880"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the mouth is wide open while talking loudly, saying AAA, upper teeth visible, dark inside with a tongue"
+  },
+  "s09b_fU": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 9,
+   "refs": [
+    "s09b@180,400,660,880"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the mouth: the lips are pushed forward into a small round open O shape, saying OOO"
+  },
+  "s09b_fB": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 10,
+   "refs": [
+    "s09b@180,400,660,880"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the eyes: both eyes are gently closed, eyelids fully down, relaxed"
+  },
+  "s09b_fG": {
+   "style": "edit",
+   "size": [
+    640,
+    640
+   ],
+   "ref_size": 640,
+   "seed": 11,
+   "refs": [
+    "s09b@180,400,660,880"
+   ],
+   "prompt": "the exact same picture from image 1, same person, same face shape, same hair, same head position, same camera, same colours and lines, nothing changed except the expression: a huge happy open grin with teeth, eyebrows raised"
   }
  }
 }
