@@ -1,4 +1,136 @@
-[{"name": "line01-test",
-  "content": [{"type": "text", "text": "Ah ah! You said you are WHAT? Not hungry?",
-    "annotations": [{"type": "speech_metadata", "style": "Loud, warm, funny Nigerian mum with a strong Nigerian English accent, shocked and playfully offended, big energy on WHAT"}]}],
-  "speech_config": [{"voice": "Kore"}]}]
+[
+ {
+  "name": "mama",
+  "content": [
+   {
+    "type": "text",
+    "text": "Full of what? Air? Look at you, dry like stockfish! <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Loud, warm, funny Nigerian mum with a strong Nigerian English accent, mocking and playfully scolding, big energy"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "That is not fat, that is gas! Eat! <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Loud, warm, funny Nigerian mum with a strong Nigerian English accent, certain she is right, commanding on Eat"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Ehen. One bite, my baby. <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Loud, warm, funny Nigerian mum with a strong Nigerian English accent, suddenly sweet, pleased and coaxing"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "God forbid you waste food in my house! <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Loud, warm, funny Nigerian mum with a strong Nigerian English accent, scandalised and playfully offended, big energy"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Your uncle is here, and he brought jollof rice! <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Loud, warm, funny Nigerian mum with a strong Nigerian English accent, delighted, calling out happily to the whole house"
+     }
+    ]
+   }
+  ],
+  "speech_config": [
+   {
+    "voice": "Kore"
+   }
+  ],
+  "lines": [
+   3,
+   5,
+   7,
+   9,
+   10
+  ]
+ },
+ {
+  "name": "biscuit",
+  "content": [
+   {
+    "type": "text",
+    "text": "Mama, I ate already. I'm full. <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Dry, tired, deadpan, low energy, natural, patient"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Mama, I'm literally round. <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Dry, tired, deadpan, low energy, natural, flat disbelief"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Okay, okay. One bite. <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Dry, tired, deadpan, low energy, natural, giving in with a sigh"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Mama, this is a tower. <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Dry, tired, deadpan, low energy, natural, quiet horror"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Somebody call the vet. <short pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Dry, tired, deadpan, low energy, natural, faint and weak, too full to move"
+     }
+    ]
+   }
+  ],
+  "speech_config": [
+   {
+    "voice": "Zubenelgenubi"
+   }
+  ],
+  "lines": [
+   2,
+   4,
+   6,
+   8,
+   11
+  ]
+ }
+]

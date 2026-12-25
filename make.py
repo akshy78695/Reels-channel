@@ -3,8 +3,8 @@ The style goes in the request's own style field, never in the text, so it can't 
 import base64, json, os, sys, time, urllib.request, urllib.error, wave
 API = 'https://generativelanguage.googleapis.com/v1beta'
 KEY = os.environ['GEMINI_API_KEY']
-MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
-CHECK = ['gemini-flash-latest', 'gemini-flash-lite-latest']
+MODELS = ['gemini-3.8-flash-tts']   # one model only, so every line matches the approved take
+CHECK = ['gemini-flash-lite-latest']   # leaves the other text model's daily allowance alone
 os.makedirs('out', exist_ok=True)
 
 def post(url, body):
