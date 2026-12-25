@@ -5,7 +5,7 @@ def rd(n):
     w = wave.open(f'{H}/voice/{n}.wav'); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
     if w.getnchannels() == 2: a = a[::2]
     return a, w.getframerate()
-V = {n: rd(n)[0] for n in ('narrator', 'dadi', 'maa')}; SR = rd('narrator')[1]
+V = {n: rd(n)[0] for n in ('narrator', 'dadi', 'maa', 'narrator_end')}; SR = rd('narrator')[1]
 N = 'narrator'
 # shot: [lead-in seconds, [(voice, start, end, caption, gap after)], tail seconds]
 P = [
@@ -29,7 +29,7 @@ P = [
  ('s11', .15, [(N, 54.46, 55.32, '6 foot lambi', .32), (N, 55.61, 56.38, 'dhai foot chaudi', .50), (N, 57.01, 57.78, 'sirf MAA ki', 0)], .60),
  ('s12', .35, [(N, 58.69, 59.26, 'Us raat', .30), (N, 59.72, 60.98, '11 saal mein pehli baar', .42), (N, 61.74, 62.74, 'maa LET KAR soyi', 0)], 1.0),
  ('s13', .20, [(N, 63.80, 64.44, 'Aur subah?', .75), (N, 65.33, 66.91, 'CHHE ke chhe, maa ke bistar par', 0)], .95),
- ('s14', .10, [(N, 67.16, 69.6, 'Ye reel use bhejo jo hamesha kehti hai', .22), ('maa', 0, 2.16, '"Mera kya hai, main adjust kar lungi"', 0)], 1.2),
+ ('s14', .10, [('narrator_end', 3.60, 4.93, 'Ye reel usko bhejo', .58), ('narrator_end', 5.31, 6.24, 'jiski MAA LADIES hai', 0)], 184 / 30 - 2.94),
 ]
 if __name__ == '__main__':
     t = 0.0; T = {}; C = []; out = []; S = []
@@ -41,7 +41,7 @@ if __name__ == '__main__':
     out = np.zeros(int((t + .1) * SR), np.float32)
     for t0, v, x, y in S:
         c = V[v][int(x * SR):int(y * SR)].copy(); k = int(.012 * SR); c[:k] *= np.linspace(0, 1, k); c[-k:] *= np.linspace(1, 0, k)
-        g = {'narrator': 1.0, 'dadi': 1.0, 'maa': 1.0}[v] * .11 / max(1e-3, np.sqrt((c[np.abs(c) > .02] ** 2).mean())); i = int(t0 * SR); out[i:i + len(c)] += np.clip(c * g, -.98, .98)
+        g = {'narrator': 1.0, 'dadi': 1.0, 'maa': 1.0, 'narrator_end': 1.0}[v] * .11 / max(1e-3, np.sqrt((c[np.abs(c) > .02] ** 2).mean())); i = int(t0 * SR); out[i:i + len(c)] += np.clip(c * g, -.98, .98)
     json.dump(T, open(f'{H}/timing.json', 'w')); json.dump(C, open(f'{H}/captions.json', 'w'), indent=0, ensure_ascii=False)
     w = wave.open(f'{H}/voice/voice.wav', 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
     print(round(t, 2), 's', sum(T.values()), 'frames'); a = 0

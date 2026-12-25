@@ -43,7 +43,7 @@ def count_at(f):
     if not (S0['s05'] <= f < S0['s09b'] or S0['s10a'] <= f < S0['s12']): return None
     a, n = [u for u in ups if u[0] <= f][-1]; k = f - a; return CI[n][1 if n and k < 14 else 0], 1 + (.22 * np.exp(-k / 4) if n else 0)
 hook = text_img('6 LOG', 120), text_img('1 PALANG', 120)
-endc = [text_img('Us MAA ko bhejo jo hamesha ADJUST karti hai', 80), None, text_img('Follow: @ek.tha.kissa', 46, stroke=6), text_img('Tumhare ghar mein sabse kam jagah KISKI hai?', 58, stroke=7)]
+endc = [text_img('Ye reel usko bhejo jiski MAA LADIES hai', 80), None, text_img('Follow: @ek.tha.kissa', 46, stroke=6), text_img('Tumhare ghar mein sabse kam jagah KISKI hai?', 58, stroke=7)]
 p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(30 / step), '-i', '-', '-i', H + '/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 NIGHT = {'s01', 's02', 's03a', 's03b', 's03c', 's03d', 's04a', 's12'}; L_ = np.arange(256) / 255.
 LUT = {False: (255 * (L_ ** 1.06)).astype(np.float32), True: (255 * np.clip(1.06 * L_ ** .80, 0, 1)).astype(np.float32)}   # lift the night shots so faces read on a phone
@@ -65,7 +65,7 @@ for s, n in T.items():
         r = count_at(f)
         if r: paste(im, r[0], W / 2, 235, r[1])
         if s == 's14':
-            a = fr_of('s14', 0) + 6
+            a = fr_of('s14', 1)   # the big line lands with the punch, not before it
             for j, (e, y) in enumerate(zip(endc[:1], (290,))):
                 k = f - a - j * 14
                 if k >= 0: paste(im, e, W / 2, y, 1 + .2 * np.exp(-k / 3), min(1, k / 4 + .3))
