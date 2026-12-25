@@ -1,0 +1,43 @@
+import json
+FILM = ('still from a cinematic 2D animated horror film, painterly digital illustration with soft gradient shading, thin dark ink outlines, '
+        'realistic adult proportions, brown Indian skin tones, dramatic low-key lighting, deep black shadows, moody teal and amber palette, '
+        'volumetric haze, fine detail, vertical 9:16, no text, no letters, no watermark, no logo')
+REF = ('character design for a cinematic 2D animated horror film, painterly digital illustration with soft gradient shading, thin dark ink outlines, '
+       'realistic adult proportions, brown Indian skin tone, serious mood, plain dark grey background, soft light, no text')
+KAB = 'the young man from image {n} (22, thin, short messy black hair, light stubble, faded maroon hoodie)'
+PAP = 'the father from image {n} (48, heavy build, thick grey-streaked moustache, receding hair, brown shawl over a cream kurta)'
+MAA = 'the mother from image {n} (45, round face, hair tied back, small red bindi, dark green saree with a grey shawl)'
+DID = 'the elder sister from image {n} (26, long black braid over her shoulder, mustard yellow kurta, blue woollen shawl)'
+DARK = ('pitch dark night, power cut, the only light is the orange glow of burning coals from below the frame lighting the face from underneath, '
+        'and a thin cold blue moonlight rim on the hair and shoulders, heavy rain falling in the black courtyard behind, softly blurred')
+S = 1.0
+items = {}
+def ref(k, p, seed, bg=None): items[k] = {'style': 'ref', 'size': [768, 768], 'seed': seed, 'prompt': p}
+def shot(k, p, seed, refs=(), size=(896, 1584), **kw): items[k] = dict({'seed': seed, 'refs': list(refs), 'size': list(size), 'prompt': p}, **kw)
+ref('kabir', 'head and shoulders portrait of a thin 22-year-old Indian man, short messy black hair, light stubble, tired dark eyes, faded maroon hoodie, front view, neutral face', 31)
+ref('papa', 'head and shoulders portrait of a heavy 48-year-old Indian father, thick grey-streaked moustache, receding hair, tired eyes, brown shawl over a cream kurta, front view, stern face', 32)
+ref('maa', 'head and shoulders portrait of a 45-year-old Indian mother, round face, black hair tied back in a bun, small red bindi, small gold earrings, dark green saree and a grey woollen shawl on her shoulders, front view, worried face', 33)
+ref('didi', 'head and shoulders portrait of a 26-year-old Indian woman, long black braid over her shoulder, mustard yellow kurta, blue woollen shawl, front view, uneasy face', 34)
+EXT = ('wide establishing shot from a narrow lane at night in heavy monsoon-like rain, an old two-storey small-town Indian house with an open iron gate in the centre, '
+       'through the gate a small courtyard and a pillared verandah where four tiny people sit around a glowing coal brazier under one warm hanging bulb, '
+       'warm light spilling out of barred windows, a glowing street lamp on a leaning pole on the left with a visible cone of light and rain, tangled black electric wires overhead, '
+       'old houses with lit windows on both sides, wet stone road in the foreground full of puddles mirroring the amber lights, a parked old scooter on the right, stormy dark blue sky')
+shot('ext_a', EXT, 41); shot('ext_b', EXT, 42)
+VER = ('wide shot at night inside the pillared verandah of an old Indian house, four family members sit on low wooden stools in a circle around an iron coal brazier (angeethi) with glowing orange coals in the centre: '
+       + PAP.format(n=1) + ' on the left, ' + MAA.format(n=2) + ' on the right, behind them ' + DID.format(n=3) + ' on the left side and ' + KAB.format(n=4) + ' on the right side, both facing us, '
+       'one bare warm light bulb hangs from the ceiling on a long wire above them, a wide dark open archway behind them opens onto a black courtyard with heavy rain pouring down, water running off the roof edge, '
+       'old cracked plaster walls, steel cups of chai on the floor')
+for s, k in ((51, 'ver_a'), (52, 'ver_b')): shot(k, VER, s, ['papa', 'maa', 'didi', 'kabir'], ref_size=448)
+def cu(k, who, p, seeds):
+    for i, s in enumerate(seeds): shot(k + '_' + 'ab'[i], 'close-up, head and shoulders, ' + who + ', ' + p + ', ' + DARK, s, [k[3:]] , ref_size=640)
+cu('cu_papa', PAP.format(n=1), 'sitting, face turned three-quarters to the right, stern and tense, eyes looking into the dark, mouth closed', (61, 62))
+cu('cu_maa', MAA.format(n=1), 'sitting, face turned three-quarters to the left, anxious, pulling her shawl close with one hand, mouth closed', (63, 64))
+cu('cu_didi', DID.format(n=1), 'sitting hunched, hugging her knees, frightened wide eyes looking to the side, mouth closed', (65, 66))
+cu('cu_kabir', KAB.format(n=1), 'sitting, facing straight to the camera, frozen with fear, wide eyes staring forward, mouth closed, his head in the lower centre of the picture with a lot of empty black darkness above and behind his left shoulder', (67, 68))
+TH = ('a terrifying ghostly figure emerging from pure black darkness, soaking wet long black hair hanging over a gaunt grey-blue dead face, sunken eye sockets, one milky white eye staring straight at the viewer between the wet strands, '
+      'thin cracked lips stretched into a slow unnatural smile, water dripping from the chin, bony shoulders in a torn wet dark cloth, lit only by a cold blue flash from the side and a weak orange glow from below, plain pure black background, head and shoulders, '
+      'realistic, disturbing, not cartoonish')
+for s, k in ((71, 'thing_a'), (72, 'thing_b'), (73, 'thing_c')): shot(k, TH, s, size=(896, 1152))
+HD = ('one long bony grey-blue dead hand with wet skin, long dirty cracked nails, reaching forward and down over an edge, fingers spread as if about to rest on a shoulder, water dripping, lit by a cold blue light from the side, plain pure black background, realistic, disturbing')
+shot('hand_a', HD, 81, size=(896, 896)); shot('hand_b', HD, 82, size=(896, 896))
+json.dump({'size': [896, 1584], 'styles': {'shot': FILM, 'ref': REF, 'edit': ''}, 'items': items}, open('shots.json', 'w'), indent=1)

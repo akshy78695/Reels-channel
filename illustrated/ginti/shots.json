@@ -1,0 +1,238 @@
+{
+ "size": [
+  896,
+  1584
+ ],
+ "styles": {
+  "shot": "still from a cinematic 2D animated horror film, painterly digital illustration with soft gradient shading, thin dark ink outlines, realistic adult proportions, brown Indian skin tones, dramatic low-key lighting, deep black shadows, moody teal and amber palette, volumetric haze, fine detail, vertical 9:16, no text, no letters, no watermark, no logo",
+  "ref": "character design for a cinematic 2D animated horror film, painterly digital illustration with soft gradient shading, thin dark ink outlines, realistic adult proportions, brown Indian skin tone, serious mood, plain dark grey background, soft light, no text",
+  "edit": ""
+ },
+ "items": {
+  "kabir": {
+   "style": "ref",
+   "size": [
+    768,
+    768
+   ],
+   "seed": 31,
+   "prompt": "head and shoulders portrait of a thin 22-year-old Indian man, short messy black hair, light stubble, tired dark eyes, faded maroon hoodie, front view, neutral face"
+  },
+  "papa": {
+   "style": "ref",
+   "size": [
+    768,
+    768
+   ],
+   "seed": 32,
+   "prompt": "head and shoulders portrait of a heavy 48-year-old Indian father, thick grey-streaked moustache, receding hair, tired eyes, brown shawl over a cream kurta, front view, stern face"
+  },
+  "maa": {
+   "style": "ref",
+   "size": [
+    768,
+    768
+   ],
+   "seed": 33,
+   "prompt": "head and shoulders portrait of a 45-year-old Indian mother, round face, black hair tied back in a bun, small red bindi, small gold earrings, dark green saree and a grey woollen shawl on her shoulders, front view, worried face"
+  },
+  "didi": {
+   "style": "ref",
+   "size": [
+    768,
+    768
+   ],
+   "seed": 34,
+   "prompt": "head and shoulders portrait of a 26-year-old Indian woman, long black braid over her shoulder, mustard yellow kurta, blue woollen shawl, front view, uneasy face"
+  },
+  "ext_a": {
+   "seed": 41,
+   "refs": [],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "wide establishing shot from a narrow lane at night in heavy monsoon-like rain, an old two-storey small-town Indian house with an open iron gate in the centre, through the gate a small courtyard and a pillared verandah where four tiny people sit around a glowing coal brazier under one warm hanging bulb, warm light spilling out of barred windows, a glowing street lamp on a leaning pole on the left with a visible cone of light and rain, tangled black electric wires overhead, old houses with lit windows on both sides, wet stone road in the foreground full of puddles mirroring the amber lights, a parked old scooter on the right, stormy dark blue sky"
+  },
+  "ext_b": {
+   "seed": 42,
+   "refs": [],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "wide establishing shot from a narrow lane at night in heavy monsoon-like rain, an old two-storey small-town Indian house with an open iron gate in the centre, through the gate a small courtyard and a pillared verandah where four tiny people sit around a glowing coal brazier under one warm hanging bulb, warm light spilling out of barred windows, a glowing street lamp on a leaning pole on the left with a visible cone of light and rain, tangled black electric wires overhead, old houses with lit windows on both sides, wet stone road in the foreground full of puddles mirroring the amber lights, a parked old scooter on the right, stormy dark blue sky"
+  },
+  "ver_a": {
+   "seed": 51,
+   "refs": [
+    "papa",
+    "maa",
+    "didi",
+    "kabir"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "wide shot at night inside the pillared verandah of an old Indian house, four family members sit on low wooden stools in a circle around an iron coal brazier (angeethi) with glowing orange coals in the centre: the father from image 1 (48, heavy build, thick grey-streaked moustache, receding hair, brown shawl over a cream kurta) on the left, the mother from image 2 (45, round face, hair tied back, small red bindi, dark green saree with a grey shawl) on the right, behind them the elder sister from image 3 (26, long black braid over her shoulder, mustard yellow kurta, blue woollen shawl) on the left side and the young man from image 4 (22, thin, short messy black hair, light stubble, faded maroon hoodie) on the right side, both facing us, one bare warm light bulb hangs from the ceiling on a long wire above them, a wide dark open archway behind them opens onto a black courtyard with heavy rain pouring down, water running off the roof edge, old cracked plaster walls, steel cups of chai on the floor",
+   "ref_size": 448
+  },
+  "ver_b": {
+   "seed": 52,
+   "refs": [
+    "papa",
+    "maa",
+    "didi",
+    "kabir"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "wide shot at night inside the pillared verandah of an old Indian house, four family members sit on low wooden stools in a circle around an iron coal brazier (angeethi) with glowing orange coals in the centre: the father from image 1 (48, heavy build, thick grey-streaked moustache, receding hair, brown shawl over a cream kurta) on the left, the mother from image 2 (45, round face, hair tied back, small red bindi, dark green saree with a grey shawl) on the right, behind them the elder sister from image 3 (26, long black braid over her shoulder, mustard yellow kurta, blue woollen shawl) on the left side and the young man from image 4 (22, thin, short messy black hair, light stubble, faded maroon hoodie) on the right side, both facing us, one bare warm light bulb hangs from the ceiling on a long wire above them, a wide dark open archway behind them opens onto a black courtyard with heavy rain pouring down, water running off the roof edge, old cracked plaster walls, steel cups of chai on the floor",
+   "ref_size": 448
+  },
+  "cu_papa_a": {
+   "seed": 61,
+   "refs": [
+    "papa"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "close-up, head and shoulders, the father from image 1 (48, heavy build, thick grey-streaked moustache, receding hair, brown shawl over a cream kurta), sitting, face turned three-quarters to the right, stern and tense, eyes looking into the dark, mouth closed, pitch dark night, power cut, the only light is the orange glow of burning coals from below the frame lighting the face from underneath, and a thin cold blue moonlight rim on the hair and shoulders, heavy rain falling in the black courtyard behind, softly blurred",
+   "ref_size": 640
+  },
+  "cu_papa_b": {
+   "seed": 62,
+   "refs": [
+    "papa"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "close-up, head and shoulders, the father from image 1 (48, heavy build, thick grey-streaked moustache, receding hair, brown shawl over a cream kurta), sitting, face turned three-quarters to the right, stern and tense, eyes looking into the dark, mouth closed, pitch dark night, power cut, the only light is the orange glow of burning coals from below the frame lighting the face from underneath, and a thin cold blue moonlight rim on the hair and shoulders, heavy rain falling in the black courtyard behind, softly blurred",
+   "ref_size": 640
+  },
+  "cu_maa_a": {
+   "seed": 63,
+   "refs": [
+    "maa"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "close-up, head and shoulders, the mother from image 1 (45, round face, hair tied back, small red bindi, dark green saree with a grey shawl), sitting, face turned three-quarters to the left, anxious, pulling her shawl close with one hand, mouth closed, pitch dark night, power cut, the only light is the orange glow of burning coals from below the frame lighting the face from underneath, and a thin cold blue moonlight rim on the hair and shoulders, heavy rain falling in the black courtyard behind, softly blurred",
+   "ref_size": 640
+  },
+  "cu_maa_b": {
+   "seed": 64,
+   "refs": [
+    "maa"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "close-up, head and shoulders, the mother from image 1 (45, round face, hair tied back, small red bindi, dark green saree with a grey shawl), sitting, face turned three-quarters to the left, anxious, pulling her shawl close with one hand, mouth closed, pitch dark night, power cut, the only light is the orange glow of burning coals from below the frame lighting the face from underneath, and a thin cold blue moonlight rim on the hair and shoulders, heavy rain falling in the black courtyard behind, softly blurred",
+   "ref_size": 640
+  },
+  "cu_didi_a": {
+   "seed": 65,
+   "refs": [
+    "didi"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "close-up, head and shoulders, the elder sister from image 1 (26, long black braid over her shoulder, mustard yellow kurta, blue woollen shawl), sitting hunched, hugging her knees, frightened wide eyes looking to the side, mouth closed, pitch dark night, power cut, the only light is the orange glow of burning coals from below the frame lighting the face from underneath, and a thin cold blue moonlight rim on the hair and shoulders, heavy rain falling in the black courtyard behind, softly blurred",
+   "ref_size": 640
+  },
+  "cu_didi_b": {
+   "seed": 66,
+   "refs": [
+    "didi"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "close-up, head and shoulders, the elder sister from image 1 (26, long black braid over her shoulder, mustard yellow kurta, blue woollen shawl), sitting hunched, hugging her knees, frightened wide eyes looking to the side, mouth closed, pitch dark night, power cut, the only light is the orange glow of burning coals from below the frame lighting the face from underneath, and a thin cold blue moonlight rim on the hair and shoulders, heavy rain falling in the black courtyard behind, softly blurred",
+   "ref_size": 640
+  },
+  "cu_kabir_a": {
+   "seed": 67,
+   "refs": [
+    "kabir"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "close-up, head and shoulders, the young man from image 1 (22, thin, short messy black hair, light stubble, faded maroon hoodie), sitting, facing straight to the camera, frozen with fear, wide eyes staring forward, mouth closed, his head in the lower centre of the picture with a lot of empty black darkness above and behind his left shoulder, pitch dark night, power cut, the only light is the orange glow of burning coals from below the frame lighting the face from underneath, and a thin cold blue moonlight rim on the hair and shoulders, heavy rain falling in the black courtyard behind, softly blurred",
+   "ref_size": 640
+  },
+  "cu_kabir_b": {
+   "seed": 68,
+   "refs": [
+    "kabir"
+   ],
+   "size": [
+    896,
+    1584
+   ],
+   "prompt": "close-up, head and shoulders, the young man from image 1 (22, thin, short messy black hair, light stubble, faded maroon hoodie), sitting, facing straight to the camera, frozen with fear, wide eyes staring forward, mouth closed, his head in the lower centre of the picture with a lot of empty black darkness above and behind his left shoulder, pitch dark night, power cut, the only light is the orange glow of burning coals from below the frame lighting the face from underneath, and a thin cold blue moonlight rim on the hair and shoulders, heavy rain falling in the black courtyard behind, softly blurred",
+   "ref_size": 640
+  },
+  "thing_a": {
+   "seed": 71,
+   "refs": [],
+   "size": [
+    896,
+    1152
+   ],
+   "prompt": "a terrifying ghostly figure emerging from pure black darkness, soaking wet long black hair hanging over a gaunt grey-blue dead face, sunken eye sockets, one milky white eye staring straight at the viewer between the wet strands, thin cracked lips stretched into a slow unnatural smile, water dripping from the chin, bony shoulders in a torn wet dark cloth, lit only by a cold blue flash from the side and a weak orange glow from below, plain pure black background, head and shoulders, realistic, disturbing, not cartoonish"
+  },
+  "thing_b": {
+   "seed": 72,
+   "refs": [],
+   "size": [
+    896,
+    1152
+   ],
+   "prompt": "a terrifying ghostly figure emerging from pure black darkness, soaking wet long black hair hanging over a gaunt grey-blue dead face, sunken eye sockets, one milky white eye staring straight at the viewer between the wet strands, thin cracked lips stretched into a slow unnatural smile, water dripping from the chin, bony shoulders in a torn wet dark cloth, lit only by a cold blue flash from the side and a weak orange glow from below, plain pure black background, head and shoulders, realistic, disturbing, not cartoonish"
+  },
+  "thing_c": {
+   "seed": 73,
+   "refs": [],
+   "size": [
+    896,
+    1152
+   ],
+   "prompt": "a terrifying ghostly figure emerging from pure black darkness, soaking wet long black hair hanging over a gaunt grey-blue dead face, sunken eye sockets, one milky white eye staring straight at the viewer between the wet strands, thin cracked lips stretched into a slow unnatural smile, water dripping from the chin, bony shoulders in a torn wet dark cloth, lit only by a cold blue flash from the side and a weak orange glow from below, plain pure black background, head and shoulders, realistic, disturbing, not cartoonish"
+  },
+  "hand_a": {
+   "seed": 81,
+   "refs": [],
+   "size": [
+    896,
+    896
+   ],
+   "prompt": "one long bony grey-blue dead hand with wet skin, long dirty cracked nails, reaching forward and down over an edge, fingers spread as if about to rest on a shoulder, water dripping, lit by a cold blue light from the side, plain pure black background, realistic, disturbing"
+  },
+  "hand_b": {
+   "seed": 82,
+   "refs": [],
+   "size": [
+    896,
+    896
+   ],
+   "prompt": "one long bony grey-blue dead hand with wet skin, long dirty cracked nails, reaching forward and down over an edge, fingers spread as if about to rest on a shoulder, water dripping, lit by a cold blue light from the side, plain pure black background, realistic, disturbing"
+  }
+ }
+}
