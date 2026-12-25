@@ -1,153 +1,27 @@
 [
  {
-  "name": "kabir",
+  "name": "maa2",
   "models": [
    "gemini-3.8-flash-lite-tts"
   ],
   "content": [
    {
     "type": "text",
-    "text": "हमारे घर में चार लोग हैं। <long pause>",
+    "text": "अरे, फिर से लाइट चली गई। <long pause>",
     "annotations": [
      {
       "type": "speech_metadata",
-      "style": "A frightened 22-year-old Indian man remembering a terrible night, speaking natural everyday Hindi quietly and close to the microphone, real and human, never like an announcer; calm, low, slow"
+      "style": "A 45-year-old Indian mother speaking out loud in her normal clear speaking voice, everyday Hindi, real and human, not whispering; mildly annoyed"
      }
     ]
    },
    {
     "type": "text",
-    "text": "पर उस रात... गिनती पाँच तक गई। <long pause>",
+    "text": "दो! <long pause>",
     "annotations": [
      {
       "type": "speech_metadata",
-      "style": "A frightened 22-year-old Indian man remembering a terrible night, speaking natural everyday Hindi quietly and close to the microphone, real and human, never like an announcer; lower, dread in the voice, a pause before the last part"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "text": "चार। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A frightened 22-year-old Indian man remembering a terrible night, speaking natural everyday Hindi quietly and close to the microphone, real and human, never like an announcer; nervous, short, in the dark"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "text": "मैंने तो... मुँह खोला ही नहीं था। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A frightened 22-year-old Indian man remembering a terrible night, speaking natural everyday Hindi quietly and close to the microphone, real and human, never like an announcer; shaken, barely breathing"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "text": "चार। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A frightened 22-year-old Indian man remembering a terrible night, speaking natural everyday Hindi quietly and close to the microphone, real and human, never like an announcer; flat, calm, empty, wrong"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "text": "पाँच। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A frightened 22-year-old Indian man remembering a terrible night, speaking natural everyday Hindi quietly and close to the microphone, real and human, never like an announcer; whispering very softly and slowly, breathy, eerie, almost no voice"
-     }
-    ]
-   }
-  ],
-  "speech_config": [
-   {
-    "voice": "Enceladus"
-   }
-  ]
- },
- {
-  "name": "papa",
-  "models": [
-   "gemini-3.8-flash-lite-tts"
-  ],
-  "content": [
-   {
-    "type": "text",
-    "text": "लाइट गई! सब गिनती बोलो। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A 48-year-old Indian father with a deep rough voice, natural everyday Hindi, real and human, in a dark house at night; firm, used to it, calling out to the family"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "text": "एक। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A 48-year-old Indian father with a deep rough voice, natural everyday Hindi, real and human, in a dark house at night; firm, short"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "text": "फिर से बोलो। धीरे से। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A 48-year-old Indian father with a deep rough voice, natural everyday Hindi, real and human, in a dark house at night; a tense whisper"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "text": "एक। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A 48-year-old Indian father with a deep rough voice, natural everyday Hindi, real and human, in a dark house at night; a scared whisper"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "text": "पाँच। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A 48-year-old Indian father with a deep rough voice, natural everyday Hindi, real and human, in a dark house at night; whispering very softly and slowly, breathy, eerie, almost no voice"
-     }
-    ]
-   }
-  ],
-  "speech_config": [
-   {
-    "voice": "Algenib"
-   }
-  ]
- },
- {
-  "name": "maa",
-  "models": [
-   "gemini-3.8-flash-lite-tts"
-  ],
-  "content": [
-   {
-    "type": "text",
-    "text": "दो। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A 45-year-old Indian mother, natural everyday Hindi, real and human, in a dark house at night; worried, short"
+      "style": "A 45-year-old Indian mother speaking out loud in her normal clear speaking voice, everyday Hindi, real and human, not whispering; answering a roll call, clear, a little worried"
      }
     ]
    },
@@ -157,27 +31,17 @@
     "annotations": [
      {
       "type": "speech_metadata",
-      "style": "A 45-year-old Indian mother, natural everyday Hindi, real and human, in a dark house at night; a trembling whisper"
+      "style": "A 45-year-old Indian mother speaking out loud in her normal clear speaking voice, everyday Hindi, real and human, not whispering; answering a roll call, tense"
      }
     ]
    },
    {
     "type": "text",
-    "text": "बेटा... तू चुप हो जा। बस एक बार। गिनती चार हो जाएगी... तो वो चला जाएगा। <long pause>",
+    "text": "दो... <long pause>",
     "annotations": [
      {
       "type": "speech_metadata",
-      "style": "A 45-year-old Indian mother, natural everyday Hindi, real and human, in a dark house at night; very tender and soft, whispering right in his ear, a little too sweet"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "text": "पाँच। <long pause>",
-    "annotations": [
-     {
-      "type": "speech_metadata",
-      "style": "A 45-year-old Indian mother, natural everyday Hindi, real and human, in a dark house at night; whispering very softly and slowly, breathy, eerie, almost no voice"
+      "style": "A 45-year-old Indian mother speaking out loud in her normal clear speaking voice, everyday Hindi, real and human, not whispering; scared"
      }
     ]
    }
@@ -189,18 +53,28 @@
   ]
  },
  {
-  "name": "didi",
+  "name": "didi2",
   "models": [
    "gemini-3.8-flash-lite-tts"
   ],
   "content": [
    {
     "type": "text",
-    "text": "तीन। <long pause>",
+    "text": "पापा, बहुत अंधेरा है। <long pause>",
     "annotations": [
      {
       "type": "speech_metadata",
-      "style": "A 26-year-old Indian woman, natural everyday Hindi, real and human, in a dark house at night; uneasy, short"
+      "style": "A 26-year-old Indian woman speaking out loud in her normal clear speaking voice, everyday Hindi, real and human, not whispering; uneasy"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "तीन! <long pause>",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "A 26-year-old Indian woman speaking out loud in her normal clear speaking voice, everyday Hindi, real and human, not whispering; answering a roll call, clear"
      }
     ]
    },
@@ -210,17 +84,17 @@
     "annotations": [
      {
       "type": "speech_metadata",
-      "style": "A 26-year-old Indian woman, natural everyday Hindi, real and human, in a dark house at night; a trembling whisper, close to crying"
+      "style": "A 26-year-old Indian woman speaking out loud in her normal clear speaking voice, everyday Hindi, real and human, not whispering; answering a roll call, tense"
      }
     ]
    },
    {
     "type": "text",
-    "text": "पाँच। <long pause>",
+    "text": "पापा... यहाँ कोई और भी है। <long pause>",
     "annotations": [
      {
       "type": "speech_metadata",
-      "style": "A 26-year-old Indian woman, natural everyday Hindi, real and human, in a dark house at night; whispering very softly and slowly, breathy, eerie, almost no voice"
+      "style": "A 26-year-old Indian woman speaking out loud in her normal clear speaking voice, everyday Hindi, real and human, not whispering; frightened, voice shaking"
      }
     ]
    }
