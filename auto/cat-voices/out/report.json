@@ -1,5 +1,8 @@
 {
  "hafta-vasooli": {
-  "gemini-3.8-flash-lite-tts": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Multi-speaker generation requests must specify speech_metadata.speaker for each text part in the contents.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+  "model": "gemini-3.8-flash-lite-tts",
+  "mode": "two voices",
+  "transcript": "[ 0m0s363ms - 0m2s413ms ] [ man ] इस बिल्डिंग में दूध का हफ्ता अपुन लेता है, भिडू।\n[ 0m3s173ms - 0m5s333ms ] [ man ] 101 वाली भाभी, एक कटोरी दूध।\n[ 0m5s703ms - 0m6s523ms ] [ man ] सलाम भाभी।\n[ 0m6s893ms - 0m8s803ms ] [ man ] 102 वाले अंकल, पूरी मछली।\n[ 0m9s313ms - 0m10s273ms ] [ man ] सेटिंग है अपुन की।\n[ 0m10s683ms - 0m12s653ms ] [ man ] फिर आया 103, शर्वांटी।\n[ 0m13s303ms - 0m15s863ms ] [ woman ] हफ्ता? बिल्ली को हफ्ता?\n[ 0m16s383ms - 0m17s143ms ] भाग यहां से।\n[ 0m17s453ms - 0m24s253ms ] [ man ] चप्पल फेंकी अपुन पे, इस बिल्डिंग के भाई पे। उसी रात आंटी के किचन में चूहा घुस गया।\n[ 0m24s843ms - 0m26s303ms ] [ woman ] अरे बचाओ! कोई तो बचाओ!\n[ 0m26s653ms - 0m30s343ms ] [ man ] अपुन आया, एंट्री मारी। चूहे के साथ फुल फाइट।\n[ 0m30s783ms - 0m31s383ms ] चूहा भाग गया।\n[ 0m31s723ms - 0m34s773ms ] [ woman ] और आंटी बोली, बेटा, कल से तेरे लिए पनीर।\n[ 0m35s343ms - 0m37s623ms ] [ man ] पनीर, भिडू? डबल हफ्ता।\n[ 0m38s93ms - 0m41s133ms ] रात को छत पे, अपुन और चूहा आधा-आधा पनीर।\n[ 0m41s733ms - 0m45s453ms ] भाई, कल 104, 104 में नया किरायेदार आया है।\n[ 0m45s733ms - 0m48s773ms ] शेरा, तुम्हारी बिल्डिंग का भाई कौन है? कॉमेंट में बोलो।",
+  "check_model": "gemini-flash-lite-latest"
  }
 }
