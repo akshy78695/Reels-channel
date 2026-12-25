@@ -19,5 +19,21 @@
   "gemini-3.8-flash",
   "gemini-3.7-flash"
  ],
- "finished_at": "2026-12-25T00:00:23+00:00"
+ "finished_at": "2026-12-25T00:00:23+00:00",
+ "review": {
+  "2026-12-25-a": {
+   "title": "Party Andar Ya Balcony Mein",
+   "benchmark": "pass",
+   "note": "written by hand (Claude), checked in moving video twice; faces cannot show expressions"
+  },
+  "2026-12-25-b": {
+   "title": "Ghar Ki Ghadi 15 Minute Aage",
+   "benchmark": "pass",
+   "note": "story by Gemini, scenes re-made by hand, checked in moving video twice; some station shots show Papa from behind"
+  },
+  "2026-12-25-c": {
+   "benchmark": "not made",
+   "note": "free Gemini key hit its daily text limit"
+  }
+ }
 }
