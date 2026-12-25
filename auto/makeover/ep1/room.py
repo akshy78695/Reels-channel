@@ -189,7 +189,7 @@ def pop(o, f, dur=6):
 
 
 # ------------------------------------------------------------------ the shell
-def shell(new=False, window='old', loc_open=None, ceiling=True):
+def shell(new=False, window='old', ext=False, ceiling=True):
     """Floor, three walls (front open), ceiling. window: 'old' small barred window, 'big' opening for the window bed."""
     out = []
     if new:
@@ -198,11 +198,12 @@ def shell(new=False, window='old', loc_open=None, ceiling=True):
         w = tex('wall_old', 'painted_plaster_wall', 1.6, tint=(.93, .90, .78), val=1.25, rough=.9); fl = tex('floor_old', 'floor_tiles_06', 1.25, val=1.35, rough=.4, tint=(1, .93, .85))
         low = tex('wall_low', 'painted_plaster_wall', 1.6, tint=(.30, .55, .52), val=1.1, rough=.45)
     T = .12
+    if ext: out += [box('floorx', (0, -R - 1.5, -.05), (2 * R + .3, 3.0, .1), fl, 0), box('wrx', (R + T / 2, -R - 1.5, H / 2), (T, 3.0, H), w, 0)]
     out.append(box('floor', (0, 0, -.05), (2 * R + .3, 2 * R + .02, .1), fl, 0))
     def wall(n, c, s):
         out.append(box(n, c, s, w, 0))
     wall('w_left', (-R - T / 2, 0, H / 2), (T, 2 * R, H)); wall('w_back', (0, R + T / 2, H / 2), (2 * R + 2 * T, T, H))
-    if ceiling: out += [box('ceil', (0, 0, H + .05), (2 * R + .3, 2 * R, .1), plain('ceil', (.85, .83, .78), .95), 0), box('ceilf', (0, -R - .01, H + .05), (2 * R + .3, .02, .12), plain('cut', (.22, .16, .12), .9), 0), box('floorf', (0, -R - .02, -.05), (2 * R + .3, .02, .12), plain('cut', (.22, .16, .12), .9), 0)]
+    if ceiling: out += [box('ceil', (0, 0, H + .05), (2 * R + .3, 2 * R, .1), plain('ceil', (.85, .83, .78), .95), 0), box('ceilf', (0, -R - .01, H + .05), (2 * R + .3, .02, .12), plain('cut', (.22, .16, .12), .9), 0), *([] if ext else [box('floorf', (0, -R - .02, -.05), (2 * R + .3, .02, .12), plain('cut', (.22, .16, .12), .9), 0)])]
     y0, y1, z0, z1 = (WY[0], WY[1], WZ[0], WZ[1]) if window == 'big' else (-.62, .28, .95, 2.05)
     x = R + T / 2
     wall('wr1', (x, (-R + y0) / 2, H / 2), (T, y0 + R, H)); wall('wr2', (x, (y1 + R) / 2, H / 2), (T, R - y1, H))
@@ -257,7 +258,7 @@ def city(night=True):
 def area(loc, tgt, power, size, col, shape='SQUARE', sy=None):
     l = bpy.data.lights.new('a', 'AREA'); l.energy = power; l.size = size; l.color = col
     if sy: l.shape = 'RECTANGLE'; l.size_y = sy
-    o = link(bpy.data.objects.new('a', l)); o.location = loc; o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False; return o
+    o = link(bpy.data.objects.new('a', l)); o.location = loc; o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False; o.visible_glossy = False; return o
 
 
 def point(loc, power, col, r=.04):
@@ -387,15 +388,15 @@ def lamp(loc):
 
 def dadi_bed():
     """Under the loft: a wide, high mattress, a pull-up handle and a bell."""
-    x0, x1, y0, y1 = -1.5, LX - .02, -.50, 1.0; cx = (x0 + x1) / 2; cy = (y0 + y1) / 2; w = x1 - x0; L = y1 - y0; P = {}
+    x0, x1, y0, y1 = -1.5, LX - .085, -.50, 1.0; cx = (x0 + x1) / 2; cy = (y0 + y1) / 2; w = x1 - x0; L = y1 - y0; P = {}
     y1 = 1.46; cy = (y0 + y1) / 2; L = y1 - y0
     P['base'] = [box('db', (cx, cy, .12), (w, L, .24), W('y'), .008)]
     P['drawers'] = [box('dd', (x1 + .008, y0 + .33 + i * .64, .12), (.02, .58, .18), W('y'), .006) for i in range(2)]
     P['mat1'] = [soft('dm1', (cx, cy, .305), (w - .03, L - .04, .13), cloth('sheet_w', (.86, .82, .74)), .10)]
     P['mat2'] = [soft('dm2', (cx, cy, .425), (w - .03, L - .04, .13), stripe('q_dadi', COL['dadi'], (.88, .86, .90), 6, 1), .12)]
     P['pillow'] = [soft('dp', (cx, y0 + .25, .54), (.5, .34, .13), cloth('pd', (.90, .88, .93)))]
-    P['bell'] = [bell((x1 + .05, .17, .98))]
-    P['handle'] = [cyl('hd', (x1 + .02, 1.00, .40), (x1 + .02, 1.00, .86), .017, plain('brass', (.75, .52, .20), .3, 1.0)), cyl('hd2', (x1 + .02, 1.00, .86), (x1 + .02, .76, .86), .017, plain('brass', (.75, .52, .20), .3, 1.0)), cyl('hd3', (x1 + .02, .76, .86), (x1 + .02, .76, .40), .017, plain('brass', (.75, .52, .20), .3, 1.0))]
+    P['bell'] = [bell((LX + .03, .17, .98))]
+    P['handle'] = [cyl('hd', (LX - .04, 1.00, .40), (LX - .04, 1.00, .86), .017, plain('brass', (.75, .52, .20), .3, 1.0)), cyl('hd2', (LX - .04, 1.00, .86), (LX - .04, .76, .86), .017, plain('brass', (.75, .52, .20), .3, 1.0)), cyl('hd3', (LX - .04, .76, .86), (LX - .04, .76, .40), .017, plain('brass', (.75, .52, .20), .3, 1.0))]
     return P
 
 

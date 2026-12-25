@@ -67,6 +67,7 @@ b = cue('s08', 2); put(fx, b + .05, whoosh(.45, 150, 1300), .5); put(fx, b + .53
 for i in range(5): put(fx, S0['s09a'] + .1 + i * .13, pop(), .22, -.5 + i * .25)
 c = cue('s10b', 1, True) - 7 * f30
 d = tt(.62); put(fx, c - .32, (noise(.62, 40, 420) * .8 + .3 * noise(.62, 600, 3000)) * np.sin(np.pi * np.linspace(0, 1, len(d))) ** .7, .75); put(fx, c, thud(), .9); put(fx, c + .01, wood(0), .8)
+for i in range(7): put(fx, c - 34 / 30 + i * .1, wood(4), .22)
 for i in range(9): put(fx, c + .15 + i * .07, wood(i)[:2500] * np.exp(-np.arange(2500) / 400), .10, .3)
 put(fx, cue('s11', 2) - .02, bellhit(1400, 2.2), .22); put(fx, cue('s11', 2) + .08, bellhit(2100, 2.2), .18)
 L = T['s12'] / 30; d = tt(L); cr = noise(L, 3800, 5200) * (np.sin(2 * np.pi * 17 * d) > .2) * (np.sin(2 * np.pi * 1.6 * d) > -.2); put(fx, S0['s12'], filt(cr, 2500, 7000) * np.clip(d / .5, 0, 1) * np.clip((L - d) / .5, 0, 1), .045)

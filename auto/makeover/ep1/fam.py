@@ -132,6 +132,8 @@ def grey(p, val=0.55):
                 mx.inputs[7].default_value = (val, val * .98, val * .95, 1)
                 nt.links.new(tx.outputs['Color'], h.inputs['Color']); nt.links.new(h.outputs['Color'], mx.inputs[6])
                 nt.links.new(mx.outputs[2], bs.inputs['Base Color'])
+                for l in list(bs.inputs['Roughness'].links): nt.links.remove(l)
+                bs.inputs['Roughness'].default_value = .85; bs.inputs['Specular IOR Level'].default_value = .2
 
 
 def face(p, **w):

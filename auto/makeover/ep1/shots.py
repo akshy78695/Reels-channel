@@ -9,10 +9,13 @@ from room import *
 
 NIGHT = (1.0, .8, .58)
 
+def spin(o, n, v=.21):
+    z = o.rotation_euler.z; ease(o, 'rotation_euler', [(1, (0, 0, z)), (n + 5, (0, 0, z + v * (n + 4)))], 'LINEAR'); return o
+
 def crowded(who, n):
     """The before room at night with the sleepers asked for."""
     shell(False, 'old'); bed, bz = old_bed(); al, ah = almirah(); tb, tz = table(); cl = clutter(); city(True); light_night(); P = {}
-    prop('ceiling_fan', (.15, -.15, H - .52), 20, 1.0)
+    spin(prop('ceiling_fan', (.15, -.15, H - .52), 20, 1.0), n)
     pil = cloth('oldpil', (.80, .74, .62))
     soft('op1', (-1.18, 1.22, bz + .02), (.48, .34, .11), pil); soft('op2', (-.60, 1.22, bz + .02), (.42, .32, .10), pil)
     if 'dadi' in who:
@@ -77,12 +80,12 @@ def s01(n):
 ALL = ['maa', 'dadi', 'gudiya', 'chhotu', 'papa', 'rohan']
 def s02(n):
     P = crowded(ALL, n); nod(P['maa'], [(1, 40, 14, -10), (n * .5, 44, 16, -8), (n + 5, 40, 12, -10)])
-    cam([(1, (-.35, -4.9, 2.05), (0, .3, 1.30)), (n, (.10, -4.1, 1.95), (0, .3, 1.28))], 25)
+    cam([(1, (-.55, -5.0, 2.15), (0, .3, 1.28)), (n, (.22, -3.75, 1.85), (0, .3, 1.24))], 25)
     a = cue('s02', 0) + 6; dim((-R, -R - .05, .05), (R, -R - .05, .05), '10 FEET', a, n + 9, (0, -R - .05, .24), .24, .010); dim((R - .06, -R, .05), (R - .06, R - .05, .05), '10 FEET', a + 9, n + 9, (R - .55, .1, .22), .20, .010)
 
 def s03a(n):
     crowded(['dadi', 'gudiya'], n); [setattr(x, 'hide_render', True) for o in bpy.data.objects if o.name.startswith(('wash', 'rope')) for x in [o]]; area((-.3, -.3, 2.6), (-.9, 1.0, .8), 26, .8, (1, .82, .62))
-    cam([(1, (-.35, -.25, 2.15), (-.88, .92, .84)), (n, (-.55, .0, 1.95), (-.89, .98, .84))], 26)
+    cam([(1, (-.40, .22, 2.25), (-.89, .98, .82)), (n, (-.62, .48, 1.98), (-.89, 1.06, .84))], 25)
 def gone(*names): [setattr(x, 'hide_render', True) for o in bpy.data.objects if o.name.startswith(names) for x in fam_of(o)]
 def s03b(n):
     crowded(['dadi', 'gudiya', 'papa'], n); gone('football'); cam([(1, (-.55, -2.15, .62), (-.86, -.40, .32)), (n, (-.68, -1.85, .60), (-.88, -.36, .27))], 26)
@@ -111,7 +114,7 @@ def lips(p, shot, i, amp=.75):
     kb.value = 0; kb.keyframe_insert('value', frame=f1 + 3)
 
 def on_loft(who, y, n, ph=0):
-    p = make(who, mouth_corner_puller=.6); p.place((LX - .10, y), 90); sit_pose(p, 2, 78, 5); seat_at(p, LOFT + .13); breathe(p, n, phase=ph)
+    p = make(who, mouth_corner_puller=1.0, eyebrows_up=.45, mouth_part_later=.3); p.place((LX - .10, y), 90); sit_pose(p, 2, 78, 5); seat_at(p, LOFT + .13); breathe(p, n, phase=ph)
     for sd, k in (('Left', 0), ('Right', .5)):
         pb = p.rig.pose.bones[B + sd + 'Leg']; q = pb.rotation_quaternion.copy()
         for f in range(1, n + 10, 8): pb.rotation_quaternion = q @ Euler((math.radians(11 * math.sin(2 * math.pi * (f / 52 + k + ph))), 0, 0)).to_quaternion(); pb.keyframe_insert('rotation_quaternion', frame=f)
@@ -138,7 +141,7 @@ def s04a(n):
                 if abs(kp.co.x - (c - 1)) < .5: kp.interpolation = 'CONSTANT'
 
 def s04b(n):
-    shell(False, 'old'); bed, bz = old_bed(); al, ah = almirah(); tb, tz = table(); light_day(); city(False); cl = clutter(); fan = prop('ceiling_fan', (.15, -.15, H - .52), 20)
+    shell(False, 'old'); bed, bz = old_bed(); al, ah = almirah(); tb, tz = table(); light_day(); city(False); cl = clutter(); fan = spin(prop('ceiling_fan', (.15, -.15, H - .52), 20), n)
     ch = prop('plastic_monobloc_chair_01', (.92, -.12, 0), CH); mt = box('mat', (-.88, .05, .012), (.80, 1.95, .02), stripe('chatai', (.62, .50, .26), (.35, .12, .10), 14, 1), .004)
     pl = [soft('op1', (-1.18, 1.22, bz + .02), (.48, .34, .11), cloth('oldpil', (.80, .74, .62))), soft('op2', (-.60, 1.22, bz + .02), (.42, .32, .10), cloth('oldpil', (.80, .74, .62)))]
     cl = [o for o in cl if not o.hide_render]; cal = [o for o in cl if o.name.startswith(('cal', 'cd'))]; cl = [o for o in cl if o not in cal] + [group('calg', cal)]; rope = [o for o in cl if o.name.startswith('rope')]; wall = [o for o in cl if o.name.startswith(('switch', 'swb', 'tube'))]; rest_ = [o for o in cl if o not in rope and o not in wall]
@@ -179,11 +182,13 @@ def s05(n):
 
 def s06(n):
     shell(True, 'old'); city(False); light_day(); built('loft'); P = dadi_bed(); g = cue('s06', 1); h = cue('s06', 2)
-    seq(P['base'], 9, 1, d=(1.6, 0, 0)); seq(P['drawers'], 17, 5, d=(.9, 0, 0)); seq(P['mat1'], g - 2, 1, d=(0, -1.8, .3)); seq(P['mat2'], g + 9, 1, d=(0, -1.8, .3)); seq(P['pillow'], g + 18, 1, d=(0, -1.0, .2)); seq(P['handle'], g + 24, 3, d=(.8, 0, 0)); bl = P['bell'][0]; pop(bl, h - 2)
-    k = h + 14; d = make('dadi', mouth_corner_puller=.8); d.place((LX - .10, .46), 90); sit_pose(d, 4); seat_at(d, .48); breathe(d, n + 5); show(d.rig, k); nod(d, [(1, 0, 0, 0), (k + 12, -4, 0, -26), (n, -2, 5, -10)])
+    seq(P['base'], 9, 1, d=(0, -2.2, 0), dur=9)
+    for o in P['drawers']: o.parent = P['base'][0]; o.location -= P['base'][0].location; show(o, 1)
+    seq(P['mat1'], g - 2, 1, d=(0, -1.8, .3)); seq(P['mat2'], g + 9, 1, d=(0, -1.8, .3)); seq(P['pillow'], g + 18, 1, d=(0, -1.0, .2)); seq(P['handle'], g + 24, 3, d=(.8, 0, 0)); bl = P['bell'][0]; pop(bl, h - 2)
+    k = h + 14; d = make('dadi', mouth_corner_puller=1.0, eyebrows_up=.4); d.place((LX - .10, .46), 90); sit_pose(d, 2, lap=False); bend(d, LeftArm=(25, 0, 16), RightArm=(24, 0, -16), LeftForeArm=(38, 0, 0), RightForeArm=(44, 0, 0)); seat_at(d, .48); breathe(d, n + 5); show(d.rig, k); nod(d, [(1, 0, 0, 0), (k + 12, -4, 0, -26), (n, -2, 5, -10)])
     up = d.rig.pose.bones[B + 'RightArm']; q0 = up.rotation_quaternion.copy(); q1 = Euler((math.radians(-34), 0, math.radians(-26))).to_quaternion(); fa = d.rig.pose.bones[B + 'RightForeArm']; e0 = fa.rotation_quaternion.copy(); e1 = Euler((math.radians(16), 0, math.radians(-14))).to_quaternion()
     for f, u in [(1, 0), (k + 3, 0), (k + 12, 1)] + [(k + 12 + i * 5, 1 - .10 * (i % 2)) for i in range(1, 8)]: up.rotation_quaternion = q0.slerp(q1, u); up.keyframe_insert('rotation_quaternion', frame=f); fa.rotation_quaternion = e0.slerp(e1, u); fa.keyframe_insert('rotation_quaternion', frame=f)
-    bpy.context.scene.frame_set(k + 12); bpy.context.view_layer.update(); hand = d.rig.matrix_world @ d.rig.pose.bones[B + 'RightHand'].tail; print('hand', hand); bl.location = (hand.x, hand.y, min(1.02, hand.z - .02)); bl.children[2].location.z = 0
+    bpy.context.scene.frame_set(k + 12); bpy.context.view_layer.update(); hand = d.rig.matrix_world @ d.rig.pose.bones[B + 'RightHand'].tail; print('hand', hand); bl.location = (hand.x, hand.y, min(1.02, hand.z - .02)); L_ = LOFT - .14 - bl.location.z; kc = bl.children[2]; kc.scale.z = L_ / (LOFT - .14 - .98 - .10); kc.location.z = L_ / 2
     bpy.context.scene.frame_set(1)
     for i, f in enumerate(range(k + 13, n + 6, 4)): bl.rotation_euler.y = .28 * (-1) ** i * max(.25, 1 - i / 12); bl.keyframe_insert('rotation_euler', frame=f)
     bl.rotation_euler.y = 0; bl.keyframe_insert('rotation_euler', frame=k + 11)
@@ -202,7 +207,7 @@ def s07(n):
 def s08(n):
     shell(True, 'old'); city(False); light_day(); built('loft', 'dadi', 'fold'); P = stairs(); a = cue('s08', 1); b = cue('s08', 2); c = cue('s08', 3)
     for o in P['treads']: pass
-    seq(P['steps'], 9, 5, d=(1.4, 0, .5), dur=8)
+    seq(P['steps'], 9, 5, d=(0, -1.9, .35), dur=8)
     for i, o in enumerate(P['fronts']):
         drop(o, 33 + i * 2, d=(0, -.9, 0), dur=6); L = o.location.copy(); f = a + i * 6
         ease(o, 'location', [(f, L), (f + 6, L + Vector((0, -.30, 0))), (b - 12 + i * 2, L + Vector((0, -.30, 0))), (b - 5 + i * 2, L)])
@@ -227,12 +232,12 @@ def light_eve(k=1.0):
     world((.20, .22, .38), .8, (.012, .018, .045)); area((-.2, -3.6, 2.9), (0, .2, .9), 78 * k, 2.4, (1, .80, .58)); area((0, 0, H - .04), (0, 0, 0), 26 * k, 1.6, (1, .78, .52)); area((R + .5, -.2, 1.6), (0, 0, .8), 16 * k, 1.0, (.5, .65, 1))
 
 def s09a(n):
-    Q = five(n); d = make('dadi', mouth_corner_puller=.6); d.place((LX - .10, .46), 90); sit_pose(d, 4); seat_at(d, .48); breathe(d, n + 5)
+    Q = five(n); d = make('dadi', mouth_corner_puller=1.0, eyebrows_up=.4); d.place((LX - .10, .46), 90); sit_pose(d, 2, lap=False); bend(d, LeftArm=(25, 0, 16), RightArm=(24, 0, -16), LeftForeArm=(38, 0, 0), RightForeArm=(44, 0, 0)); seat_at(d, .48); breathe(d, n + 5)
     cam([(1, (.55, -4.0, 1.85), (0, .3, 1.25)), (n, (.42, -3.3, 1.70), (-.02, .3, 1.20))], 24)
 
 def s09b(n):
     shell(True, 'old'); finished(False, True, True); city(True); light_eve(.9); area((.5, -1.2, 1.5), (-.8, 0, 1.0), 14, .7, (1, .85, .68))
-    d = make('dadi', mouth_open=0, eyebrows_inner_up=.5); d.place((LX - .10, .46), 78); sit_pose(d, 4); seat_at(d, .48); breathe(d, n + 5); a = cue('s09b', 1); lips(d, 's09b', 1)
+    d = make('dadi', mouth_open=0, eyebrows_inner_up=.8, eyebrows_up=.4, mouth_corner_puller=.45); d.place((LX - .10, .46), 78); sit_pose(d, 2, lap=False); bend(d, LeftArm=(25, 0, 16), RightArm=(24, 0, -16), LeftForeArm=(38, 0, 0), RightForeArm=(44, 0, 0)); seat_at(d, .48); breathe(d, n + 5); a = cue('s09b', 1); lips(d, 's09b', 1)
     nod(d, [(1, 6, 0, -8), (a - 14, 4, 0, -6), (a - 2, -2, 4, 30), (a + 26, 2, -4, 34), (a + 50, -3, 5, 30), (n + 5, 0, 0, 32)])
     cam([(1, (.55, -.10, 1.20), (-.82, .44, 1.00)), (n, (.28, .0, 1.18), (-.82, .44, 1.02))], 34, 4.0)
 
@@ -272,6 +277,9 @@ def s10b(n):
         for o in W_[k]: show(o, 9999); [setattr(x, 'hide_render', True) for x in fam_of(o)]
     s = bpy.data.lights.new('sun', 'SUN'); s.energy = 4.2; s.color = (1, .84, .62); s.angle = .02; so = link(bpy.data.objects.new('sun', s)); so.rotation_euler = Vector((-1, .55, -.62)).to_track_quat('-Z', 'Y').to_euler(); area((-.2, -1.0, 2.6), (.8, -.4, .8), 60, 1.2, (1, .8, .6))
     ease(root, 'location', [(1, (-WD - .05, 0, 0)), (c - 12, (-WD - .05, 0, 0)), (c - 9, (-WD - .12, 0, 0), 'CUBIC'), (c, (.05, 0, 0), 'SINE'), (c + 4, (-.015, 0, 0), 'SINE'), (c + 8, (0, 0, 0))])
+    root.location = (-WD - .05, 0, 0)
+    for i, f in enumerate(range(c - 34, c - 14, 3)): root.delta_location = (0, .012 * (-1) ** i, .008 * (-1) ** (i // 2)); root.keyframe_insert('delta_location', frame=f)
+    root.delta_location = (0, 0, 0); root.keyframe_insert('delta_location', frame=c - 36); root.keyframe_insert('delta_location', frame=c - 12)
     r = make('rohan', mouth_compression=.6); r.place((.55, -.45), 90); static(r); rest(r); bend(r, LeftArm=(6, 0, 66), RightArm=(6, 0, -66), LeftForeArm=(8, 0, 8), RightForeArm=(8, 0, -8), LeftUpLeg=(34, 0, 0), LeftLeg=(-22, 0, 0), RightUpLeg=(-16, 0, 0), RightLeg=(-10, 0, 0), Spine=(14, 0, 0))
     L = r.rig.location.copy(); ease(r.rig, 'location', [(1, L), (c - 12, L + Vector((-.06, 0, -.03))), (c, L + Vector((.42, 0, -.03)))])
     dust = plain('dust', (.80, .72, .60), 1.0); rg = random.Random(3)
@@ -281,23 +289,25 @@ def s10b(n):
     cam([(1, (5.3, -2.9, 1.0), (1.7, -.35, 1.30)), (c - 9, (5.0, -2.75, 1.05), (1.7, -.35, 1.28)), (c + 3, (4.7, -2.55, 1.10), (1.95, -.40, 1.25)), (n, (4.4, -2.35, 1.15), (1.95, -.40, 1.25))], 30)
 
 def s11(n):
-    shell(True, 'big'); finished(False, False, False); city(False); light_day(); P = window_bed(); a = cue('s11', 0); b = cue('s11', 1); c = cue('s11', 2)
+    shell(True, 'big', True); finished(False, False, False); city(False); light_day(); P = window_bed(); a = cue('s11', 0); b = cue('s11', 1); c = cue('s11', 2)
     seq(P['mat'], a + 4, 1, d=(-1.2, 0, .5)); seq(P['quilt'], a + 14, 1, d=(-1.0, 0, .6)); seq(P['pillow'], b, 5, d=(-1.0, 0, .5)); pop(P['plants'][0], b + 14); pop(P['plants'][1], b + 18); pop(P['radio'][0], b + 23); show(P['fairy'][0], c)
     cam([(1, (-.75, -1.75, 1.62), (1.75, -.35, 1.05)), (c, (-.35, -1.45, 1.55), (1.80, -.40, 1.05)), (n, (-.05, -1.25, 1.50), (1.85, -.42, 1.08))], 24)
-    x = R - .06; dim((x, WY[1] - .02, WZ[0] + .22), (x, WY[0] + .02, WZ[0] + .22), '6 FEET', a, c - 4, (x - .02, -.44, WZ[0] + .42), .20, .009); dim((R + .02, WY[0] + .10, WZ[0] + .26), (R + WD, WY[0] + .10, WZ[0] + .26), '2.5 FEET', b, c - 4, (R + .34, WY[0] + .14, WZ[0] + .50), .17, .009)
+    x = R - .06; dim((x, WY[1] - .02, WZ[0] + .22), (x, WY[0] + .02, WZ[0] + .22), '6 FEET', a, c - 4, (x - .02, -.80, WZ[0] + .40), .20, .009); dim((R + .0, -.17, WZ[0] + .26), (R + WD - .02, -.17, WZ[0] + .26), '2.5 FEET', b, c - 4, (R + .44, -.17, WZ[0] + .60), .19, .009)
 
 def maa_sleep(n, z=WZ[0] + .15, x=R + .36, roll=0, **w):
     p = make('maa', **dict(dict(eye_closure=1, mouth_corner_puller=.75), **w)); p.place((0, 0)); static(p); rest(p); belly(p); bend(p, LeftUpLeg=(9, 0, 4), LeftLeg=(-15, 0, 0), RightUpLeg=(5, 0, -2), RightLeg=(-9, 0, 0)); [setattr(o, 'hide_render', True) for o in p.rig.children_recursive if 'skirt' in o.name.lower()]; lie(p, (x, -.38), 0, roll, z); breathe(p, n + 5, 2.4, 105); return p
 
 def s12(n):
-    shell(True, 'big'); finished(False, False, False); city(True); P = window_bed(); [setattr(x, 'hide_render', True) for x in P['quilt'] + P['pillow'][1:]]; world((.12, .17, .36), .8, (.012, .02, .06))
+    shell(True, 'big', True); finished(False, False, False); city(True); P = window_bed(); [setattr(x, 'hide_render', True) for x in P['quilt'] + P['pillow'][1:]]; world((.12, .17, .36), .8, (.012, .02, .06))
     s = bpy.data.lights.new('moon', 'SUN'); s.energy = 1.6; s.color = (.55, .70, 1); s.angle = .03; so = link(bpy.data.objects.new('moon', s)); so.rotation_euler = Vector((-1, .30, -.75)).to_track_quat('-Z', 'Y').to_euler()
     area((-.6, -1.9, 2.4), (1.8, -.2, .8), 26, 1.4, (1, .74, .48)); point((R + .55, .30, 1.62), 5, (1, .66, .34), .08); area((R - .45, -.25, 1.75), (R + .38, .22, .85), 5, .35, (1, .80, .62)); m = bpy.data.objects.new('mn', bpy.data.meshes.new('mn')); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=.42); bm.to_mesh(m.data); bm.free(); link(m); m.location = (19, 3.4, 5.6); m.data.materials.append(plain('moonm', (.95, .95, .85), .5, 0, 5.0))
+    for o in bpy.data.objects:
+        if o.name.startswith('bld'): o.location.z -= 4.6
     p = maa_sleep(n); nod(p, [(1, 4, 0, -20), (n, 6, 3, -24)]); blanket('wbk', [p], (R + .01, R + WD - .02, WY[0] + .03, -.16), WZ[0] + .15, stripe('q_maa', COL['maa'], (.85, .66, .30), 6, 1), n + 5)
     cam([(1, (-.55, -1.70, 1.75), (1.78, -.30, .98)), (n, (.62, -.72, 1.55), (1.86, .10, .88))], 26)
 
 def pile(n, wake=False):
-    shell(True, 'big'); finished(False, False, False); city(False); light_day(.9); P = window_bed(); [setattr(x, 'hide_render', True) for x in P['quilt'] + P['plants'] + P['pillow'][1:]]; z = WZ[0] + .15; Q = {}
+    shell(True, 'big', True); finished(False, False, False); city(False); light_day(.9); P = window_bed(); [setattr(x, 'hide_render', True) for x in P['quilt'] + P['plants'] + P['pillow'][1:]]; z = WZ[0] + .15; Q = {}
     m = Q['maa'] = maa_sleep(n, z, R + .50); nod(m, [(1, 6, 0, -16), (n, 8, 2, -18)])
     g = Q['gudiya'] = make('gudiya', eye_closure=1, mouth_corner_puller=.5); g.place((0, 0)); static(g); rest(g); curl(g, .45); lie(g, (R + .17, -.42), 0, -70, z); breathe(g, n, phase=.3)
     d = Q['dadi'] = make('dadi', eye_closure=1); d.place((R + .20, WY[0] + .26), 180); static(d); rest(d); belly(d); bend(d, LeftUpLeg=(93, 0, 3), RightUpLeg=(93, 0, -3), LeftLeg=(-5, 0, 0), RightLeg=(-5, 0, 0)); seat_at(d, z - .02); clamp_floor(d, z); breathe(d, n, phase=.6); nod(d, [(1, 24, 12, 0), (n * .5, 32, 15, 0), (n, 26, 12, 0)])
@@ -309,6 +319,7 @@ def pile(n, wake=False):
 
 def s13(n):
     k = cue('s13', 1) - 4; Q = pile(n)
+    for w in ('papa', 'rohan'): show(Q[w].rig, k)
     o = cam([(1, (.75, -1.2, 1.95), (-.85, .1, 1.55)), (k - 1, (.55, -1.5, 1.75), (-.55, .5, .80)), (k, (-.30, -1.90, 2.05), (1.48, -.36, .66)), (n, (-.12, -1.62, 2.02), (1.52, -.34, .70))], 24); cut_cam(o, k - 1)
 
 def s14(n):
@@ -316,7 +327,7 @@ def s14(n):
     for kb in m.mesh.data.shape_keys.key_blocks:
         if 'closure' in kb.name:
             for f, v in ((1, 1), (int(n * .45), 1), (int(n * .52), .15), (n, .1)): kb.value = v; kb.keyframe_insert('value', frame=f)
-    cam([(1, (-.12, -1.62, 2.02), (1.52, -.34, .70)), (n, (.30, -1.15, 1.92), (1.72, -.10, .80))], 24)
+    cam([(1, (-.12, -1.62, 2.02), (1.52, -.34, .70)), (int(n * .40), (.10, -1.42, 1.98), (1.60, -.26, .74)), (int(n * .66), (.86, -.62, 1.86), (1.98, .10, .84)), (n, (.98, -.52, 1.82), (1.99, .13, .85))], 24)
 
 SH = {k: v for k, v in globals().items() if k[0] == 's' and k[1:3].isdigit()}
 
@@ -324,7 +335,7 @@ if __name__ == '__main__':
     shot, out, fr = sys.argv[1:4]; T = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'timing.json'))); n = T[shot]
     s = toon.reset(int(os.environ.get('SAMPLES', 24))); s.render.resolution_x, s.render.resolution_y = 720, 1280; s.render.resolution_percentage = int(os.environ.get('PCT', 100))
     s.view_settings.look = 'AgX - Medium High Contrast' if False else 'AgX - High Contrast'; s.view_settings.exposure = .35
-    s.render.use_motion_blur = os.environ.get('BLUR', '1') == '1'; s.cycles.diffuse_bounces = 2; s.cycles.max_bounces = 5; s.cycles.adaptive_threshold = .03
+    s.render.use_motion_blur = os.environ.get('BLUR', '1') == '1' and shot in ('s04a', 's04b', 's05', 's06', 's07', 's08', 's10b', 's11'); s.cycles.diffuse_bounces = 2; s.cycles.max_bounces = 5; s.cycles.adaptive_threshold = .03
     t = time.time(); globals()[shot](n); print('SETUP', shot, round(time.time() - t, 1), flush=True)
     if fr == 'cues':
         json.dump(sorted(CUES, key=lambda c: c[1]), open(os.path.join(out, shot + '.json'), 'w')); sys.exit()
