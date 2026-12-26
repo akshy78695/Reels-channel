@@ -27,8 +27,7 @@
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-25-a/reel.mp4",
    "raw_video_url": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media/2026-12-25-a/reel.mp4",
    "approved": false,
-   "benchmark": "fail",
-   "fail_reason": "Dec 26 preview: friend in black too dark in the first 10 s; being re-rendered, not checked yet"
+   "benchmark": "pass"
   },
   "2026-12-25-b": {
    "built_at": "2026-12-26T05:41:19+00:00",

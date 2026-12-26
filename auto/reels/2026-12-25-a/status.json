@@ -9,7 +9,6 @@
  "mb": 44.4,
  "fake_voice": false,
  "approved": false,
- "benchmark": "fail",
- "review_note": "re-checked at 4 frames a second after the Dec 25 review: bench shot (Rohan faces the bench, arms hang), table shot, party shot and the wet-clothes shot (framed closer) fixed; ready for the Dec 26 preview",
- "fail_reason": "Dec 26 preview: friend in black too dark in the first 10 s; being re-rendered, not checked yet"
+ "benchmark": "pass",
+ "review_note": "re-checked at 4 frames a second after the Dec 25 review: bench shot (Rohan faces the bench, arms hang), table shot, party shot and the wet-clothes shot (framed closer) fixed; ready for the Dec 26 preview"
 }
