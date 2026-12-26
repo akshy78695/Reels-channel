@@ -217,7 +217,7 @@ def build(shot, dur, fps):
         barsati_exterior()
         k = who('kabir'); k.place((-0.1, -1.7), face=-15); k.idle(1, n, clip='talk_b')
         r = who('rahul'); r.place((0.9, -1.95), face=-35); r.talk(1, n, gesture=0.45)
-        r.look(1, n, (-0.1, -1.7, 1.6))
+        r.look(1, F(0.1), (-0.1, -1.7, 1.6))
         face_fill((-0.1, -1.7, 1.6), strength=50); face_fill((0.9, -1.95, 1.65), strength=50, side=1)
         cam(n, (0.25, -4.4, 1.5), (0.3, -3.8, 1.5), (0.4, -1.7, 1.3), (0.4, -1.7, 1.35), 30)
     elif shot == 2:     # inside the hot shed: Rahul laughs "ye kamra nahi tandoor hai"
@@ -225,7 +225,7 @@ def build(shot, dur, fps):
         barsati_interior('before')
         k = who('kabir'); k.place((-0.55, 0.45), face=20); k.idle(1, n, arms='')
         r = who('rahul'); r.place((0.55, 0.25), face=-30); r.talk(1, n, gesture=0.7)
-        k.look(1, n, (0.55, 0.25, 1.6))
+        k.look(1, F(0.1), (0.55, 0.25, 1.6))
         face_fill((-0.55, 0.45, 1.55), strength=40); face_fill((0.55, 0.25, 1.6), strength=40, side=1)
         cam(n, (0.0, -1.75, 1.45), (0.0, -1.5, 1.45), (0.0, 0.35, 1.2), (0.0, 0.35, 1.22), 24)
     elif shot == 3:     # Kabir: Rs 2,500 and seven days

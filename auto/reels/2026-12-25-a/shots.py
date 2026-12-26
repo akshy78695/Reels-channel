@@ -288,6 +288,16 @@ def lights_on(bulbs, f0, f1):
             o.data.energy = 35; o.data.keyframe_insert('energy', frame=f1)
 
 
+def fill(target, strength=35, dist=1.0, side=1):
+    """A soft light inside the room just in front of a face (face_fill sits 2.2 m out, behind this room's front wall)."""
+    x, y, z = target
+    o = light('AREA', (x + side * 0.45, y - dist, z + 0.3), strength, (1.0, 0.95, 0.88), 0.8)
+    c = o.constraints.new('TRACK_TO'); e = bpy.data.objects.new('fill_t', None)
+    bpy.context.collection.objects.link(e); e.location = target; c.target = e
+    c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
+    return o
+
+
 def cam(n, a, b, ta, tb, lens=28):
     c, t = camera(lens)
     key(c, 'location', 1, a); key(c, 'location', n, b)
@@ -314,12 +324,16 @@ def build(shot, dur, fps):
         r = who('rohan'); r.place((-1.05, 1.8), face=90); r.sit(1, n, seat=0.55, clip='wait')
         v = who('vicky'); v.place((0.85, 1.15), face=-25); v.talk(1, n, gesture=0.4)
         s = who('sameer'); s.place((0.1, 0.75), face=15); s.idle(1, n, clip='talk_b', gesture=0.3)
+        s.look(1, F(0.08), (-0.1, -0.45, 1.6))        # head up, towards us (the clip alone dips his head)
         p = who('priya'); p.place((0.5, 1.75), face=-10); p.idle(1, n)
+        fill((0.1, 0.75, 1.6), dist=0.9)     # Sameer stands between us and the tube light: light his face
         breeze(n, 3)
         cam(n, (0.05, -0.5, 1.65), (0.0, -0.4, 1.6), (0.0, 1.6, 1.1), (-0.05, 1.6, 1.12), 18)
     elif shot == 3:     # "baithenge kahan?" Sameer spreads his arms over the bare floor
         room(0); blue_door(ang=-80)
         s = who('sameer'); s.place((0.15, 1.0), face=0); s.talk(1, n, gesture=0.9)
+        s.look(1, F(0.08), (0.2, -0.4, 1.55))
+        fill((0.15, 1.0, 1.6), dist=1.0)
         breeze(n, 3)
         cam(n, (0.25, -0.45, 0.9), (0.2, -0.3, 0.95), (0.15, 1.3, 1.25), (0.15, 1.2, 1.28), 22)
     elif shot == 4:     # "itna andhera": the old tube flickers, Priya looks up at it
@@ -335,9 +349,11 @@ def build(shot, dur, fps):
         cam(n, (-0.3, 0.3, 1.2), (-0.15, 0.5, 1.25), (0.7, 2.6, 1.9), (0.7, 2.7, 2.0), 26)
     elif shot == 5:     # "geele kapde": Vicky ducks under the line of wet washing
         room(0); blue_door(ang=-80)
-        v = who('vicky'); v.place((0.35, 2.05), face=0); v.idle(1, n, clip='look_around', gesture=0.6)
+        v = who('vicky'); v.place((0.35, 1.95), face=-10); v.talk(1, n, gesture=0.6)   # complains to us, the wet washing
+        v.look(1, F(0.08), (0.2, 0.2, 1.55))                                                     # hanging right behind his head
+        fill((0.35, 1.95, 1.6), strength=25, dist=1.1)
         breeze(n, 6)
-        cam(n, (0.15, 0.25, 1.65), (0.2, 0.45, 1.65), (0.35, 2.2, 1.55), (0.35, 2.2, 1.6), 24)
+        cam(n, (0.2, 0.15, 1.5), (0.22, 0.4, 1.5), (0.35, 2.0, 1.45), (0.35, 2.0, 1.48), 26)
     elif shot == 6:     # "saat din baad aana": Rohan, standing, says it with a smile; Vicky at the door
         room(0); blue_door(ang=-80)
         r = who('rohan'); r.place((-0.1, 1.55), face=15); r.talk(1, n, gesture=0.4)
