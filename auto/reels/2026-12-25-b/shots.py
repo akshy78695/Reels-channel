@@ -286,8 +286,8 @@ def build(shot, dur, fps):
     elif shot == 14:    # Papa thinks "this one's fast too", and sips chai at the stall
         platform()
         p = who('papa'); p.place((-1.1, -1.9), face=-25); p.idle(1, n, clip='talk', arms='L')
-        k = cyl('kulhad', (0, 0, 0), 0.035, 0.08, simple('kulhad', (0.6, 0.3, 0.15), 0.9)); p.hold('R', k)
-        # kulhad held low in the right hand (the sip put the hand through his face)
+        k = cyl('kulhad', (0, 0, 0), 0.042, 0.09, simple('kulhad', (0.62, 0.3, 0.14), 0.9)); p.hold('R', k, offset=(0, -0.03, -0.045), upright=True); p.grip('R', 1, 0.6)
+        p.hold_front('R', 1, F(0.2), height=1.18, fwd=0.26, out=0.26)     # kulhad held up in front, above the counter, where it can be seen (no sip: the hand went through his face)
         cam(n, (-0.5, -3.9, 1.55), (-0.6, -3.5, 1.55), (-1.3, -1.9, 1.35), (-1.3, -1.9, 1.4), 24)
     elif shot == 15:    # the coach pulls out right in front of him
         platform(coach_from=F(0.1), coach_to=n + F(0.6))
@@ -296,9 +296,9 @@ def build(shot, dur, fps):
     elif shot == 16:    # Papa alone on the empty platform, kulhad in hand
         platform()
         bpy.data.objects['coach'].location = (4.6, 60, 0)
-        p = who('papa'); p.place((1.6, 0.0), face=-20); p.idle(1, n)
-        k = cyl('kulhad', (0, 0, 0), 0.035, 0.08, simple('kulhad', (0.6, 0.3, 0.15), 0.9)); p.hold('R', k)
-        p.reach('R', 1, 2, (1.75, -0.2, 1.1))
+        p = who('papa'); p.place((1.6, 0.0), face=-20); p.idle(1, n, arms='L')
+        k = cyl('kulhad', (0, 0, 0), 0.042, 0.09, simple('kulhad', (0.62, 0.3, 0.14), 0.9)); p.hold('R', k, offset=(0, -0.03, -0.045), upright=True); p.grip('R', 1, 0.6)
+        p.hold_front('R', 1, 2, height=1.08)     # the voice says the kulhad is in his hand: keep it in view
         cam(n, (0.2, -4.5, 1.7), (0.5, -3.8, 1.6), (1.6, 0.0, 1.0), (1.6, 0.0, 1.1), 22)
     elif shot == 17:    # Papa looks after the train, then at us: follow for his reaction
         platform()

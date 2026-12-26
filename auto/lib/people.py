@@ -436,12 +436,26 @@ class Person:
         self._ik(side, f0, 1.0); self._ik(side, f1, 0.0)
         return self
 
-    def hold(self, side, obj, offset=(0, 0, 0)):
-        """Parent an object to the hand so it moves with it (an umbrella, a cup, a phone)."""
+    def hold(self, side, obj, offset=(0, 0, 0), upright=False):
+        """Parent an object to the hand so it moves with it (an umbrella, a cup, a phone).
+        upright=True: the object follows the hand but stays standing straight (a cup or a glass that mustn't tip),
+        with `offset` in world metres from the palm."""
         bone = B + ('LeftHand' if side == 'L' else 'RightHand')
+        if upright:
+            c = obj.constraints.new('COPY_LOCATION'); c.target = self.rig; c.subtarget = bone; c.head_tail = 0.7
+            obj.location = offset; c.use_offset = True
+            return obj
         obj.parent = self.rig; obj.parent_type = 'BONE'; obj.parent_bone = bone
         obj.location = offset
         return obj
+
+    def hold_front(self, side, f0, f1, height=1.05, fwd=0.45, out=0.2):
+        """Bring hand `side` up in front of the body on its own side, at `height` m, as when holding a cup or a phone
+        to look at it, between frames f0 and f1, and keep it there. Always a safe reach (never through the body)."""
+        rest = self.ctrl[f'hand{side}_rest']
+        sgn = 1 if rest.x >= 0 else -1
+        pt = self.rig.matrix_world @ Vector((sgn * out, -fwd, height))
+        return self.reach(side, f0, f1, tuple(pt))
 
     def grip(self, side, frame, amount=1.0):
         """Curl the fingers of hand `side` (as around a handle) from `frame`; amount 0 opens the hand again."""
@@ -617,7 +631,7 @@ OUTFITS = {
                       'tint': {'wdg_mycenaean_tunic': 'main', 'toigo_harem_pants': (0.95, 0.94, 0.9)}},
     # a long kurta with full sleeves: a plain knit top under a knee-length shift, both one cloth colour (the old
     # tunic had short puffy sleeves and gaps at the neck and shoulders)
-    'kurta_pyjama':  {'under': [], 'over': {'toigo_shift_dress': 0.02}, 'smooth': ['male_casualsuit02'],
+    'kurta_pyjama':  {'under': [], 'over': {'toigo_shift_dress': 0.02, 'male_casualsuit02': 0.009}, 'smooth': ['male_casualsuit02'],
                       'hug': {'toigo_shift_dress': 'male_casualsuit02'},
                       # a fitted long-sleeve top and trousers (MakeHuman casual suit) under a knee-length shift = a plain
                       # kurta with full sleeves; the chunky fisherman sweater made the chest and arms look padded
@@ -735,7 +749,7 @@ def _drape(p, kind, rgb):
     return ob
 
 
-def _hug(o, rig, target_name, lo=0.55, hi=0.62, top=0.78):
+def _hug(o, rig, target_name, lo=0.5, hi=0.64, top=0.78):
     """Make the top of a loose garment (a women's shift dress used as a kurta) follow the garment under it, so the chest
     and shoulders don't balloon; below the waist it hangs loose. lo/hi: share of the body's height where the hug
     fades out (below lo: loose, above hi: hugging)."""

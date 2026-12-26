@@ -18,7 +18,7 @@ on:
         required: false
         default: '[]'
       new_from:
-        description: 'Optional: another Recompose run whose newly rendered shots (new-shot-*) to use in place of the old ones'
+        description: 'Optional: Recompose run ids (space-separated, later ones win) whose newly rendered shots (new-shot-*) replace the old ones'
         required: false
         default: ''
       out_from:
@@ -90,16 +90,16 @@ jobs:
           merge-multiple: true
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
-      - name: Newly rendered shots from another run, if given
+      - name: Newly rendered shots from other runs, if given (space-separated run ids; later ones win)
         if: inputs.new_from != ''
-        uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          pattern: new-shot-${{ matrix.reel }}-*
-          path: newshots
-          merge-multiple: true
-          run-id: ${{ inputs.new_from }}
-          github-token: ${{ github.token }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p newshots
+          for r in ${{ inputs.new_from }}; do
+            rm -rf tmpdl; gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'new-shot-${{ matrix.reel }}-*' -D tmpdl || echo "none from $r"
+            find tmpdl -name '*.mp4' -exec cp -fv {} newshots/ \; 2>/dev/null || true
+          done
       - name: Newly rendered shots, if any
         uses: actions/download-artifact@v4
         continue-on-error: true
