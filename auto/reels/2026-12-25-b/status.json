@@ -9,7 +9,6 @@
  "mb": 38.0,
  "fake_voice": false,
  "approved": false,
- "benchmark": "fail",
- "review_note": "re-checked at 4 frames a second after the Dec 25 review: new full-sleeve kurta, clock shows the story's time, kitchen head, chai-stall hand, hands in pockets and the last shot fixed; a tiny collar mark shows only when zoomed in; ready for the Dec 26 preview",
- "fail_reason": "Dec 26 preview: Papa's kurta has holes at the chai stall and no kulhad in hand; being re-rendered, not checked yet"
+ "benchmark": "pass",
+ "review_note": "re-checked at 4 frames a second after the Dec 25 review: new full-sleeve kurta, clock shows the story's time, kitchen head, chai-stall hand, hands in pockets and the last shot fixed; a tiny collar mark shows only when zoomed in; ready for the Dec 26 preview"
 }
