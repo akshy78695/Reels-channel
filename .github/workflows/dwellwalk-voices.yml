@@ -1,0 +1,24 @@
+name: Dwellwalk voices
+# Runs only on this branch. Two free-key voice requests for the Dwellwalk ad and reel, plus a transcript check each.
+on:
+  push:
+    branches: [dwellwalk-voices]
+    paths: ['auto/dwellwalk-voices/lines.json', 'auto/dwellwalk-voices/make.py']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q numpy
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python auto/dwellwalk-voices/make.py
+      - if: always()
+        run: |
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f auto/dwellwalk-voices/out && git commit -qm "Dwellwalk voices" && git push -q origin HEAD:dwellwalk-voices || true
