@@ -1,0 +1,212 @@
+{
+ "id": "2026-12-26-b",
+ "title": "Chhat Ki Tapti Barsati Bani Luxury Studio",
+ "style": "blender",
+ "voice": {
+  "name": "Kore",
+  "style": "warm, energetic Hindi storyteller, lively conversational pace, crisp articulation",
+  "tempo": 1.05
+ },
+ "phrases": [
+  {
+   "hi": "क्या कोई टीन की तपती बरसाती को सिर्फ दो हज़ार में लक्ज़री स्टूडियो बना सकता है?",
+   "cap": "Kya koi teen ki tapti barsati ko sirf do hazaar mein luxury studio bana sakta hai?",
+   "shot": 1
+  },
+  {
+   "hi": "दोस्त राहुल हँस पड़ा, 'भाई, ये कमरा नहीं तंदूर है, यहाँ इंसान नहीं पापड़ सिकते हैं!'",
+   "cap": "Dost Rahul hans pada, 'Bhai, ye kamra nahi tandoor hai, yahan insaan nahi paapad sikte hain!'",
+   "shot": 2
+  },
+  {
+   "hi": "कबीर के पास सिर्फ ढाई हज़ार रुपये थे और रहने के लिए सात दिन की मोहलत।",
+   "cap": "Kabir ke paas sirf dhai hazaar rupaye the aur rehne ke liye saat din ki mohlat.",
+   "shot": 3
+  },
+  {
+   "hi": "सबसे पहली मुसीबत थी आग बरसाती टीन की छत।",
+   "cap": "Sabse pehli museebat thi aag barsati teen ki chhat.",
+   "shot": 4
+  },
+  {
+   "hi": "उसने सौ रुपये की थर्माकोल शीट्स और जूट का कपड़ा लगाया, जिसने तापमान सीधा आठ डिग्री गिरा दिया।",
+   "cap": "Usne sau rupaye ki thermocol sheets aur jute ka kapda lagaya, jisne taapman seedha aath degree gira diya.",
+   "shot": 5
+  },
+  {
+   "hi": "सीलन वाली गंदी दीवारों पर पेंट कराने का बजट नहीं था।",
+   "cap": "Seelan wali gandi deewaron par paint karane ka budget nahi tha.",
+   "shot": 6
+  },
+  {
+   "hi": "तो उसने दो सौ रुपये की बाँस की चिक और टेक्सचर्ड वॉलपेपर लगा दिया।",
+   "cap": "To usne do sau rupaye ki baans ki chik aur textured wallpaper laga diya.",
+   "shot": 7
+  },
+  {
+   "hi": "फर्नीचर के लिए वो सब्ज़ी मंडी गया और मुफ़्त की लकड़ी की पेटियाँ उठा लाया।",
+   "cap": "Furniture ke liye wo sabzi mandi gaya aur muft ki lakdi ki petiyan utha laaya.",
+   "shot": 8
+  },
+  {
+   "hi": "उन्हें जोड़कर उसने एक कमाल का बुकशेल्फ़ और स्टडी टेबल तैयार किया।",
+   "cap": "Unhein jodkar usne ek kamaal ka bookshelf aur study table taiyaar kiya.",
+   "shot": 9
+  },
+  {
+   "hi": "ज़मीन पर गद्दे और खादी कुशन रखकर कमरा किसी पहाड़ी कैफ़े जैसा लगने लगा।",
+   "cap": "Zameen par gadde aur khaadi cushion rakhkar kamra kisi pahadi cafe jaisa lagne laga.",
+   "shot": 10
+  },
+  {
+   "hi": "चुभने वाले नंगे बल्ब को हटाकर उसने लगाई पीली वॉर्म लाइट्स और पौधे।",
+   "cap": "Chubhne wale nange bulb ko hatakar usne lagayi peeli warm lights aur paudhe.",
+   "shot": 11
+  },
+  {
+   "hi": "छठे दिन सब कुछ तैयार था, लेकिन तभी रात को आसमान में भयंकर तूफ़ान उमड़ पड़ा!",
+   "cap": "Chhathe din sab kuch taiyaar tha, lekin tabhi raat ko aasmaan mein bhayankar toofan umad pada!",
+   "shot": 12
+  },
+  {
+   "hi": "रुकिए, असली ट्विस्ट तो इसी तूफ़ानी रात को सामने आया!",
+   "cap": "Rukiye, asli twist to isi toofani raat ko saamne aaya!",
+   "shot": 13
+  },
+  {
+   "hi": "छत से पानी की एक बूँद नहीं टपकी, उल्टा बारिश की आवाज़ और वॉर्म लाइट ने माहौल जादुई बना दिया।",
+   "cap": "Chhat se paani ki ek boond nahi tapki, ulta baarish ki aawaaz aur warm light ne mahaul jaadui bana diya.",
+   "shot": 14
+  },
+  {
+   "hi": "अगली सुबह जब राहुल देखने आया, तो वो दरवाज़े पर ही हक्का-बक्का रह गया।",
+   "cap": "Agli subah jab Rahul dekhne aaya, to wo darwaaze par hi hakka-bakka reh gaya.",
+   "shot": 15
+  },
+  {
+   "hi": "वो बोला, 'भाई, ये वही बरसाती है या तूने कोई लक्ज़री रिज़ॉर्ट खोल लिया?'",
+   "cap": "Wo bola, 'Bhai, ye wahi barsati hai ya tune koi luxury resort khol liya?'",
+   "shot": 16
+  },
+  {
+   "hi": "पार्ट दो के लिए फॉलो कीजिए, जब मकान मालिक ने मेकओवर देखकर किराया डबल करने की धमकी दी!",
+   "cap": "Part do ke liye follow kijiye, jab makaan maalik ne makeover dekhkar kiraya double karne ki dhamki di!",
+   "shot": 17
+  },
+  {
+   "hi": "ये रील उस दोस्त को भेजो जो होटल से शैम्पू और साबुन के पाउच बैग में भर लेता है।",
+   "cap": "Ye reel us dost ko bhejo jo hotel se shampoo aur sabun ke pouch bag mein bhar leta hai.",
+   "cta": true
+  },
+  {
+   "hi": "आप होते तो क्या चुनते: महंगा बोरिंग फ्लैट या सस्ती खूबसूरत बरसाती? कमेंट करो!",
+   "cap": "Aap hote to kya chunte: mehenga boring flat ya sasti khoobsurat barsati? Comment karo!",
+   "cta": true
+  }
+ ],
+ "keywords": [
+  "BARSATI",
+  "STUDIO",
+  "TANDOOR",
+  "THERMOCOL",
+  "FURNITURE",
+  "TOOFAN",
+  "TWIST",
+  "JAADUI",
+  "RESORT"
+ ],
+ "overlays": [
+  {
+   "text": "TIN SHED TO STUDIO?",
+   "from": 0,
+   "to": 0,
+   "kind": "big",
+   "y": 360,
+   "color": "yellow"
+  },
+  {
+   "text": "Tandoor ya kamra?",
+   "from": 1,
+   "to": 1,
+   "kind": "box",
+   "y": 330,
+   "color": "white"
+  },
+  {
+   "text": "Budget: ₹2500 only",
+   "from": 4,
+   "to": 4,
+   "kind": "box",
+   "y": 330,
+   "color": "cyan"
+  },
+  {
+   "text": "Mandi Fruit Crates",
+   "from": 7,
+   "to": 8,
+   "kind": "box",
+   "y": 330,
+   "color": "green"
+  },
+  {
+   "text": "ASLI TWIST!",
+   "from": 12,
+   "to": 12,
+   "kind": "big",
+   "y": 360,
+   "color": "red"
+  },
+  {
+   "text": "FOLLOW",
+   "from": 16,
+   "to": 16,
+   "kind": "big",
+   "y": 360,
+   "color": "yellow"
+  }
+ ],
+ "end_card": {
+  "question": "Mehnga flat ya sasti barsati?",
+  "note": "Bhejo us dost ko jo hotel se shampoo le aata hai",
+  "helpline": false
+ },
+ "end_seconds": 2.6,
+ "music": "warm",
+ "grade": "warm",
+ "cover": {
+  "shot": 16,
+  "u": 0.5,
+  "top": "Ek Tha Kissa",
+  "lines": [
+   [
+    "Barsati Bani Studio",
+    "white",
+    85
+   ],
+   [
+    "Sirf 2500 Mein",
+    "yellow",
+    130
+   ]
+  ]
+ },
+ "post": {
+  "youtube": {
+   "title": "Tapti Barsati Bani Luxury Studio? 🏠✨ #shorts",
+   "description": "Dost ne kaha tha tandoor hai, par sirf 2500 rupaye ke desi juggad se tapti rooftop barsati ban gayi ek dream studio! Dekhiye kaise. Part 2 ke liye subscribe aur follow kijiye.\n\nYe reel us dost ko bhejo jo hotel se shampoo aur sabun ke pouch bag mein bhar leta hai!\n\nAap hote to kya chunte: mehenga boring flat ya sasti khoobsurat barsati? Comment karke batao!\n\n#ekthakissa #roommakeover #indianjuggad #barsati #budgetmakeover #shorts",
+   "tags": [
+    "ekthakissa",
+    "room makeover",
+    "hostel room makeover",
+    "barsati makeover",
+    "low budget interior",
+    "diy room decor",
+    "shorts"
+   ],
+   "made_for_kids": false
+  },
+  "instagram": {
+   "caption": "Tapti rooftop barsati bani luxury studio sirf ₹2500 mein! 🏠✨\n\nDost ne mazak udaya tha ki is tandoor mein bhun jaoge, par thermocol, sabzi mandi ke wooden crates aur warm lights ke juggad ne sab badal diya!\n\nYe reel us dost ko bhejo jo hotel se shampoo aur sabun ke pouch bag mein bhar leta hai. 🧴😂\n\nAap hote to kya chunte: mehenga boring flat ya sasti khoobsurat barsati? Comment karo!\n\nFollow @ek.tha.kissa for Part 2!\n\n#ekthakissa #roommakeover #budgetmakeover #barsati #diyhomedecor #indiancreator"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-26",
+ "started_at": "2026-12-25T23:36:50+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51865070339",
+ "written": [
+  {
+   "id": "2026-12-26-b",
+   "title": "Chhat Ki Tapti Barsati Bani Luxury Studio",
+   "youtube_title": "Tapti Barsati Bani Luxury Studio? 🏠✨ #shorts"
+  }
+ ],
+ "skipped": [],
+ "failed": [
+  {
+   "id": "2026-12-26-a",
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 10: the frame is almost black (mean 0/255): add light or raise world strength"
+  },
+  {
+   "id": "2026-12-26-c",
+   "reason": "Gemini gave no answer (free daily limit used up, or the key is missing or wrong)"
+  }
+ ],
+ "models": [
+  "gemini-3.1-pro-preview",
+  "gemini-2.5-pro",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash"
+ ],
+ "finished_at": "2026-12-26T00:49:15+00:00"
+}

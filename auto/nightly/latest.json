@@ -1,15 +1,22 @@
 {
- "date": "2026-12-25",
- "started_at": "2026-12-24T23:48:51+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51688881339",
- "written": [],
- "skipped": [
-  "2026-12-25-a",
-  "2026-12-25-b"
+ "date": "2026-12-26",
+ "started_at": "2026-12-25T23:36:50+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51865070339",
+ "written": [
+  {
+   "id": "2026-12-26-b",
+   "title": "Chhat Ki Tapti Barsati Bani Luxury Studio",
+   "youtube_title": "Tapti Barsati Bani Luxury Studio? 🏠✨ #shorts"
+  }
  ],
+ "skipped": [],
  "failed": [
   {
-   "id": "2026-12-25-c",
+   "id": "2026-12-26-a",
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 10: the frame is almost black (mean 0/255): add light or raise world strength"
+  },
+  {
+   "id": "2026-12-26-c",
    "reason": "Gemini gave no answer (free daily limit used up, or the key is missing or wrong)"
   }
  ],
@@ -19,21 +26,5 @@
   "gemini-3.8-flash",
   "gemini-3.7-flash"
  ],
- "finished_at": "2026-12-25T00:00:23+00:00",
- "review": {
-  "2026-12-25-a": {
-   "title": "Party Andar Ya Balcony Mein",
-   "benchmark": "pass",
-   "note": "re-checked at 4 frames a second after the Dec 25 review: bench shot (Rohan faces the bench, arms hang), table shot, party shot and the wet-clothes shot (framed closer) fixed; ready for the Dec 26 preview"
-  },
-  "2026-12-25-b": {
-   "title": "Ghar Ki Ghadi 15 Minute Aage",
-   "benchmark": "pass",
-   "note": "re-checked at 4 frames a second after the Dec 25 review: new full-sleeve kurta, clock shows the story's time, kitchen head, chai-stall hand, hands in pockets and the last shot fixed; a tiny collar mark shows only when zoomed in; ready for the Dec 26 preview"
-  },
-  "2026-12-25-c": {
-   "benchmark": "not made",
-   "note": "free Gemini key hit its daily text limit"
-  }
- }
+ "finished_at": "2026-12-26T00:49:15+00:00"
 }
