@@ -601,6 +601,9 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
             for g, tgt in OUTFITS[outfit].get('hug', {}).items():
                 if g in n:
                     _hug(o, rig, tgt)
+            for g, top in OUTFITS[outfit].get('cut', {}).items():
+                if g in n:
+                    _cut(o, rig, top)
         for c, rgb in (colors or {}).items():
             if c in n:
                 if c in flat:
@@ -632,7 +635,8 @@ OUTFITS = {
     # a long kurta with full sleeves: a plain knit top under a knee-length shift, both one cloth colour (the old
     # tunic had short puffy sleeves and gaps at the neck and shoulders)
     'kurta_pyjama':  {'under': [], 'over': {'toigo_shift_dress': 0.02, 'male_casualsuit02': 0.009}, 'smooth': ['male_casualsuit02'],
-                      'hug': {'toigo_shift_dress': 'male_casualsuit02'},
+                      'cut': {'toigo_shift_dress': 0.6},   # only the shift's skirt, from the waist down: hugging its top onto the
+                                                           # shirt left dark specks where the two cloths met
                       # a fitted long-sleeve top and trousers (MakeHuman casual suit) under a knee-length shift = a plain
                       # kurta with full sleeves; the chunky fisherman sweater made the chest and arms look padded
                       'clothes': ['male_casualsuit02', 'toigo_shift_dress', 'shoes06'], 'color': (0.92, 0.9, 0.84),
@@ -773,6 +777,20 @@ def _hug(o, rig, target_name, lo=0.5, hi=0.64, top=0.78):
     mk = o.modifiers.new('neck', 'MASK'); mk.vertex_group = 'keep'
     m = o.modifiers.new('hug', 'SHRINKWRAP'); m.target = tgt; m.vertex_group = 'hug'
     m.wrap_method = 'NEAREST_SURFACEPOINT'; m.wrap_mode = 'OUTSIDE_SURFACE'; m.offset = 0.009
+
+
+def _cut(o, rig, top):
+    """Keep only the part of a garment below `top` (share of the body's height), e.g. a dress's skirt worn over a shirt."""
+    body = next((x for x in rig.children_recursive if x.type == 'MESH' and x.name.endswith('_body')), None)
+    if body is None:
+        return
+    bz = [(body.matrix_world @ v.co).z for v in body.data.vertices]; z0, z1 = min(bz), max(bz)
+    mw = o.matrix_world
+    keep = o.vertex_groups.new(name='keep')
+    for v in o.data.vertices:
+        if ((mw @ v.co).z - z0) / max(1e-6, z1 - z0) <= top:
+            keep.add([v.index], 1.0, 'REPLACE')
+    mk = o.modifiers.new('cut', 'MASK'); mk.vertex_group = 'keep'
 
 
 def _flat(obj, rgb):
