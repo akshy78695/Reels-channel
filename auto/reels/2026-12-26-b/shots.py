@@ -237,20 +237,21 @@ def build(shot, dur, fps):
     elif shot == 5:     # thermocol and jute under the tin: Kabir looks up at the new ceiling, then at us
         world((0.35, 0.35, 0.38), 0.45)
         barsati_interior('insulate')
-        k = who('kabir'); k.place((0.0, 0.5), face=-5); k.idle(1, n, arms='')
-        k.look(F(0.05), F(0.55), (0.1, 1.6, 2.5))
+        k = who('kabir'); k.place((0.0, 0.5), face=-5); k.idle(1, n, clip='talk', arms='')    # 'wait' turned his back to us by the end
+        k.look(F(0.05), F(0.4), (0.1, -0.3, 2.45))     # up at the new ceiling in front of him, so his face stays to us
+        k.look(F(0.75), n, (0.3, -1.0, 1.6))           # then back to us
         face_fill((0.0, 0.5, 1.55), strength=45)
-        cam(n, (0.35, -1.35, 1.05), (0.3, -1.05, 1.1), (0.05, 0.6, 1.65), (0.05, 0.6, 1.7), 22)
+        cam(n, (0.3, -1.05, 1.15), (0.25, -0.85, 1.2), (0.05, 0.55, 1.7), (0.05, 0.55, 1.72), 22)
     elif shot == 8:     # free fruit crates from the sabzi mandi, stacked beside him
         world((0.35, 0.35, 0.38), 0.45)
         barsati_interior('crates_raw')
-        k = who('kabir'); k.place((-0.45, 0.6), face=10); k.idle(1, n, clip='talk_b')
+        k = who('kabir'); k.place((-0.45, 0.6), face=10); k.idle(1, n, clip='talk')     # talk_b rests his hands on the jeans
         face_fill((-0.45, 0.6, 1.55), strength=45)
         cam(n, (0.15, -1.45, 1.35), (0.1, -1.2, 1.3), (0.0, 0.6, 1.0), (0.0, 0.6, 1.02), 26)
     elif shot == 11:    # warm lights and plants: the finished corner glows
         world((0.15, 0.15, 0.2), 0.25)
         barsati_interior('after')
-        k = who('kabir'); k.place((0.15, 0.35), face=-25); k.idle(1, n, clip='talk_b')
+        k = who('kabir'); k.place((0.15, 0.35), face=-25); k.idle(1, n, clip='talk')
         face_fill((0.15, 0.35, 1.55), strength=40)
         cam(n, (0.55, -1.45, 1.4), (0.5, -1.15, 1.38), (-0.2, 0.9, 1.3), (-0.2, 0.9, 1.32), 24)
     elif shot == 12:    # the storm on the roof: rain, lightning, the barsati's window glowing warm
@@ -268,8 +269,8 @@ def build(shot, dur, fps):
     elif shot == 13:    # "ruko, asli twist abhi baaki hai": Kabir looks up at the drumming roof
         world((0.1, 0.1, 0.15), 0.3)
         barsati_interior('storm_inside')
-        k = who('kabir'); k.place((0.2, 0.4), face=10); k.idle(1, n, arms='')
-        k.look(F(0.05), F(0.6), (0.25, 1.5, 2.5))
+        k = who('kabir'); k.place((0.2, 0.4), face=10); k.idle(1, n, clip='talk', arms='')
+        k.look(F(0.05), F(0.45), (0.3, -0.35, 2.45))    # up at the drumming roof, face still to us (looking up behind bent his neck back)
         face_fill((0.2, 0.4, 1.55), strength=45)
         cam(n, (0.4, -1.25, 1.35), (0.35, -0.95, 1.4), (0.2, 0.45, 1.5), (0.2, 0.45, 1.52), 30)
     elif shot == 14:    # not a drop leaks: Kabir sits at the crate desk with chai, rain outside
