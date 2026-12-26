@@ -231,8 +231,9 @@ def build(shot, dur, fps):
         cam(n, (-1.6, 1.5, 1.75), (-1.45, 1.65, 1.8), (0.0, 2.55, 1.85), (0.0, 2.55, 1.88), 26)
     elif shot == 4:     # Rohan sits alone in an empty classroom; the clock says 7:45
         classroom()
-        r = who('rohan'); r.place((-0.3, 1.5), face=0); r.sit(1, n, seat=0.46, clip='wait')
-        r.look(F(0.2), F(0.5), (-1.8, 3.9, 1.6))
+        r = who('rohan'); r.place((-0.3, 1.5), face=0); r.sit(1, n, seat=0.46, clip='talk_b')
+        r.look(F(0.1), F(0.35), (-2.2, 0.6, 1.2)); r.look(F(0.45), F(0.75), (1.8, 0.4, 1.2))   # looks round the empty room
+        r.look(F(0.8), n, (0.4, -1.0, 1.3))   # (the clock is behind him: turning to it twisted his head round; 'wait' dropped it)
         cam(n, (0.6, -1.2, 1.35), (0.45, -0.85, 1.35), (-0.3, 1.6, 1.0), (-0.3, 1.6, 1.05), 26)
     elif shot == 5:     # Mummy on the sofa, remote in hand, staring at the TV: her serial hasn't started
         room(night=True, hour=9, minute=0)          # the fast clock says 9:00, the serial starts at 9
