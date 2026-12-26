@@ -8,5 +8,7 @@
  "seconds": 99.85,
  "mb": 59.4,
  "fake_voice": false,
- "approved": false
+ "approved": false,
+ "benchmark": "fail",
+ "fail_reason": "First build failed the benchmark (washed-out light, people from behind, hands at the jeans, 100 s); rebuilding, not checked yet"
 }
