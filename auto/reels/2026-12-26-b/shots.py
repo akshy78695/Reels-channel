@@ -102,8 +102,8 @@ def barsati_interior(state='before'):
     if state in ('before', 'hot_roof'):
         wire('bulb_wire', [(0, 0, 2.55), (0, 0, 1.85)], 0.004, mat('bwire', (0.1, 0.1, 0.1)))
         cyl('bulb_holder', (0, 0, 1.84), 0.025, 0.05, mat('bholder', (0.2, 0.2, 0.2)), outline=0)
-        sph('naked_bulb', (0, 0, 1.78), 0.04, emis('bare_bulb', (1.0, 0.95, 0.85), 12.0), outline=0)
-        light('POINT', (0, 0, 1.72), 180, (1.0, 0.95, 0.88), 0.25)
+        sph('naked_bulb', (0, 0, 1.78), 0.04, emis('bare_bulb', (1.0, 0.95, 0.85), 5.0), outline=0)
+        light('POINT', (0.4, 0.2, 1.85), 30, (1.0, 0.93, 0.82), 0.6)
         prop('cardboard_box_01', (-0.9, 0.8, 0.0), height=0.6, rot_z=15)
         prop('folding_wooden_stool', (0.8, 0.6, 0.0), height=0.55, rot_z=-20)
 
@@ -114,7 +114,7 @@ def barsati_interior(state='before'):
             y_pos = -1.0 + i * 1.05
             box(f'thermo_{i}', (0, y_pos, 2.45), (3.4, 0.95, 0.04), panel_m, rot=(math.radians(-4), 0, 0), outline=0.005)
             box(f'jute_band_{i}', (0, y_pos, 2.41), (3.5, 0.25, 0.02), jute_m, rot=(math.radians(-4), 0, 0), outline=0)
-        light('POINT', (0, 0, 2.1), 140, (1.0, 0.9, 0.8), 0.5)
+        light('POINT', (-0.6, -0.4, 1.6), 40, (1.0, 0.9, 0.8), 0.8)
 
     elif state == 'damp_wall':
         # Damp peeling wall patch
@@ -132,7 +132,7 @@ def barsati_interior(state='before'):
         prop('wooden_crate_01', (0.2, 0.4, 0.0), rot_z=15, height=0.42)
         prop('wooden_crate_02', (0.8, 0.3, 0.0), rot_z=-30, height=0.45)
         prop('wooden_crate_01', (0.5, 1.0, 0.0), rot_z=60, height=0.42)
-        light('POINT', (0, 0, 2.1), 160, (1.0, 0.9, 0.8), 0.5)
+        light('POINT', (0, 0.3, 2.1), 70, (1.0, 0.9, 0.8), 0.8)
 
     elif state in ('after', 'storm_inside'):
         panel_m = mat('thermocol_fin', (0.95, 0.94, 0.92), rough=0.8)
@@ -150,9 +150,9 @@ def barsati_interior(state='before'):
         prop('desk_lamp_arm_01', (0.35, 1.25, 0.9), height=0.45, rot_z=45)
 
         # Low bed / seating: pallet base, mattress, cushions
-        box('pallet_base', (-0.75, 0.6, 0.1), (1.5, 1.9, 0.2), mat('pallet_wood', (0.65, 0.5, 0.35)), outline=0.006)
-        box('mattress', (-0.75, 0.6, 0.28), (1.4, 1.8, 0.16), mat('bedsheet_khadi', (0.92, 0.9, 0.85)), outline=0.005)
-        prop('throw_pillows_01', (-0.75, 1.35, 0.36), height=0.35)
+        box('pallet_base', (-1.1, 0.75, 0.1), (1.0, 1.9, 0.2), mat('pallet_wood', (0.65, 0.5, 0.35)), outline=0.006)
+        box('mattress', (-1.1, 0.75, 0.28), (0.92, 1.8, 0.16), fabric('bedsheet_khadi', (0.72, 0.58, 0.4)), outline=0.005)
+        prop('throw_pillows_01', (-1.1, 1.45, 0.36), height=0.35)
 
         # Potted plants
         prop('potted_plant_02', (-1.4, 1.4, 0.0), height=0.6)
@@ -163,17 +163,17 @@ def barsati_interior(state='before'):
             sph(f'fairy_{k}', (-1.4 + k * 0.26, 1.78, 2.05 + 0.06 * math.sin(k * 0.9)), 0.022, light_strip_col, outline=0)
 
         # Warm cozy ambient lights
-        light('POINT', (0.35, 1.15, 1.25), 110, (1.0, 0.82, 0.55), 0.35)
-        light('POINT', (-0.5, 0.5, 1.8), 90, (1.0, 0.78, 0.45), 0.6)
+        light('POINT', (0.35, 1.15, 1.25), 45, (1.0, 0.82, 0.55), 0.35)
+        light('POINT', (-0.6, 0.2, 1.9), 40, (1.0, 0.78, 0.45), 0.8)
 
 
 def rain_storm(n_drops=600, area=((-5, 5), (-4, 4)), top=5.5):
     """Simulate heavy rain drops for exterior storm shots."""
-    m = emis('storm_drop', (0.75, 0.85, 0.98), 1.6)
+    m = emis('storm_drop', (0.75, 0.85, 0.98), 0.7)
     drops = []
     for i in range(n_drops):
         x = RNG.uniform(*area[0]); y = RNG.uniform(*area[1]); z0 = RNG.uniform(0.1, top)
-        drops.append((cyl(f'rain_{i}', (x, y, z0), 0.004, 0.3, m, verts=4, outline=0), z0))
+        drops.append((cyl(f'rain_{i}', (x, y, z0), 0.0025, 0.3, m, verts=4, outline=0), z0))
 
     def step(f):
         for d, z0 in drops:
@@ -181,290 +181,128 @@ def rain_storm(n_drops=600, area=((-5, 5), (-4, 4)), top=5.5):
     return step
 
 
+# ------------------------------------------------------------------ people and camera
+
+CAST = {
+    'kabir': dict(look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish'),
+    # Rahul wears a light red striped shirt so the two friends never look alike (two blue tops read as one person)
+    'rahul': dict(look='man_young', clothes=['male_casualsuit03', 'shoes02'], hair='short02', height=0.55, tone='wheatish',
+                  colors={'male_casualsuit03': (2.3, 2.1, 2.0)}),
+}
+
+
+def who(name):
+    return person(name, **CAST[name])
+
+
+def cam(n, a, b, ta, tb, lens=28):
+    c, t = camera(lens)
+    key(c, 'location', 1, a); key(c, 'location', n, b)
+    key(t, 'location', 1, ta); key(t, 'location', n, tb)
+    return c
+
+
 # ------------------------------------------------------------------ shots
+# Benchmark rules kept here: standing people use talk / talk_b or arms='' (never 'wait', whose hands rest in front of
+# the jeans or go in pockets); everyone faces the camera at least three quarters; framing knees-up or waist-up, never
+# from behind or from above; no lamp closer than a metre to a face.
 
 def build(shot, dur, fps):
     n = round(dur * fps)
     reset()
+    F = lambda u: max(1, int(n * u))
 
-    # -------------------------------------------------------------- Shot 1: The Hook
-    # Rooftop exterior: Kabir looks anxious outside the rusty barsati shed while Rahul points and laughs.
-    if shot == 1:
+    if shot == 1:       # the hook: the two friends on the roof in front of the tin-roof barsati
         sky('day')
         barsati_exterior()
-        p1 = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p2 = person('rahul', look='man_young', clothes=['male_casualsuit01', 'shoes02'], hair='short02', height=0.55, tone='wheatish')
-        p1.place((0.2, -1.8), face=15)
-        p2.place((1.4, -1.6), face=-45)
-        p1.idle(1, n, clip='talk_b')
-        p2.talk(1, n, gesture=0.35)
-        face_fill((0.2, -1.8, 1.6), strength=70)
-        face_fill((1.4, -1.6, 1.65), strength=70)
-
-        cam, tgt = camera(32)
-        key(cam, 'location', 1, (0.8, -4.5, 1.55)); key(cam, 'location', n, (0.75, -3.4, 1.5))
-        tgt.location = (0.7, -1.7, 1.35)
-        return None
-
-    # -------------------------------------------------------------- Shot 2: The Mockery
-    # Inside dingy shed: Rahul mocks the heat ("tandoor"), Kabir wipes sweat.
-    if shot == 2:
-        world((0.4, 0.38, 0.35), 0.6)
+        k = who('kabir'); k.place((-0.1, -1.7), face=-15); k.idle(1, n, clip='talk_b')
+        r = who('rahul'); r.place((0.9, -1.95), face=-35); r.talk(1, n, gesture=0.45)
+        r.look(1, n, (-0.1, -1.7, 1.6))
+        face_fill((-0.1, -1.7, 1.6), strength=50); face_fill((0.9, -1.95, 1.65), strength=50, side=1)
+        cam(n, (0.25, -4.4, 1.5), (0.3, -3.8, 1.5), (0.4, -1.7, 1.3), (0.4, -1.7, 1.35), 30)
+    elif shot == 2:     # inside the hot shed: Rahul laughs "ye kamra nahi tandoor hai"
+        world((0.4, 0.38, 0.35), 0.5)
         barsati_interior('before')
-        p1 = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p2 = person('rahul', look='man_young', clothes=['male_casualsuit01', 'shoes02'], hair='short02', height=0.55, tone='wheatish')
-        p1.place((-0.45, 0.2), face=30)
-        p2.place((0.6, 0.4), face=-35)
-        p1.idle(1, n, clip='wait')
-        p2.talk(1, n, gesture=0.4)
-        face_fill((-0.45, 0.2, 1.55), strength=65)
-        face_fill((0.6, 0.4, 1.6), strength=65)
-
-        cam, tgt = camera(30)
-        key(cam, 'location', 1, (0.1, -1.6, 1.45)); key(cam, 'location', n, (0.1, -1.2, 1.42))
-        tgt.location = (0.1, 0.3, 1.25)
-        return None
-
-    # -------------------------------------------------------------- Shot 3: Determination
-    # Kabir sets down his bag, rolls up sleeves, gazes at the space with resolute body language.
-    if shot == 3:
-        world((0.4, 0.38, 0.35), 0.6)
+        k = who('kabir'); k.place((-0.55, 0.45), face=20); k.idle(1, n, arms='')
+        r = who('rahul'); r.place((0.55, 0.25), face=-30); r.talk(1, n, gesture=0.7)
+        k.look(1, n, (0.55, 0.25, 1.6))
+        face_fill((-0.55, 0.45, 1.55), strength=40); face_fill((0.55, 0.25, 1.6), strength=40, side=1)
+        cam(n, (0.0, -1.75, 1.45), (0.0, -1.5, 1.45), (0.0, 0.35, 1.2), (0.0, 0.35, 1.22), 24)
+    elif shot == 3:     # Kabir: Rs 2,500 and seven days
+        world((0.4, 0.38, 0.35), 0.5)
         barsati_interior('before')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((0.0, 0.1), face=15)
-        p.idle(1, n, clip='talk')
-        face_fill((0.0, 0.1, 1.55), strength=75)
-
-        cam, tgt = camera(35)
-        key(cam, 'location', 1, (0.0, -1.8, 1.45)); key(cam, 'location', n, (0.0, -1.15, 1.48))
-        tgt.location = (0.0, 0.1, 1.4)
-        return None
-
-    # -------------------------------------------------------------- Shot 4: The Heat Problem
-    # Close upward angle on the blazing hot corrugated tin roof; Kabir shields his eyes.
-    if shot == 4:
-        world((0.5, 0.45, 0.4), 0.7)
-        barsati_interior('hot_roof')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((0.0, 0.3), face=0)
-        p.look(1, int(n * 0.7), (0.0, 0.8, 2.5))
-        p.idle(1, n, clip='wait')
-        face_fill((0.0, 0.3, 1.55), strength=70)
-
-        cam, tgt = camera(26)
-        key(cam, 'location', 1, (0.0, -1.3, 1.1)); key(cam, 'location', n, (0.0, -1.0, 1.35))
-        key(tgt, 'location', 1, (0.0, 0.6, 2.1)); key(tgt, 'location', n, (0.0, 0.8, 2.4))
-        return None
-
-    # -------------------------------------------------------------- Shot 5: Fix 1 - Ceiling Insulation
-    # Kabir installs thermocol sheets and hessian cloth under the hot corrugated tin roof.
-    if shot == 5:
-        world((0.35, 0.35, 0.38), 0.5)
+        k = who('kabir'); k.place((0.0, 0.3), face=10); k.idle(1, n, clip='talk')
+        face_fill((0.0, 0.3, 1.55), strength=45)
+        cam(n, (0.25, -1.4, 1.5), (0.2, -1.15, 1.5), (0.0, 0.3, 1.35), (0.0, 0.3, 1.38), 30)
+    elif shot == 5:     # thermocol and jute under the tin: Kabir looks up at the new ceiling, then at us
+        world((0.35, 0.35, 0.38), 0.45)
         barsati_interior('insulate')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((0.15, 0.4), face=180)
-        p.reach('R', int(n * 0.15), int(n * 0.45), (0.2, 0.7, 1.9), back=int(n * 0.85))
-        p.look(1, int(n * 0.7), (0.1, 0.8, 2.4))
-        p.idle(1, n, clip='wait')
-        face_fill((0.15, 0.4, 1.55), strength=60)
-
-        cam, tgt = camera(28)
-        key(cam, 'location', 1, (0.2, -1.4, 1.2)); key(cam, 'location', n, (0.1, -1.1, 1.45))
-        key(tgt, 'location', 1, (0.15, 0.5, 1.7)); key(tgt, 'location', n, (0.1, 0.6, 2.0))
-        return None
-
-    # -------------------------------------------------------------- Shot 6: Damp Wall Problem
-    # Kabir inspecting the peeling, moisture-stained damaged plaster wall with a sigh.
-    if shot == 6:
-        world((0.35, 0.35, 0.38), 0.5)
-        barsati_interior('damp_wall')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((-0.6, 0.2), face=-80)
-        p.idle(1, n, clip='talk_b')
-        face_fill((-0.6, 0.2, 1.55), strength=70)
-
-        cam, tgt = camera(32)
-        key(cam, 'location', 1, (0.5, -1.0, 1.35)); key(cam, 'location', n, (0.2, -0.8, 1.35))
-        tgt.location = (-0.8, 0.2, 1.3)
-        return None
-
-    # -------------------------------------------------------------- Shot 7: Fix 2 - Bamboo Chick & Wallpaper
-    # Unrolling bamboo chick blind and applying textured wallpaper on peeling wall.
-    if shot == 7:
-        world((0.35, 0.35, 0.38), 0.5)
-        barsati_interior('walls')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((-0.8, 0.3), face=-70)
-        p.reach('L', int(n * 0.2), int(n * 0.5), (-1.4, 0.3, 1.4), back=int(n * 0.9))
-        p.idle(1, n, clip='wait')
-        face_fill((-0.8, 0.3, 1.55), strength=70)
-
-        cam, tgt = camera(30)
-        key(cam, 'location', 1, (0.6, -1.2, 1.35)); key(cam, 'location', n, (0.3, -0.9, 1.35))
-        tgt.location = (-0.9, 0.3, 1.3)
-        return None
-
-    # -------------------------------------------------------------- Shot 8: Raw Crates Arrival
-    # Mandi wooden crates: Kabir brings in stacks of raw fruit crates from the sabzi mandi.
-    if shot == 8:
-        world((0.35, 0.35, 0.38), 0.5)
+        k = who('kabir'); k.place((0.0, 0.5), face=-5); k.idle(1, n, arms='')
+        k.look(F(0.05), F(0.55), (0.1, 1.6, 2.5))
+        face_fill((0.0, 0.5, 1.55), strength=45)
+        cam(n, (0.35, -1.35, 1.05), (0.3, -1.05, 1.1), (0.05, 0.6, 1.65), (0.05, 0.6, 1.7), 22)
+    elif shot == 8:     # free fruit crates from the sabzi mandi, stacked beside him
+        world((0.35, 0.35, 0.38), 0.45)
         barsati_interior('crates_raw')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((0.0, -0.8), face=180)
-        p.walk(1, int(n * 0.7), (0.0, 0.1))
-        p.idle(int(n * 0.7), n, clip='wait')
-        face_fill((0.0, 0.1, 1.55), strength=70)
-
-        cam, tgt = camera(32)
-        key(cam, 'location', 1, (-0.4, -2.0, 1.35)); key(cam, 'location', n, (-0.2, -1.5, 1.3))
-        tgt.location = (0.2, 0.4, 0.8)
-        return None
-
-    # -------------------------------------------------------------- Shot 9: Fix 3 - Upcycled Desk & Bookshelf
-    # Stacking vegetable wooden crates to build desk and modular bookshelf.
-    if shot == 9:
-        world((0.35, 0.35, 0.38), 0.5)
-        barsati_interior('after')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((0.2, 0.8), face=80)
-        p.reach('R', int(n * 0.15), int(n * 0.45), (0.7, 1.2, 0.95), back=int(n * 0.85))
-        p.idle(1, n, clip='wait')
-        face_fill((0.2, 0.8, 1.55), strength=70)
-
-        cam, tgt = camera(32)
-        key(cam, 'location', 1, (-0.6, -0.4, 1.25)); key(cam, 'location', n, (-0.3, -0.2, 1.15))
-        tgt.location = (0.7, 1.1, 0.85)
-        return None
-
-    # -------------------------------------------------------------- Shot 10: Fix 4 - Pallet Bed & Khadi
-    # Low pallet bed with neat cream mattress, colorful cushions. Kabir relaxes admiring the space.
-    if shot == 10:
-        world((0.35, 0.35, 0.38), 0.5)
-        barsati_interior('after')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((-0.75, 0.6), face=0)
-        p.sit(1, n, seat=0.36, clip='wait')
-        face_fill((-0.75, 0.6, 1.15), strength=75)
-
-        cam, tgt = camera(30)
-        key(cam, 'location', 1, (0.4, -1.2, 1.15)); key(cam, 'location', n, (0.2, -0.85, 1.05))
-        tgt.location = (-0.6, 0.6, 0.85)
-        return None
-
-    # -------------------------------------------------------------- Shot 11: Fix 5 - Warm Lighting & Plants
-    # Fairy lights glow along the wall, soft desk lamp on, plants in corner.
-    if shot == 11:
+        k = who('kabir'); k.place((-0.45, 0.6), face=10); k.idle(1, n, clip='talk_b')
+        face_fill((-0.45, 0.6, 1.55), strength=45)
+        cam(n, (0.15, -1.45, 1.35), (0.1, -1.2, 1.3), (0.0, 0.6, 1.0), (0.0, 0.6, 1.02), 26)
+    elif shot == 11:    # warm lights and plants: the finished corner glows
         world((0.15, 0.15, 0.2), 0.25)
         barsati_interior('after')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((0.2, 0.6), face=-25)
-        p.idle(1, n, clip='talk_b')
-        face_fill((0.2, 0.6, 1.55), strength=60)
-
-        cam, tgt = camera(28)
-        key(cam, 'location', 1, (-0.2, -1.4, 1.35)); key(cam, 'location', n, (-0.1, -1.0, 1.3))
-        tgt.location = (0.2, 0.7, 1.25)
-        return None
-
-    # -------------------------------------------------------------- Shot 12: The Threat - Night Storm
-    # Exterior terrace: sudden massive rainstorm lashes the roof! Lightning flickers.
-    if shot == 12:
-        world((0.08, 0.1, 0.16), 0.3)
+        k = who('kabir'); k.place((0.15, 0.35), face=-25); k.idle(1, n, clip='talk_b')
+        face_fill((0.15, 0.35, 1.55), strength=40)
+        cam(n, (0.55, -1.45, 1.4), (0.5, -1.15, 1.38), (-0.2, 0.9, 1.3), (-0.2, 0.9, 1.32), 24)
+    elif shot == 12:    # the storm on the roof: rain, lightning, the barsati's window glowing warm
+        world((0.1, 0.13, 0.2), 0.55)
         barsati_exterior(rainy=True)
-        lt = light('POINT', (0, 0, 6.0), 30, (0.7, 0.85, 1.0), 1.0)
-        key(lt.data, 'energy', 1, 40)
-        key(lt.data, 'energy', int(n * 0.3), 450)
-        key(lt.data, 'energy', int(n * 0.35), 60)
-        key(lt.data, 'energy', int(n * 0.65), 550)
-        key(lt.data, 'energy', int(n * 0.72), 50)
-
-        step = rain_storm(550, area=((-5, 5), (-5, 5)), top=6.0)
-        cam, tgt = camera(30)
-        key(cam, 'location', 1, (1.8, -5.2, 2.2)); key(cam, 'location', n, (1.4, -4.2, 1.9))
-        tgt.location = (0.3, -0.4, 1.4)
+        light('SUN', (0, 0, 10), 0.6, (0.6, 0.7, 0.95), 2.0, rot=(math.radians(40), 0, math.radians(30)), name='moon')
+        light('POINT', (0.05, -0.2, 1.4), 60, (1.0, 0.75, 0.45), 0.4, name='door_glow')   # warm light from inside
+        lt = light('POINT', (2, -3, 7.0), 30, (0.7, 0.85, 1.0), 1.0)
+        for f, e in ((1, 30), (F(0.28), 30), (F(0.3), 2500), (F(0.34), 80), (F(0.36), 1600), (F(0.42), 30),
+                     (F(0.66), 30), (F(0.68), 2800), (F(0.74), 40)):
+            lt.data.energy = e; lt.data.keyframe_insert('energy', frame=f)
+        step = rain_storm(700, area=((-4, 4), (-3.3, 1.5)), top=5.0)
+        cam(n, (2.2, -5.0, 1.8), (1.8, -4.3, 1.7), (0.2, -0.4, 1.5), (0.2, -0.4, 1.55), 26)
         return step
-
-    # -------------------------------------------------------------- Shot 13: Re-hook
-    # Inside: Kabir looks up tensely at the drumming roof. "Rukiye, asli twist abhi baaki hai!"
-    if shot == 13:
-        world((0.1, 0.1, 0.15), 0.25)
+    elif shot == 13:    # "ruko, asli twist abhi baaki hai": Kabir looks up at the drumming roof
+        world((0.1, 0.1, 0.15), 0.3)
         barsati_interior('storm_inside')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((0.0, 0.4), face=20)
-        p.look(1, int(n * 0.5), (0.2, 0.8, 2.5))
-        p.idle(1, n, clip='wait')
-        face_fill((0.0, 0.4, 1.55), strength=70)
-
-        cam, tgt = camera(35)
-        key(cam, 'location', 1, (-0.2, -1.2, 1.35)); key(cam, 'location', n, (-0.1, -0.85, 1.45))
-        tgt.location = (0.0, 0.4, 1.45)
-        return None
-
-    # -------------------------------------------------------------- Shot 14: Cozy Payoff
-    # Zero leak! Ambient warm room, rain pitter-patters outside window, Kabir sips chai at desk.
-    if shot == 14:
+        k = who('kabir'); k.place((0.2, 0.4), face=10); k.idle(1, n, arms='')
+        k.look(F(0.05), F(0.6), (0.25, 1.5, 2.5))
+        face_fill((0.2, 0.4, 1.55), strength=45)
+        cam(n, (0.4, -1.25, 1.35), (0.35, -0.95, 1.4), (0.2, 0.45, 1.5), (0.2, 0.45, 1.52), 30)
+    elif shot == 14:    # not a drop leaks: Kabir sits at the crate desk with chai, rain outside
         world((0.12, 0.14, 0.2), 0.25)
         barsati_interior('after')
-        cyl('chai_glass', (0.55, 1.2, 0.95), 0.035, 0.09, mat('glass_chai', (0.85, 0.7, 0.5), rough=0.2), outline=0.003)
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((0.55, 0.8), face=35)
-        p.sit(1, n, seat=0.45, clip='talk')
-        face_fill((0.55, 0.8, 1.25), strength=80)
-
-        cam, tgt = camera(28)
-        key(cam, 'location', 1, (-0.6, -0.6, 1.2)); key(cam, 'location', n, (-0.35, -0.3, 1.15))
-        tgt.location = (0.55, 1.0, 1.05)
-        return None
-
-    # -------------------------------------------------------------- Shot 15: Morning Reveal
-    # Sunny morning: Rahul arrives on terrace holding his bike helmet, stops stunned at the green door.
-    if shot == 15:
-        sky('day')
-        d = barsati_exterior()
-        d.rotation_euler.z = math.radians(45)
-        p = person('rahul', look='man_young', clothes=['male_casualsuit01', 'shoes02'], hair='short02', height=0.55, tone='wheatish')
-        p.place((0.4, -2.8), face=180)
-        p.walk(1, int(n * 0.7), (0.4, -1.3))
-        p.idle(int(n * 0.7), n, clip='wait')
-        face_fill((0.4, -1.3, 1.65), strength=70)
-
-        cam, tgt = camera(30)
-        key(cam, 'location', 1, (1.2, -4.2, 1.6)); key(cam, 'location', n, (0.9, -3.2, 1.55))
-        tgt.location = (0.4, -1.1, 1.35)
-        return None
-
-    # -------------------------------------------------------------- Shot 16: Rahul Stunned
-    # Inside studio: Rahul stands wide-eyed, jaw dropped, shaking Kabir's hand.
-    if shot == 16:
-        world((0.4, 0.4, 0.42), 0.55)
+        cyl('chai_glass', (0.55, 1.15, 0.95), 0.035, 0.09, mat('glass_chai', (0.85, 0.7, 0.5), rough=0.2), outline=0.003)
+        k = who('kabir'); k.place((0.55, 0.75), face=20); k.sit(1, n, seat=0.45, clip='talk')
+        face_fill((0.55, 0.75, 1.2), strength=55)
+        cam(n, (-0.45, -0.75, 1.25), (-0.3, -0.5, 1.2), (0.6, 0.95, 1.0), (0.6, 0.95, 1.02), 26)
+    elif shot == 15:    # next morning Rahul steps in and stops, stunned, looking round the room
+        world((0.4, 0.4, 0.42), 0.5)
         barsati_interior('after')
-        p1 = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p2 = person('rahul', look='man_young', clothes=['male_casualsuit01', 'shoes02'], hair='short02', height=0.55, tone='wheatish')
-        p1.place((0.2, 0.6), face=-40)
-        p2.place((-0.45, 0.4), face=45)
-        p1.idle(1, n, clip='talk')
-        p2.talk(1, n, gesture=0.45)
-        face_fill((0.2, 0.6, 1.55), strength=75)
-        face_fill((-0.45, 0.4, 1.65), strength=75)
-
-        cam, tgt = camera(32)
-        key(cam, 'location', 1, (-0.1, -1.3, 1.4)); key(cam, 'location', n, (-0.1, -0.95, 1.35))
-        tgt.location = (-0.1, 0.5, 1.3)
-        return None
-
-    # -------------------------------------------------------------- Shot 17: Follow Ask (Part 2 Hook)
-    # Kabir gets phone notification/call from landlord threatening rent hike. He raises an eyebrow.
-    if shot == 17:
-        world((0.4, 0.4, 0.42), 0.55)
+        fw = pbr('painted_plaster_wall', meters=2.0, tint=(0.94, 0.92, 0.87))      # the front wall and its door behind him
+        box('in_front_l', (-1.2, -1.85, 1.3), (1.4, 0.15, 2.6), fw, outline=0)
+        box('in_front_r', (1.25, -1.85, 1.3), (1.3, 0.15, 2.6), fw, outline=0)
+        box('in_front_t', (0.05, -1.85, 2.35), (1.0, 0.15, 0.5), fw, outline=0)
+        box('door_open', (0.6, -2.2, 1.05), (0.05, 0.9, 2.05), mat('green_door', (0.16, 0.42, 0.26), rough=0.55), outline=0.008)
+        r = who('rahul'); r.place((0.0, -0.9), face=165); r.idle(1, n, arms='')
+        r.look(1, F(0.35), (-1.2, 0.6, 1.4)); r.look(F(0.4), F(0.75), (1.2, 1.3, 1.6)); r.look(F(0.8), n, (0.0, 0.8, 1.6))
+        face_fill((0.0, -0.9, 1.6), strength=45, side=1)
+        light('AREA', (0.0, 0.6, 1.6), 15, (1.0, 0.85, 0.65), 1.0, rot=(math.radians(-90), 0, 0), name='room_glow')
+        cam(n, (0.25, 1.35, 1.45), (0.2, 1.1, 1.45), (0.0, -0.9, 1.4), (0.0, -0.9, 1.45), 28)
+    elif shot == 16:    # "ye wahi barsati hai ya luxury resort?"
+        world((0.4, 0.4, 0.42), 0.5)
         barsati_interior('after')
-        p = person('kabir', look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', height=0.5, tone='wheatish')
-        p.place((0.1, 0.5), face=10)
-        p.idle(1, n, clip='talk_b')
-        face_fill((0.1, 0.5, 1.55), strength=80)
-
-        cam, tgt = camera(35)
-        key(cam, 'location', 1, (0.1, -1.2, 1.45)); key(cam, 'location', n, (0.1, -0.85, 1.5))
-        tgt.location = (0.1, 0.5, 1.45)
-        return None
-
+        k = who('kabir'); k.place((0.6, 0.35), face=-30); k.idle(1, n, clip='talk')
+        r = who('rahul'); r.place((-0.25, 0.15), face=30); r.talk(1, n, gesture=0.6)
+        face_fill((0.6, 0.35, 1.55), strength=40, side=1); face_fill((-0.25, 0.15, 1.6), strength=40)
+        cam(n, (0.2, -1.65, 1.45), (0.2, -1.4, 1.42), (0.2, 0.3, 1.25), (0.2, 0.3, 1.27), 24)
+    elif shot == 17:    # Part 2: the landlord wants the rent doubled; Kabir raises an eyebrow at us
+        world((0.4, 0.4, 0.42), 0.5)
+        barsati_interior('after')
+        k = who('kabir'); k.place((0.3, 0.5), face=0); k.idle(1, n, clip='talk_b')
+        face_fill((0.3, 0.5, 1.55), strength=45)
+        cam(n, (0.4, -1.1, 1.5), (0.4, -0.85, 1.52), (0.3, 0.5, 1.45), (0.3, 0.5, 1.47), 32)
     return None

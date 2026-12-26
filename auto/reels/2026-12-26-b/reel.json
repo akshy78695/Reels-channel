@@ -24,39 +24,14 @@
    "shot": 3
   },
   {
-   "hi": "सबसे पहली मुसीबत थी आग बरसाती टीन की छत।",
-   "cap": "Sabse pehli museebat thi aag barsati teen ki chhat.",
-   "shot": 4
-  },
-  {
    "hi": "उसने सौ रुपये की थर्माकोल शीट्स और जूट का कपड़ा लगाया, जिसने तापमान सीधा आठ डिग्री गिरा दिया।",
    "cap": "Usne sau rupaye ki thermocol sheets aur jute ka kapda lagaya, jisne taapman seedha aath degree gira diya.",
    "shot": 5
   },
   {
-   "hi": "सीलन वाली गंदी दीवारों पर पेंट कराने का बजट नहीं था।",
-   "cap": "Seelan wali gandi deewaron par paint karane ka budget nahi tha.",
-   "shot": 6
-  },
-  {
-   "hi": "तो उसने दो सौ रुपये की बाँस की चिक और टेक्सचर्ड वॉलपेपर लगा दिया।",
-   "cap": "To usne do sau rupaye ki baans ki chik aur textured wallpaper laga diya.",
-   "shot": 7
-  },
-  {
    "hi": "फर्नीचर के लिए वो सब्ज़ी मंडी गया और मुफ़्त की लकड़ी की पेटियाँ उठा लाया।",
    "cap": "Furniture ke liye wo sabzi mandi gaya aur muft ki lakdi ki petiyan utha laaya.",
    "shot": 8
-  },
-  {
-   "hi": "उन्हें जोड़कर उसने एक कमाल का बुकशेल्फ़ और स्टडी टेबल तैयार किया।",
-   "cap": "Unhein jodkar usne ek kamaal ka bookshelf aur study table taiyaar kiya.",
-   "shot": 9
-  },
-  {
-   "hi": "ज़मीन पर गद्दे और खादी कुशन रखकर कमरा किसी पहाड़ी कैफ़े जैसा लगने लगा।",
-   "cap": "Zameen par gadde aur khaadi cushion rakhkar kamra kisi pahadi cafe jaisa lagne laga.",
-   "shot": 10
   },
   {
    "hi": "चुभने वाले नंगे बल्ब को हटाकर उसने लगाई पीली वॉर्म लाइट्स और पौधे।",
@@ -94,11 +69,6 @@
    "shot": 17
   },
   {
-   "hi": "ये रील उस दोस्त को भेजो जो होटल से शैम्पू और साबुन के पाउच बैग में भर लेता है।",
-   "cap": "Ye reel us dost ko bhejo jo hotel se shampoo aur sabun ke pouch bag mein bhar leta hai.",
-   "cta": true
-  },
-  {
    "hi": "आप होते तो क्या चुनते: महंगा बोरिंग फ्लैट या सस्ती खूबसूरत बरसाती? कमेंट करो!",
    "cap": "Aap hote to kya chunte: mehenga boring flat ya sasti khoobsurat barsati? Comment karo!",
    "cta": true
@@ -134,32 +104,32 @@
   },
   {
    "text": "Budget: ₹2500 only",
-   "from": 4,
-   "to": 4,
+   "from": 2,
+   "to": 2,
    "kind": "box",
    "y": 330,
    "color": "cyan"
   },
   {
    "text": "Mandi Fruit Crates",
-   "from": 7,
-   "to": 8,
+   "from": 4,
+   "to": 4,
    "kind": "box",
    "y": 330,
    "color": "green"
   },
   {
    "text": "ASLI TWIST!",
-   "from": 12,
-   "to": 12,
+   "from": 7,
+   "to": 7,
    "kind": "big",
    "y": 360,
    "color": "red"
   },
   {
    "text": "FOLLOW",
-   "from": 16,
-   "to": 16,
+   "from": 11,
+   "to": 11,
    "kind": "big",
    "y": 360,
    "color": "yellow"
