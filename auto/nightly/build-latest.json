@@ -1,6 +1,6 @@
 {
- "finished_at": "2026-12-26T04:20:18+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51873244926",
+ "finished_at": "2026-12-26T06:11:47+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51898493054",
  "jobs": {
   "prep": "success",
   "render": "success",
@@ -8,9 +8,6 @@
   "publish": "success"
  },
  "built": [
-  "2026-12-25-a",
-  "2026-12-25-b",
-  "2026-12-25-c",
   "2026-12-26-b"
  ],
  "errors": [],
@@ -34,7 +31,7 @@
    "fail_reason": "Dec 26 preview: friend in black too dark in the first 10 s; being re-rendered, not checked yet"
   },
   "2026-12-25-b": {
-   "built_at": "2026-12-26T04:19:17+00:00",
+   "built_at": "2026-12-26T05:41:19+00:00",
    "seconds": 76.24,
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-25-b/reel.mp4",
@@ -52,8 +49,8 @@
    "approved": false
   },
   "2026-12-26-b": {
-   "built_at": "2026-12-26T04:19:17+00:00",
-   "seconds": 99.85,
+   "built_at": "2026-12-26T06:11:01+00:00",
+   "seconds": 74.85,
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-26-b/reel.mp4",
    "raw_video_url": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media/2026-12-26-b/reel.mp4",
