@@ -278,9 +278,9 @@ def build(shot, dur, fps):
         cam(n, (0.15, -0.7, 1.6), (0.15, -0.45, 1.6), (0.2, 1.5, 1.4), (0.2, 1.5, 1.42), 24)
     elif shot == 12:    # but at the station: the platform clock already reads 5:45
         platform()
-        p = who('papa'); p.place((0.5, -0.8), face=150); p.idle(1, n)
-        p.look(F(0.2), F(0.5), (1.2, 1.0, 2.9))
-        cam(n, (-0.6, -3.4, 1.4), (-0.4, -3.0, 1.45), (0.9, 0.6, 2.2), (1.0, 0.8, 2.5), 24)
+        p = who('papa'); p.place((0.5, -0.8), face=-15); p.idle(1, n, clip='talk', arms='')   # strolls in pleased, facing us
+        face_fill((0.5, -0.8, 1.6), strength=70)                                                # the bright platform end behind him darkens his face
+        cam(n, (0.0, -3.6, 1.5), (0.15, -3.1, 1.5), (0.5, -0.8, 1.25), (0.5, -0.8, 1.3), 26)
     elif shot == 13:    # the digital clock, close: 05:45
         platform()
         cam(n, (0.0, 0.6, 2.7), (0.15, 0.7, 2.75), (1.2, 1.0, 2.9), (1.2, 1.0, 2.9), 40)
