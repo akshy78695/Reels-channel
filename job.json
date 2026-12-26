@@ -1,4 +1,22 @@
-[{"name": "line03-retake",
-  "content": [{"type": "text", "text": "Full of what? Air? Look at you, dry like stockfish!",
-    "annotations": [{"type": "speech_metadata", "style": "Loud, warm, funny Nigerian mum with a strong Nigerian English accent, mocking and playfully scolding, big energy. Air is stretched long and pronounced very clearly, with the r heard"}]}],
-  "speech_config": [{"voice": "Kore"}]}]
+[
+ {
+  "name": "dwellwalk-dining-voice",
+  "content": [
+   {
+    "type": "text",
+    "text": "So... will a dining table fit in this two BHK? By the balcony? Lovely light. But sit down, and you've blocked the balcony door. Okay... next to the kitchen. Pull out the chairs, and we're ten inches short of a walkway. Hmm. Don't buy a smaller table! Swap two chairs for a bench. Same table, same spot... and now there's four feet to walk past. Wanna see your home like this, before you buy anything? Just comment: 3D.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "Natural, warm and conversational, like a real person talking to a friend, relaxed pace, not an announcer"
+     }
+    ]
+   }
+  ],
+  "speech_config": [
+   {
+    "voice": "Sulafat"
+   }
+  ]
+ }
+]
