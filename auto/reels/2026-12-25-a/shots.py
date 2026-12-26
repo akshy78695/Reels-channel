@@ -18,8 +18,8 @@ WIN = (-0.55, 1.55)      # window centre (x, z) in the back wall, 1.0 x 1.0 m
 CAST = {
     'rohan':  dict(look='man_young', clothes=['male_casualsuit04', 'shoes05'], hair='short04', tone='wheatish'),
     'vicky':  dict(look='man_young', clothes=['male_casualsuit06', 'shoes02'], hair='short01', tone='fair'),
-    'sameer': dict(look='man_young', clothes=['male_casualsuit02', 'shoes03'], hair='short03', tone='brown',
-                   colors={'male_casualsuit02': (0.5, 0.12, 0.1)}),
+    'sameer': dict(look='man_young', clothes=['male_casualsuit03', 'shoes03'], hair='short03', tone='brown',
+                   colors={'male_casualsuit03': (2.3, 2.1, 2.0)}),     # red-striped shirt, brightened: his dark top read as a silhouette
     'priya':  dict(look='woman_young', clothes=['female_casualsuit01', 'shoes06'], hair='ponytail01', tone='wheatish',
                    colors={'female_casualsuit01': (0.85, 0.6, 0.12)}),
 }
