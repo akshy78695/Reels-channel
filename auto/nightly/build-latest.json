@@ -1,6 +1,6 @@
 {
- "finished_at": "2026-12-25T02:39:31+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51698571667",
+ "finished_at": "2026-12-26T04:20:18+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/51873244926",
  "jobs": {
   "prep": "success",
   "render": "success",
@@ -8,7 +8,10 @@
   "publish": "success"
  },
  "built": [
-  "2026-12-25-b"
+  "2026-12-25-a",
+  "2026-12-25-b",
+  "2026-12-25-c",
+  "2026-12-26-b"
  ],
  "errors": [],
  "reels": {
@@ -21,7 +24,7 @@
    "approved": false
   },
   "2026-12-25-a": {
-   "built_at": "2026-12-25T02:24:36+00:00",
+   "built_at": "2026-12-26T04:19:17+00:00",
    "seconds": 82.13,
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-25-a/reel.mp4",
@@ -30,13 +33,29 @@
    "benchmark": "pass"
   },
   "2026-12-25-b": {
-   "built_at": "2026-12-25T02:38:59+00:00",
+   "built_at": "2026-12-26T04:19:17+00:00",
    "seconds": 76.24,
    "fake_voice": false,
    "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-25-b/reel.mp4",
    "raw_video_url": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media/2026-12-25-b/reel.mp4",
    "approved": false,
    "benchmark": "pass"
+  },
+  "2026-12-25-c": {
+   "built_at": "2026-12-26T04:19:17+00:00",
+   "seconds": 113.58,
+   "fake_voice": false,
+   "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-25-c/reel.mp4",
+   "raw_video_url": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media/2026-12-25-c/reel.mp4",
+   "approved": false
+  },
+  "2026-12-26-b": {
+   "built_at": "2026-12-26T04:19:17+00:00",
+   "seconds": 99.85,
+   "fake_voice": false,
+   "video_url": "https://akshy78695.github.io/Reels-channel/2026-12-26-b/reel.mp4",
+   "raw_video_url": "https://raw.githubusercontent.com/akshy78695/Reels-channel/media/2026-12-26-b/reel.mp4",
+   "approved": false
   }
  }
 }
