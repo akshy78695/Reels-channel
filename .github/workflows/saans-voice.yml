@@ -1,0 +1,25 @@
+name: Saans reel voices
+# Runs only on this branch. One free-key voice request (lite voice model, so the nightly batch keeps the main
+# model's allowance), plus one transcript check.
+on:
+  push:
+    branches: [saans-horror]
+    paths: ['auto/saans/voice/lines.json', 'auto/saans/voice/make.py']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q numpy
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python auto/saans/voice/make.py
+      - if: always()
+        run: |
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f auto/saans/voice/out && git commit -qm "Saans reel voices" && git push -q origin HEAD:saans-horror || true
