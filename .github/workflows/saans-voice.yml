@@ -22,4 +22,4 @@ jobs:
       - if: always()
         run: |
           git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f auto/saans/voice/out && git commit -qm "Saans reel voices" && git push -q origin HEAD:saans-horror || true
+          git add -f auto/saans/voice/out && git commit -qm "Saans reel voices" && git pull -q --rebase && git push -q origin HEAD:saans-horror
