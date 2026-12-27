@@ -28,7 +28,7 @@ def whisper(x, breath=.8):
         r = np.correlate(f, f, 'full')[n - 1:n + o]; r[0] *= 1.0008; a = np.zeros(o + 1); a[0] = 1; er = r[0]
         for k in range(1, o + 1): g = -(a[:k] @ r[k:0:-1]) / er; a[1:k + 1] += g * a[:k][::-1]; er *= 1 - g * g
         ex = rng.normal(size=n); z = lfilter([1], a, ex) * w; z *= e / (np.sqrt((z ** 2).mean()) + 1e-9); y[i:i + n] += z
-    y = y[:len(x)]; y = sosfilt(hp(350), y); return y * np.sqrt((x ** 2).mean()) / (np.sqrt((y ** 2).mean()) + 1e-9) * breath + sosfilt(lp(3000), x) * .22
+    y = y[:len(x)]; y = sosfilt(hp(350), y); return y * np.sqrt((x ** 2).mean()) / (np.sqrt((y ** 2).mean()) + 1e-9) * breath + sosfilt(lp(3000), x) * .34
 vo = np.zeros(N); vm = np.zeros(N)
 for k, a, b, t in CUTS:
     x = V[k][int(a * SR):int(b * SR)].copy(); x *= env(len(x), .012, .05)
@@ -75,7 +75,7 @@ n = int(.80 * SR); q = np.arange(n) / SR; sc = sum(np.sign(np.sin(2 * np.pi * np
 n = int(1.2 * SR); q = np.arange(n) / SR; put(fx, sosfilt(lp(500), noise(n)) * np.exp(-q * 6), 35.82, .25); put(fx, room(breath(.8, True, 77), .4, .2, 1500, 9), 36.65, .20)
 gate = np.interp(T, [31.05, 31.2, 31.6, 31.7], [1, .12, .12, 1]); amb *= gate
 sp = np.sqrt(sosfiltfilt(lp(4), vo ** 2 + vm ** 2).clip(0)); duck = 1 - .45 * np.clip(sp / .05, 0, 1); mono = vo * 1.35 + vm * 1.35 + (fx * duck + amb * duck)
-wide = sosfilt(hp(300), np.roll(fx + amb, int(.011 * SR))) * .25; L, R_ = mono + wide * duck, mono - wide * duck; x = np.stack([L, R_], 1); x = np.tanh(x * 1.15) / 1.05; x[int(37.9 * SR):] *= np.linspace(1, 0, N - int(37.9 * SR))[:, None]
+wide = sosfilt(hp(300), np.roll(fx + amb, int(.011 * SR))) * .25; L, R_ = mono + wide * duck, mono - wide * duck; x = np.stack([L, R_], 1); x = np.tanh(x * 1.1) / 1.32; x[int(37.9 * SR):] *= np.linspace(1, 0, N - int(37.9 * SR))[:, None]
 if __name__ == '__main__':
     p = os.environ.get('OUT', '/home/user/mix.wav'); w_ = wave.open(p, 'w'); w_.setnchannels(2); w_.setsampwidth(2); w_.setframerate(SR); w_.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()); w_.close()
     for a, b in ((0, 5), (5, 10), (10, 17), (17, 25), (25, 31), (31.2, 31.7), (31.7, 34), (34, 35), (35, 35.8), (36.3, 37.8)): s = x[int(a * SR):int(b * SR)]; print(a, b, 'rms dB', round(20 * np.log10(np.sqrt((s ** 2).mean()) + 1e-9), 1), 'peak', round(np.abs(s).max(), 2))

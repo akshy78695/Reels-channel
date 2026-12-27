@@ -7,11 +7,11 @@ from shots import TL
 END = 37.9; Y = (255, 206, 64); WH = (245, 245, 245); G = (150, 215, 225)
 # (from, to, [(words, colour)...], voice)
 CAP = [(.30, 2.05, [('Maine ', WH), ('SAANS', Y), (' rok rakhi thi', WH)]), (2.10, 2.78, [('phir bhi...', WH)]), (2.82, 4.55, [('kamre mein koi ', WH), ('saans le raha tha', Y)]),
-       (4.80, 7.05, [('Malik ne ek hi baat kahi', WH)]), (7.12, 8.02, [('Raat ko ', WH), ('LIGHT', Y), (' jaaye...', WH)]), (8.36, 9.45, [('toh ', WH), ('SAANS ROK LENA', Y)]),
+       (4.80, 7.05, [('Malik ne ek hi baat kahi thi', WH)]), (7.12, 8.02, [('Raat ko ', WH), ('LIGHT', Y), (' jaaye...', WH)]), (8.36, 9.45, [('toh ', WH), ('SAANS ROK LENA', Y)]),
        (9.62, 10.55, [('Wo ', WH), ('ANDHI', Y), (' hai', WH)]), (10.74, 12.05, [('Saans se ', WH), ('DHOONDHTI', Y), (' hai', WH)]),
-       (12.36, 13.95, [('Us shaam ', WH), ('MAA', Y), (' gaon se aayi', WH)]), (14.02, 14.98, [('Kuch ', WH), ('boli nahi', Y)]), (15.05, 16.75, [('Bas... mere paas let gayi', WH)]),
+       (12.36, 13.95, [('Us shaam ', WH), ('MAA', Y), (' gaon se aayi thi', WH)]), (14.02, 14.98, [('Kuch ', WH), ('boli nahi', Y)]), (15.05, 16.75, [('Bas... mere paas let gayi', WH)]),
        (17.05, 19.10, [('Maa ki naak ke neeche ungli rakhi', WH)]), (19.25, 21.05, [('Saans... ', WH), ('THI HI NAHI', Y)]),
-       (21.35, 23.12, [('Jo saans main sun raha tha...', WH)]), (23.20, 25.1, [('wo ', WH), ('PALANG KE NEECHE', Y), (' se thi', WH)]),
+       (21.35, 23.12, [('Aur jo saans main sun raha tha...', WH)]), (23.20, 25.1, [('wo ', WH), ('PALANG KE NEECHE', Y), (' se aa rahi thi', WH)]),
        (25.75, 26.38, [('Beta...', G)]), (26.45, 27.95, [('saans mat lena', G)]), (28.05, 29.65, [('Jo tere paas leti hai...', G)]), (29.75, 31.1, [('wo ', G), ('MAIN NAHI HOON', Y)])]
 
 
@@ -57,4 +57,4 @@ if __name__ == '__main__':
     fr, mix, out = sys.argv[1:4]; tmp = '/tmp/saans_c'; os.makedirs(tmp, exist_ok=True); os.environ['FRAMES'], os.environ['TMPF'] = fr, tmp; n = round(END * FPS)
     for f in os.listdir(tmp): os.unlink(os.path.join(tmp, f))
     with ProcessPoolExecutor(4) as ex: list(ex.map(frame, range(n), chunksize=8))
-    subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', tmp + '/%05d.jpg', '-i', mix, '-t', str(END), '-af', 'alimiter=limit=0.89:level=false', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out])
+    subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', tmp + '/%05d.jpg', '-i', mix, '-t', str(END), '-af', 'aresample=192000,alimiter=limit=0.70:level=false,aresample=48000', '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-maxrate', '5500k', '-bufsize', '11M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out])
