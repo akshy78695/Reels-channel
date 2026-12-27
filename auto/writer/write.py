@@ -142,7 +142,7 @@ def ask(model, contents, key, search=False):
         body['tools'] = [{'google_search': {}}]
     url = f'{API}/models/{model}:generateContent'
     last = ''
-    waits = [30, 60, 120, 240, 420]
+    waits = [60, 180, 420, 600, 600]
     unnamed = 0
     for attempt in range(len(waits) + 1):
         try:
@@ -172,6 +172,8 @@ def ask(model, contents, key, search=False):
                 raise DayLimit(last)            # model not open to this key: try the next model
             elif e.code not in (500, 502, 503, 504):
                 raise RuntimeError(last)
+            elif attempt >= 3:
+                raise RuntimeError(last)        # busy through 4 tries: each try may count against the small daily limit
             if attempt < len(waits):
                 w = max(waits[attempt], (quota_info(raw)[1] or 0) + 5 if e.code == 429 else 0)
                 log(f'{model}: HTTP {e.code}, waiting {w:.0f} s and trying again')
@@ -500,7 +502,9 @@ def logic_review(d, spec, models, key):
         shot = int(re.search(r'shot(\d+)_', os.path.basename(f)).group(1))
         parts.append({'text': f'Shot {shot}: ' + ' / '.join(lines.get(shot, []))})
         parts.append({'inline_data': {'mime_type': 'image/png', 'data': base64.b64encode(open(f, 'rb').read()).decode()}})
-    for m in models:
+    # cheapest model first: each free model has its own small daily request count (Dec 27: the flash models hit
+    # GenerateRequestsPerDayPerProjectPerModel-FreeTier), and the flash ones are needed for writing
+    for m in sorted(models, key=lambda m: 'lite' not in m):
         try:
             text = ask(m, [{'role': 'user', 'parts': parts}], key)
             j = json.loads(re.search(r'\{.*\}', text, re.S).group(0))
