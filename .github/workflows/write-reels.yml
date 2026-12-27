@@ -1,11 +1,12 @@
-# Nightly: writes the day's 3 reels with Gemini (free tier), checks every shot renders, commits them to main,
+# Nightly: writes the next morning's 3 reels with Gemini (free tier), checks every shot renders, commits them to main,
 # then starts "Build reels". Runs inside GitHub, so no outside session needs to push to this repository.
 # Nothing is posted from here: posting waits for the user's approval of each reel.
 name: Write nightly reels
 
 on:
   schedule:
-    - cron: '47 19 * * *'     # 1:17 AM India time
+    - cron: '0 16 * * *'      # 9:30 PM India time: writes the next morning's 3 reels (GitHub often starts it hours late)
+    - cron: '47 19 * * *'     # 1:17 AM India time: a second try for any slot the 9:30 PM run couldn't write
   workflow_dispatch:
     inputs:
       date:

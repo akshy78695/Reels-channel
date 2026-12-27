@@ -3,8 +3,9 @@
 3 reels a day, made and posted for free, each one waiting for the user's OK.
 
 ```
-01:17 IST  GitHub Actions "Write nightly reels": Gemini (free tier) writes 3 reels (script, scenes, captions,
+21:30 IST  GitHub Actions "Write nightly reels": Gemini (free tier) writes the next morning's 3 reels (script, scenes, captions,
            titles), checks every shot renders, commits auto/reels/<date>-a|b|c, report in auto/nightly/
+01:17 IST  the same workflow again: a second try for any slot the 21:30 run couldn't write (Gemini busy or limited)
            GitHub Actions "Build reels": Gemini voice (Kore, checked for spoken English notes) -> timing -> every shot rendered in
            parallel in Blender -> captions, sound, cover -> media branch (GitHub Pages)
 08:15 IST  Claude posts the 3 previews in chat and asks to post them

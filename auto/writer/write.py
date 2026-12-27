@@ -103,7 +103,9 @@ def pick_models(key):
         return ['gemini-pro-latest', 'gemini-flash-latest']
     pro = sorted([n for n in names if 'pro' in n], key=lambda n: (ver(n), 'preview' not in n), reverse=True)
     flash = sorted([n for n in names if 'flash' in n], key=lambda n: (ver(n), 'preview' not in n), reverse=True)
-    out = pro[:2] + flash[:2]
+    if os.environ.get('GEMINI_KEY_USED') == 'free':
+        pro = []                          # the free tier allows 0 pro requests (Dec 27: gemini-3.1-pro limit 0)
+    out = pro[:2] + flash[:3]
     return out or names[:3]
 
 
@@ -111,36 +113,63 @@ class DayLimit(Exception):
     pass
 
 
+def quota_info(raw):
+    """From a 429 body: the limits it names (e.g. GenerateRequestsPerMinutePerProjectPerModel-FreeTier) and the wait
+    Google asks for, in seconds. Logged in full so the next failure says exactly which limit was hit."""
+    ids, wait = [], None
+    try:
+        for d in json.loads(raw).get('error', {}).get('details', []):
+            t = d.get('@type', '')
+            if t.endswith('QuotaFailure'):
+                ids += [v.get('quotaId', '') for v in d.get('violations', [])]
+            elif t.endswith('RetryInfo'):
+                m = re.match(r'([\d.]+)s', d.get('retryDelay', ''))
+                wait = float(m.group(1)) if m else None
+    except Exception:
+        pass
+    return ids, wait
+
+
 def ask(model, contents, key, search=False):
+    """One answer from a model. Google's free tier often answers 503 (too busy) at US busy hours and 429 for a
+    per-minute limit: both are waited out with growing pauses, up to about 25 minutes per model. A per-day limit,
+    or a model this key can't use, raises DayLimit so the next model is tried."""
     body = {'contents': contents,
             'generationConfig': {'temperature': 0.9, 'maxOutputTokens': 65536}}
     if search:
         body['tools'] = [{'google_search': {}}]
     url = f'{API}/models/{model}:generateContent'
     last = ''
-    for attempt in range(4):
+    waits = [30, 60, 120, 240, 420, 600]
+    for attempt in range(len(waits) + 1):
         try:
             res = http('POST', url, key, body)
             parts = res['candidates'][0]['content']['parts']
             return ''.join(p.get('text', '') for p in parts if not p.get('thought'))
         except urllib.error.HTTPError as e:
-            msg = e.read().decode('utf8', 'replace')[:500]
-            last = f'HTTP {e.code} {msg}'
+            raw = e.read().decode('utf8', 'replace')
+            last = f'HTTP {e.code} {raw[:300]}'
             if e.code == 400 and search:
                 log('search tool refused, trying without it'); body.pop('tools', None); search = False; continue
             if e.code == 429:
-                if 'per day' in msg.lower() or 'perday' in msg.lower().replace('_', '') or 'limit: 0' in msg:
+                ids, wait = quota_info(raw)
+                log(f'{model}: limit hit: {", ".join(ids) or "not named"}; Google asks to wait {wait} s')
+                if any('PerDay' in i for i in ids) and not any('PerMinute' in i for i in ids) or 'limit: 0' in raw:
                     raise DayLimit(last)
-                time.sleep(40 * (attempt + 1)); continue
-            if e.code in (404, 403):
+                if wait and wait > 900:                    # a long wait means a day limit even if not named
+                    raise DayLimit(last)
+            elif e.code in (404, 403):
                 raise DayLimit(last)            # model not open to this key: try the next model
-            if e.code in (500, 502, 503, 504):
-                time.sleep(20); continue
-            raise RuntimeError(last)
+            elif e.code not in (500, 502, 503, 504):
+                raise RuntimeError(last)
+            if attempt < len(waits):
+                w = max(waits[attempt], (quota_info(raw)[1] or 0) + 5 if e.code == 429 else 0)
+                log(f'{model}: HTTP {e.code}, waiting {w:.0f} s and trying again')
+                time.sleep(w)
         except (KeyError, IndexError):
             last = 'empty answer'; time.sleep(5)
         except (urllib.error.URLError, TimeoutError) as e:
-            last = str(e); time.sleep(15)
+            last = str(e); time.sleep(30)
     raise RuntimeError(last)
 
 
@@ -534,7 +563,10 @@ def write_one(rid, slot, date, others, models, key, stills):
 def main():
     key = os.environ.get('GEMINI_API_KEY')
     ist = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
-    date = arg('--date') or ist.strftime('%Y-%m-%d')
+    # an evening run (6 PM or later in India) writes for the next morning's preview; the 1:17 AM run writes for
+    # today and only fills the slots the evening run couldn't (written reels are kept as they are)
+    date = arg('--date') or (ist + datetime.timedelta(days=1 if ist.hour >= 18 else 0)).strftime('%Y-%m-%d')
+    t0 = time.time()
     only = (arg('--only') or 'a,b,c').split(',')
     stills = '--no-stills' not in sys.argv
     os.makedirs(NIGHTLY, exist_ok=True)
@@ -552,6 +584,9 @@ def main():
             rid = f'{date}-{s}'
             if os.path.isfile(os.path.join(REELS, rid, 'reel.json')):
                 report['skipped'].append(rid); log(rid, 'already written, kept as is'); continue
+            if time.time() - t0 > 210 * 60:              # stay inside the job's 300 minutes so this report is saved
+                report['failed'].append({'id': rid, 'reason': 'out of time this run (Gemini kept us waiting); the next run tries it'})
+                log(f'::error::{rid}: out of time this run'); continue
             spec, why = write_one(rid, s, date, '; '.join(others), models, key, stills)
             if spec:
                 report['written'].append({'id': rid, 'title': spec.get('title'),

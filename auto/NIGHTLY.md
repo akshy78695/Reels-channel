@@ -1,7 +1,7 @@
 # Nightly reel writing
 
-Each night the GitHub workflow "Write nightly reels" (`writer/write.py`, 1:17 AM India time) writes **3 new
-reels** for the day with Gemini, following this file and `writer-notes.md`, and checks every shot renders.
+Each night the GitHub workflow "Write nightly reels" (`writer/write.py`, 9:30 PM India time, with a second try at
+1:17 AM for any slot it couldn't write) writes **3 new reels** for the next day with Gemini, following this file and `writer-notes.md`, and checks every shot renders.
 A Claude session can also write or fix a reel by hand with the same rules. GitHub Actions then builds them for free
 (voice, 3D render, captions, sound) and puts the videos on the `media` branch. Nothing is posted until
 the user approves each reel in chat (see `APPROVE.md`).
