@@ -1,14 +1,16 @@
 """Shots of the "Saans" test. python shots.py SHOT FIRST LAST STEP OUTDIR  (frames count from 0 inside each shot, 24 a second)"""
 import os, sys, math, time, random
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', 'lib')]
-import bpy, numpy as np
-from mathutils import Vector, Matrix, Quaternion, Euler
+try: import bpy
+except ImportError: bpy = None
+import numpy as np
+if bpy: from mathutils import Vector, Matrix, Quaternion, Euler
 B = 'mixamorig:'; FPS = 24
 # name: (start, end) in seconds on the reel's clock
-TL = [('s1', 0, 4.6), ('s2', 4.6, 9.5), ('s3', 9.5, 10.6), ('s4', 10.6, 12.1), ('s5', 12.1, 16.8), ('s6', 16.8, 21.1), ('s7', 21.1, 25.2), ('s8', 25.2, 31.2), ('s9', 31.2, 35.5)]
+TL = [('s1', 0, 4.6), ('s2', 4.6, 9.5), ('s3', 9.5, 10.6), ('s4', 10.6, 12.1), ('s5', 12.1, 16.8), ('s6', 16.8, 21.1), ('s7', 21.1, 25.2), ('s8', 25.2, 31.2), ('s9', 31.2, 35.8)]
 LEN = {n: round(b * FPS) - round(a * FPS) for n, a, b in TL}
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(max(0.0, min(1.0, (x - a) / (b - a))))
-D = bpy.data
+D = bpy.data if bpy else None
 
 
 class P:
@@ -159,7 +161,14 @@ def s8(S, f, t):
     m.ex(eye_closure=min(1, bl), eye_opened_up=1.0 + .25 * up_, eyebrows_inner_up=1.1 + trem * .3, eyebrows_up=.3); m.reset(); spin(m, 'Head', 1.2 * math.sin(t * 11) * .3 + 3 * up_, (0, 1, 0)); drift(S['m'], t, ((-.05, 1.31, .18), .03 * math.sin(t * 4.2)))
 
 
-def s9_setup(S): S['ma'].hide(); S['sc'].view_settings.exposure = .55; S['moon'].data.energy = 2.6; light('AREA', 'key', .5, (.55, .72, 1), (-.75, .95, 1.35), (.40, 1.40, .75), size=.25); light('AREA', 'rim', .5, (.4, .6, 1), (.9, 1.85, 1.3), (.42, 1.40, .75), size=.2); S['m'] = dust(90, (-.2, .4, 1.1, 1.7, .75, 1.1), r=(.0003, .0008))
+def old_teeth(p):
+    """Long-dead teeth: yellow-brown, uneven stains, dark gums."""
+    o = next(k for k in p.kids if 'teeth' in k.name); m = o.data.materials[0]; nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); src = b.inputs['Base Color'].links[0].from_socket
+    n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 130; n.inputs['Detail'].default_value = 5; tc = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'], n.inputs['Vector']); r = nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .36; r.color_ramp.elements[0].color = (.10, .055, .025, 1); r.color_ramp.elements[1].position = .66; r.color_ramp.elements[1].color = (.62, .47, .27, 1); nt.links.new(n.outputs['Fac'], r.inputs[0])
+    x = nt.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; nt.links.new(src, x.inputs[6]); nt.links.new(r.outputs[0], x.inputs[7]); nt.links.new(x.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .22
+
+
+def s9_setup(S): old_teeth(S['th']); S['ma'].hide(); S['sc'].view_settings.exposure = .55; S['moon'].data.energy = 2.6; light('AREA', 'key', .5, (.55, .72, 1), (-.75, .95, 1.35), (.40, 1.40, .75), size=.25); light('AREA', 'rim', .5, (.4, .6, 1), (.9, 1.85, 1.3), (.42, 1.40, .75), size=.2); S['m'] = dust(90, (-.2, .4, 1.1, 1.7, .75, 1.1), r=(.0003, .0008))
 def s9(S, f, t):
     h = S['th']; h.reset(); a = 48 * sm(.55, .74, t) + 7 * sm(.74, 1.02, t) + 52 * sm(1.10, 1.30, t) + 8 * sm(1.3, 1.6, t) + 52 * sm(1.68, 2.15, t); jit = 1.6 * math.sin(t * 60) * (math.exp(-((t - .74) / .07) ** 2) + math.exp(-((t - 1.3) / .07) ** 2)); a = -(a + jit)
     lun = sm(3.95, 4.24, t); st = sm(3.55, 4.15, t); h.rig.data.bones[B + 'Head'].inherit_scale = 'NONE'

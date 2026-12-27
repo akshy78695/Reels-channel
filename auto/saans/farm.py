@@ -3,7 +3,7 @@ import json, os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__)); part, n = int(sys.argv[1]), int(sys.argv[2]); J = json.load(open(os.path.join(here, 'render.json'))); sys.path.insert(0, here)
 import re
 TL = eval(re.search(r'TL = (\[.*\])', open(os.path.join(here, 'shots.py')).read()).group(1)); LEN = {k: round(b * 24) - round(a * 24) for k, a, b in TL}
-al = [(s, f) for s in J['shots'] for f in range(LEN[s])]
+al = [(s, f) for s in J['shots'] for f in range(*J.get('frames', {}).get(s, [0, LEN[s]]))]
 mine = {}
 for i, (s, f) in enumerate(al):
     if i % n == part: mine.setdefault(s, []).append(f)
