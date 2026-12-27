@@ -519,7 +519,9 @@ def write_one(rid, slot, date, others, models, key, stills):
             except RuntimeError as e:
                 log(f'::warning::{m} failed: {str(e)[:200]}')
         if text is None:
-            return None, 'Gemini gave no answer (free daily limit used up, or the key is missing or wrong)'
+            shutil.rmtree(d, ignore_errors=True)     # a draft that failed its checks in an earlier round must not stay
+            return None, ('Gemini gave no answer: its free models were busy or refused the request '
+                          '(see the log for the limit Google named)')
         files = parse(text)
         missing = [f for f in FILES if f not in files]
         err = [f'missing file {f}' for f in missing]

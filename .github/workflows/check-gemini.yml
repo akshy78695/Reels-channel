@@ -8,6 +8,10 @@ on:
         description: 'Text models to try, space separated'
         required: false
         default: 'gemini-flash-latest gemini-flash-lite-latest'
+      sizes:
+        description: 'Also try bigger requests (writer-sized), to see whether request size is what a 429 limits'
+        type: boolean
+        default: false
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -40,6 +44,30 @@ jobs:
           "
           done
           exit 0
+      - name: Writer-sized requests
+        if: inputs.sizes
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          key = os.environ['GEMINI_API_KEY']
+          def try_(model, chars, maxout):
+              text = ('Ek Tha Kissa reel notes. ' * (chars // 25 + 1))[:chars] + ' Reply with the word ok.'
+              body = {'contents': [{'parts': [{'text': text}]}]}
+              if maxout: body['generationConfig'] = {'maxOutputTokens': maxout}
+              req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+                                           json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
+              try:
+                  r = json.loads(urllib.request.urlopen(req, timeout=300).read())
+                  print(f'{model} {chars} chars, maxOutputTokens {maxout}: 200, input tokens', r.get('usageMetadata', {}).get('promptTokenCount'))
+              except urllib.error.HTTPError as e:
+                  b = e.read().decode('utf8', 'replace')
+                  print(f'{model} {chars} chars, maxOutputTokens {maxout}: HTTP {e.code}', b[:400].replace(chr(10), ' '))
+          for m in os.environ['MODELS'].split():
+              for chars, maxout in ((200, 65536), (40000, None), (85000, None), (85000, 65536)):
+                  try_(m, chars, maxout)
+          PY
+        env:
+          MODELS: ${{ inputs.models || 'gemini-flash-latest' }}
       - name: One short voice line with it
         if: inputs.models == ''
         run: |
