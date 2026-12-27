@@ -134,15 +134,16 @@ def quota_info(raw):
 
 def ask(model, contents, key, search=False):
     """One answer from a model. Google's free tier often answers 503 (too busy) at US busy hours and 429 for a
-    per-minute limit: both are waited out with growing pauses, up to about 25 minutes per model. A per-day limit,
-    or a model this key can't use, raises DayLimit so the next model is tried."""
+    per-minute limit: both are waited out with growing pauses, up to about 15 minutes per model (3 tries for a 429
+    that names no limit). A per-day limit, or a model this key can't use, raises DayLimit so the next model is tried."""
     body = {'contents': contents,
             'generationConfig': {'temperature': 0.9, 'maxOutputTokens': 65536}}
     if search:
         body['tools'] = [{'google_search': {}}]
     url = f'{API}/models/{model}:generateContent'
     last = ''
-    waits = [30, 60, 120, 240, 420, 600]
+    waits = [30, 60, 120, 240, 420]
+    unnamed = 0
     for attempt in range(len(waits) + 1):
         try:
             res = http('POST', url, key, body)
@@ -160,6 +161,13 @@ def ask(model, contents, key, search=False):
                     raise DayLimit(last)
                 if wait and wait > 900:                    # a long wait means a day limit even if not named
                     raise DayLimit(last)
+                if not ids:
+                    # Dec 27: with no limit named, the free flash models refused every writer-sized request for
+                    # hours while tiny ones passed (Google throttling the free tier). Don't spend the night on it:
+                    # after 3 tries, drop this model for the rest of the run so the next one (flash-lite last) is used.
+                    unnamed += 1
+                    if unnamed >= 3:
+                        raise DayLimit(last)
             elif e.code in (404, 403):
                 raise DayLimit(last)            # model not open to this key: try the next model
             elif e.code not in (500, 502, 503, 504):
@@ -520,6 +528,8 @@ def write_one(rid, slot, date, others, models, key, stills):
                 log(f'::warning::{m} unavailable today: {str(e)[:200]}'); models.remove(m)
             except RuntimeError as e:
                 log(f'::warning::{m} failed: {str(e)[:200]}')
+                if 'HTTP 503' in str(e) or 'HTTP 429' in str(e) or 'timed out' in str(e):
+                    models.remove(m)                 # busy all through its retries: don't make the next reels wait on it
         if text is None:
             shutil.rmtree(d, ignore_errors=True)     # a draft that failed its checks in an earlier round must not stay
             return None, ('Gemini gave no answer: its free models were busy or refused the request '
