@@ -1,0 +1,26 @@
+name: Saans full-size skins
+# Runs only on this branch: takes the full-size MakeHuman skins (CC0) the close-ups need.
+on:
+  push:
+    branches: [saans-horror]
+    paths: ['.github/workflows/saans-skins.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd /tmp
+          for h in files files2; do curl -fsSL --retry 3 -o sys.zip https://$h.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip && break; done
+          unzip -q sys.zip -d sys
+          D=$GITHUB_WORKSPACE/auto/saans/skins; mkdir -p $D
+          for s in young_asian_male middleage_asian_female old_asian_female old_caucasian_female young_caucasian_male; do cp -r $(find sys -type d -name $s | head -1) $D/; done
+          file $D/*/*.png; du -sh $D; find sys -path '*eyes*' | head -40; find sys -path '*hair*' -name '*.png' | xargs file
+          mkdir -p $D/hair; for h in long01 braid01 short02 short04; do cp -r $(find sys -type d -name $h | head -1) $D/hair/; done
+          cp -r $(find sys -type d -name eyes | head -1) $D/eyes
+      - run: |
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f auto/saans/skins && git commit -qm "Full-size CC0 skins for the close-ups" && git pull -q --rebase && git push -q origin HEAD:saans-horror
