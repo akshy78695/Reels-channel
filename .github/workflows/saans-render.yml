@@ -1,0 +1,38 @@
+name: Saans render
+# Runs only on this branch: renders the shots listed in auto/saans/render.json on the free machines and stores the frames on saans-frames.
+on:
+  push:
+    branches: [saans-horror]
+    paths: ['auto/saans/render.json']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: saans-set, path: set}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: bash .github/scripts/apt.sh libgl1 libegl1 libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3
+      - run: pip install -q bpy==5.3.1 numpy scipy
+      - run: MASTER=$PWD/set/master.blend python auto/saans/farm.py ${{ matrix.part }} 15 | grep --line-buffered -E "^FRAME|rror"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'part-${{ matrix.part }}', path: out/*.png, retention-days: 2}
+  join:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: f, pattern: 'part-*', merge-multiple: true}
+      - run: |
+          cd f && ls | wc -l && git init -q -b saans-frames && git config user.name "reels-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Saans frames, run ${{ github.run_number }}" && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:saans-frames-${{ github.run_number }}
