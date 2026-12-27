@@ -1,25 +1,28 @@
 {
  "date": "2026-12-27",
- "started_at": "2026-12-27T03:00:47+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52047663864",
+ "started_at": "2026-12-27T05:49:56+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52064916215",
  "written": [],
- "skipped": [
-  "2026-12-27-a"
- ],
+ "skipped": [],
  "failed": [
   {
+   "id": "2026-12-27-a",
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 2: Poor camera framing on torso and insufficient front lighting. (fix: Re-frame to a medium shot and increase key lighting on the character.); shot 3: Set built from plain primitive blocks with empty background. (fix: Add architectural textures, background elements, and environmental props.); shot 6: Character body clips heavily through the mattress and bed frame. (fix: Adjust seating alignme"
+  },
+  {
    "id": "2026-12-27-b",
-   "reason": "Gemini gave no answer (free daily limit used up, or the key is missing or wrong)"
+   "reason": "Gemini gave no answer: its free models were busy or refused the request (see the log for the limit Google named)"
   },
   {
    "id": "2026-12-27-c",
-   "reason": "Gemini gave no answer (free daily limit used up, or the key is missing or wrong)"
+   "reason": "Gemini gave no answer: its free models were busy or refused the request (see the log for the limit Google named)"
   }
  ],
  "models": [
   "gemini-3.8-flash",
   "gemini-3.7-flash",
-  "gemini-3.6-flash"
+  "gemini-3.6-flash",
+  "gemini-flash-lite-latest"
  ],
- "finished_at": "2026-12-27T05:27:54+00:00"
+ "finished_at": "2026-12-27T06:53:57+00:00"
 }
