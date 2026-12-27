@@ -103,9 +103,11 @@ def pick_models(key):
         return ['gemini-pro-latest', 'gemini-flash-latest']
     pro = sorted([n for n in names if 'pro' in n], key=lambda n: (ver(n), 'preview' not in n), reverse=True)
     flash = sorted([n for n in names if 'flash' in n], key=lambda n: (ver(n), 'preview' not in n), reverse=True)
+    lite = []
     if os.environ.get('GEMINI_KEY_USED') == 'free':
         pro = []                          # the free tier allows 0 pro requests (Dec 27: gemini-3.1-pro limit 0)
-    out = pro[:2] + flash[:3]
+        lite = ['gemini-flash-lite-latest']   # last resort when every flash model is busy or refusing (Dec 27)
+    out = pro[:2] + flash[:3] + lite
     return out or names[:3]
 
 
