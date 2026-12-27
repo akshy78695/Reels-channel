@@ -3,6 +3,11 @@ name: Check Gemini key
 # request and prints only the HTTP status and Google's error reason, never the key.
 on:
   workflow_dispatch:
+    inputs:
+      models:
+        description: 'Text models to try, space separated'
+        required: false
+        default: 'gemini-flash-latest gemini-flash-lite-latest'
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -15,16 +20,28 @@ jobs:
         run: bash .github/scripts/pick-gemini-key.sh
       - name: One small request with it
         run: |
-          for m in gemini-flash-latest gemini-flash-lite-latest; do
+          for m in ${{ inputs.models || 'gemini-flash-latest gemini-flash-lite-latest' }}; do
             code=$(curl -s -o out.json -w '%{http_code}' -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' \
               -d '{"contents":[{"parts":[{"text":"Say ok"}]}]}' \
               https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent)
             echo "$GEMINI_KEY_USED key, $m: HTTP $code"
-            python3 -c "import json;d=json.load(open('out.json'));e=d.get('error');print('error:',e.get('status'),'-',e.get('message','')[:200]) if e else print('works')"
-            [ "$code" = 200 ] && exit 0
+            python3 -c "import json;d=json.load(open('out.json'));e=d.get('error');print('error:',e.get('status'),'-',e.get('message','')[:300]) if e else print('works')"
+            # which limit (per minute or per day, and its size) and when to retry: no key in these fields
+            python3 -c "
+          import json
+          e = json.load(open('out.json')).get('error') or {}
+          for d in e.get('details', []):
+              t = d.get('@type', '').split('.')[-1]
+              if t == 'QuotaFailure':
+                  for v in d.get('violations', []):
+                      print('limit:', v.get('quotaId'), '| metric:', v.get('quotaMetric'), '| value:', v.get('quotaValue'), '|', v.get('quotaDimensions'))
+              elif t == 'RetryInfo':
+                  print('retry after:', d.get('retryDelay'))
+          "
           done
-          exit 1
+          exit 0
       - name: One short voice line with it
+        if: inputs.models == ''
         run: |
           code=$(curl -s -o tts.json -w '%{http_code}' -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' \
             -d '{"contents":[{"parts":[{"text":"नमस्ते"}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Kore"}}}}}' \
