@@ -291,8 +291,17 @@ def city_api():
     return '\n\n'.join(out)
 
 
+def cast_for(date, slot):
+    """Which young man and which man in his 40s lead this reel: they rotate across the night's slots and days."""
+    k = (datetime.date.fromisoformat(date).toordinal() + 'abc'.index(slot)) % 3
+    return ['young', 'young_b', 'young_c'][k], ['father', 'uncle', 'boss'][(k + 1) % 3]
+
+
 def prompt(rid, slot, date, others):
     kind, kind_text, voice = kinds_for(date)[slot]
+    lead, elder = cast_for(date, slot)
+    cast_note = (f"the young man is S.cast('{lead}') and the man in his 40s is S.cast('{elder}'); other characters "
+                 f"use any other CAST keys (each key once).")
     music = '\n'.join(l for l in read(os.path.join(LIB, 'music.py')).splitlines() if l.strip().startswith('def '))
     return f"""You write one short animated reel for "Ek Tha Kissa", a Hindi/Hinglish story Shorts channel
 (YouTube Shorts + Instagram Reels @ek.tha.kissa). Adults watch it. It is built by code: you write the files,
@@ -374,8 +383,11 @@ materials pbr(), real 3D models prop() and real skies sky(). Use these for every
   People only with S.cast(key) (one CAST key per character for the whole reel, keep the same key and name in
   every shot), placed with S.stand / S.sit (seat spots only) / S.walk to a spot, moved with S.talk / S.idle /
   S.look / S.turn; use the young man ('young') and the man in his 40s ('father') most. Use p.reach() only to a
-  point in front of the person within arm's length. Every shot ends its setup with S.camera(n, kind, people...)
-  ('close' for reactions, 'two' for conversations, 'wide' to show the place). Key everything over frames 1..n by
+  point in front of the person within arm's length. Every shot ends its setup with S.camera(n, kind, people...):
+  whoever is speaking is framed 'close' (waist-up) or 'over' (over the listener's shoulder onto the speaker),
+  reactions and punchlines 'face' (chest-up), 'two' only when both act together, and 'wide' only for the first
+  shot in a new place. At least two thirds of the shots are 'close', 'face' or 'over'.
+  Cast for this reel (so the three nightly reels don't all star the same man): {cast_note} Key everything over frames 1..n by
   fractions of n. Only use functions that exist in sets.py, toon.py, city.py and people.py with their exact names.
 - Horror: follow the horror look in the channel notes (diya amber vs moonlit blue, glowing eyes made with an
   emis() material, dust, slow push-ins, 2-3 s shots).

@@ -629,9 +629,8 @@ def building(origin, floors=7, bays=5, bay_w=3.2, depth=9.0, floor_h=3.0, color=
     return root
 
 
-SHOP_NAMES = ['PATEL KIRANA STORES', 'RAJU XEROX & STD', 'MUMBAI CHAI CENTRE', 'NEW STAR TAILORS',
-              'SHAH MOBILE REPAIR', 'JOSHI SWEETS', 'BOMBAY OPTICIANS', 'ANAND HAIR SALOON', 'KUMAR ELECTRICALS',
-              'FRESH FRUIT MART', 'DESAI MEDICAL', 'MAHESH VADA PAV']
+SHOP_NAMES = ['KIRANA', 'XEROX', 'CHAI', 'TAILOR', 'MOBILE', 'SWEETS', 'OPTICAL', 'SALOON', 'ELECTRIC',
+              'FRUITS', 'MEDICAL', 'VADA PAV']      # one short word each: long names were unreadable at reel size
 
 
 def _packet_mats():
@@ -749,7 +748,7 @@ def shop_front(ox, oy, W, bays, bay_w, floor_h, rnd, seed, add, trim):
                 simple(f'sign{sign_cols.index(sc)}', sc, 0.5, emit=0.6, emit_col=sc), bevel=0.01, outline=0))
         tc = (0.05, 0.05, 0.05) if sum(sc) > 2.0 else (1, 1, 1)
         nm = names[k % len(names)]
-        add(label(f'b{seed}_st{k}', nm, (x, oy - 0.34, floor_h - 0.02), min(0.34, (bay_w - 0.5) / (0.62 * len(nm))), tc,
+        add(label(f'b{seed}_st{k}', nm, (x, oy - 0.34, floor_h - 0.02), min(0.42, (bay_w - 0.5) / (0.62 * len(nm))), tc,
                   emit=0.8 if tc[0] > 0.5 else 0.0))
         add(box(f'b{seed}_awn{k}', (x, oy - 0.85, floor_h - 0.5), (bay_w - 0.1, 1.0, 0.03),
                 simple(f'awn{k % 3}', [(0.25, 0.4, 0.55), (0.6, 0.15, 0.1), (0.3, 0.3, 0.3)][k % 3], 0.5, 0.4),

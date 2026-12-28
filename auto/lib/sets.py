@@ -14,7 +14,8 @@ height, and the people's arms are posed so they never go into the body.
         S.sit(a, 'sofa_l', 1, n, talk=True)             # sits at the sofa's real seat height, hands safe
         S.stand(b, 'door'); S.walk(b, 1, int(n * 0.6), 'centre'); S.talk(b, int(n * 0.6), n)
         S.look(a, 1, int(n * 0.3), b)                    # a turns his head to b (never past the shoulder)
-        S.camera(n, 'two', a, b)                         # framing: 'wide', 'two', 'close', 'over' (+ push)
+        S.camera(n, 'over', b, a)                        # framing: 'close' (speaker, waist-up), 'face', 'over',
+                                                         # 'two', 'wide' (only to open a scene)
 
 Sets (each takes time='day'|'evening'|'night', seed=0..9 for small changes, and returns a Set):
     living_room(), bedroom(hostel=False), kitchen(), shop(kind='kirana'|'medical'|'sweets'), office(),
@@ -23,7 +24,7 @@ S.spots lists the named places in that set (print(S.spots) shows them). Standing
 seat spots ('sofa_l', 'bed', 'chair', ...) are only for S.sit().
 S.put(model, spot_or_xy, rot=0, height=None): add a real model (city.py prop names) standing on whatever surface
 is under that point (a table top, a counter, the floor). Never set its height above a surface yourself.
-S.cast(key, name=None, style='real'): keys in CAST (young, young_b, young_c, father, uncle, boss, mother,
+S.cast(key, name=None, style='real'): keys in CAST (MakeHuman's short04 is the hair that reads as real hair) (young, young_b, young_c, father, uncle, boss, mother,
 young_woman, aunty, grandpa, grandma). Two people in one reel never share a key.
 """
 import math, random
@@ -37,20 +38,20 @@ import city as _city
 T = {'day': 'day', 'evening': 'evening', 'night': 'night'}
 
 CAST = {
-    'young':       dict(look='man_young', clothes=['male_casualsuit03', 'shoes02'], hair='short02', tone='wheatish'),
+    'young':       dict(look='man_young', clothes=['male_casualsuit03', 'shoes02'], hair='short04', tone='wheatish'),
     'young_b':     dict(look='man_young', clothes=['male_casualsuit05', 'shoes05'], hair='short04', tone='brown',
                         colors={'male_casualsuit05': (0.55, 0.15, 0.12)},
                         shape=dict(age=0.45, weight=0.72, muscle=0.35, height=0.38,
                                    race={'asian': 0.55, 'caucasian': 0.2, 'african': 0.25})),
-    'young_c':     dict(look='man_young', clothes=['male_casualsuit06', 'shoes01'], hair='short01', tone='fair',
+    'young_c':     dict(look='man_young', clothes=['male_casualsuit06', 'shoes01'], hair='short04', tone='fair',
                         colors={'male_casualsuit06': (0.15, 0.35, 0.3)},
                         shape=dict(age=0.52, weight=0.35, muscle=0.6, height=0.64,
                                    race={'asian': 0.2, 'caucasian': 0.65, 'african': 0.15})),
-    'father':      dict(look='man_middle', clothes=['male_casualsuit01', 'shoes03'], hair='short01', tone='brown',
+    'father':      dict(look='man_middle', clothes=['male_casualsuit01', 'shoes03'], hair='short04', tone='brown',
                         facial='moustache'),
     'uncle':       dict(look='man_middle', outfit='kurta_pyjama', outfit_color=(0.86, 0.8, 0.62), hair='short04',
                         tone='wheatish', facial='beard', shape=dict(age=0.8, weight=0.75, height=0.4)),
-    'boss':        dict(look='man_middle', clothes=['male_elegantsuit01', 'shoes02'], hair='short03', tone='wheatish',
+    'boss':        dict(look='man_middle', clothes=['male_elegantsuit01', 'shoes02'], hair='short04', tone='wheatish',
                         shape=dict(weight=0.55, muscle=0.55, height=0.62, race={'asian': 0.25, 'caucasian': 0.6, 'african': 0.15})),
     'mother':      dict(look='woman_middle', outfit='saree', outfit_color=(0.72, 0.18, 0.2), hair='braid01',
                         tone='wheatish'),
@@ -88,6 +89,54 @@ def _paint(name, col, rough=0.5, metal=0.0):
     b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
     MATS[key] = m
     return m
+
+
+def _wall(name, col):
+    """Fresh emulsion paint: an even warm colour with a faint roller texture (not grey concrete)."""
+    key = f'set_wall_{name}'
+    if key in MATS:
+        return MATS[key]
+    m = bpy.data.materials.new(key); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0; nz.inputs['Detail'].default_value = 6
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
+    mx.inputs[6].default_value = (*col, 1); mx.inputs[7].default_value = (col[0] * 0.92, col[1] * 0.92, col[2] * 0.92, 1)
+    nt.links.new(nz.outputs['Fac'], mx.inputs['Factor']); nt.links.new(mx.outputs[2], b.inputs['Base Color'])
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.05
+    nz2 = nt.nodes.new('ShaderNodeTexNoise'); nz2.inputs['Scale'].default_value = 180
+    nt.links.new(nz2.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = 0.85
+    MATS[key] = m
+    return m
+
+
+PICTURES = ['aerial_beach_01', 'aerial_grass_rock', 'forest_leaves_02', 'aerial_rocks_02', 'coast_sand_rocks_02']
+
+
+def _picture(name, loc, w, h, axis='y', seed=0):
+    """A framed picture on a wall: a wooden frame round a photo (a beach, a hillside, leaves) facing into the room.
+    axis 'y': on a wall along X (back wall, faces -Y); '+x' / '-x': on the right / left wall."""
+    fr = _m('picframe', 'dark_wood', 0.6, (0.75, 0.6, 0.45))
+    tex = PICTURES[seed % len(PICTURES)]
+    photo = pbr(tex, max(w, h) * 1.1, (1.05, 1.0, 0.95), name=f'set_pic_{tex}')
+    x, y, z = loc; t = 0.04
+    if axis == 'fy':                       # the front wall: faces +Y, into the room
+        _b(f'{name}_photo', (x, y + 0.012, z), (w - 0.06, 0.01, h - 0.06), photo, bevel=0)
+        for nm, c, sz in (('t', (x, y + 0.02, z + h / 2 - t / 2), (w, 0.03, t)), ('b', (x, y + 0.02, z - h / 2 + t / 2), (w, 0.03, t)),
+                          ('l', (x - w / 2 + t / 2, y + 0.02, z), (t, 0.03, h)), ('r', (x + w / 2 - t / 2, y + 0.02, z), (t, 0.03, h))):
+            _b(f'{name}_f{nm}', c, sz, fr)
+        return
+    if axis == 'y':
+        _b(f'{name}_photo', (x, y - 0.012, z), (w - 0.06, 0.01, h - 0.06), photo, bevel=0)
+        for nm, c, sz in (('t', (x, y - 0.02, z + h / 2 - t / 2), (w, 0.03, t)), ('b', (x, y - 0.02, z - h / 2 + t / 2), (w, 0.03, t)),
+                          ('l', (x - w / 2 + t / 2, y - 0.02, z), (t, 0.03, h)), ('r', (x + w / 2 - t / 2, y - 0.02, z), (t, 0.03, h))):
+            _b(f'{name}_f{nm}', c, sz, fr)
+    else:
+        sg = -1 if axis == '+x' else 1          # the photo sits on the room side of the wall
+        _b(f'{name}_photo', (x + sg * 0.012, y, z), (0.01, w - 0.06, h - 0.06), photo, bevel=0)
+        for nm, c, sz in (('t', (x + sg * 0.02, y, z + h / 2 - t / 2), (0.03, w, t)), ('b', (x + sg * 0.02, y, z - h / 2 + t / 2), (0.03, w, t)),
+                          ('l', (x + sg * 0.02, y - w / 2 + t / 2, z), (0.03, t, h)), ('r', (x + sg * 0.02, y + w / 2 - t / 2, z), (0.03, t, h))):
+            _b(f'{name}_f{nm}', c, sz, fr)
 
 
 def _glow(name, col, strength):
@@ -311,7 +360,7 @@ class Set:
                 return False
         return True
 
-    def _search(self, heads, faces, lens, near, far, height, names=()):
+    def _search(self, heads, faces, lens, near, far, height, names=(), room=0.45):
         """Try camera spots across the set and keep the one that sees every face, from the front, unblocked."""
         x0, y0, x1, y1 = self.bounds
         hfov = 2 * math.atan(18.0 / lens * 1080 / 1920)
@@ -338,19 +387,26 @@ class Set:
                     score += facing.dot(-v.normalized()) * 2.0          # sees the face, not the back of the head
                 if not ok:
                     continue
-                if not self._free(c) or not all(self._sees(c, h, nm) for h, nm in zip(heads, names)):
+                if not self._free(c, room) or not all(self._sees(c, h, nm) and self._sees(c, h - Vector((0, 0, 0.35)), nm)
+                                                for h, nm in zip(heads, names)):
                     continue
                 if score > bs:
                     bs, best = score, c
         return best, mid
 
-    def camera(self, n, kind='two', *who, lens=None, push=0.06, height=None, side=0.0):
-        """Frame the shot. kind: 'wide' (the whole set or everyone given), 'two' (the people given), 'close' (one
-        face, chest up), 'over' (over the first person's shoulder onto the second). The camera spot is searched so
-        every face is in frame, seen from the front and not blocked by furniture. push: share of the distance the
-        camera drifts in over the shot."""
-        lens = lens or {'wide': 18, 'two': 26, 'close': 38, 'over': 30}[kind]
+    def camera(self, n, kind='close', *who, lens=None, push=0.06, height=None, side=0.0):
+        """Frame the shot (portrait 9:16). kind:
+        'close' - waist-up on the first person given: the default for whoever is speaking;
+        'face'  - chest-up on one person, for a reaction or a punchline;
+        'over'  - over the first person's shoulder onto the second (the second speaks, waist-up);
+        'two'   - both (or all) people in frame, knees-up: when they act together;
+        'wide'  - the whole place: only to open a scene or show a change in the room.
+        The camera spot is searched so faces are in frame, seen from the front and not blocked.
+        push: share of the distance the camera drifts in over the shot. side: -1..1 swings 'over' to the other side."""
+        lens = lens or {'wide': 20, 'two': 30, 'close': 42, 'face': 55, 'over': 40}[kind]
         cam, tgt = camera(lens)
+        if kind in ('close', 'face') and len(who) > 1:
+            who = who[:1]
         ppl = [self.info[p.name] for p in who]
         heads = [Vector((*self.info[p.name]['xy'], self.z + self.head(p) - 0.1)) for p in who]
         faces = [i['face'] for i in ppl]
@@ -358,33 +414,43 @@ class Set:
         if kind == 'over' and len(ppl) >= 2:
             a, b = Vector(ppl[0]['xy']), Vector(ppl[1]['xy'])
             d = (b - a).normalized(); perp = Vector((-d.y, d.x))
-            pos2 = a - d * 0.7 + perp * (0.38 if side >= 0 else -0.38)
-            pos = Vector((pos2.x, pos2.y, heads[0].z + 0.15)); tg = heads[1]
-        elif kind == 'wide' and not ppl:
+            pos2 = a - d * 0.6 + perp * (0.32 if side >= 0 else -0.32)
+            pos = Vector((pos2.x, pos2.y, heads[0].z + 0.05)); tg = heads[1] - Vector((0, 0, 0.22))
+            looks_out = self.kind not in ('street', 'terrace') and (tg - pos).normalized().y < -0.25   # toward the open 4th wall
+            if looks_out or not self._free(pos, 0.35) or not self._sees(pos, heads[1], who[1].name):
+                kind = 'close'; who = who[1:2]; ppl = ppl[1:2]; heads = heads[1:2]; faces = faces[1:2]
+                cam.data.lens = lens = 42; pos = None
+        if kind == 'wide' and not ppl:
             x0, y0, x1, y1 = self.bounds
             pos = Vector((x0 + (x1 - x0) * (0.5 + 0.4 * (side or 0.6)), y0, self.z + (height or 1.75)))
             tg = Vector(((x0 + x1) / 2, (y0 + y1) * 0.55, self.z + 1.0))
-        else:
-            near, far = {'wide': (2.6, 4.6), 'two': (1.7, 3.6), 'close': (0.9, 1.5)}.get(kind, (1.7, 3.6))
-            if kind == 'close' and any(p.rig.get('wear') in ('kurta_pyjama', 'salwar_kameez') for p in who):
+        elif pos is None:
+            near, far = {'wide': (2.6, 4.6), 'two': (1.8, 3.2), 'close': (1.3, 2.0), 'face': (0.95, 1.4)}.get(kind, (1.8, 3.2))
+            if kind in ('close', 'face') and any(p.rig.get('wear') in ('kurta_pyjama', 'salwar_kameez') for p in who):
                 near, far = 1.6, 2.3            # a kurta's collar shows skin up close: keep it a medium shot
-                cam.data.lens = 30; lens = 30
+                cam.data.lens = 36; lens = 36
             if self.kind in ('street', 'terrace'):
                 far *= 1.3
-            h = height or (sum(x.z for x in heads) / len(heads) + (0.15 if kind != 'close' else 0.05))
+            drop = {'close': 0.3, 'face': 0.12, 'two': 0.35, 'wide': 0.4}.get(kind, 0.3)   # aim at the chest, not the forehead
+            h = height or (sum(x.z for x in heads) / len(heads) + 0.02)
             spread = max([(a - b).xy.length for a in heads for b in heads] + [0])
             half = math.atan(18.0 / lens * 1080 / 1920) * 0.8
             far = max(far, spread / 2 / math.tan(half) * 1.2 + 0.3)     # far enough to fit everyone side by side
             near = min(near, far * 0.8)
             names = [p.name for p in who]
-            pos, tg = self._search(heads, faces, lens, near, far, h, names)
+            room = 0.65 if kind in ('close', 'face') else 0.45      # nothing big and blurry right in front of the lens
+            pos, tg = self._search(heads, faces, lens, near, far, h, names, room)
             if pos is None:                               # nothing clear: from the front of the set
                 pos, tg = self._search(heads, [0.0 for hh in heads], lens, near * 0.8, far * 1.4, h, names)
             if pos is None:
                 x0, y0, x1, y1 = self.bounds
                 pos = Vector((tg.x, y0, h))
+            tg = tg - Vector((0, 0, drop))
         pos = self._clamp(pos)
         end = pos.lerp(tg, push)
+        fw = bpy.data.objects.get('wall_front')
+        if fw is not None:                 # the open 4th wall: hidden only while the camera stands outside it
+            fw.visible_camera = pos.y >= 0.05
         key(cam, 'location', 1, tuple(pos)); key(cam, 'location', n, tuple(end))
         key(tgt, 'location', 1, tuple(tg)); key(tgt, 'location', n, tuple(tg + Vector((0, 0, 0.02))))
         return cam, tgt
@@ -436,6 +502,10 @@ def _shell(W, D, H, wall, floor, time, seed, back_win=None, right_win=None, door
     fw = bpy.data.objects['wall_front']; fw.visible_camera = False      # the open 'fourth wall' the camera looks through
     wall_x('wall_left', -W / 2 - t / 2, None, door_left)
     wall_x('wall_right', W / 2 + t / 2, right_win)
+    _picture('front_pic', (0.4, 0.0, 1.5), 0.7, 0.5, 'fy', seed + 3)   # seen when the camera looks back at the front wall
+    _b('front_shelf', (-0.6, 0.12, 1.75), (0.8, 0.24, 0.03), _m('shelfwood', 'wood_table_worn', 1.0))
+    for i in range(3):
+        _b(f'front_shelf_bk{i}', (-0.85 + i * 0.05, 0.12, 1.875), (0.04, 0.17, 0.22), _paint(f'book{i}', [(0.7, 0.15, 0.12), (0.15, 0.3, 0.6), (0.85, 0.7, 0.2)][i], 0.7))
     sk = _m('skirting', 'dark_wood', 1.0, skirting)
     for nm, loc, size in (('sk_b', (0, D - 0.008, 0.05), (W, 0.016, 0.1)), ('sk_f', (0, 0.008, 0.05), (W, 0.016, 0.1)),
                           ('sk_r', (W / 2 - 0.008, D / 2, 0.05), (0.016, D, 0.1))):
@@ -451,10 +521,12 @@ def _shell(W, D, H, wall, floor, time, seed, back_win=None, right_win=None, door
     _b('tube_holder', (W / 2 - 0.02, D / 2, 2.35), (0.04, 1.25, 0.06), _paint('tube_h', (0.9, 0.9, 0.88)))
     _b('tubelight', (W / 2 - 0.05, D / 2, 2.35), (0.035, 1.18, 0.035), tube, bevel=0)
     # light: tube light (cool), a soft fill from the camera side, daylight through the windows
-    light('AREA', (W / 2 - 0.4, D / 2, 2.3), {'day': 60, 'evening': 120, 'night': 260}[time], (0.95, 0.97, 1.0), 1.2,
+    light('AREA', (W / 2 - 0.4, D / 2, 2.3), {'day': 120, 'evening': 200, 'night': 320}[time], (0.95, 0.97, 1.0), 1.2,
           rot=(0, math.radians(-70), 0), name='tube_l')
-    light('AREA', (0, 0.6, H - 0.15), {'day': 120, 'evening': 140, 'night': 110}[time],
+    light('AREA', (0, 0.6, H - 0.15), {'day': 260, 'evening': 240, 'night': 180}[time],
           (1.0, 0.92, 0.82) if time != 'day' else (1, 0.97, 0.93), 2.2, name='fill')
+    light('AREA', (0, D * 0.6, H - 0.1), {'day': 180, 'evening': 160, 'night': 140}[time], (1.0, 0.94, 0.86), 2.5,
+          name='ceiling_bounce')                          # soft light over the whole room, so it never feels gloomy
     sky(T[time])
     if outside and back_win:
         building((back_win[0] - 6, D + 7.0), floors=6, bays=4, color=['cream', 'peach', 'blue', 'pink'][seed % 4],
@@ -570,8 +642,8 @@ def living_room(time='evening', seed=0):
     Seats: sofa_l, sofa_r, chair. Standing spots: door, centre, tv, window, front_l, front_r, shelf."""
     _reset(); rs = random.Random(seed)
     W, D, H = 4.4, 4.6, 2.85
-    wall_t = [(0.93, 0.85, 0.7), (0.78, 0.86, 0.82), (0.9, 0.8, 0.8), (0.85, 0.85, 0.9)][seed % 4]
-    _shell(W, D, H, _m(f'lwall{seed % 4}', 'painted_plaster_wall', 2.0, wall_t), _m('lfloor', 'floor_tiles_06', 1.6),
+    wall_t = [(0.95, 0.86, 0.68), (0.80, 0.9, 0.8), (0.97, 0.8, 0.68), (0.8, 0.87, 0.95)][seed % 4]
+    _shell(W, D, H, _wall(f'l{seed % 4}', wall_t), _m('lfloor', 'floor_tiles_06', 1.6),
            time, seed, back_win=(0.6, 1.3), door_left=0.9)
     S = Set('living_room', (-W / 2 + 0.3, -1.6, W / 2 - 0.3, D - 0.3), time=time)
     prop('sofa_02', (0.5, D - 0.5, 0), 0)
@@ -589,8 +661,8 @@ def living_room(time='evening', seed=0):
     S.put('standing_picture_frame_01', (-W / 2 + 0.27, D * 0.55 - 0.75), 90)
     S.put('wooden_bowl_01', (0.3, D - 1.55))
     S.put('book_encyclopedia_set_01', (0.85, D - 1.55), 10, height=0.12)
-    prop('hanging_picture_frame_02', (-0.9, D - 0.03, 1.4), 0, height=0.5)
-    prop('hanging_picture_frame_03', (W / 2 - 0.03, 3.1, 1.45), 270, height=0.5)
+    _picture('pic1', (-0.95, D, 1.28), 0.7, 0.48, 'y', seed)
+    _picture('pic2', (W / 2, 3.1, 1.45), 0.4, 0.5, '+x', seed + 1)
     prop('potted_plant_01', (W / 2 - 0.4, D - 0.45, 0), 0, height=1.25)
     prop('wooden_display_shelves_01', (W / 2 - 0.2, 1.75, 0), 270, height=1.55)
     prop('side_table_01', (-0.75, D - 0.45, 0), 0, height=0.5)
@@ -616,8 +688,10 @@ def bedroom(time='night', seed=0, hostel=False):
     Seats: bed, bed2 (hostel), chair. Standing spots: door, centre, window, almirah, front_l, front_r."""
     _reset(); rs = random.Random(seed)
     W, D, H = 3.6, 4.2, 2.8
-    wall_t = [(0.85, 0.88, 0.8), (0.9, 0.86, 0.76), (0.8, 0.84, 0.9)][seed % 3]
-    _shell(W, D, H, _m(f'bwall{seed % 3}', 'painted_plaster_wall', 2.0, wall_t),
+    wall_t = [(0.8, 0.87, 0.96), (0.92, 0.86, 0.96), (0.97, 0.91, 0.7)][seed % 3]
+    if hostel:
+        wall_t = (0.86, 0.9, 0.82)
+    _shell(W, D, H, _wall(f'b{seed % 3}{int(hostel)}', wall_t),
            _m('bfloor', 'floor_tiles_02' if not hostel else 'concrete_floor_02', 1.5), time, seed,
            back_win=(-0.3, 1.1), door_left=0.85)
     S = Set('bedroom', (-W / 2 + 0.3, -1.6, W / 2 - 0.3, D - 0.3), time=time)
@@ -647,7 +721,7 @@ def bedroom(time='night', seed=0, hostel=False):
         hx, hy = W / 2 - 0.02, 0.9 + i * 0.4
         _b(f'hook{i}', (hx - 0.03, hy, 1.75), (0.06, 0.03, 0.03), _paint('hook', (0.3, 0.3, 0.3), 0.4, 0.7))
         cloth(f'hang{i}', (hx - 0.07, hy, 1.76), 0.38, 0.6, fabric(f'hang{i}', rs.choice(CLOTH)), kind='shirt', seed=i, face=90)
-    prop('hanging_picture_frame_01', (0.5, D - 0.03, 1.55), 0, height=0.45)
+    _picture('pic1', (0.55, D, 1.55), 0.45, 0.55, 'y', seed + 2)
     S._spot('door', (-W / 2 + 0.6, 0.85), 60)
     S._spot('centre', (0.0, 2.0), 0)
     S._spot('window', (-0.3, D - 0.75), 200)
@@ -663,7 +737,7 @@ def kitchen(time='day', seed=0):
     Standing spots: stove, sink, fridge, door, centre, front_l, front_r. Surfaces for S.put(): 'counter_l', 'counter_b'."""
     _reset(); rs = random.Random(seed)
     W, D, H = 3.4, 3.6, 2.8
-    _shell(W, D, H, _m('kwall', 'painted_plaster_wall', 2.0, (0.95, 0.92, 0.82)), _m('kfloor', 'floor_tiles_06', 1.2),
+    _shell(W, D, H, _wall('k', (0.98, 0.93, 0.8)), _m('kfloor', 'floor_tiles_06', 1.2),
            time, seed, back_win=(0.6, 0.9), door_left=0.8, outside=True)
     S = Set('kitchen', (-W / 2 + 0.3, -1.6, W / 2 - 0.3, D - 0.3), time=time)
     base = _m('kbase', 'kitchen_wood', 1.0); top = _m('ktop', 'granite_tile', 1.0, (0.4, 0.38, 0.36))
@@ -720,7 +794,7 @@ def shop(kind='kirana', time='day', seed=0, name=None):
     W, D, H = 4.0, 3.6, 2.9
     t = 0.12
     floor = _m('sfloor', 'floor_tiles_06', 0.8, (0.9, 0.88, 0.85))
-    wall = _m('swall', 'painted_plaster_wall', 2.0, (0.93, 0.9, 0.8))
+    wall = _wall('s', (0.97, 0.92, 0.78))
     _b('floor', (0, D / 2 - 1.5, -0.05), (W + 2 * t, D + 3 + 2 * t, 0.1), floor, bevel=0)
     _b('ceiling', (0, D / 2, H + 0.05), (W + 2 * t, D + 2 * t, 0.1), _paint('ceiling', (0.92, 0.91, 0.88), 0.9), bevel=0)
     _b('wall_back', (0, D + t / 2, H / 2), (W + 2 * t, t, H), wall, bevel=0)
@@ -741,7 +815,7 @@ def shop(kind='kirana', time='day', seed=0, name=None):
     S.put('CashRegister_01', (0.8, 1.65), 180, height=0.35)
     for i in range(3):
         S.put('ceramic_vase_01', (-1.1 + i * 0.25, 1.5), 0, height=0.24)
-    S.put('wicker_basket_01', (0.2, 1.55), 10)
+    S.put('wicker_basket_01', (-0.6, 1.55), 10)
     _b('signboard', (0, -0.05, H - 0.65), (W - 0.2, 0.06, 0.5), _paint('sign', [(0.75, 0.1, 0.1), (0.1, 0.25, 0.6), (0.95, 0.7, 0.1)][seed % 3], 0.5))
     label('signtext', name or {'kirana': 'GUPTA KIRANA', 'medical': 'SHREE MEDICAL', 'sweets': 'MAHALAXMI SWEETS'}.get(kind, 'GENERAL STORE'),
           (0, -0.085, H - 0.65), 0.26, (1, 1, 1), emit=0.5)
@@ -767,7 +841,7 @@ def office(time='day', seed=0):
     Standing spots: door, centre, window, shelf, front_l, front_r."""
     _reset(); rs = random.Random(seed)
     W, D, H = 4.6, 4.4, 2.9
-    _shell(W, D, H, _m('owall', 'painted_plaster_wall', 2.0, (0.86, 0.88, 0.9)), _m('ofloor', 'large_grey_tiles', 1.2),
+    _shell(W, D, H, _wall('o', (0.93, 0.94, 0.95)), _m('ofloor', 'large_grey_tiles', 1.2),
            time, seed, back_win=(1.2, 1.4), door_left=1.0, ceiling_col=(0.95, 0.95, 0.95))
     S = Set('office', (-W / 2 + 0.3, -1.6, W / 2 - 0.3, D - 0.3), time=time)
     prop('metal_office_desk', (0.0, D - 1.3, 0), 180, height=0.78)
@@ -778,7 +852,7 @@ def office(time='day', seed=0):
     _b('monitor_base', (-0.45, D - 1.13, top + 0.008), (0.22, 0.16, 0.016), _paint('tvblack', (0.02, 0.02, 0.02), 0.3))
     _b('keyboard', (-0.4, D - 1.45, top + 0.012), (0.42, 0.14, 0.024), _paint('kb', (0.15, 0.15, 0.16), 0.5))
     for i in range(3):
-        _b(f'file{i}', (0.45, D - 1.3, top + 0.02 + i * 0.035), (0.32, 0.24, 0.034), _paint(f'file{i}', [(0.85, 0.7, 0.3), (0.3, 0.5, 0.75), (0.75, 0.3, 0.25)][i], 0.7))
+        _b(f'file{i}', (0.78, D - 1.0, top + 0.02 + i * 0.035), (0.3, 0.22, 0.034), _paint(f'file{i}', [(0.85, 0.7, 0.3), (0.3, 0.5, 0.75), (0.75, 0.3, 0.25)][i], 0.7))
     cyl('bottle', (0.15, D - 1.15, top + 0.13), 0.035, 0.26, _paint('bottle', (0.3, 0.5, 0.8), 0.15, 0.0), outline=0)
     prop('dining_chair_02', (0.0, D - 0.42, 0), 0, height=0.95)
     S._seat('desk', (0.0, D - 0.45), 0)
