@@ -48,13 +48,13 @@ CAST = {
                         shape=dict(age=0.52, weight=0.35, muscle=0.6, height=0.64,
                                    race={'asian': 0.2, 'caucasian': 0.65, 'african': 0.15})),
     'father':      dict(look='man_middle', clothes=['male_casualsuit01', 'shoes03'], hair='short04', tone='brown',
-                        facial='moustache'),
+                        facial='moustache', over={'male_casualsuit01': 0.012}),
     'uncle':       dict(look='man_middle', outfit='kurta_pyjama', outfit_color=(0.86, 0.8, 0.62), hair='short04',
                         tone='wheatish', facial='beard', shape=dict(age=0.8, weight=0.75, height=0.4)),
     'boss':        dict(look='man_middle', clothes=['male_elegantsuit01', 'shoes02'], hair='short04', tone='wheatish',
                         shape=dict(weight=0.55, muscle=0.55, height=0.62, race={'asian': 0.25, 'caucasian': 0.6, 'african': 0.15})),
     'mother':      dict(look='woman_middle', outfit='saree', outfit_color=(0.72, 0.18, 0.2), hair='braid01',
-                        tone='wheatish'),
+                        tone='wheatish', drape=False),        # the pallu band read as a lump behind the shoulder
     'young_woman': dict(look='woman_young', clothes=['female_casualsuit01', 'shoes04'], hair='ponytail01',
                         tone='wheatish'),
     'aunty':       dict(look='woman_middle', outfit='salwar_kameez', outfit_color=(0.2, 0.45, 0.4), hair='bob02',
@@ -62,7 +62,7 @@ CAST = {
     'grandpa':     dict(look='man_old', outfit='kurta_pyjama', outfit_color=(0.95, 0.94, 0.9), hair='short02',
                         tone='brown', facial='moustache', hair_color=(0.75, 0.74, 0.72)),
     'grandma':     dict(look='woman_old', outfit='saree', outfit_color=(0.92, 0.9, 0.84), hair='bob01',
-                        tone='wheatish', hair_color=(0.7, 0.69, 0.67)),
+                        tone='wheatish', hair_color=(0.7, 0.69, 0.67), drape=False),
 }
 
 
@@ -262,7 +262,7 @@ class Set:
         if talk:                       # the right hand comes up in front to make a point, then rests again
             rs = random.Random(seed); f = f0 + 8
             while f + 16 < f1:
-                up = (-0.2 + rs.uniform(-0.04, 0.04), -0.42 + rs.uniform(-0.04, 0.03), seat + 0.38 + rs.uniform(-0.05, 0.08))
+                up = (-0.24 + rs.uniform(-0.03, 0.03), -0.36 + rs.uniform(-0.03, 0.03), seat + 0.3 + rs.uniform(-0.04, 0.05))
                 p.hand_at('R', f, rest['R']); p.hand_at('R', f + 8, up); p.hand_at('R', f + 16, up)
                 p.hand_at('R', f + 24 if f + 24 < f1 else f1, rest['R'])
                 f += 24 + rs.randint(10, 30)

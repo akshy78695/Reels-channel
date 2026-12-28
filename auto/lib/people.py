@@ -557,13 +557,15 @@ SKIN_TONES = {'fair': (0.92, 0.82, 0.74), 'wheatish': (0.78, 0.6, 0.46), 'brown'
 
 def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), hair='short02', eyes='brown',
            eyebrows='eyebrow001', tone='wheatish', hair_color=(0.05, 0.04, 0.035), height=None, colors=None,
-           outfit=None, outfit_color=None, facial=None, style='real', shape=None):
+           outfit=None, outfit_color=None, facial=None, style='real', shape=None, over=None, drape=True):
     """Make a detailed person. look: one of LOOKS; clothes and hair: names from CLOTHES and HAIR.
     tone: a SKIN_TONES name; height: 0..1 overrides the look's height (0 = very short adult);
     colors: {clothes name: (r, g, b)} to recolour a garment.
     outfit: an Indian outfit from OUTFITS ('kurta_pyjama', 'salwar_kameez', 'saree', 'lungi_vest') in place of
     clothes; outfit_color: its main colour. facial: 'moustache', 'beard' or 'stubble'.
     style: 'real' (natural skin and cloth) or 'cartoon' (smooth colours, slightly bigger head, like an animated film).
+    over: {garment name: metres} pushes a garment out a little so the body never shows through it in close-ups;
+    drape=False leaves out a saree's pallu band.
     shape: optional macro overrides (age, weight, muscle, height, proportions 0..1; race {'asian','caucasian','african'})
     so two people of the same look get different faces and builds."""
     flat = set(); under = []
@@ -623,7 +625,7 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
                         for l in list(bs.inputs['Normal'].links) + list(bs.inputs['Alpha'].links):
                             slot.material.node_tree.links.remove(l)
                         bs.inputs['Alpha'].default_value = 1.0     # its see-through neck opening showed skin as a patch
-        for u, amt in (OUTFITS[outfit].get('over', {}) if outfit else {}).items():
+        for u, amt in list((OUTFITS[outfit].get('over', {}) if outfit else {}).items()) + list((over or {}).items()):
             if u in n:           # a garment worn over another, pushed out a little so the one under never pokes through
                 d = o.modifiers.new('over', 'DISPLACE'); d.strength = amt; d.mid_level = 0.0
         if outfit:
@@ -653,7 +655,7 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
     p.look_name, p.tone_rgb, p.hair_rgb = look, tone_rgb, hair_color
     p.heavy = (shape or {}).get('weight', LOOKS[look]['weight']) > 0.62
     p.hair_name = hair
-    if outfit and OUTFITS[outfit].get('drape'):
+    if outfit and drape and OUTFITS[outfit].get('drape'):
         p.drape = _drape(p, OUTFITS[outfit]['drape'], outfit_color or OUTFITS[outfit]['color'])
     if style == 'cartoon':
         _cartoon(p)
