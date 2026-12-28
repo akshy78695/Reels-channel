@@ -3,7 +3,7 @@ import os, sys, subprocess, math, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 24; F = lambda n, s: ImageFont.truetype(os.path.join(HERE, '..', 'assets', 'fonts', n + '.ttf'), s)
-from shots import TL, LEN, BOX, drawn, sm
+from shots import TL, LEN, BOX, PATCH, drawn, sm
 END = 65.8; Y = (255, 206, 64); WH = (245, 245, 245); G = (150, 215, 225); RD = (255, 92, 78)
 CAP = [(.15, .88, [('Roz raat...', WH)]), (.92, 3.40, [('meri chappal ', WH), ('KHUD MUD', Y), (' jaati hai', WH)]),
        (3.60, 6.30, [('Nani: chappal ka munh ', WH), ('PALANG', Y), (' ki taraf ho', WH)]), (6.62, 8.30, [('toh raat ko koi use ', WH), ('PEHANKAR', Y), ('...', WH)]), (8.40, 9.80, [('tumhare ', WH), ('PAAS AATA HAI', Y)]),
@@ -19,8 +19,8 @@ CAP = [(.15, .88, [('Roz raat...', WH)]), (.92, 3.40, [('meri chappal ', WH), ('
        (54.75, 56.6, [('Wo chappal pehanne ', WH), ('nahi aayi thi', Y)]), (57.85, 58.4, [('Wo...', RD)]), (58.55, 60.1, [('MUJHE', Y), (' pehanne aayi thi', RD)]),
        (60.55, 61.5, [('Tumhari chappal...', RD)]), (61.65, 62.95, [('KIS TARAF', Y), (' hai?', RD)])]
 # camera moves added on the finished picture: (zoom from, to, look-at x, y from, x, y to), as parts of the frame
-CAM = {'a1': (1.02, 1.13, .55, .52, .58, .60), 'a2': (1.02, 1.09, .5, .5, .58, .52), 'a3': (1.03, 1.12, .5, .56, .5, .58), 'a4': (1.0, 1.10, .5, .5, .5, .52), 'a5': (1.04, 1.12, .5, .5, .52, .54), 'a6': (1.10, 1.04, .5, .5, .5, .47), 'a7': (1.03, 1.12, .5, .5, .47, .48), 'a8': (1.03, 1.14, .5, .5, .52, .46), 'a9': (1.03, 1.15, .5, .56, .5, .66), 'a11': (1.02, 1.10, .5, .5, .54, .55), 'a12': (1.03, 1.07, .5, .5, .5, .54), 'a13': (1.07, 1.16, .5, .54, .48, .57), 'a14': (1.02, 1.12, .5, .5, .58, .52), 'a15': (1.03, 1.12, .55, .52, .58, .60), 'a16': (1.02, 1.09, .5, .5, .5, .46), 'a19': (1.05, 1.22, .56, .56, .60, .64)}
-GAIN = {}
+CAM = {'a1': (1.02, 1.13, .55, .52, .58, .60), 'a2': (1.02, 1.09, .5, .5, .58, .52), 'a3': (1.03, 1.12, .5, .56, .5, .58), 'a4': (1.0, 1.10, .5, .5, .5, .52), 'a5': (1.04, 1.12, .5, .5, .52, .54), 'a6': (1.10, 1.04, .5, .5, .5, .47), 'a7': (1.03, 1.12, .5, .5, .47, .48), 'a8': (1.03, 1.14, .5, .5, .52, .46), 'a9': (1.03, 1.15, .5, .56, .5, .66), 'a11': (1.045, 1.10, .5, .475, .54, .55), 'a12': (1.03, 1.07, .5, .5, .5, .54), 'a13': (1.07, 1.16, .5, .54, .48, .57), 'a14': (1.02, 1.12, .5, .5, .58, .52), 'a15': (1.03, 1.12, .55, .52, .58, .60), 'a16': (1.02, 1.09, .5, .5, .5, .46), 'a19': (1.05, 1.22, .56, .56, .60, .64)}
+GAIN = {'a14': 1.35, 'a2': 1.15, 'a16': 1.12, 'a17': 1.25, 'a18': 1.15}
 _MAP = {}
 
 
@@ -41,13 +41,22 @@ yy_, xx_ = np.mgrid[0:H, 0:W]; VIG = (1 - .42 * np.clip((((xx_ - W / 2) / (W * .
 rg = np.random.default_rng(5); MO = [(rg.random(), rg.random(), rg.uniform(1.2, 3.4), rg.uniform(.25, 1), rg.random(3) * 6.28) for _ in range(46)]
 
 
+CAPY = {'a1': 860, 'a19': 860, 'a15': 860, 'a5': 700, 'a11': 850}          # captions move up where the slippers would sit under them
+
+
 def picture(src, n, f):
     """One finished 3D frame: the moving part laid over the still part."""
     d = _MAP.setdefault(n, drawn(n)); q = os.path.join(src, f'{n}_{d[f]:04d}.png'); im = Image.open(q).convert('RGB')
+    if n in PATCH and os.path.exists(q := os.path.join(src, 'patch', f'{n}_{d[f]:04d}.png')): return lay_over(im, Image.open(q).convert('RGB'), PATCH[n])
     if n not in BOX: return im
     if n == 'a4': k = sorted(set(d)); pl = k[0] if d[f] < k[-2] else d[f]
+    elif n == 'a11' and d[f] / FPS > 1.7: pl = max(d)          # slippers have left the bottom edge: use the emptier still
     else: pl = d[0]
-    bg = Image.open(os.path.join(src, 'plate', f'{n}_{pl:04d}.png')).convert('RGB'); x0, y0, x1, y1 = BOX[n]; w, h = bg.size; ox, oy = round(x0 * w), h - round(y1 * h); a = np.ones((im.size[1], im.size[0]), np.float32); e = 14; r = np.linspace(0, 1, e)
+    bg = Image.open(os.path.join(src, 'plate', f'{n}_{pl:04d}.png')).convert('RGB'); return lay_over(bg, im, BOX[n])
+
+
+def lay_over(bg, im, box):
+    x0, y0, x1, y1 = box; w, h = bg.size; ox, oy = round(x0 * w), h - round(y1 * h); a = np.ones((im.size[1], im.size[0]), np.float32); e = 14; r = np.linspace(0, 1, e)
     if ox > 0: a[:, :e] *= r
     if x1 < 1: a[:, -e:] *= r[::-1]
     if y1 < 1: a[:e] *= r[:, None]
@@ -83,7 +92,7 @@ def frame(i):
     im = Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)).convert('RGBA')
     if s and t < 57.6: text(im, [('CHAPPAL PALANG KI TARAF ', WH), ('MAT RAKHNA.', Y)], 212, 44, maxw=1010, a=.92)
     for a, b, p in CAP:
-        if a - .02 <= t < b: text(im, p, 1395, 70, a=min(1, (t - a + .06) / .1))
+        if a - .02 <= t < b: text(im, p, next((CAPY[n] for n, a_, b_ in TL if a_ <= a + .05 < b_ and n in CAPY), 1395), 70, a=min(1, (t - a + .06) / .1))
     if t >= 63.5:
         q = t - 63.5
         if q > .30: text(im, [('Abhi dekho...', WH)], 850, 70, a=min(1, (q - .30) / .2)); text(im, [('TUMHARI CHAPPAL', WH)], 960, 76, a=min(1, (q - .30) / .2)); text(im, [('KIS TARAF HAI?', Y)], 1060, 88, a=min(1, (q - .30) / .2))

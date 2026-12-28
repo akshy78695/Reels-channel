@@ -94,6 +94,10 @@ def open_set(samples, w, h, shot=''):
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.render.resolution_x = w; sc.render.resolution_y = h; sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '8'; sc.render.fps = FPS
     key_nodes(sc); cd = D.cameras.new('cam'); co = link(D.objects.new('cam', cd)); sc.camera = co; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36; cd.clip_start = .01
     S = dict(sc=sc, cam=co, ta=P('tara'), go=P('golu'))
+    gt = D.materials['golu_top'].node_tree          # light blue T-shirt: the first orange one looked like bare skin
+    for nd in gt.nodes:
+        if nd.type == 'MIX' and nd.blend_type == 'MULTIPLY': nd.inputs[6].default_value = (.20, .40, .62, 1)
+    gt.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.20, .40, .62, 1)
     S['moon'] = light('SUN', 'moon', 5.0, (.50, .70, 1), (0, 0, 3), angle=math.radians(.7)); S['moon'].rotation_euler = Vector((1, .65, -.42)).to_track_quat('-Z', 'Y').to_euler()
     S['sky'] = light('AREA', 'sky', 26, (.32, .52, 1), (-2.12, .25, 1.56), shape='RECTANGLE', size=1.1, size_y=1.1); S['sky'].rotation_euler = (0, math.radians(-90), 0)
     S['bulbm'] = D.materials['bulbm'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']; S['bulb'] = light('POINT', 'bulbl', 0, (1, .56, .24), (1.16, 1.76, 1.83), shadow_soft_size=.034); S['bulbm'].default_value = 0
@@ -389,7 +393,7 @@ def a17(S, f, t):
 
 def a18_setup(S): a17_setup(S); S['sc'].view_settings.exposure = .62; r = S['ta']; white(S, 1); S['wh'] = 1; old_teeth(r); light('AREA', 'low', .9, (.6, .75, 1), (1.3, -.5, .9), (1.3, .0, 1.4), size=.25)
 def a18(S, f, t):
-    r = S['ta']; r.reset(); T = T0['a18'] + t; o = loud(T); up_ = sm(.10, .75, t); spin(r, 'Neck', 9 - 9 * up_, (1, 0, 0)); spin(r, 'Head', 14 - 14 * up_ + 1.0 * math.sin(t * 9) * up_, (1, 0, 0)); q = r.rig.pose.bones[B + 'Head']; spin(r, 'Head', -15 * sm(1.0, 2.2, t), q.matrix.to_3x3() @ Vector((0, 0, 1))); op = sm(.55, .62, t); sml = sm(1.9, 2.4, t); r.ex(eye_closure=1.0 * (1 - op), eye_opened_up=.38 * op, mouth_open=.55 * o + .10 * sml, mouth_corner_puller=1.15 * sml + .2 * op, mouth_retraction=.4 * sml, cheek_inner_decr=.5 * op, eyebrows_down=.5 * op, mouth_compression=0)
+    r = S['ta']; r.reset(); T = T0['a18'] + t; o = loud(T); up_ = sm(.10, .75, t); spin(r, 'Neck', 9 - 9 * up_, (1, 0, 0)); spin(r, 'Head', 14 - 14 * up_ + 1.0 * math.sin(t * 9) * up_, (1, 0, 0)); q = r.rig.pose.bones[B + 'Head']; spin(r, 'Head', -15 * sm(1.0, 2.2, t), q.matrix.to_3x3() @ Vector((0, 0, 1))); op = sm(.55, .62, t); sml = sm(1.9, 2.4, t); r.ex(eye_closure=1.0 * (1 - op), eye_opened_up=.38 * op, mouth_open=.55 * o + .10 * sml, mouth_corner_puller=.62 * sml + .2 * op, mouth_retraction=.25 * sml, cheek_inner_decr=.5 * op, eyebrows_down=.5 * op, mouth_compression=0)
     hd = Vector((ST[0], ST[1] - .02, 1.40)); cam_set(S['cam'], hd + Vector((.05, -.74 + .16 * sm(0, 2.6, t), .00)), hd + Vector((0, 0, -.005)), (0, 0, 1), 50, hd + Vector((0, -.08, .0)), 2.6); drift(S['m'], t)
 
 
@@ -404,6 +408,8 @@ def a20(S, f, t):
 
 # moving part of each frame: (left, bottom, right, top) as parts of the picture; None = the whole picture is rendered
 BOX = {'a1': (.34, .16, .86, .43), 'a19': (.34, .16, .86, .43), 'a3': (0, .10, 1, .64), 'a4': (.34, .28, .70, .46), 'a5': (.34, .26, .84, .62), 'a7': (.14, .24, .80, .80), 'a9': (0, 0, 1, .42), 'a11': (.28, .02, .86, .44), 'a12': (.05, .14, .78, 1), 'a13': (.14, .14, .80, .64)}
+# only the T-shirt again, laid over frames already made (PATCH=1)
+PATCH = {'a14': (0, .55, .22, .80), 'a16': (0, 0, 1, .36)}
 # when something moves in a shot (seconds); outside these times the last drawn frame is held
 MOVE = {'a1': [(.42, 2.56)], 'a19': [(.46, 2.36)], 'a3': [(.72, 1.20), (1.52, 2.0), (2.40, 3.40)], 'a4': [(.72, 1.75), (2.25, 2.27), (4.62, 4.64)], 'a5': [(2.10, 3.80)], 'a6': [(1.70, 2.12), (2.80, 3.24)], 'a7': [(0, .12), (.48, .62), (.98, 1.12), (1.48, 1.62)], 'a9': [(.33, .92), (1.93, 2.37)], 'a10': [(0, .03)], 'a11': [(.96, 2.37), (3.08, 4.40)], 'a12': [(.12, 3.22)], 'a13': [(.18, 1.74)], 'a15': [(0, .03)]}
 def drawn(n):
@@ -415,7 +421,7 @@ def drawn(n):
     return out
 if __name__ == '__main__':
     n, a, b, st_ = sys.argv[1], *map(int, sys.argv[2:5]); out = sys.argv[5]; os.makedirs(out, exist_ok=True); W_ = int(os.environ.get('W', 720)); S = open_set(int(os.environ.get('SAMPLES', 26)), W_, W_ * 16 // 9, n); globals()[n + '_setup'](S); fr = [int(q) for q in os.environ['FR'].split(',')] if os.environ.get('FR') else sorted(set(drawn(n)))[a:b or None:st_ or 1]; sc = S['sc']
-    plate = os.environ.get('PLATE'); bx = BOX.get(n) if not plate else None
+    plate = os.environ.get('PLATE'); bx = PATCH[n] if os.environ.get('PATCH') else BOX.get(n) if not plate else None
     if bx: sc.render.use_border = True; sc.render.use_crop_to_border = True; sc.render.border_min_x, sc.render.border_min_y, sc.render.border_max_x, sc.render.border_max_y = bx
     for f in fr:
         p = os.path.join(out, f'{n}_{f:04d}.png')
