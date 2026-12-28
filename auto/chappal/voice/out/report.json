@@ -1,0 +1,14 @@
+{
+ "tara": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Achernar",
+  "transcript": "[ 0m0s110ms - 0m3s630ms ] (woman) रोज़ रात मेरी चप्पल खुद पलंग की तरफ मुड़ जाती है।\n[ 0m4s120ms - 0m6s890ms ] (woman) नानी कहती थी चप्पल का मुंह पलंग की तरफ हो।\n[ 0m7s340ms - 0m10s470ms ] (woman) तो रात को कोई उसे पहनकर तुम्हारे पास आता है।\n[ 0m11s40ms - 0m13s260ms ] (woman) पहली रात चप्पल सिर्फ मुड़ी थी।\n[ 0m13s920ms - 0m16s380ms ] (woman) दूसरी रात वो दो कदम आगे थी।\n[ 0m17s410ms - 0m2",
+  "check_model": "gemini-flash-lite-latest"
+ },
+ "golu": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Leda",
+  "transcript": "[ 0m0s110ms - 0m6s320ms ]ুতি दी उठो ना दी दी तुम्हारे पैर उल्टे क्यों है?\n",
+  "check_model": "gemini-flash-lite-latest"
+ }
+}
