@@ -1,21 +1,21 @@
 {
  "date": "2026-12-28",
- "started_at": "2026-12-27T20:28:50+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52166890704",
+ "started_at": "2026-12-27T23:20:15+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52187080435",
  "written": [],
  "skipped": [],
  "failed": [
   {
    "id": "2026-12-28-a",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 7: the frame is almost black (mean 1/255): add light or raise world strength; shot 7: the frame is almost black (mean 0/255): add light or raise world strength"
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 7: A tree with simplified blob foliage floats mid-air in front of the building facade without a trunk connecting it to the ground. (fix: Lower the tree model so its trunk firmly touches the pavement or remove it.); shot 10: The medical/sweet shop interiors feature empty shelves with plain block placeholders instead of properly stocked inventory items. (fix: Populate the shelves with realistic"
   },
   {
    "id": "2026-12-28-b",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 2: build() raised an error:; shot 14: the frame is almost black (mean 12/255): add light or raise world strength; shot 16: build() raised an error:"
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 1: Character's left arm clips into the torso mesh near the shoulder, violating benchmark rule 2 (no two objects pass through each other). (fix: Adjust the armature weighting and arm pose so the hand and sleeve clear the torso.); shot 4: Two characters (Rahul and the warden) share an almost identical appearance, face shape, and hair, violating benchmark rule 3 (no two people share the same clo"
   },
   {
    "id": "2026-12-28-c",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 2: The character's blue shirt has a torn collar mesh issue and extreme chest deformation (body shape clipping through the clothing geometry). (fix: Re-simulate or re-rig the shirt clothing geometry to fit the character model properly without collapsing or tearing at the collar.); shot 3: The character in the blue button-down shirt has unnatural shoulder/chest bulging and posture, and the wall"
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 1: Set lacks dressing (Rule 2): The walls are plain bare concrete with only a TV unit, lacking skirting, switchboards, frames, or sufficient props to make it look like a lived-in Indian living room. (fix: Add wall switchboards, baseboard skirting, picture frames, and props on the TV cabinet (like remotes, books, or decorative items).); shot 5: Floating or missing props and primitive models (R"
   }
  ],
  "models": [
@@ -24,5 +24,5 @@
   "gemini-3.6-flash",
   "gemini-flash-lite-latest"
  ],
- "finished_at": "2026-12-27T21:34:19+00:00"
+ "finished_at": "2026-12-28T01:00:02+00:00"
 }
