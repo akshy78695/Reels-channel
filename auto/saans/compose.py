@@ -45,6 +45,7 @@ def frame(i):
     if s:
         im = Image.open(os.path.join(src, f'{s[0]}_{i - round(s[1] * FPS):04d}.png')).convert('RGB').resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 45, 2)); x = np.asarray(im).astype(np.float32)
         small = im.resize((W // 8, H // 8), Image.BILINEAR); b = np.clip(np.asarray(small).astype(np.float32) - 120, 0, 255); bl = Image.fromarray(np.clip(b, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BICUBIC); x = x + np.asarray(bl).astype(np.float32) * .45
+        x = x * {'s8': 1.35, 's11': 1.35, 's4': 1.3, 's2': 1.1, 's6': 1.12, 's13': 1.12}.get(s[0], 1)      # the darkest shots, lifted for a phone screen
         x = x * VIG
         if s[0] == 's17' or s[0] == 's13' and 51.30 < t < 51.55:              # the picture shakes in the scream
             k = 1 if s[0] == 's17' else .7 * (1 - (t - 51.30) / .25); dx, dy = (rng.integers(-16, 17, 2) * k).astype(int); z = Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)).resize((W + 56, H + 100), Image.LANCZOS).crop((28 - dx, 50 - dy, 28 - dx + W, 50 - dy + H)); x = np.asarray(z).astype(np.float32).copy(); c_ = int(7 * k) + 1; x[:, c_:, 0] = x[:, :-c_, 0].copy(); x[:, :-c_, 2] = x[:, c_:, 2].copy()
@@ -54,7 +55,7 @@ def frame(i):
     im = Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)).convert('RGBA')
     if s and (t < 38.6 or 53.3 < t < 61.8): text(im, [('LIGHT JAAYE? ', WH), ('SAANS ROK LO.', Y)], 212, 50, maxw=1000, a=.92)
     for a, b, p in CAP:
-        if a - .02 <= t < b: text(im, p, 1395, 70, a=min(1, (t - a + .06) / .1))
+        if a - .02 <= t < b: text(im, p, 1545 if s and s[0] == 's15' else 1395, 70, a=min(1, (t - a + .06) / .1))
     if t > TL[-1][2]:
         q = t - TL[-1][2] + .2
         if q > .55: text(im, [('Aaj raat tumhare paas', WH)], 850, 66, a=min(1, (q - .55) / .25)); text(im, [('KAUN SO RAHA HAI?', Y)], 950, 84, a=min(1, (q - .55) / .25))
@@ -65,4 +66,4 @@ if __name__ == '__main__':
     fr, mix, out = sys.argv[1:4]; tmp = '/tmp/saans_c'; os.makedirs(tmp, exist_ok=True); os.environ['FRAMES'], os.environ['TMPF'] = fr, tmp; n = round(END * FPS)
     for f in os.listdir(tmp): os.unlink(os.path.join(tmp, f))
     with ProcessPoolExecutor(4) as ex: list(ex.map(frame, range(n), chunksize=8))
-    subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', tmp + '/%05d.jpg', '-i', mix, '-t', str(END), '-af', 'aresample=192000,alimiter=limit=0.70:level=false,aresample=48000', '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-maxrate', '5500k', '-bufsize', '11M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out])
+    subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', tmp + '/%05d.jpg', '-i', mix, '-t', str(END), '-af', 'volume=1.7dB,aresample=192000,alimiter=limit=0.70:level=false,aresample=48000', '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-maxrate', '4200k', '-bufsize', '9M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out])
