@@ -1,0 +1,14 @@
+{
+ "tara2": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Achernar",
+  "transcript": "[ 0m0s110ms - 0m3s250ms ] [ ",
+  "check_model": "gemini-flash-lite-latest"
+ },
+ "golu2": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Leda",
+  "transcript": "[ 0m0s110ms - 0m7s740ms ] دی دی دی دی اٹھو نا دی دی تمہارے پیر الٹے کیوں ہیں؟\n",
+  "check_model": "gemini-flash-lite-latest"
+ }
+}
