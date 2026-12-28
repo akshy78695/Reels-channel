@@ -1,21 +1,21 @@
 {
- "date": "2026-12-28",
- "started_at": "2026-12-27T23:20:15+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52187080435",
+ "date": "2026-12-29",
+ "started_at": "2026-12-28T20:02:35+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52374455202",
  "written": [],
  "skipped": [],
  "failed": [
   {
-   "id": "2026-12-28-a",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 7: A tree with simplified blob foliage floats mid-air in front of the building facade without a trunk connecting it to the ground. (fix: Lower the tree model so its trunk firmly touches the pavement or remove it.); shot 10: The medical/sweet shop interiors feature empty shelves with plain block placeholders instead of properly stocked inventory items. (fix: Populate the shelves with realistic"
+   "id": "2026-12-29-a",
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 2: Chacha Mohan Lal's left arm/hand is partially clipping into his leg/lap area while seated on the couch. (fix: Adjust the arm rig or pose so the hand rests naturally on top of the thigh without intersecting the geometry.); shot 10: The background apartment building features a repeated copy-paste layout with generic texture resembling the failed Dec 24 Mumbai style, lacking individual roofto"
   },
   {
-   "id": "2026-12-28-b",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 1: Character's left arm clips into the torso mesh near the shoulder, violating benchmark rule 2 (no two objects pass through each other). (fix: Adjust the armature weighting and arm pose so the hand and sleeve clear the torso.); shot 4: Two characters (Rahul and the warden) share an almost identical appearance, face shape, and hair, violating benchmark rule 3 (no two people share the same clo"
+   "id": "2026-12-29-b",
+   "reason": "Gemini gave no answer: its free models were busy or refused the request (see the log for the limit Google named)"
   },
   {
-   "id": "2026-12-28-c",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 1: Set lacks dressing (Rule 2): The walls are plain bare concrete with only a TV unit, lacking skirting, switchboards, frames, or sufficient props to make it look like a lived-in Indian living room. (fix: Add wall switchboards, baseboard skirting, picture frames, and props on the TV cabinet (like remotes, books, or decorative items).); shot 5: Floating or missing props and primitive models (R"
+   "id": "2026-12-29-c",
+   "reason": "Gemini gave no answer: its free models were busy or refused the request (see the log for the limit Google named)"
   }
  ],
  "models": [
@@ -24,5 +24,5 @@
   "gemini-3.6-flash",
   "gemini-flash-lite-latest"
  ],
- "finished_at": "2026-12-28T01:00:02+00:00"
+ "finished_at": "2026-12-28T21:20:51+00:00"
 }
