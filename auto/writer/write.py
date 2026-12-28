@@ -17,6 +17,7 @@ import datetime, glob, json, os, re, shutil, subprocess, sys, time, urllib.error
 AUTO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(AUTO)
 REELS = os.path.join(AUTO, 'reels')
+HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(AUTO, 'lib')
 NIGHTLY = os.path.join(AUTO, 'nightly')
 API = 'https://generativelanguage.googleapis.com/v1beta'
@@ -243,6 +244,35 @@ def people_api():
     return '\n\n'.join(out)
 
 
+def sets_api():
+    """sets.py's public parts: module notes, CAST keys, every set builder and Set method (signature + docstring)."""
+    import ast
+    src = read(os.path.join(LIB, 'sets.py'))
+    tree = ast.parse(src)
+    out = [ast.get_docstring(tree) or '']
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and not node.name.startswith('_'):
+            doc = ast.get_docstring(node)
+            out.append(f"def {node.name}({ast.unparse(node.args)}):" + (f'\n    """{doc}"""' if doc else ''))
+        elif isinstance(node, ast.ClassDef) and node.name == 'Set':
+            out.append('class Set:   # what every set builder returns')
+            for f in node.body:
+                if isinstance(f, ast.FunctionDef) and not f.name.startswith('_'):
+                    doc = ast.get_docstring(f)
+                    out.append(f"    def {f.name}({ast.unparse(f.args)}):" + (f'\n        """{doc}"""' if doc else ''))
+        elif isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'CAST':
+            out.append('CAST keys: ' + ', '.join(k.value for k in node.value.keys))
+    return '\n'.join(out)
+
+
+def toon_api():
+    """toon.py's function signatures (bodies left out)."""
+    import ast
+    tree = ast.parse(read(os.path.join(LIB, 'toon.py')))
+    return '\n'.join(f"def {n.name}({ast.unparse(n.args)})" for n in tree.body
+                     if isinstance(n, ast.FunctionDef) and not n.name.startswith('_'))
+
+
 def city_api():
     """city.py's public functions (signatures and docstrings) and the names of the free models and textures."""
     import ast
@@ -287,8 +317,15 @@ Tonight's other reels: {others or '(none yet)'}
 === Example reel.json (shape only; yours is a full 60-75 s reel with 14-22 shots) ===
 {read(os.path.join(REELS, '_sample', 'reel.json'))}
 
-=== Example shots.py with real people: the lift riddle (they liked it; copy its approach, not its story) ===
-{read(os.path.join(REELS, '2026-12-22-a', 'shots.py'))}
+=== lib/sets.py: READY-MADE, CHECKED SETS, PEOPLE, POSES AND CAMERAS. Build every shot with these ===
+(Last nights' reels failed the benchmark because objects floated, arms went into bodies, rooms were bare and two
+people looked the same. sets.py rooms are dressed and checked, seats have real heights, poses are safe and the
+camera framing is searched so faces are seen. A code check now fails any shot with floating things, a body
+inside furniture or another body, look-alike people or a bare set, before the stills are even judged.)
+{sets_api()}
+
+=== Example shots.py built with sets.py (copy its approach, not its story) ===
+{read(os.path.join(HERE, 'example_shots.py'))}
 
 === lib/people.py: real 3D people. Use person(), place(), walk(), idle(), talk(), play(), reach(), hold(),
 grip(), look(), turn(), settle(), free_arm(). Motion clips for play()/idle(clip=...): {', '.join(sorted(people_clips()))} ===
@@ -301,8 +338,8 @@ grip(), look(), turn(), settle(), free_arm(). Motion clips for play()/idle(clip=
 materials pbr(), real 3D models prop() and real skies sky(). Use these for every set ===
 {city_api()}
 
-=== lib/toon.py: helpers for sets, props, lights and the camera (plus bpy, math, random, mathutils.Vector) ===
-{read(os.path.join(LIB, 'toon.py'))}
+=== lib/toon.py helpers (already imported by sets.py; plus bpy, math, random, mathutils.Vector) ===
+{toon_api()}
 
 === music: use "music": "thriller" | "warm" | "curious" | "wonder" (no sfx.py) ===
 {music}
@@ -327,19 +364,19 @@ materials pbr(), real 3D models prop() and real skies sky(). Use these for every
   about a short man) or a friend with a small harmless habit ("us dost ko bhejiye jo 3D chashma ghar le jaata
   hai"); then a pick-a-side comment question ("aap hote to kya karte, A ya B?"). end_card has "question" and "note".
 - "post": {{"youtube": {{"title", "description", "tags", "made_for_kids": false}}, "instagram": {{"caption"}}}}.
-- shots.py: `from toon import *` and `from people import *`, and `def build(shot, dur, fps)`; n = round(dur*fps);
-  call reset() first in every shot, set world(), camera() and lights, build a detailed set (walls with
-  texture colour, props on shelves, a real light source like a window, lamp or diya), and put real people in
-  it with person(). Use style='real' for modern city stories, and style='cartoon' with an Indian outfit
-  (outfit='kurta_pyjama', 'salwar_kameez', 'saree' or 'lungi_vest') when the story needs Indian clothes.
-  Use the young man and the man in his 40s most. People walk with walk(), stand with idle() or talk(), and
-  every action makes sense (umbrella closed indoors, doors open before someone walks through, a person
-  reaches only what their arm can reach). Key everything over frames 1..n by fractions of n. Every shot
-  must be a visible, lit scene with the camera aimed at the people (2-6 m away; world strength 0.3-0.8).
-  Build sets with city.py: `from city import *`, sky() for every shot, pbr() materials on every floor and wall
-  (never a flat colour wall), prop() for furniture and objects, building()/street()/rickshaw() outdoors. Never
-  make a plain box, cone, cylinder or sphere the subject of a shot.
-  Only use functions that exist in toon.py, city.py and people.py, with their exact argument names.
+- shots.py: `from sets import *` (it brings toon, city and people too) and `def build(shot, dur, fps)`;
+  n = round(dur*fps). Every shot starts by calling ONE set builder from sets.py (living_room, bedroom, kitchen,
+  shop, office, street, terrace; it resets the scene, builds the dressed set, lights and sky). Pick the nearest set
+  for the story's place (a hostel = bedroom(hostel=True), a dhaba or chai stall = street or shop, a classroom or
+  bank = office). Do NOT build walls, floors, rooms, buildings or furniture yourself and do NOT place props with
+  prop()/box() at hand-picked heights: add things only with S.put(model, spot_or_xy), which rests them on the
+  surface underneath. Small story objects that must be in a hand use S.phone() or p.hold() after p.hold_front().
+  People only with S.cast(key) (one CAST key per character for the whole reel, keep the same key and name in
+  every shot), placed with S.stand / S.sit (seat spots only) / S.walk to a spot, moved with S.talk / S.idle /
+  S.look / S.turn; use the young man ('young') and the man in his 40s ('father') most. Use p.reach() only to a
+  point in front of the person within arm's length. Every shot ends its setup with S.camera(n, kind, people...)
+  ('close' for reactions, 'two' for conversations, 'wide' to show the place). Key everything over frames 1..n by
+  fractions of n. Only use functions that exist in sets.py, toon.py, city.py and people.py with their exact names.
 - Horror: follow the horror look in the channel notes (diya amber vs moonlit blue, glowing eyes made with an
   emis() material, dust, slow push-ins, 2-3 s shots).
 - hooks.md: the 3 hook options and 3 share lines, and which you picked and why.
@@ -438,7 +475,9 @@ def check_json(rid, spec):
 
 def run(cmd, env=None, timeout=900):
     r = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, **(env or {})}, timeout=timeout)
-    return r.returncode, (r.stdout + r.stderr)[-3000:]
+    out = r.stdout + r.stderr
+    keep = '\n'.join(l for l in out.splitlines() if l.startswith('GEOCHECK '))   # never cut off the geometry check
+    return r.returncode, (keep + '\n' + out[-3000:]) if keep else out[-3000:]
 
 
 def check_render(d, stills=True):
@@ -463,11 +502,17 @@ def check_render(d, stills=True):
     from PIL import Image, ImageStat
     for s in timing['shots']:
         rc, out = run([sys.executable, os.path.join(LIB, 'shotrun.py'), d, 'still', s, '0.15', '0.85'],
-                      env={'PCT': '20', 'SAMPLES': '2', 'NOOL': ''}, timeout=900)
+                      env={'PCT': '20', 'SAMPLES': '2', 'NOOL': '', 'GEOCHECK': '1'}, timeout=900)
         if rc:
             tail = '\n'.join(l for l in out.splitlines() if l.strip())[-1500:]
             err.append(f'shot {s}: build() raised an error:\n{tail}')
             continue
+        geo = []
+        for line in out.splitlines():           # floating things, arms in bodies, bodies in furniture, look-alikes
+            m = re.match(r'GEOCHECK shot \S+ frame \d+: (.*)', line)
+            if m and m.group(1) not in geo:
+                geo.append(m.group(1))
+        err += [f'shot {s}: {g}' for g in geo[:4]]
         for png in sorted(glob.glob(os.path.join(d, 'build', 'stills', f'shot{s}_f*.png'))):
             st = ImageStat.Stat(Image.open(png).convert('L'))
             if st.mean[0] < 12:

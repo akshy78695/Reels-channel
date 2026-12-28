@@ -3,6 +3,7 @@
 usage:
   python shotrun.py <reel_dir> <shot>                 render the shot -> build/shots/shot_<shot>.mp4
   python shotrun.py <reel_dir> still <shot> <u> ...   render test stills at progress u (0..1) -> build/stills/
+  GEOCHECK=1 prints geometry problems (lib/geocheck.py) at each still frame; GEOCHECK=only checks without rendering.
 
 Shot length comes from build/timing.json (made by vo.py), so a reel's code never hard-codes seconds.
 
@@ -44,6 +45,12 @@ def render_blender(d, shot, dur, frames, out_frames, step):
         s.frame_set(f)
         if cb:
             cb(f)
+        if os.environ.get('GEOCHECK'):
+            import geocheck
+            for p in geocheck.check():
+                print(f'GEOCHECK shot {shot} frame {f}: {p}', flush=True)
+            if os.environ.get('GEOCHECK') == 'only':
+                continue
         s.render.filepath = os.path.join(out_frames, f'{i:05d}.png')
         bpy.ops.render.render(write_still=True)
         print(f'shot {shot} frame {f}/{n}', flush=True)
@@ -83,6 +90,9 @@ def main():
         render_blender(d, shot, dur, frames, out_frames, step)
     else:
         render_2d(d, shot, dur, frames, out_frames)
+    if still and os.environ.get('GEOCHECK') == 'only':
+        shutil.rmtree(out_frames, ignore_errors=True)
+        return
     if still:
         for i, f in enumerate(frames):
             dst = os.path.join(d, 'build', 'stills', f'shot{shot}_f{f}.png')

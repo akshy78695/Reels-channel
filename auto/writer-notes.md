@@ -81,6 +81,8 @@ a face close-up on a line about a feeling. Wide and medium shots of faces are fi
 - Light every face from the front, even at night: call face_fill((x, y, face height)) for each speaking person in a
   dark shot. Don't dress a main character in black in a dark room.
 - Any clock, watch or screen shows the time the story says at that moment.
+- Dec 28: build people only through sets.py (S.stand/S.sit/S.walk/S.talk/S.idle/S.look/S.phone): those calls
+  already keep arms out of the body, hands out of pockets, thighs on the cushion and heads facing forward.
 - Safe motion only (Dec 25 review): standing: talk(), idle() with clip 'talk' or 'talk_b', or idle(arms='') for
   arms hanging still ('wait' puts the hands in the pockets and the fingers come through the shirt); sitting:
   sit() with clip 'wait', 'talk' or 'talk_b' only (never 'sit_relax' or 'sit_think': people fold over).

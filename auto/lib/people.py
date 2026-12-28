@@ -241,9 +241,22 @@ class Person:
         return self
 
     # ---------------------------------------------------------------- motion capture
+    # heavier and women's bodies are wider at the waist than the CMU actors: their arms hang further out so the
+    # hands don't sink into the hips while they talk (measured with lib/geocheck.py)
+    ARM_OUT = {'man_young': 2.0, 'man_middle': 9.0, 'man_old': 6.0, 'woman_young': 6.0, 'woman_middle': 11.0,
+               'woman_old': 8.0, 'boy': 0.0, 'girl': 2.0}
+
     def _mc(self):
         if self._ret is None:
             self._ret = mocap.Retarget(self.rig)
+            lk = getattr(self, 'look_name', None) or str(self.rig.get('look', '')).split('_[')[0]
+            out = self.ARM_OUT.get(lk, 0.0) + (3.0 if getattr(self, 'heavy', False) else 0.0)
+            if out:
+                from mathutils import Quaternion
+                for side, sg in (('Left', 1), ('Right', -1)):
+                    q = Quaternion((0, 1, 0), sg * math.radians(mocap.ARM_IN - out))
+                    for t in (side + 'Arm', side + 'ForeArm', side + 'Hand'):
+                        self._ret.arm_in[t] = q
         return self._ret
 
     def _ik(self, which, frame, value):
@@ -483,7 +496,16 @@ class Person:
         if not self._on['look']:
             self._ik('look', f0, 0.0)
         self._ik('look', f1, 1.0)
-        e.location = self.rig.matrix_world.inverted() @ Vector(point); e.keyframe_insert('location', frame=f1)
+        loc = self.rig.matrix_world.inverted() @ Vector(point)
+        head = self._bone_world('Head'); head = self.rig.matrix_world.inverted() @ head
+        d = loc - head
+        ang = math.atan2(d.x, -d.y)                     # 0 = straight ahead (people face -Y in rig space)
+        lim = math.radians(70)
+        if abs(ang) > lim:                              # a head can't turn round to the back: stop at 70 degrees
+            r = max(0.6, math.hypot(d.x, d.y)); a = math.copysign(lim, ang)
+            loc = Vector((head.x + r * math.sin(a), head.y - r * math.cos(a), loc.z))
+        loc.z = min(max(loc.z, head.z - 1.2), head.z + 1.2)   # and not fold down onto the chest or right back
+        e.location = loc; e.keyframe_insert('location', frame=f1)
         return self
 
     def idle(self, f0, f1, amount=1.0, seed=0, arms='LR', clip='wait', gesture=None):
@@ -532,13 +554,15 @@ SKIN_TONES = {'fair': (0.92, 0.82, 0.74), 'wheatish': (0.78, 0.6, 0.46), 'brown'
 
 def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), hair='short02', eyes='brown',
            eyebrows='eyebrow001', tone='wheatish', hair_color=(0.05, 0.04, 0.035), height=None, colors=None,
-           outfit=None, outfit_color=None, facial=None, style='real'):
+           outfit=None, outfit_color=None, facial=None, style='real', shape=None):
     """Make a detailed person. look: one of LOOKS; clothes and hair: names from CLOTHES and HAIR.
     tone: a SKIN_TONES name; height: 0..1 overrides the look's height (0 = very short adult);
     colors: {clothes name: (r, g, b)} to recolour a garment.
     outfit: an Indian outfit from OUTFITS ('kurta_pyjama', 'salwar_kameez', 'saree', 'lungi_vest') in place of
     clothes; outfit_color: its main colour. facial: 'moustache', 'beard' or 'stubble'.
-    style: 'real' (natural skin and cloth) or 'cartoon' (smooth colours, slightly bigger head, like an animated film)."""
+    style: 'real' (natural skin and cloth) or 'cartoon' (smooth colours, slightly bigger head, like an animated film).
+    shape: optional macro overrides (age, weight, muscle, height, proportions 0..1; race {'asian','caucasian','african'})
+    so two people of the same look get different faces and builds."""
     flat = set(); under = []
     if outfit:
         o = OUTFITS[outfit]
@@ -556,6 +580,8 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
     L = LOOKS[look]
     macro = {'gender': L['gender'], 'age': L['age'], 'muscle': L['muscle'], 'weight': L['weight'],
              'proportions': 0.5, 'height': L['height'] if height is None else height, 'cupsize': 0.5, 'firmness': 0.5, 'race': dict(L['race'])}
+    for k, v in (shape or {}).items():
+        macro[k] = dict(v) if k == 'race' else v
     bm = HS.create_human(macro_detail_dict=macro)
     bm.name = f'{name}_body'
     rig = HS.add_builtin_rig(bm, 'mixamo')       # rig first, so every added part is bound to it
@@ -615,9 +641,14 @@ def person(name, look='man_middle', clothes=('male_casualsuit03', 'shoes02'), ha
             for mod in o.modifiers:
                 if mod.type == 'SUBSURF':
                     mod.levels = 0; mod.render_levels = 1
+    rig['look'] = look + ('' if not shape else '_' + str(sorted((k, str(v)) for k, v in shape.items()))[:40]); rig['hair'] = hair or ''
+    rig['wear'] = outfit or ','.join(sorted(c for c in clothes if not c.startswith('shoes')))
+    main = (outfit_color or OUTFITS[outfit]['color']) if outfit else next(iter((colors or {}).values()), None)
+    rig['col'] = str(tuple(round(x, 1) for x in main)) if main else ''
     p = Person(name, rig, bm)
     p.colors = dict(colors or {})
     p.look_name, p.tone_rgb, p.hair_rgb = look, tone_rgb, hair_color
+    p.heavy = (shape or {}).get('weight', LOOKS[look]['weight']) > 0.62
     p.hair_name = hair
     if outfit and OUTFITS[outfit].get('drape'):
         p.drape = _drape(p, OUTFITS[outfit]['drape'], outfit_color or OUTFITS[outfit]['color'])
