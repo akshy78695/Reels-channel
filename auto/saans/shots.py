@@ -309,7 +309,8 @@ def s13_setup(S):
     bpy.context.view_layer.update()
     for sd, k in (('Left', 1), ('Right', -1)): st.aim(h, sd + 'Arm', (k * .5, .1, -1))
     for b in h.rig.pose.bones: h.base[b.name] = b.matrix_basis.copy()
-    S['lt'], S['ot'], S['ut'] = st.lips(h); S['l0'] = h.rig.location.copy(); light('AREA', 'uf', .55, (.5, .68, 1), (.1, .55, .10), (-.8, 1.0, .16), size=.12); light('AREA', 'back', 5, (.4, .6, 1), (-1.75, 1.2, .5), (-.85, 1.0, .1), size=.4); S['m'] = dust(200, (-1.0, .4, .5, 1.5, .02, .30), r=(.0003, .0009))
+    me = D.meshes.new('under'); me.from_pydata([(-.772, -.10, .297), (.772, -.10, .297), (.772, 1.83, .297), (-.772, 1.83, .297)], [], [(0, 3, 2, 1)]); me.materials.append(D.materials['plyd']); link(D.objects.new('under', me))      # the bed's underside, so her clothes never show through it
+    S['lt'], S['ot'], S['ut'] = st.lips(h); S['l0'] = h.rig.location.copy(); light('AREA', 'uf', 1.1, (.5, .68, 1), (.1, .55, .10), (-.8, 1.0, .16), size=.12); light('AREA', 'back', 5, (.4, .6, 1), (-1.75, 1.2, .5), (-.85, 1.0, .1), size=.4); S['m'] = dust(200, (-1.0, .4, .5, 1.5, .02, .30), r=(.0003, .0009))
 def s13(S, f, t):
     h = S['th']; h.reset(); dr = sm(.42, .60, t); sw = math.exp(-max(0, t - .6) * 3.2) * math.sin(max(0, t - .6) * 13); sl = sm(1.05, 1.95, t) * .16 + sm(1.92, 2.1, t) * .16; h.rig.location = S['l0'] + Vector((-.93 + sl, 1.0, .155)) - S['lt'] + Vector((0, 0, .50 * (1 - dr) + .012 * sw)); bpy.context.view_layer.update(); hb = h.rig.pose.bones[B + 'Head'].matrix.to_3x3()
     spin(h, 'Head', 7 * sw + 24 * sm(1.0, 1.5, t), tuple(hb @ Vector((0, 0, 1)))); smi = sm(.85, 1.35, t); big = sm(1.6, 2.0, t); h.ex(eye_opened_up=.7 + .3 * big, mouth_corner_puller=1.15 * smi - .5 * big, mouth_retraction=.4 * smi, mouth_open=.10 * smi + .75 * big, cheek_inner_decr=.8, cheek_volume_decr=.7)
