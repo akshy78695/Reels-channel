@@ -41,7 +41,7 @@ yy_, xx_ = np.mgrid[0:H, 0:W]; VIG = (1 - .42 * np.clip((((xx_ - W / 2) / (W * .
 rg = np.random.default_rng(5); MO = [(rg.random(), rg.random(), rg.uniform(1.2, 3.4), rg.uniform(.25, 1), rg.random(3) * 6.28) for _ in range(46)]
 
 
-CAPY = {'a1': 860, 'a19': 860, 'a15': 860, 'a5': 700, 'a11': 850}          # captions move up where the slippers would sit under them
+CAPY = {'a1': 860, 'a4': 790, 'a19': 860, 'a15': 860, 'a5': 700, 'a11': 850}          # captions move up where the slippers would sit under them
 
 
 def picture(src, n, f):
