@@ -6,7 +6,7 @@ import night
 from night import *
 from chars import *
 t0 = time.time(); log = lambda *a: print('STAGE', round(time.time() - t0), *a, flush=True)
-R = build(); log('room')
+R = build(); folds(bpy.data.materials['pillow'], 6, .022); log('room')
 
 
 def low(p, bones=None):

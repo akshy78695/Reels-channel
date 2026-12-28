@@ -118,7 +118,7 @@ def skin(p, kind, tint, sss=.12, rough=.48, dead=0.0):
         r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .0; r.color_ramp.elements[0].color = (1, 1, 1, 1); r.color_ramp.elements[1].position = .026; r.color_ramp.elements[1].color = (0, 0, 0, 1); L(v.outputs['Distance'], r.inputs[0])
         gate = math_('MULTIPLY', math_('SUBTRACT', noise(9, 2), .44), 6); veins = math_('MULTIPLY', math_('MULTIPLY', r.outputs[0], gate), .85 * dead)
         c = mix(c, (.20, .15, .24), veins)
-    c = mix(c, (.30, .16, .16) if not dead else (.055, .035, .045), attr('eyedark')); c = mix(c, (.62, .26, .24) if not dead else (.10, .03, .04), attr('lipdark'))
+    c = mix(c, (.10, .08, .08), attr('scalp')); c = mix(c, (.30, .16, .16) if not dead else (.055, .035, .045), attr('eyedark')); c = mix(c, (.62, .26, .24) if not dead else (.10, .03, .04), attr('lipdark'))
     L(c, b.inputs['Base Color'])
     b.inputs['Subsurface Weight'].default_value = sss; b.inputs['Subsurface Radius'].default_value = (1, .32, .16) if not dead else (.6, .5, .6); b.inputs['Subsurface Scale'].default_value = .006
     fine = noise(420, 2); pores = noise(900, 2); L(math_('ADD', math_('MULTIPLY', fine, .22), rough - .11 - (.06 if dead else 0)), b.inputs['Roughness'])
@@ -141,23 +141,23 @@ def eyes(p, kind='brown'):
     if kind == 'brown':
         st = [(0, (.002, .002, .002)), (.062, (.002, .002, .002)), (.072, (.075, .030, .010)), (.150, (.050, .020, .008)), (.172, (.008, .005, .004)), (.190, (.50, .44, .40)), (.34, (.60, .54, .50)), (.5, (.55, .30, .26)), (1, (.5, .2, .18))]
     else:
-        st = [(0, (.62, .66, .66)), (.045, (.66, .70, .70)), (.07, (.44, .50, .53)), (.145, (.50, .56, .58)), (.172, (.16, .19, .21)), (.20, (.62, .60, .55)), (.30, (.58, .46, .42)), (.42, (.42, .12, .10)), (1, (.3, .05, .05))]
+        st = [(0, (.66, .66, .62)), (.10, (.66, .66, .62)), (.18, (.64, .63, .58)), (.24, (.60, .56, .50)), (.31, (.52, .40, .34)), (.40, (.40, .16, .12)), (1, (.3, .05, .05))]          # no iris, no ring: plain clouded white, red only in the far corners
     while len(e) < len(st): e.new(.5)
     for q, (x, c) in zip(e, st): q.position = x; q.color = (*c, 1)
     n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 260; n.inputs['Detail'].default_value = 4; L(tc, n.inputs['Vector'])
     v = N('ShaderNodeTexVoronoi'); v.feature = 'DISTANCE_TO_EDGE'; v.inputs['Scale'].default_value = 190; wn = N('ShaderNodeTexNoise'); wn.inputs['Scale'].default_value = 120; L(tc, wn.inputs['Vector']); va = N('ShaderNodeVectorMath'); va.operation = 'MULTIPLY_ADD'; va.inputs[1].default_value = (.008,) * 3; L(wn.outputs['Color'], va.inputs[0]); L(tc, va.inputs[2]); L(va.outputs[0], v.inputs['Vector'])
     vr = N('ShaderNodeValToRGB'); vr.color_ramp.elements[0].color = (1, 1, 1, 1); vr.color_ramp.elements[1].position = .06; vr.color_ramp.elements[1].color = (0, 0, 0, 1); L(v.outputs[0], vr.inputs[0])
-    g = N('ShaderNodeMapRange'); g.inputs[1].default_value = .20; g.inputs[2].default_value = .42; g.inputs[4].default_value = .55 if kind == 'brown' else .9; L(ang, g.inputs[0]); mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L(vr.outputs[0], mu.inputs[0]); L(g.outputs[0], mu.inputs[1])
+    g = N('ShaderNodeMapRange'); g.inputs[1].default_value = .20 if kind == 'brown' else .13; g.inputs[2].default_value = .42; g.inputs[4].default_value = .55 if kind == 'brown' else .8; L(ang, g.inputs[0]); mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L(vr.outputs[0], mu.inputs[0]); L(g.outputs[0], mu.inputs[1])
     x1 = N('ShaderNodeMix'); x1.data_type = 'RGBA'; x1.blend_type = 'MULTIPLY'; x1.inputs[0].default_value = .5; L(r.outputs[0], x1.inputs[6]); L(n.outputs['Color'], x1.inputs[7])
     x2 = N('ShaderNodeMix'); x2.data_type = 'RGBA'; L(mu.outputs[0], x2.inputs[0]); L(r.outputs[0], x2.inputs[6]); x2.inputs[7].default_value = (.45, .03, .02, 1); L(x2.outputs[2], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = .30; b.inputs['Subsurface Weight'].default_value = .15; b.inputs['Subsurface Scale'].default_value = .002; b.inputs['Coat Weight'].default_value = 1; b.inputs['Coat Roughness'].default_value = .015; b.inputs['Coat IOR'].default_value = 1.45
-    if kind != 'brown': b.inputs['Emission Color'].default_value = (.75, .85, .9, 1); b.inputs['Emission Strength'].default_value = .0; p.eye_mat = b
+    b.inputs['Roughness'].default_value = .30; b.inputs['Subsurface Weight'].default_value = .15; b.inputs['Subsurface Scale'].default_value = .002; b.inputs['Coat Weight'].default_value = 1 if kind == 'brown' else .55; b.inputs['Coat Roughness'].default_value = .015 if kind == 'brown' else .10; b.inputs['Coat IOR'].default_value = 1.45
+    if kind != 'brown': b.inputs['Emission Color'].default_value = (.75, .85, .9, 1); b.inputs['Emission Strength'].default_value = .0; p.eye_mat = b; b.inputs['Roughness'].default_value = .45
     for s, sel in (('L', co[:, 0] > 0), ('R', co[:, 0] < 0)):
         q = co[sel]; c = (q.min(0) + q.max(0)) / 2; R = (q.max(0) - q.min(0))[0] / 2
         me = bpy.data.meshes.new('eye'); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=48, radius=R)
         an = []
         for vv in bm.verts:
-            d = vv.co.normalized(); a = math.acos(max(-1, min(1, -d.y))) / math.pi; an.append(a); vv.co *= 1 + .055 * (1 - sm(.0, .19, a)) * (1)      # cornea bulge toward -Y
+            d = vv.co.normalized(); a = math.acos(max(-1, min(1, -d.y))) / math.pi; an.append(a); vv.co *= 1 + (.055 if kind == 'brown' else 0) * (1 - sm(.0, .19, a))      # cornea bulge toward -Y
         bm.to_mesh(me); bm.free(); a = me.attributes.new('ang', 'FLOAT', 'POINT'); a.data.foreach_set('value', an)
         for f in me.polygons: f.use_smooth = True
         eo = bpy.data.objects.new(f'{p.name}_eye{s}', me); bpy.context.collection.objects.link(eo); me.materials.append(m)
@@ -205,7 +205,7 @@ def headtree(p):
     return BVHTree.FromPolygons([tuple(c) for c in co], P), P
 
 
-def roots(p, polys, inside, n, seed=1):
+def roots(p, polys, inside, n, seed=1, e0=.25, e1=.010):
     """n random points on head skin where inside(co) is true, with normals."""
     rng = np.random.default_rng(seed); co = p.co; tri = []
     for f in polys:
@@ -219,7 +219,7 @@ def roots(p, polys, inside, n, seed=1):
         i = rng.choice(len(T), 4000, p=ar / ar.sum()); u, v = rng.random(4000), rng.random(4000); f = u + v > 1; u[f], v[f] = 1 - u[f], 1 - v[f]; q = A[i] + (Bb[i] - A[i]) * u[:, None] + (C[i] - A[i]) * v[:, None]
         for a, b_ in zip(q, nr[i]):
             k = inside(a)
-            if k > 0 and rng.random() < min(1, .25 + k / .010): out.append(a); on.append(b_)
+            if k > 0 and rng.random() < min(1, e0 + k / e1): out.append(a); on.append(b_)
     return np.array(out[:n]), np.array(on[:n]), rng
 
 
@@ -253,15 +253,16 @@ def short_hair(p, n=34000, length=.058, seed=3, grav=Vector((0, 1, 0))):
             if (Vector(q) - h_).dot(n_) < mn: q = np.array(h_ + n_ * mn)
             s.append(q.copy())
         S.append(np.array(s))
-    return add_strands(p, '_hair', S, hair_mat(p.name + '_hairm', (.018, .012, .009), .28), .000055, .00002)
+    return add_strands(p, '_hair', S, hair_mat(p.name + '_hairm', (.0065, .0058, .0056), .36), .000072, .000028)
 
 
 def parted_hair(p, n=30000, seed=5, grey=.10, loose=0, face=0, wet=False):
     """Centre-parted long hair drawn back to the nape, with flyaways; loose = strands that have come out; face = strands across the face."""
     f, L = hairline(p, [(0, .058), (22, .055), (42, .040), (56, .022), (67, .000), (75, -.016), (84, -.012), (92, .006), (104, .008), (114, -.008), (126, -.045), (145, -.078), (180, -.088)])
-    tree, P = headtree(p); R, Nn, rng = roots(p, P, f, n, seed); k = L['k']; nape = np.array([0, L['back'] - .012, L['brow'] - .035 * k]); S = []
+    f1 = f; wob = lambda c: (lambda a: .0032 * math.sin(a * 9.1 + 1) + .0022 * math.sin(a * 23.7) + .0014 * math.sin(a * 51))(math.atan2(c[0], -(c[1] - L['cy']))); f = lambda c: f1(c) + wob(c) * L['k']
+    tree, P = headtree(p); R, Nn, rng = roots(p, P, f, n, seed, .05, .020); k = L['k']; nape = np.array([0, L['back'] - .012, L['brow'] - .035 * k]); S = []
     for i in range(n):
-        r = R[i]; side = 1 if r[0] >= 0 else -1; q = r.copy(); s = [q.copy()]; lift = .0015 + .0065 * rng.random() ** .7 * sm(0, .03, f(r)); fly = rng.random() < .05
+        r = R[i]; side = 1 if r[0] >= 0 else -1; q = r.copy(); s = [q.copy()]; lift = .0010 + .0125 * rng.random() ** .8 * sm(0, .05, f(r)) * sm(.002, .03, abs(r[0]) + .02 * (r[1] > L['cy'])) + .0012 * rng.random(); fly = rng.random() < .07
         tot = np.linalg.norm(nape - r) * 1.12 + .01; st = 13; d = None
         for j in range(st):
             t = (j + 1) / st; aim = nape + np.array([side * .012 * (1 - t), 0, 0]) - q; aim /= np.linalg.norm(aim) + 1e-9
@@ -269,8 +270,57 @@ def parted_hair(p, n=30000, seed=5, grey=.10, loose=0, face=0, wet=False):
             v = aim + sweep; h_, n_, _, _ = tree.find_nearest(Vector(q)); n_ = np.array(n_); v -= n_ * v.dot(n_); v /= np.linalg.norm(v) + 1e-9; d = v if d is None else d * .45 + v * .55; d /= np.linalg.norm(d)
             q = q + d * tot / st; h_, n_, _, _ = tree.find_nearest(Vector(q)); lf = lift * min(1, t * 5) + (.012 * rng.random() * t if fly else 0); q = np.array(h_ + n_ * lf) + rng.normal(size=3) * (.0004 if not fly else .0012); s.append(q.copy())
         S.append(np.array(s))
-    m = hair_mat(p.name + '_hairm', (.012, .009, .008), .22 if wet else .32, grey); p.hairm = m
-    return add_strands(p, '_hair', S, m, .000055, .00003)
+    m = hair_mat(p.name + '_hairm', (.0085, .0072, .0068), .22 if wet else .34, grey); p.hairm = m
+    E = [i for i in range(n) if -.002 < f(R[i]) < .012 and R[i][1] < L['cy'] + .03]           # baby hair along the edge
+    for i in E[:1500]:
+        r = R[i]; nn = Nn[i]; d = nape - r; d -= nn * d.dot(nn); d /= np.linalg.norm(d); d = d * .6 + rng.normal(size=3) * .45 + nn * .12; ln = (.006 + .016 * rng.random()) * k; q = r - (nape - r) * .01; s = [q.copy()]
+        for j in range(5):
+            d = d + rng.normal(size=3) * .12; d /= np.linalg.norm(d); q = q + d * ln / 5; h_, n_, _, _ = tree.find_nearest(Vector(q)); q = np.array(h_ + n_ * (.0006 + .0012 * j / 5 * rng.random())); s.append(q.copy())
+        S.append(np.array(s))
+    for i in range(face):                       # a few damp locks fallen over the forehead and cheeks
+        g = i % 7; rg = np.random.default_rng(100 + g); sd = 1 if g % 2 else -1; ph = math.radians(rg.uniform(8, 48)); r0_ = np.array([sd * math.sin(ph), -math.cos(ph)]); z_ = next(z for z in np.arange(.02, .09, .001) if f1(np.array([r0_[0] * .07, L['cy'] + r0_[1] * .09, L['brow'] + z])) > .006); q = np.array(tree.find_nearest(Vector(np.array([r0_[0] * .07, L['cy'] + r0_[1] * .09, L['brow'] + z_]) + rng.normal(size=3) * np.array([.0032, .001, .0016])))[0]); s = [q.copy()]; tot = rg.uniform(.07, .15) * (.75 + .3 * rng.random()); drift_ = sd * rg.uniform(-.15, .45); w0 = rg.uniform(0, 6)
+        for j in range(16):
+            u = j / 16; v = np.array([drift_ + .28 * math.sin(w0 + u * 7), 0, -1.0]) + rng.normal(size=3) * .05; h_, n_, _, _ = tree.find_nearest(Vector(q)); n_ = np.array(n_); v -= n_ * v.dot(n_); v /= np.linalg.norm(v); q = q + v * tot / 16; h_, n_, _, _ = tree.find_nearest(Vector(q)); q = np.array(h_ + n_ * (.0009 + .0014 * (i % 5) / 5)); s.append(q.copy())
+        S.append(np.array(s))
+    return add_strands(p, '_hair', S, m, .000066, .00003)
+
+
+def fallen_hair(p, tag, grav, n=2600, length=.34, seed=11, side=None):
+    """Hair that has come loose and hangs. grav: which way is down, in rest-pose directions. Hidden until a shot wants it."""
+    f, L = hairline(p, [(0, .056), (22, .053), (42, .038), (56, .022), (75, -.010), (92, .006), (114, .000), (180, -.02)]); tree, P = headtree(p); R, Nn, rng = roots(p, P, lambda c: f(c) if (c[1] < L['cy'] + .05 and f(c) < .05 and (not side or side[0] < math.degrees(math.atan2(abs(c[0]), -(c[1] - L['cy']))) < side[1])) else -1, n, seed); G = np.array(grav, float); G /= np.linalg.norm(G); S = []; nl = 46; cl = R[rng.choice(n, nl)]
+    from scipy.spatial import cKDTree
+    ci = cKDTree(cl).query(R)[1]; lk = [(rng.uniform(.55, 1.15), rng.normal(size=3) * .10, rng.uniform(0, 6)) for _ in range(nl)]
+    for i in range(n):
+        a, dr, w0 = lk[ci[i]]; q = R[i].copy(); s = [q.copy()]; ln = length * a * (.8 + .3 * rng.random()); d = Nn[i] * .8 + G * .3; st = 16; off = rng.normal(size=3) * .05
+        for j in range(st):
+            u = (j + 1) / st; tg = cl[ci[i]] + G * ln * u - q; d = d * .55 + (G + dr + off * .5 + tg * 2.0 * u + np.cross(G, dr) * 2.2 * math.sin(w0 + u * 6)) * .45; d /= np.linalg.norm(d); q = q + d * ln / st; h_, n_, _, dist = tree.find_nearest(Vector(q))
+            if (Vector(q) - h_).dot(n_) < .003: q = np.array(h_ + n_ * .003)
+            s.append(q.copy())
+        S.append(np.array(s))
+    for sd, q in (('L', [a for a in S if a[0][0] >= 0]), ('R', [a for a in S if a[0][0] < 0])): o = add_strands(p, f'_fall_{tag}_{sd}', q, p.hairm, .000070, .00003); o.hide_render = True
+
+
+def stubble(p, n=9000, seed=9):
+    """One day's beard: short hairs on the upper lip, chin and jaw."""
+    L = attire.landmarks(p); tree, P = headtree(p); bz, cy, k = L['brow'], L['cy'], L['k']; li = sorted({v for f in p.mesh.data.polygons if f.material_index == 2 for v in f.vertices}) if len(p.mesh.data.materials) > 2 else []; lc = p.co[li].mean(0) if li else np.array([0, L['front'], bz - .070 * k]); lp = p.co[li] if li else lc[None]
+    from scipy.spatial import cKDTree
+    lt = cKDTree(lp)
+    def inside(c):
+        x, y, z = abs(c[0]), c[1], c[2]; top = lc[2] + (.016 * k if x < .024 else .016 * k - .030 * sm(.024, .040, x) + .060 * sm(.045, .066, x)); low = lc[2] - .062 * k
+        return min(top - z, z - low, cy + .012 - y, (lt.query(c)[0] - .004)) if y < cy + .02 else -1
+    R, Nn, rng = roots(p, P, inside, n, seed, .08, .016); S = []
+    for r, nn in zip(R, Nn): d = nn * .55 + np.array([0, .12, -.8]) + rng.normal(size=3) * .25; d /= np.linalg.norm(d); l = .0012 + .0016 * rng.random(); S.append(np.array([r - nn * .0002, r + d * l * .5, r + d * l]))
+    return add_strands(p, '_stub', S, hair_mat(p.name + '_stubm', (.008, .007, .007), .4), .000045, .00003)
+
+
+def folds(m, scale=5.0, depth=.035, weave=1100, strength=.9):
+    """Real cotton: soft pulled creases and a fine weave."""
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']; N, L = nt.nodes.new, nt.links.new
+    for l in list(b.inputs['Normal'].links): nt.links.remove(l)
+    tc = N('ShaderNodeTexCoord').outputs['Object']; wn = N('ShaderNodeTexNoise'); wn.inputs['Scale'].default_value = scale * .6; L(tc, wn.inputs['Vector']); va = N('ShaderNodeVectorMath'); va.operation = 'MULTIPLY_ADD'; va.inputs[1].default_value = (.22, .22, .22); L(wn.outputs['Color'], va.inputs[0]); L(tc, va.inputs[2]); mp = N('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (.3, .5, .6); mp.inputs['Scale'].default_value = (1, .35, 1.5); L(va.outputs[0], mp.inputs[0])
+    n = N('ShaderNodeTexNoise'); n.noise_type = 'RIDGED_MULTIFRACTAL'; n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = 3; n.inputs['Roughness'].default_value = .35; L(mp.outputs[0], n.inputs['Vector']); mr = N('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHERSTEP'; mr.inputs[1].default_value = .1; mr.inputs[2].default_value = 1.6; L(n.outputs['Fac'], mr.inputs[0])
+    b1 = N('ShaderNodeBump'); b1.inputs['Strength'].default_value = strength; b1.inputs['Distance'].default_value = depth; L(mr.outputs[0], b1.inputs['Height']); w = N('ShaderNodeTexNoise'); w.inputs['Scale'].default_value = weave; w.inputs['Detail'].default_value = 1; L(tc, w.inputs['Vector']); b2 = N('ShaderNodeBump'); b2.inputs['Strength'].default_value = .30; b2.inputs['Distance'].default_value = .0008; L(w.outputs['Fac'], b2.inputs['Height']); L(b1.outputs[0], b2.inputs['Normal']); L(b2.outputs[0], b.inputs['Normal'])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = .5; mx.inputs[6].default_value = b.inputs['Base Color'].default_value[:]; r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .3; r.color_ramp.elements[0].color = (.45, .45, .47, 1); r.color_ramp.elements[1].position = .65; L(w.outputs['Fac'], r.inputs[0]); L(r.outputs[0], mx.inputs[7]); L(mx.outputs[2], b.inputs['Base Color'])
 
 
 def geo_paint(p):
@@ -281,10 +331,10 @@ def geo_paint(p):
 
 
 def make_rohan():
-    p = person('rohan', look='rohan', clothes=['male_casualsuit02'], hair=None, tone=(1, 1, 1)); from fam import two_piece; two_piece(p, (.30, .30, .29), (.05, .06, .08))
+    p = person('rohan', look='rohan', clothes=['male_casualsuit02'], hair=None, tone=(1, 1, 1)); from fam import two_piece; two_piece(p, (.115, .125, .135), (.05, .06, .08)); folds(bpy.data.materials['rohan_top'])
     sliders(p, dict(eye_scale_incr=.35, head_oval=.3, nose_scale_horiz_incr=.15, mouth_lowerlip_volume_incr=.25), ('eye_closure', 'eye_opened_up', 'eyebrows_inner_up', 'eyebrows_up', 'eyebrows_down', 'mouth_open', 'mouth_compression', 'mouth_depression', 'cheek_volume_incr', 'nose_dilatation', 'neck_platysma'))
-    p.co = rest(p.mesh); eyes(p); m = geo_paint(p); paint(p, 'eyedark', m ** 2 * .55); paint(p, 'lipdark', np.zeros(len(m)))
-    skin(p, 'rohan', (.80, .60, .47)); short_hair(p); return p
+    p.co = rest(p.mesh); eyes(p); m = geo_paint(p); paint(p, 'eyedark', m ** 2 * .55); paint(p, 'lipdark', np.zeros(len(m))); stubble(p); hf, HL = hairline(p, [(0, .066), (50, .046), (66, .012), (80, -.010), (110, .010), (128, -.040), (180, -.080)]); paint(p, 'scalp', [sm(0, .02, hf(c)) * p.hd[i] * .95 for i, c in enumerate(p.co)])
+    skin(p, 'rohan', (.72, .55, .45), sss=.09, rough=.56); short_hair(p); return p
 
 
 def make_maa(dead=False, name='maa', grey=.16):
@@ -295,6 +345,7 @@ def make_maa(dead=False, name='maa', grey=.16):
     k = 'thing' if dead else 'maa'; paint(p, 'eyedark', m ** 1.3 * (1.0 if dead else .5)); paint(p, 'lipdark', np.zeros(len(m)))
     skin(p, k, (.80, .60, .47), dead=1.0 if dead else 0)
     p.hair_name = '~none~'; attire.dress(p, (.42, .035, .05), (.10, .16, .13), (.62, .38, .10), plait=True, sindoor=False, bun=False, bangles=((.5, .02, .03), (.8, .5, .12)))
-    parted_hair(p, grey=grey)
+    folds(bpy.data.materials[name + '_blouse'], 7, .020); parted_hair(p, 42000, grey=grey, face=900 if dead else 260)
+    if dead: fallen_hair(p, 'down', (0, -.78, -.60), n=2200, side=(50, 104)); fallen_hair(p, 'inv', (0, -.10, 1), length=.30)
     if dead: D_ = bpy.data.materials.get(name + '_scalp'); D_.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.10, .09, .095, 1)
     return p

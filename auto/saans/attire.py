@@ -135,9 +135,11 @@ def hairdo(p, rgb=(.012, .009, .008), plait=True, bun=True, sindoor=True):
         return pts[-1][1] * k
     f = lambda c: c.z - bz - line(math.degrees(math.atan2(abs(c.x), -(c.y - cy))))
     bm, ob = body_bm(p, lambda c, w: w.get(B + 'Head', 0) + w.get(B + 'Neck', 0) > .5 and f(c) > -.03 * k)
+    f0 = f; f = lambda c: f0(c) - (.013 + .003 * math.sin(c.x * 310 + c.z * 90)) * k       # only a thin dark under-layer, well inside the hairline: the real strands make the edge
     densify(bm, 2); isocut(bm, f, 0.0); lay = bm.verts.layers.float['f']
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if f(v.co) < -1e-5], context='VERTS')
-    isocut(bm, lambda c: c.x, .0022); isocut(bm, lambda c: c.x, -.0022)
+    isocut(bm, lambda c: c.x, .0016); isocut(bm, lambda c: c.x, -.0016)
+    bmesh.ops.delete(bm, geom=[q for q in bm.faces if abs(q.calc_center_median().x) < .0016 and q.calc_center_median().y < cy + .02], context='FACES')      # the parting is bare skin
     tidy_edge(bm); relax(bm, 14, .5)
     nr = {v: v.normal.copy() for v in bm.verts}
     N = Vector((0, L['back'] - .012, bz - .012 * k)); C = Vector((0, cy, bz + .015 * k)); ax = (N - C).normalized(); up = (Vector((0, 0, 1)) - ax * ax.z).normalized()
@@ -146,12 +148,12 @@ def hairdo(p, rgb=(.012, .009, .008), plait=True, bun=True, sindoor=True):
         d = c - C; al = d.dot(ax); r = d - ax * al; return (math.atan2(r.x, r.dot(up)) / math.pi + .5, al * 4)
     for v in bm.verts:
         h = f(v.co); part = sm(.002, .020, abs(v.co.x)) if v.co.y < L['back'] - .04 else 1
-        d = (.0012 + .0150 * sm(0, .042, h)) * k * (.25 + .75 * part)
-        u = uv(v.co)[0]; d += .0016 * k * math.sin(u * 95) * sm(.004, .02, h) * part + .001 * k * math.sin(u * 211 + 1)* part
+        d = (.0006 + .0040 * sm(.01, .05, h)) * k * (.15 + .85 * part)
+        u = uv(v.co)[0]; d += .0006 * k * math.sin(u * 95) * sm(.004, .02, h) * part
         v.co += nr[v] * d
     front = lambda c: c.y < cy + .02
     for fc in bm.faces:
-        c = fc.calc_center_median(); fc.material_index = (1 if (c.y < cy - .035 and sindoor) else 2) if abs(c.x) < .0022 and front(c) else 0
+        c = fc.calc_center_median(); fc.material_index = (1 if (c.y < cy - .035 and sindoor) else 2) if False else 0
         for l in fc.loops: l[uvl].uv = uv(l.vert.co)
     bm.normal_update(); key = p.name; hm = mat(key + '_hair', rgb, .42, 0, (150, 3, .35), .55, .5); scalp = mat(key + '_scalp', (.16, .075, .045), .8); sd = mat('sindoor', (.62, .012, .01), .8)
     o = finish(p, bm, ob, 'hairnew', [hm, sd, scalp], solid=0); o['acc'] = 1
