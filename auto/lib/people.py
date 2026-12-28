@@ -338,8 +338,11 @@ class Person:
         face = math.degrees(math.atan2(d.x, -d.y))
         tf = 0
         if abs(((face - self.face + 180) % 360) - 180) > 5:
-            tf = max(1, min(10, (f1 - f0) // 5))
+            tf = max(8, min(10, (f1 - f0) // 5))           # turn() never takes fewer than 8 frames
             self.turn(f0, f0 + tf, face)
+            # the turn plants the feet with targets; let the walk's own leg motion take over again, or the feet
+            # stay pinned where the turn left them and the body rises off the floor as it walks away (Dec 28)
+            self._ik('legs', f0 + tf + 1, 0.0)
         self.face = face
         g0 = f0 + tf
         frames = max(1, f1 - g0)
