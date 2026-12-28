@@ -633,10 +633,38 @@ SHOP_NAMES = ['KIRANA', 'XEROX', 'CHAI', 'TAILOR', 'MOBILE', 'SWEETS', 'OPTICAL'
               'FRUITS', 'MEDICAL', 'VADA PAV']      # one short word each: long names were unreadable at reel size
 
 
+def _label(name, c1, c2, scale=6.0):
+    """A printed packet or box: two colours in bands with a white label strip, so it reads as packaging, not a block."""
+    key = f'lbl_{name}'
+    if key in MATS:
+        return MATS[key]
+    m, nt, b = _principled(key)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    wv = nt.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = scale; wv.wave_type = 'BANDS'
+    wv.bands_direction = 'Z'; wv.inputs['Distortion'].default_value = 0.0
+    nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); r = ramp.color_ramp; r.interpolation = 'CONSTANT'
+    r.elements[0].position = 0.0; r.elements[0].color = (*c1, 1)
+    r.elements[1].position = 0.55; r.elements[1].color = (*c2, 1)
+    e = r.elements.new(0.78); e.color = (0.95, 0.95, 0.92, 1)
+    nt.links.new(wv.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.4
+    MATS[key] = m
+    return m
+
+
 def _packet_mats():
-    return [simple(f'pk{i}', c, 0.45) for i, c in enumerate([(0.85, 0.15, 0.12), (0.95, 0.75, 0.1), (0.1, 0.35, 0.75),
-                                                              (0.2, 0.6, 0.25), (0.95, 0.5, 0.1), (0.55, 0.2, 0.55),
-                                                              (0.9, 0.9, 0.85), (0.2, 0.2, 0.22)])]
+    cols = [(0.85, 0.15, 0.12), (0.95, 0.75, 0.1), (0.1, 0.35, 0.75), (0.2, 0.6, 0.25), (0.95, 0.5, 0.1), (0.55, 0.2, 0.55),
+            (0.9, 0.9, 0.85), (0.2, 0.2, 0.22)]
+    return [_label(f'pk{i}', c, cols[(i + 3) % len(cols)], 5 + i) for i, c in enumerate(cols)]
+
+
+def _stock_prop(model, xy, z, h, rot=0.0, add=None):
+    """A real model on a shelf board (its bottom on the board); None when the asset set is missing."""
+    o = prop(model, (xy[0], xy[1], z), rot, height=h)
+    if o is not None and add:
+        add(o)
+    return o
 
 
 def shop_stock(name, shop, x, y, bay_w, shelf_m, rnd, add):
@@ -648,7 +676,7 @@ def shop_stock(name, shop, x, y, bay_w, shelf_m, rnd, add):
             else 'fruit' if 'FRUIT' in s else 'mobile' if 'MOBILE' in s or 'XEROX' in s else 'electric' if 'ELECTRIC' in s
             else 'salon' if 'SALOON' in s or 'SALON' in s else 'chai' if 'CHAI' in s else 'kirana')
     pk = _packet_mats(); steel = simple('steel2', (0.78, 0.78, 0.8), 0.25, 1.0)
-    rows = 4 if kind != 'salon' else 0
+    rows = 0 if kind == 'salon' else 3 if kind == 'tailor' else 4      # a tailor's top row is the clothes rail
     for r in range(rows):
         z = 0.5 + r * 0.55
         add(box(f'{name}_shelf{r}', (x, y, z), (bay_w - 0.6, 0.35, 0.03), shelf_m, bevel=0, outline=0))
@@ -656,10 +684,20 @@ def shop_stock(name, shop, x, y, bay_w, shelf_m, rnd, add):
         while px < x + w / 2 - 0.1:
             if kind == 'kirana':
                 c = rnd.random()
-                if c < 0.25:
+                real = INDEX['models'] and c < 0.55
+                if real:                         # real cans, jars, boxes and baskets between the packets
+                    mdl, h, step = rnd.choice([('russian_food_cans_01', 0.11, 0.2), ('ceramic_vase_04', 0.2, 0.16),
+                                               ('jug_01', 0.17, 0.2), ('cardboard_box_01', 0.2, 0.2),
+                                               ('wicker_basket_01', 0.12, 0.34), ('brass_pot_02', 0.1, 0.34)])
+                    o = _stock_prop(mdl, (px + step / 2, y), z + 0.015, h, rnd.uniform(-10, 10))
+                    if o is None:
+                        real = False
+                if real:
+                    pass
+                elif c < 0.25:
                     o = cyl(f'{name}_d{r}_{i}', (px + 0.06, y, z + 0.11), 0.06, 0.2, steel, outline=0); step = 0.14
                 elif c < 0.4 and r == 0:
-                    o = box(f'{name}_sack{i}', (px + 0.15, y, z + 0.2), (0.3, 0.28, 0.38), simple('sack', (0.8, 0.72, 0.55), 0.95),
+                    o = box(f'{name}_sack{i}', (px + 0.15, y, z + 0.2), (0.3, 0.28, 0.38), fabric('sack', (0.8, 0.72, 0.55)),
                             bevel=0.08, outline=0); o.modifiers['bv'].segments = 4; step = 0.34
                 else:
                     h = rnd.uniform(0.12, 0.3); o = box(f'{name}_p{r}_{i}', (px + 0.05, y, z + h / 2 + 0.015), (0.09, 0.16, h),
@@ -671,7 +709,7 @@ def shop_stock(name, shop, x, y, bay_w, shelf_m, rnd, add):
             elif kind == 'medical':
                 h = rnd.uniform(0.05, 0.1)
                 o = box(f'{name}_m{r}_{i}', (px + 0.04, y, z + h / 2 + 0.015), (0.07, 0.12, h),
-                        simple(f'med{i % 3}', [(0.95, 0.95, 0.95), (0.9, 0.95, 1.0), (0.95, 0.92, 0.85)][i % 3], 0.4),
+                        _label(f'med{i % 3}', (0.95, 0.95, 0.95), [(0.1, 0.45, 0.8), (0.85, 0.2, 0.2), (0.2, 0.6, 0.35)][i % 3], 9),
                         bevel=0.003, outline=0); step = 0.085
             elif kind == 'sweets':
                 o = box(f'{name}_tray{r}_{i}', (px + 0.2, y, z + 0.03), (0.38, 0.3, 0.03), steel, bevel=0.005, outline=0)
@@ -681,7 +719,7 @@ def shop_stock(name, shop, x, y, bay_w, shelf_m, rnd, add):
                             simple(f'sweet{sw[0]:.2f}', sw, 0.5)))
                 step = 0.42
             elif kind == 'fruit':
-                o = box(f'{name}_crate{r}_{i}', (px + 0.2, y, z + 0.08), (0.38, 0.3, 0.14), simple('crate', (0.6, 0.45, 0.28), 0.8),
+                o = box(f'{name}_crate{r}_{i}', (px + 0.2, y, z + 0.08), (0.38, 0.3, 0.14), pbr('wood_planks', 0.6, (0.9, 0.75, 0.55)),
                         bevel=0.005, outline=0)
                 fc = rnd.choice([(0.95, 0.5, 0.05), (0.8, 0.1, 0.1), (0.3, 0.6, 0.15), (0.95, 0.85, 0.2)])
                 for a in range(8):
@@ -704,6 +742,13 @@ def shop_stock(name, shop, x, y, bay_w, shelf_m, rnd, add):
                 o = cyl(f'{name}_gls{r}_{i}', (px + 0.04, y, z + 0.06), 0.03, 0.1, simple('chai_glass', (0.75, 0.55, 0.3), 0.1),
                         outline=0); step = 0.08
             add(o); px += step; i += 1
+    if kind == 'tailor':          # stitched clothes hanging on a rail above the cloth bolts
+        add(cyl(f'{name}_rail', (x, y - 0.05, 2.62), 0.015, bay_w - 0.6, simple('rail', (0.7, 0.7, 0.72), 0.3, 0.9),
+                rot=(0, math.radians(90), 0), outline=0))
+        for k in range(max(2, int((bay_w - 0.8) / 0.5))):
+            for o in cloth(f'{name}_garment{k}', (x - (bay_w - 0.9) / 2 + k * 0.5, y - 0.05, 2.61), 0.36, 0.5,
+                           fabric(f'g{k % 5}', CLOTH[(k * 3) % len(CLOTH)]), kind='shirt', seed=k):
+                add(o)
     if kind == 'salon':
         add(box(f'{name}_mirror', (x, y + 0.12, 1.5), (bay_w - 0.8, 0.02, 1.0), simple('mirror', (0.85, 0.88, 0.9), 0.02, 1.0),
                 bevel=0, outline=0))

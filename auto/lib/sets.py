@@ -178,24 +178,23 @@ class Set:
             out.append(loc.z); z = loc.z - 0.04
         return out
 
-    def _fill_shelf_y(self, x, y0, y1, depth=0.3, rs=None, kinds=('file', 'box', 'book')):
-        """Fill every board of a shelf unit that runs along Y at x (files, boxes, books)."""
+    def _fill_shelf_y(self, x, y0, y1, depth=0.3, rs=None, kinds=('book', 'box'), rot=90.0):
+        """Fill every board of a shelf unit that runs along Y at x with real book sets, boxes and baskets."""
         rs = rs or random.Random(1)
         bpy.context.view_layer.update()
-        cols = [(0.85, 0.7, 0.3), (0.3, 0.5, 0.75), (0.75, 0.3, 0.25), (0.9, 0.9, 0.85), (0.4, 0.3, 0.2)]
-        for li, z in enumerate(self._levels(x, (y0 + y1) / 2)[:-1] if self._levels(x, (y0 + y1) / 2) else []):
-            if z < self.z + 0.12:
+        levels = self._levels(x, (y0 + y1) / 2)
+        pick = {'book': [('book_encyclopedia_set_01', 0.24, 0.55)], 'file': [('book_encyclopedia_set_01', 0.24, 0.55)],
+                'box': [('cardboard_box_01', 0.22, 0.4), ('CheeseBox_01', 0.14, 0.26), ('wicker_basket_01', 0.12, 0.38)]}
+        for z in (levels[:-1] if levels else []):
+            if z < self.z + 0.12 or z > self.z + 1.85:
                 continue
-            y = y0 + 0.04; i = 0
-            while y < y1 - 0.1:
-                k = rs.choice(kinds)
-                w = {'file': rs.uniform(0.05, 0.08), 'box': rs.uniform(0.18, 0.28), 'book': rs.uniform(0.03, 0.05)}[k]
-                h = {'file': 0.3, 'box': rs.uniform(0.15, 0.22), 'book': rs.uniform(0.2, 0.26)}[k]
-                if z + h > self.z + 2.05:
+            y = y0 + 0.03
+            while True:
+                mdl, h, w = rs.choice(pick[rs.choice(kinds)])
+                if y + w > y1 - 0.02:
                     break
-                _b(f'sh{li}_{i}', (x, y + w / 2, z + h / 2), (depth * 0.8, w, h), _paint(f'file{i % 5}', rs.choice(cols), 0.7),
-                   bevel=0.004)
-                y += w + rs.uniform(0.005, 0.03); i += 1
+                prop(mdl, (x, y + w / 2, z), rot + rs.uniform(-4, 4), height=h)
+                y += w + rs.uniform(0.02, 0.05)
 
     def _seat(self, name, xy, face):
         s = self._top(xy[0], xy[1], 1.2)
@@ -256,7 +255,7 @@ class Set:
                     p.sit(f0, f1, seat=seat, seed=seed, clip='wait', arms='')
         except Exception as e:
             print('sets.sit: no thigh check', e)
-        rest = {'L': (0.15, -0.3, seat + 0.17), 'R': (-0.15, -0.3, seat + 0.17)}
+        rest = {'L': (0.17, -0.33, seat + 0.22), 'R': (-0.17, -0.33, seat + 0.22)}
         for sd in 'LR':
             p.hand_at(sd, f0, rest[sd]); p.hand_at(sd, f1, rest[sd])
         if talk:                       # the right hand comes up in front to make a point, then rests again
@@ -504,8 +503,7 @@ def _shell(W, D, H, wall, floor, time, seed, back_win=None, right_win=None, door
     wall_x('wall_right', W / 2 + t / 2, right_win)
     _picture('front_pic', (0.4, 0.0, 1.5), 0.7, 0.5, 'fy', seed + 3)   # seen when the camera looks back at the front wall
     _b('front_shelf', (-0.6, 0.12, 1.75), (0.8, 0.24, 0.03), _m('shelfwood', 'wood_table_worn', 1.0))
-    for i in range(3):
-        _b(f'front_shelf_bk{i}', (-0.85 + i * 0.05, 0.12, 1.875), (0.04, 0.17, 0.22), _paint(f'book{i}', [(0.7, 0.15, 0.12), (0.15, 0.3, 0.6), (0.85, 0.7, 0.2)][i], 0.7))
+    prop('book_encyclopedia_set_01', (-0.6, 0.12, 1.765), 180, height=0.2)
     sk = _m('skirting', 'dark_wood', 1.0, skirting)
     for nm, loc, size in (('sk_b', (0, D - 0.008, 0.05), (W, 0.016, 0.1)), ('sk_f', (0, 0.008, 0.05), (W, 0.016, 0.1)),
                           ('sk_r', (W / 2 - 0.008, D / 2, 0.05), (0.016, D, 0.1))):
@@ -604,26 +602,21 @@ def _bed(name, x, y, L=1.95, Wd=0.95, h=0.46, face=0, sheet=(0.25, 0.4, 0.7)):
     return h
 
 
-def _shelf_items(rs, x0, x1, y, z, depth=0.25, kinds=('book', 'jar', 'box')):
-    """Small things on a shelf top at height z between x0 and x1 (along X) at wall y."""
-    cols = [(0.7, 0.15, 0.12), (0.15, 0.3, 0.6), (0.85, 0.7, 0.2), (0.2, 0.5, 0.3), (0.9, 0.9, 0.85), (0.4, 0.25, 0.15)]
-    x = x0 + 0.05
-    i = 0
+def _shelf_items(rs, x0, x1, y, z, depth=0.25, kinds=('book', 'jar', 'box'), rot=0.0):
+    """Real things on a shelf top at height z between x0 and x1 (along X) at wall y: sets of books, jars and
+    jugs, small boxes and baskets (real 3D models, not coloured blocks)."""
+    pick = {'book': [('book_encyclopedia_set_01', 0.2, 0.5)],
+            'jar': [('ceramic_vase_04', 0.18, 0.14), ('jug_01', 0.16, 0.2), ('brass_vase_01', 0.2, 0.14),
+                    ('ceramic_vase_01', 0.2, 0.13)],
+            'box': [('CheeseBox_01', 0.12, 0.26), ('wicker_basket_01', 0.1, 0.32), ('alarm_clock_01', 0.13, 0.17),
+                    ('standing_picture_frame_01', 0.2, 0.19)]}
+    x = x0 + 0.04
     while x < x1 - 0.12:
-        k = rs.choice(kinds)
-        if k == 'book':
-            w = rs.uniform(0.03, 0.05); h = rs.uniform(0.18, 0.26)
-            _b(f'bk{i}_{z:.2f}', (x + w / 2, y, z + h / 2), (w, depth * 0.7, h), _paint(f'book{i % 6}', rs.choice(cols), 0.7), bevel=0.003)
-            x += w + 0.004
-        elif k == 'jar':
-            r = rs.uniform(0.04, 0.06); h = rs.uniform(0.1, 0.18)
-            o = cyl(f'jar{i}_{z:.2f}', (x + r, y, z + h / 2), r, h, _paint('steel', (0.78, 0.78, 0.8), 0.25, 1.0), outline=0)
-            x += 2 * r + 0.03
-        else:
-            w = rs.uniform(0.1, 0.18); h = rs.uniform(0.08, 0.15)
-            _b(f'bx{i}_{z:.2f}', (x + w / 2, y, z + h / 2), (w, depth * 0.6, h), _paint(f'box{i % 6}', rs.choice(cols), 0.6))
-            x += w + 0.03
-        i += 1
+        mdl, h, w = rs.choice(pick[rs.choice(kinds)])
+        if x + w > x1 - 0.02:
+            break
+        prop(mdl, (x + w / 2, y, z), rot + rs.uniform(-6, 6), height=h)
+        x += w + rs.uniform(0.02, 0.06)
 
 
 def _wall_shelf(name, x, y, z, L, rs, kinds=('book', 'jar', 'box')):
@@ -709,7 +702,7 @@ def bedroom(time='night', seed=0, hostel=False):
         _bed('bed2', -W / 2 + 0.52, D - 1.05, sheet=(0.6, 0.55, 0.2))
         S._seat('bed2', (-W / 2 + 0.52 + 0.475 - 0.22, D - 1.5), 90)
         prop('steel_frame_shelves_02', (W / 2 - 0.3, 0.9, 0), 270, height=1.9)
-        S._fill_shelf_y(W / 2 - 0.3, 0.9 - 0.27, 0.9 + 0.27, 0.4, rs, kinds=('box', 'book', 'book'))
+        S._fill_shelf_y(W / 2 - 0.3, 0.9 - 0.27, 0.9 + 0.27, 0.4, rs, kinds=('box', 'book', 'book'), rot=270)
         prop('vintage_suitcase', (W / 2 - 0.9, 0.35, 0), 0, height=0.3)
         prop('wooden_bucket_01', (0.4, 0.45, 0), 0, height=0.35)
     else:

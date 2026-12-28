@@ -67,3 +67,7 @@ jobs:
       - name: Summary
         if: always()
         run: cat auto/nightly/latest.json >> $GITHUB_STEP_SUMMARY || true
+      - name: Keep failed drafts (answers, stills, problems) for a week
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: failed-drafts, path: failed-drafts, retention-days: 7, if-no-files-found: ignore}

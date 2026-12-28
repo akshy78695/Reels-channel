@@ -573,6 +573,20 @@ def logic_review(d, spec, models, key):
 
 # ---------------------------------------------------------------- main
 
+def _keep_draft(rid, round_, text, err):
+    """Save each failed round's answer, stills and problems outside the repo (failed-drafts/, uploaded as a
+    workflow artifact), so the next look at a failed night can see what went wrong."""
+    try:
+        out = os.path.join(AUTO, '..', 'failed-drafts', rid, f'round{round_ + 1}')
+        os.makedirs(out, exist_ok=True)
+        open(os.path.join(out, 'answer.txt'), 'w', encoding='utf8').write(text or '')
+        open(os.path.join(out, 'problems.txt'), 'w', encoding='utf8').write('\n\n'.join(err))
+        for f in glob.glob(os.path.join(REELS, rid, 'build', 'stills', '*.png')):
+            shutil.copy(f, out)
+    except Exception as e:
+        log(f'::warning::could not keep the draft: {e}')
+
+
 def write_one(rid, slot, date, others, models, key, stills):
     d = os.path.join(REELS, rid)
     first = prompt(rid, slot, date, others)
@@ -627,7 +641,9 @@ def write_one(rid, slot, date, others, models, key, stills):
             log(f'{rid}: ok ({spec.get("title")})')
             return spec, None
         last_err = err
-        log(f'{rid}: {len(err)} problem(s):\n  ' + '\n  '.join(e.splitlines()[0] for e in err))
+        log(f'{rid}: {len(err)} problem(s):\n  ' + '\n  '.join(
+            (e if 'raised an error' not in e else e.replace('\n', ' | ')[-700:]).splitlines()[0] for e in err))
+        _keep_draft(rid, round_, text, err)
         contents += [{'role': 'model', 'parts': [{'text': text}]},
                      {'role': 'user', 'parts': [{'text': 'The checks found these problems. Fix all of them and send all '
                                                  'four files again in the same format:\n- ' + '\n- '.join(err)}]}]
