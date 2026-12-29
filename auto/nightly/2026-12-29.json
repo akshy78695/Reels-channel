@@ -1,13 +1,13 @@
 {
  "date": "2026-12-29",
- "started_at": "2026-12-28T20:02:35+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52374455202",
+ "started_at": "2026-12-29T00:31:49+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52417445690",
  "written": [],
  "skipped": [],
  "failed": [
   {
    "id": "2026-12-29-a",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 2: Chacha Mohan Lal's left arm/hand is partially clipping into his leg/lap area while seated on the couch. (fix: Adjust the arm rig or pose so the hand rests naturally on top of the thigh without intersecting the geometry.); shot 10: The background apartment building features a repeated copy-paste layout with generic texture resembling the failed Dec 24 Mumbai style, lacking individual roofto"
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 6: exterior_aircon_unit_i floats in the air (0.23 m above the floor, touching nothing): rest it on the floor or on the top of a table/shelf (its bottom at that surface's height), or remove it; shot 6: exterior_aircon_unit_i.001 floats in the air (3.23 m above the floor, touching nothing): rest it on the floor or on the top of a table/shelf (its bottom at that surface's height), or remove it; "
   },
   {
    "id": "2026-12-29-b",
@@ -24,5 +24,5 @@
   "gemini-3.6-flash",
   "gemini-flash-lite-latest"
  ],
- "finished_at": "2026-12-28T21:20:51+00:00"
+ "finished_at": "2026-12-29T01:20:40+00:00"
 }
