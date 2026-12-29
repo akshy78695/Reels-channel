@@ -23,6 +23,7 @@ from bpy_extras.object_utils import world_to_camera_view
 
 B = 'mixamorig:'
 # objects that may hang in the air on purpose
+HOLDER = re.compile(r'cable|wire|rope|line|string|garland|toran|bunting|cord', re.I)
 AIRBORNE = re.compile(r'sky|cloud|sun\b|moon|star|bird|kite|balloon|aeroplane|airplane|plane_fly|jet|helicopter|'
                       r'drone|dust|mote|particle|spark|firefl|rain|drop|snow|smoke|mist|fog|glow|halo|orb|eye|'
                       r'ghost|spirit|light|lamp|bulb|fan|chandelier|cable|wire|rope|line|string|garland|toran|'
@@ -122,7 +123,10 @@ def _floating(items, scene, verts=None):
             slab = not under.any()
         if slab or it['lo'].z <= floor + 0.05:
             grounded[k] = True
-    air = np.array([bool(AIRBORNE.search(it['name']) or AIRBORNE.search(it['group']) or it['emissive']) for it in items])
+    exempt = np.array([bool(AIRBORNE.search(it['name']) or AIRBORNE.search(it['group']) or it['emissive']) for it in items])
+    # a line, rope or wire tied to something grounded holds what hangs on it (washing on a clothesline)
+    holder = np.array([bool(HOLDER.search(it['name']) or HOLDER.search(it['group'])) for it in items])
+    air = exempt & ~holder
     # union-find over touching boxes (3 cm tolerance) and parts of one object
     par = list(range(n))
 
@@ -166,7 +170,7 @@ def _floating(items, scene, verts=None):
     for ks in comp.values():
         if any(grounded[k] for k in ks):
             continue
-        ks = [k for k in ks if not air[k]]
+        ks = [k for k in ks if not exempt[k]]
         if not ks:
             continue
         seen = [k for k in ks if items[k]['rect']]
@@ -183,7 +187,8 @@ def _floating(items, scene, verts=None):
                        f'on a seat at its real height)')
         else:
             out.append(f'{who} floats in the air ({gap:.2f} m above the floor, touching nothing): rest it on the '
-                       f'floor or on the top of a table/shelf (its bottom at that surface\'s height), or remove it')
+                       f'floor or on the top of a table/shelf (its bottom at that surface\'s height); if it belongs on a wall (an AC unit, '
+                       f'clock, mirror, sign, TV) place it with S.mount(model, x, y, z) so its back touches the wall; or remove it')
     return out
 
 

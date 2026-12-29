@@ -121,3 +121,5 @@ helmet strap, aunty on the phone, Howrah paper, railway coach turned into a home
 chawl life, tandoor roti, dabbawala race, aakhri local (last train horror), doodh ka gilaas horror,
 chaiwala kissa, Agar Suraj gayab ho jaye, Is aadmi ne niyam toda, Spotlight effect, the lift riddle (short man and the 7th floor button), oxygen gone for 5 seconds,
 Roopkund skeleton lake, Papa ka WiFi password (Papa changes the WiFi password at 11 PM).
+- Dec 29: anything that hangs on a wall (AC unit, clock, mirror, sign, TV) goes through S.mount(model, x, y, z), which
+  sets its back flat on the nearest wall. A prop() placed in mid-air next to a wall fails the floating check.

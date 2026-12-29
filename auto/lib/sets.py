@@ -211,6 +211,42 @@ class Set:
         z = self._top(x, y)
         return prop(model, (x, y, z), rot, height=height, scale=scale)
 
+    def mount(self, model, x, y, z, height=None, scale=1.0, reach=2.0):
+        """Hang a real model on the nearest wall (an AC unit, a clock, a mirror, a sign, a TV, a wall shelf): its
+        back is set flat against the wall found within reach metres of (x, y) at height z (the model's bottom),
+        turned to face away from it. Use this for anything that sits on a wall, never prop()/put() in mid-air.
+        Returns its empty, or None when no wall is near (then use put() on a floor or table)."""
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        best = None
+        for a in range(0, 360, 15):
+            d = Vector((math.sin(math.radians(a)), math.cos(math.radians(a)), 0))
+            hit, loc, nrm, _i, ob, _m = bpy.context.scene.ray_cast(dg, Vector((x, y, z + 0.05)), d, distance=reach)
+            if hit:
+                orig = ob.original if hasattr(ob, 'original') else ob
+                w = Vector(orig.dimensions) if hasattr(orig, 'dimensions') else Vector((0, 0, 0))
+                if not getattr(orig, 'visible_camera', True) or max(w.x, w.y) < 0.8 or w.z < 0.8:
+                    continue                  # skip the open fourth wall, posts, lamps and furniture edges
+            if hit and abs(nrm.z) < 0.3 and (best is None or (loc - Vector((x, y, z + 0.05))).length < best[0]):
+                best = ((loc - Vector((x, y, z + 0.05))).length, loc.copy(), Vector((nrm.x, nrm.y, 0)).normalized())
+        if best is None:
+            return None
+        _, hp, n = best
+        e = prop(model, (0, 0, 0), 0, height=height, scale=scale)
+        if e is None:
+            return None
+        coll = e.instance_collection
+        lo = Vector((1e9,) * 3); hi = Vector((-1e9,) * 3)
+        for o in coll.all_objects:
+            if o.type == 'MESH':
+                for v in o.bound_box:
+                    w = o.matrix_world @ Vector(v); lo = Vector(map(min, lo, w)); hi = Vector(map(max, hi, w))
+        depth = (hi.y - lo.y) * e.scale.x
+        f = math.degrees(math.atan2(n.x, -n.y))       # front (-Y at rot 0) along the wall's normal
+        e.rotation_euler = (0, 0, math.radians(f))
+        e.location = (hp.x + n.x * (depth / 2 + 0.01), hp.y + n.y * (depth / 2 + 0.01), z)
+        return e
+
     # ------------------------------------------------------------ people
     def cast(self, key, name=None, style='real', **over):
         if key not in CAST:

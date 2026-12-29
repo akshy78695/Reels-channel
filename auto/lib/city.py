@@ -419,7 +419,10 @@ def cloth(name, top, width, length, mat, kind='towel', seed=0, face=0.0):
     peg = simple(f'peg{seed % 3}', [(0.9, 0.2, 0.2), (0.2, 0.5, 0.9), (0.95, 0.85, 0.2)][seed % 3], 0.4)
     out = [o]
     for dx in (-width / 2 + 0.03, width / 2 - 0.03):
-        out.append(box(f'{name}_peg{dx:.2f}', (top[0] + dx, top[1], top[2] + 0.01), (0.015, 0.02, 0.06), peg, bevel=0, outline=0))
+        fr = math.radians(face)                           # pegs sit on the line, turned with the cloth
+        pg = box(f'{name}_peg{dx:.2f}', (top[0] + dx * math.cos(fr), top[1] + dx * math.sin(fr), top[2] + 0.01),
+                 (0.015, 0.02, 0.06), peg, bevel=0, outline=0)
+        pg.rotation_euler = (0, 0, fr); out.append(pg)
     return out
 
 
