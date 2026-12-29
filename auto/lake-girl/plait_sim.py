@@ -12,7 +12,7 @@ CH=np.concatenate([CO,np.ones((len(CO),1))],1)
 def skin(M): T=np.stack([M[b]@np.linalg.inv(K.RM[b]) for b in names]); return np.einsum('vb,bij,vj->vi',WM,T,CH)[:,:3],T
 keep=np.array([HD[i]<.99 or True for i in range(len(CO))]); arm=WM[:,[ix[b] for b in names if 'Arm' in b or 'Hand' in b]].sum(1); FB=[f for f in FACES if arm[list(f)].max()<.35]
 # start shape, in the rest pose: nape, round the right of the neck, over the collarbone, down the front
-G0=np.array([HR.NAPE,HR.NAPE+[-.022,.012,-.030],(-.058,.030,1.315),(-.088,-.020,1.292),(-.098,-.082,1.235),(-.098,-.138,1.150),(-.100,-.160,1.05),(-.104,-.165,.95),(-.108,-.165,.84),(-.110,-.165,.73),(-.112,-.165,.62)],float)
+G0=np.array([HR.NAPE,HR.NAPE+[-.022,.012,-.030],(-.058,.030,1.315),(-.080,-.022,1.292),(-.082,-.084,1.235),(-.076,-.142,1.150),(-.073,-.165,1.05),(-.073,-.170,.95),(-.074,-.172,.84),(-.075,-.172,.73),(-.076,-.172,.62)],float)
 cs=CubicSpline(np.linspace(0,1,len(G0)),G0); q=cs(np.linspace(0,1,400)); L=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))]); LEN=.80; N=30; tgt=np.linspace(0,min(LEN,L[-1]),N); X0=np.stack([np.interp(tgt,L,q[:,i]) for i in range(3)],1); seg=tgt[1]-tgt[0]
 rad=lambda k:(.0215+(.0085-.0215)*(k/(N-1))**1.2)*.80+.006
 RAD=np.array([rad(k) for k in range(N)])
@@ -21,16 +21,24 @@ def pose_at(af):
     M=dict(fn(af)); 
     for b in names: M[b]=M[b].copy(); M[b][:3,3]-=VEL*af          # work in a frame that travels with her
     return M
+def arm_of(M):
+    a,b,c=[M[x][:3,3] for x in('RightArm','RightForeArm','RightHand')]; return np.stack([a,b,c,c+(c-b)/np.linalg.norm(c-b)*.16])
+INW=np.array([.80,-.60,0])
+def push(X,J):        # her own arm swings against the plait and moves it, always to the chest side
+    for (p,q),R in zip(((J[0],J[1]),(J[1],J[2]),(J[2],J[3])),(.056,.044,.040)):
+        t=np.clip(((X-p)@(q-p))/((q-p)@(q-p)),0,1); d=X-(p+t[:,None]*(q-p)); ax=(q-p)/np.linalg.norm(q-p); d-=ax*(d@ax)[:,None]; l=np.linalg.norm(d,axis=1)+1e-9; need=R+RAD+.003; w=INW-ax*(INW@ax); w/=np.linalg.norm(w)
+        for j in np.nonzero((l<need)&(np.arange(N)>3)&(t>0.02))[0]:
+            u=d[j]/l[j]; u=u+w*max(0,.55-u@w)*2; u/=np.linalg.norm(u); b_=d[j]@u; m=-b_+math.sqrt(max(b_*b_-l[j]**2+need[j]**2,0)); X[j]+=u*m; yield j,u*m
 PRE=70; X=None; V=None; out=[]; Fr=[]
 first=pose_at(1 if kind=='stand' else 1-PRE); vs,T=skin(first); 
 def tie(T):      # where the root and the shoulder point want to be
     H_=T[ix['Head']]; C=T[ix['Spine2']]; h=lambda M,p:(M@np.append(p,1))[:3]; return h(H_,X0[0]),h(H_,X0[1]),h(C,X0[5]),h(C,X0[6])
-C=T[ix['Spine2']]; X=(C@np.concatenate([X0,np.ones((N,1))],1).T).T[:,:3]; Xp=X.copy(); SUB=8; dt=1/24/SUB; prevv=vs; prevT=T
+C=T[ix['Spine2']]; X=(C@np.concatenate([X0,np.ones((N,1))],1).T).T[:,:3]; Xp=X.copy(); SUB=8; dt=1/24/SUB; prevv=vs; prevT=T; prevJ=arm_of(first)
 for k in range(-PRE,n):
-    af=k+1; af=max(af,1) if kind=='stand' else (max(af,1-PRE)); vs,T=skin(pose_at(af))
+    af=k+1; af=max(af,1) if kind=='stand' else (max(af,1-PRE)); Mk=pose_at(af); vs,T=skin(Mk); J=arm_of(Mk)
     for s in range(SUB):
         u=(s+1)/SUB; v=prevv*(1-u)+vs*u; Tu=prevT*(1-u)+T*u; tree=BVHTree.FromPolygons(v.tolist(),FB) if s%4==0 else tree
-        vel=(X-Xp)*.982; Xp=X.copy(); X=X+vel+np.array([0,0,-9.8])*dt*dt; a,b,c5,c6=tie(Tu)
+        vel=(X-Xp)*.982; Xp=X.copy(); X=X+vel+np.array([0,0,-9.8])*dt*dt; a,b,c5,c6=tie(Tu); Ju=prevJ*(1-u)+J*u
         for it in range(14):
             X[0]=a; X[1]=b
             X[5]+=(c5-X[5])*.05; X[6]+=(c6-X[6])*.035
@@ -48,7 +56,8 @@ for k in range(-PRE,n):
                     if h is None: continue
                     r_=RAD[j]+.004+(.007 if X[j][2]<1.18 else 0); d=np.array(Vector(X[j])-h); sd=d.dot(np.array(nn)); 
                     if sd<r_: X[j]+=np.array(nn)*(r_-sd); Xp[j]+=(X[j]-Xp[j])*.25
-    prevv=vs; prevT=T
+                for j,m in push(X,Ju): Xp[j]+=m*.6
+    prevv=vs; prevT=T; prevJ=J
     if k>=0: 
         fr=[]
         for j in range(N): h,nn,_,_=tree.find_nearest(Vector(X[j])); fr.append(np.array(nn)*.75+np.array([0,-.35,0]))
