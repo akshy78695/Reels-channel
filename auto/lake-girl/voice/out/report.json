@@ -1,0 +1,14 @@
+{
+ "a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Aoede",
+  "transcript": "[ 0m0s110ms - 0m3s250ms ] हर साल हम इस झील में 100 दीए बहाते हैं।\n[ 0m4s330ms - 0m7s240ms ] और हर सुबह 101 मिलते हैं।",
+  "check_model": "gemini-flash-lite-latest"
+ },
+ "b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Achernar",
+  "transcript": "[ 0m0s110ms - 0m3s240ms ] (warm) हर साल हम इस झील में 100 दिए बहाते हैं।\n[ 0m3s760ms - 0m6s380ms ] (warm) और हर सुबह 101 मिलते हैं।",
+  "check_model": "gemini-flash-lite-latest"
+ }
+}
