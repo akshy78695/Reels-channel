@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [first, mid, last, sheet, faces, place]
-        s: ['3', '8', '21']
+        id: [lastb, lastc]
+        s: ['1', '2', '3', '4']
     steps:
       - uses: actions/checkout@v4
       - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
