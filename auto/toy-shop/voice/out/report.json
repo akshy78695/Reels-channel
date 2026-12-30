@@ -94,5 +94,11 @@
   "style": null,
   "check_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
   "check": "```json\n{\n  \"words\": \"Oh sweetie, don't you ever turn it around.\",\n  \"sounds_like\": \"young woman\",\n  \"age_guess\": \"20s to 30s\",\n  \"feeling\": \"condescending or playfully scolding\",\n  \"human_1_to_10\": 9,\n  \"odd\": \"nothing\"\n}\n```"
+ },
+ "f_mix": {
+  "voice": null,
+  "style": null,
+  "check_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
+  "check": "```json\n{\n  \"words\": \"Nana, why is my tag on backwards? Yours says, \\\"She grew up.\\\" Sergeant says, \\\"Too loud.\\\"\",\n  \"sounds_like\": \"child of unclear gender\",\n  \"age_guess\": \"8\",\n  \"feeling\": \"confused and annoyed\",\n  \"human_1_to_10\": \"9\",\n  \"odd\": \"sped up\"\n}\n```"
  }
 }
