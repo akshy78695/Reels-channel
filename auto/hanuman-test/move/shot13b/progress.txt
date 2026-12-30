@@ -6,3 +6,6 @@ fast steps loaded 43 s
 start 45 frames 384 672
 step 1 937 s
 step 2 174 s
+step 3 181 s
+step 4 179 s
+step 5 181 s
