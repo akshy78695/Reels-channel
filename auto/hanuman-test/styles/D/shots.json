@@ -1,0 +1,39 @@
+{
+ "size": [
+  768,
+  1344
+ ],
+ "style": "realistic 3D game cinematic render, highly detailed realistic human proportions, lifelike skin with fine pores, fine fur, individually lit hair strands, detailed silk and engraved gold, ray-traced light, dramatic mist, dark moody colour, vertical, no text",
+ "ref_style": "realistic 3D game cinematic render, highly detailed realistic human proportions, lifelike skin with fine pores, fine fur, individually lit hair strands, detailed silk and engraved gold, ray-traced light, dramatic mist, dark moody colour, vertical, no text",
+ "refs": {},
+ "shots": [
+  {
+   "id": "D-full",
+   "seed": 21,
+   "prompt": "young Lord Hanuman, very handsome and innocent, noble face with strong jaw, straight nose, kind warm brown eyes and a gentle closed-mouth smile, soft short golden-brown fur along his jaw and cheeks, long wavy dark brown hair, ornate carved gold crown, red and sandal-paste tilak on the forehead, gold hoop earrings, powerful broad muscular build, golden-brown skin, rudraksha beads and a gold necklace, sacred thread across the chest, saffron silk dhoti with gold border, long furry tail curling up behind him. He stands tall, full body, holding up a whole rocky forested mountain with glowing green herbs on the open palm of his raised right hand, golden mace in his lowered left hand, moonlit night, war camp with tents and small fires far behind, low camera angle, full moon"
+  },
+  {
+   "id": "D-close",
+   "seed": 22,
+   "size": [
+    896,
+    1152
+   ],
+   "prompt": "young Lord Hanuman, very handsome and innocent, noble face with strong jaw, straight nose, kind warm brown eyes and a gentle closed-mouth smile, soft short golden-brown fur along his jaw and cheeks, long wavy dark brown hair, ornate carved gold crown, red and sandal-paste tilak on the forehead, gold hoop earrings, powerful broad muscular build, golden-brown skin, rudraksha beads and a gold necklace, sacred thread across the chest, saffron silk dhoti with gold border, long furry tail curling up behind him. Close-up portrait, head and shoulders, he looks slightly to the side with tender eyes, warm firelight on one side of his face and cool moonlight on the other, night camp softly blurred behind"
+  },
+  {
+   "id": "D-full2",
+   "seed": 57,
+   "prompt": "young Lord Hanuman, very handsome and innocent, noble face with strong jaw, straight nose, kind warm brown eyes and a gentle closed-mouth smile, soft short golden-brown fur along his jaw and cheeks, long wavy dark brown hair, ornate carved gold crown, red and sandal-paste tilak on the forehead, gold hoop earrings, powerful broad muscular build, golden-brown skin, rudraksha beads and a gold necklace, sacred thread across the chest, saffron silk dhoti with gold border, long furry tail curling up behind him. He stands tall, full body, holding up a whole rocky forested mountain with glowing green herbs on the open palm of his raised right hand, golden mace in his lowered left hand, moonlit night, war camp with tents and small fires far behind, low camera angle, full moon"
+  },
+  {
+   "id": "D-close2",
+   "seed": 58,
+   "size": [
+    896,
+    1152
+   ],
+   "prompt": "young Lord Hanuman, very handsome and innocent, noble face with strong jaw, straight nose, kind warm brown eyes and a gentle closed-mouth smile, soft short golden-brown fur along his jaw and cheeks, long wavy dark brown hair, ornate carved gold crown, red and sandal-paste tilak on the forehead, gold hoop earrings, powerful broad muscular build, golden-brown skin, rudraksha beads and a gold necklace, sacred thread across the chest, saffron silk dhoti with gold border, long furry tail curling up behind him. Close-up portrait, head and shoulders, he looks slightly to the side with tender eyes, warm firelight on one side of his face and cool moonlight on the other, night camp softly blurred behind"
+  }
+ ]
+}

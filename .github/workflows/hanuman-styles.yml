@@ -1,0 +1,28 @@
+name: Hanuman style pictures
+# Runs only on this branch. Draws the same picture in four styles for review with a free picture model. Posts nothing.
+on:
+  push:
+    branches: [hanuman-test]
+    paths: ['auto/hanuman-test/styles/**/shots.json']
+permissions:
+  contents: read
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: {style: [A, B, C, D]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.43.0 transformers accelerate safetensors pillow
+      - run: python auto/hanuman-test/styles/gen_images.py encode auto/hanuman-test/styles/${{ matrix.style }}
+      - run: python auto/hanuman-test/styles/gen_images.py render auto/hanuman-test/styles/${{ matrix.style }} shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'style-${{ matrix.style }}', path: 'auto/hanuman-test/styles/${{ matrix.style }}/build/img'}
