@@ -7,3 +7,5 @@ start 45 frames 384 672
 step 1 885 s
 step 2 160 s
 step 3 158 s
+step 4 160 s
+step 5 160 s
