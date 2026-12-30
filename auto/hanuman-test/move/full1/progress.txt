@@ -9,3 +9,5 @@ step 2 320 s
 step 3 325 s
 step 4 317 s
 step 5 323 s
+step 6 331 s
+latent (1, 16, 23, 84, 48)
