@@ -5,3 +5,4 @@ got Wan2.1_14B_VACE-Q4_K_S.gguf 10.6 GB 52 s
 model ready 82 s
 fast steps loaded 91 s
 start 45 frames 384 672
+step 1 1351 s
