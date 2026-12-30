@@ -5,3 +5,4 @@ fast-step files ['LoRAs/Wan2_1_self_forcing_1_3B/Wan2_1_self_forcing_dmd_1_3B_lo
 fast steps loaded 41 s
 start 85 frames 384 672
 step 1 1501 s
+step 2 320 s
