@@ -1,0 +1,7 @@
+words read 234 s
+machine: INTEL(R) XEON(R) PLATINUM 8573C | fast half precision: False
+files ['Wan2.1_14B_VACE-BF16.gguf', 'Wan2.1_14B_VACE-F16.gguf', 'Wan2.1_14B_VACE-Q3_K_S.gguf', 'Wan2.1_14B_VACE-Q4_0.gguf', 'Wan2.1_14B_VACE-Q4_1.gguf', 'Wan2.1_14B_VACE-Q4_K_M.gguf', 'Wan2.1_14B_VACE-Q4_K_S.gguf', 'Wan2.1_14B_VACE-Q5_0.gguf', 'Wan2.1_14B_VACE-Q5_1.gguf', 'Wan2.1_14B_VACE-Q5_K_M.gguf', 'Wan2.1_14B_VACE-Q5_K_S.gguf', 'Wan2.1_14B_VACE-Q6_K.gguf', 'Wan2.1_14B_VACE-Q8_0.gguf']
+got Wan2.1_14B_VACE-Q4_K_S.gguf 10.6 GB 56 s
+model ready 135 s
+fast steps loaded 164 s
+start 45 frames 320 576
