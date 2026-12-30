@@ -40,5 +40,25 @@
   "voice": "Vindemiatrix",
   "style": "very old kind grandmother, seventy-five, soft raspy voice, hiding a worry, talking to a small child",
   "check": "[ 0m0s110ms - 0m4s330ms ] Oh sweetie, don't you ever turn it around.\n[ 0m5s60ms - 0m5s400ms ] She sounds like a middle aged woman, with an American accent. She sounds caring and calm. The acoustic quality is high.\n"
+ },
+ "f_barley_c": {
+  "voice": null,
+  "style": null,
+  "check": "[ 0m0s651ms - 0m2s221ms ] Nana, why is my tag on backwards?\n[ 0m2s221ms - 0m4s331ms ] Yours says, she grew up.\n[ 0m4s601ms - 0m6s441ms ] Serge says, too loud.\n[ 0m6s721ms - 0m7s741ms ] Is it that bad?\n"
+ },
+ "f_barley_d": {
+  "voice": null,
+  "style": null,
+  "check": "["
+ },
+ "f_nana_c": {
+  "voice": null,
+  "style": null,
+  "check": "[ 0m0s320ms - 0m3s250ms ] Oh sweetie, don't you ever turn it around?\n- Age: 30s-40s\n- Gender: Woman\n- Accent: American\n- Emotion: Concerned and gentle\n- Realism: 9"
+ },
+ "f_nana_d": {
+  "voice": null,
+  "style": null,
+  "check": "[ 0m0s110ms - 0m3s240ms ] Oh sweetie, don't you ever turn it around.\n- Age: 30s\n- Gender: Woman\n- Accent: American\n- Feeling: Affectionate\n- Realism: 10"
  }
 }
