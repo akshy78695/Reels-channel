@@ -8,3 +8,5 @@ start 45 frames 384 672
 step 1 2236 s
 step 2 1593 s
 step 3 1637 s
+step 4 1578 s
+latent (1, 16, 14, 84, 48)
