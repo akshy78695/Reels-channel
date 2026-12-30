@@ -1,0 +1,3 @@
+words read 237 s
+machine: INTEL(R) XEON(R) PLATINUM 8573C | fast half precision: False
+slow machine, leaving
