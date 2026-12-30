@@ -81,5 +81,15 @@
    "last21.png"
   ],
   "prompt": "Edit this film frame. Remove the glowing green shape under his nose completely, his nose is clean and bare. A fresh green tree leaf with veins and a short stem rests in his dark hair on top of his head, tucked against the crown. He looks straight at us with a warm, shy, delighted smile, soft wet shining eyes. A thin white sacred thread runs diagonally across his chest. Everything else stays exactly the same: face, crown, fur, beads, arm, fire, sky"
+ },
+ "midb": {
+  "size": [
+   768,
+   1344
+  ],
+  "refs": [
+   "mid21.png"
+  ],
+  "prompt": "Edit this film frame. Remove the rope-like tail that curves up on the left behind his raised arm, so that he has exactly one furry tail, the one at the right near his feet. His lowered fist holds a large golden royal mace by its handle: a long thin golden handle pointing down and out to the right with a big round ribbed golden pumpkin-shaped head resting near the ground. Everything else stays exactly the same: the huge rock and roots, his face looking up, crown, fur, blue sash, orange dhoti, falling leaves, tents, fires, moon"
  }
 }
