@@ -1,0 +1,6 @@
+words read 72 s
+machine: Intel(R) Xeon(R) 6975P-C | fast half precision: True
+model ready 36 s
+fast-step files ['LoRAs/Wan2_1_self_forcing_1_3B/Wan2_1_self_forcing_dmd_1_3B_lora_rank_32_fp16.safetensors']
+fast steps loaded 41 s
+start 85 frames 384 672
