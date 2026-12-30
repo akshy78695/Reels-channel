@@ -1,0 +1,24 @@
+{
+ "prompt": "One continuous film shot at night. It begins close on the dark forested slope of a gigantic floating mountain with small glowing green healing herbs, where one large glowing green leaf breaks off and falls. The camera follows the leaf down past the torn brown rocky underside and hanging roots to a strong, handsome, furry monkey-faced young hero standing in a camp of cream tents with small fires. He has golden-brown fur, a crown of gold leaves, big amber eyes, long dark hair, a red tilak line, brown rudraksha beads, a thin white sacred thread, a deep blue sash and a saffron dhoti. He carries the mountain on one raised palm and holds a golden mace with a solid round ribbed ball for a head in his other hand. The green leaf lands on the bridge of his nose and stays there. He looks at it with surprise, blinks, then breaks into a shy, delighted smile while the camera moves in close to his face. Warm firelight, moonlit rim light, detailed soft fur, top-quality 3D animated feature film, natural smooth movement, soft natural colours, gentle contrast",
+ "refs": [
+  "face.png"
+ ],
+ "frames": 85,
+ "cfg": 1.0,
+ "seed": 5,
+ "model": "1.3b",
+ "width": 480,
+ "height": 832,
+ "steps": 6,
+ "shift": 5.0,
+ "lora": [
+  "Kijai/WanVideo_comfy",
+  [
+   "*self_forcing_dmd_1_3B_lora_rank_32_fp16.safetensors"
+  ]
+ ],
+ "scale": 0.8,
+ "lora_w": 0.8,
+ "fast_only": true,
+ "negative": "hoop, ring on a stick, key"
+}
