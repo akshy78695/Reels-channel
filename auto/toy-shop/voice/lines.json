@@ -1,33 +1,23 @@
 {
- "barley_c": {
-  "voice": "Puck",
-  "style": "curious little boy, five years old, quick and natural, talking to his grandma",
-  "lines": [
-   "Nana? Why's my tag on backwards?",
-   "Yours says... she grew up. Sarge's says... too loud!",
-   "Is it that bad?"
-  ]
- },
- "barley_d": {
-  "voice": "Leda",
-  "style": "curious little boy, five years old, quick and natural, talking to his grandma",
-  "lines": [
-   "Nana? Why's my tag on backwards?",
-   "Yours says... she grew up. Sarge's says... too loud!",
-   "Is it that bad?"
-  ]
- },
- "nana_c": {
+ "nana_e": {
   "voice": "Gacrux",
-  "style": "very old kind grandmother, seventy-five, soft raspy voice, hiding a worry, talking to a small child",
+  "style": "eighty-year-old Southern grandmother, thin wavering elderly voice, tender but uneasy",
   "lines": [
    "Oh, sweetie.",
    "Don't you ever turn it around."
   ]
  },
- "nana_d": {
-  "voice": "Vindemiatrix",
-  "style": "very old kind grandmother, seventy-five, soft raspy voice, hiding a worry, talking to a small child",
+ "nana_f": {
+  "voice": "Despina",
+  "style": "eighty-year-old Southern grandmother, thin wavering elderly voice, tender but uneasy",
+  "lines": [
+   "Oh, sweetie.",
+   "Don't you ever turn it around."
+  ]
+ },
+ "nana_g": {
+  "voice": "Sulafat",
+  "style": "eighty-year-old Southern grandmother, thin wavering elderly voice, tender but uneasy",
   "lines": [
    "Oh, sweetie.",
    "Don't you ever turn it around."
