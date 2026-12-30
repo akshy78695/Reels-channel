@@ -91,5 +91,16 @@
    "mid21.png"
   ],
   "prompt": "Edit this film frame. Remove the rope-like tail that curves up on the left behind his raised arm, so that he has exactly one furry tail, the one at the right near his feet. His lowered fist holds a large golden royal mace by its handle: a long thin golden handle pointing down and out to the right with a big round ribbed golden pumpkin-shaped head resting near the ground. Everything else stays exactly the same: the huge rock and roots, his face looking up, crown, fur, blue sash, orange dhoti, falling leaves, tents, fires, moon"
+ },
+ "midc": {
+  "size": [
+   768,
+   1344
+  ],
+  "refs": [
+   "midb2.png",
+   "gada.png"
+  ],
+  "prompt": "Edit image 1. Replace the golden pumpkin on a stick with the royal golden gada mace from image 2: the same shiny ribbed golden round head with its small pointed crown tip and the same slim golden handle with a round end knob. He holds its handle in his lowered fist and the heavy ribbed head rests on the ground beside his foot, its pointed tip touching the grass. Behind him one long furry golden tail curls out at the right. Everything else in image 1 stays exactly the same: the huge rock with roots, his face looking up, crown, fur, beads, blue sash, orange dhoti, falling leaves, tents, fires, moon"
  }
 }

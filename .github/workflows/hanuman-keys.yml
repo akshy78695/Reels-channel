@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [midb]
+        id: [midc]
         s: ['1', '2', '3', '4']
     steps:
       - uses: actions/checkout@v4
