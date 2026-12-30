@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-31",
+ "started_at": "2026-12-30T21:53:59+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52847501499",
+ "written": [],
+ "skipped": [],
+ "failed": [
+  {
+   "id": "2026-12-31-a",
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 1: The background shelves feature stacks of plain coloured blocks instead of realistic kirana inventory, violating benchmark #2. (fix: Replace primitive coloured block stacks on the shelves with properly textured sacks, jars, tins, and spice containers appropriate for a kirana shop.); shot 3: The character in the suit (shop owner) has stiff, unnaturally shaped arms and blocky clothing geometr"
+  },
+  {
+   "id": "2026-12-31-b",
+   "reason": "Gemini gave no answer: its free models were busy or refused the request (see the log for the limit Google named)"
+  },
+  {
+   "id": "2026-12-31-c",
+   "reason": "Gemini gave no answer: its free models were busy or refused the request (see the log for the limit Google named)"
+  }
+ ],
+ "models": [
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-flash-lite-latest"
+ ],
+ "finished_at": "2026-12-30T22:55:39+00:00"
+}

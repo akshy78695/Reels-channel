@@ -1,21 +1,21 @@
 {
- "date": "2026-12-30",
- "started_at": "2026-12-29T22:04:24+00:00",
- "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52623415308",
+ "date": "2026-12-31",
+ "started_at": "2026-12-30T21:53:59+00:00",
+ "run_url": "https://github.com/akshy78695/Reels-channel/actions/runs/52847501499",
  "written": [],
  "skipped": [],
  "failed": [
   {
-   "id": "2026-12-30-a",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 16: rohan: the right hand/forearm goes into the body (14 points inside the torso): keep the hand in front of or beside the body (hold_front(), reach() to a point in front, or free_arm())"
+   "id": "2026-12-31-a",
+   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 1: The background shelves feature stacks of plain coloured blocks instead of realistic kirana inventory, violating benchmark #2. (fix: Replace primitive coloured block stacks on the shelves with properly textured sacks, jars, tins, and spice containers appropriate for a kirana shop.); shot 3: The character in the suit (shop owner) has stiff, unnaturally shaped arms and blocky clothing geometr"
   },
   {
-   "id": "2026-12-30-b",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 2: b21_cl0_2_0, b21_cl0_2_0_peg-0.20, b21_cl0_2_0_peg0.20, b21_cl0_2_1 floats in the air (0.95 m above the floor, touching nothing): rest it on the floor or on the top of a table/shelf (its bottom at that surface's height); if it belongs on a wall (an AC unit, clock, mirror, sign, TV) place it with S.mount(model, x, y, z) so its back touches the wall; or remove it; shot 2: plain untextured bl"
+   "id": "2026-12-31-b",
+   "reason": "Gemini gave no answer: its free models were busy or refused the request (see the log for the limit Google named)"
   },
   {
-   "id": "2026-12-30-c",
-   "reason": "failed the checks or the animation benchmark after 2 fixes: shot 10: Papa's hand and lower arm are partially clipping through his left thigh/hip area as he walks. (fix: Adjust arm swing keyframes or collision bounds to prevent limb-through-body clipping.); shot 14: Papa's right arm intersects with his body/waist while walking past the kitchen counter. (fix: Adjust arm pose or clearance from the torso to avoid clipping through clothing.)"
+   "id": "2026-12-31-c",
+   "reason": "Gemini gave no answer: its free models were busy or refused the request (see the log for the limit Google named)"
   }
  ],
  "models": [
@@ -24,5 +24,5 @@
   "gemini-3.6-flash",
   "gemini-flash-lite-latest"
  ],
- "finished_at": "2026-12-30T01:02:11+00:00"
+ "finished_at": "2026-12-30T22:55:39+00:00"
 }
