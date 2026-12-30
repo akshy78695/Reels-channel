@@ -11,3 +11,5 @@ step 4 960 s
 step 5 958 s
 step 6 959 s
 step 7 958 s
+step 8 958 s
+latent (1, 16, 14, 104, 60)
