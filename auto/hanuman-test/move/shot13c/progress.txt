@@ -1,0 +1,6 @@
+words read 80 s
+machine: AMD EPYC 9V45 96-Core Processor | fast half precision: True
+model ready 38 s
+fast-step files ['Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors', 'Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors', 'EchoShot/Wan2_1_EchoShot_1_3B_lora_rank_128_fp16.safetensors', 'LoRAs/Wan2_1_self_forcing_1_3B/Wan2_1_self_forcing_dmd_1_3B_lora_rank_32_fp16.safetensors', 'LoRAs/Wan2_1_self_forcing_1_3B/Wan2_1_self_forcing_sid_v2_1_3B_lora_rank_32_fp16.safetensors', 'LoRAs/rCM/Wan_2_1_T2V_1_3B_480p_rCM_lora_average_rank_64_bf16.safetensors']
+fast steps loaded 44 s
+start 45 frames 384 672
