@@ -8,9 +8,9 @@ key = os.environ['GEMINI_API_KEY']; spec = json.load(open(os.path.join(here, 'li
 rep = {}
 FINAL = os.path.join(here, 'final')                 # finished takes: listened to only, never re-recorded
 for f in sorted(os.listdir(FINAL)) if os.path.isdir(FINAL) else []: spec[f[:-4]] = {'final': os.path.join(FINAL, f)}
-ASK = ('Transcribe this audio word for word, with the start and end time in seconds of each sentence. Then say in one line each: '
-       'how old the speaker sounds, man, woman, little boy or little girl (pick one), the accent, the feeling, and from 1 to 10 how much it sounds like a real '
-       'person and not a robot. If it says any words that sound like stage directions, add a line starting NOTE.')
+ASK = ('Listen to this voice line for a cartoon toy. Answer in JSON with these keys: "words" (what is said, word for word), "sounds_like" '
+       '(one of: little boy, little girl, child of unclear gender, young woman, old woman, man), "age_guess", "feeling", '
+       '"human_1_to_10" (10 = a real person talking, 1 = a robot), "odd" (anything mispronounced, squeaky, sped up or unnatural, or "nothing").')
 for name, c in spec.items():
     p = os.path.join(out, name + '.wav')
     if os.path.exists(p) and not c.get('redo'): continue
@@ -23,7 +23,7 @@ for name, c in spec.items():
     else: tts.write_wav(p, audio, int(info.split('rate=')[1].split(';')[0]) if 'rate=' in info else 24000)
     if 'final' not in c: time.sleep(12)
     b = {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/wav', 'data': base64.b64encode(open(p, 'rb').read()).decode()}}, {'text': ASK}]}]}
-    for m in ['gemini-flash-lite-latest', 'gemini-flash-latest']:
+    for m in ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-flash-latest']:
         try: r['check'] = tts.post(f'{tts.API}/models/{m}:generateContent', b, key)['candidates'][0]['content']['parts'][0]['text']; break
         except Exception as e: r['check_' + m] = str(e)[:200]
     print(name, json.dumps(r), flush=True)
