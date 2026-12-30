@@ -3,7 +3,7 @@
  "refs": [
   "place.png"
  ],
- "frames": 41,
+ "frames": 45,
  "cfg": 1.0,
  "seed": 17,
  "model": "14b",

@@ -3,7 +3,7 @@
  "refs": [
   "mountain.png"
  ],
- "frames": 41,
+ "frames": 45,
  "cfg": 1.0,
  "seed": 29,
  "model": "14b",
