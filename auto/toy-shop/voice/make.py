@@ -6,18 +6,22 @@ import tts
 here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, 'out'); os.makedirs(out, exist_ok=True)
 key = os.environ['GEMINI_API_KEY']; spec = json.load(open(os.path.join(here, 'lines.json'), encoding='utf8'))
 rep = {}
+FINAL = os.path.join(here, 'final')                 # finished takes: listened to only, never re-recorded
+for f in sorted(os.listdir(FINAL)) if os.path.isdir(FINAL) else []: spec[f[:-4]] = {'final': os.path.join(FINAL, f)}
 ASK = ('Transcribe this audio word for word, with the start and end time in seconds of each sentence. Then say in one line each: '
        'how old the speaker sounds, man, woman, boy or girl, the accent, the feeling, and from 1 to 10 how much it sounds like a real '
        'person and not a robot. If it says any words that sound like stage directions, add a line starting NOTE.')
 for name, c in spec.items():
     p = os.path.join(out, name + '.wav')
     if os.path.exists(p) and not c.get('redo'): continue
-    r = rep[name] = {'voice': c['voice'], 'style': c['style']}
-    audio, info = tts.call_model('gemini-3.8-flash-lite-tts', ' <short pause> '.join(c['lines']), c['voice'], c['style'], key)
-    if audio is None: r['failed'] = info; print(name, 'FAILED', info, flush=True); continue
-    if audio[:4] == b'RIFF': open(p, 'wb').write(audio)
+    r = rep[name] = {'voice': c.get('voice'), 'style': c.get('style')}
+    if 'final' in c: p = c['final']; audio = None
+    if 'final' not in c: audio, info = tts.call_model('gemini-3.8-flash-lite-tts', ' <short pause> '.join(c['lines']), c['voice'], c['style'], key)
+    if 'final' in c: pass
+    elif audio is None: r['failed'] = info; print(name, 'FAILED', info, flush=True); continue
+    elif audio[:4] == b'RIFF': open(p, 'wb').write(audio)
     else: tts.write_wav(p, audio, int(info.split('rate=')[1].split(';')[0]) if 'rate=' in info else 24000)
-    time.sleep(15)
+    if 'final' not in c: time.sleep(12)
     b = {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/wav', 'data': base64.b64encode(open(p, 'rb').read()).decode()}}, {'text': ASK}]}]}
     for m in ['gemini-flash-lite-latest', 'gemini-flash-latest']:
         try: r['check'] = tts.post(f'{tts.API}/models/{m}:generateContent', b, key)['candidates'][0]['content']['parts'][0]['text']; break
