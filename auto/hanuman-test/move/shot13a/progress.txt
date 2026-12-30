@@ -9,3 +9,4 @@ step 2 965 s
 step 3 959 s
 step 4 960 s
 step 5 958 s
+step 6 959 s
