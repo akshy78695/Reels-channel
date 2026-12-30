@@ -50,6 +50,7 @@ def render():
     v = video(D + '/control.mp4', n, W, H) if os.path.exists(D + '/control.mp4') else [grey] * n; m = [white] * n
     for name, i in (('first.png', 0), ('last.png', n - 1)):
         if os.path.exists(D + '/' + name): v[i] = Image.open(D + '/' + name).convert('RGB').resize((W, H), Image.LANCZOS); m[i] = black
+    for q in sorted(glob.glob(D + '/known/*.png')): i = int(os.path.basename(q)[:-4]); v[i] = Image.open(q).convert('RGB').resize((W, H), Image.LANCZOS); m[i] = black
     refs = []
     for r in J.get('refs', []):
         im = Image.open(D + '/' + r).convert('RGB'); k = min(W / im.width, H / im.height); im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS); c = Image.new('RGB', (W, H), (255, 255, 255)); c.paste(im, ((W - im.width) // 2, (H - im.height) // 2)); refs.append(c)
@@ -59,7 +60,7 @@ def render():
     with torch.inference_mode():
         lat = pipe(video=v, mask=m, reference_images=refs or None, conditioning_scale=J.get('scale', 1.0), prompt_embeds=pe, negative_prompt_embeds=ne if cfg > 1 else None, height=H, width=W, num_frames=n, num_inference_steps=J['steps'], guidance_scale=cfg, generator=torch.Generator().manual_seed(J.get('seed', 5)), callback_on_step_end=cb, output_type='latent').frames
         torch.save(lat, D + '/lat.pt'); log('latent', tuple(lat.shape)); pipe.transformer = None; del tr; gc.collect()
-        lat = lat.to(torch.float32); mean = torch.tensor(vae.config.latents_mean).view(1, -1, 1, 1, 1); std = torch.tensor(vae.config.latents_std).view(1, -1, 1, 1, 1)
+        lat = lat[:, :, len(refs):].to(torch.float32); mean = torch.tensor(vae.config.latents_mean).view(1, -1, 1, 1, 1); std = torch.tensor(vae.config.latents_std).view(1, -1, 1, 1, 1)
         x = vae.decode(lat * std + mean, return_dict=False)[0]
     fr = ((x[0].permute(1, 2, 3, 0).clamp(-1, 1) + 1) * 127.5).round().to(torch.uint8).numpy()
     import imageio

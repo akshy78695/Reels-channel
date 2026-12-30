@@ -1,0 +1,22 @@
+{
+ "prompt": "One continuous film shot at night. It begins close on the dark steep forested slope of a gigantic floating mountain, pine trees and ferns, small glowing green healing herbs. One large glowing green leaf breaks off and falls. The camera follows the falling leaf straight down, past the torn brown rocky underside and hanging roots, and reveals a strong furry monkey-faced young hero with a gold leaf crown far below, who carries the whole mountain on one raised palm and holds a golden mace, standing in a camp of glowing cream tents and small fires under a full moon. Warm firelight, moonlit rim light, top-quality 3D animated feature film, natural smooth movement",
+ "refs": [
+  "place.png"
+ ],
+ "frames": 41,
+ "cfg": 1.0,
+ "seed": 17,
+ "model": "14b",
+ "width": 384,
+ "height": 672,
+ "steps": 4,
+ "shift": 5.0,
+ "euler": true,
+ "quant": "Q4_K_S",
+ "lora": [
+  "Kijai/WanVideo_comfy",
+  "Lightx2v/lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors"
+ ],
+ "scale": 1.0,
+ "fast_only": true
+}
