@@ -1,0 +1,8 @@
+words read 72 s
+machine: Intel(R) Xeon(R) 6975P-C | fast half precision: True
+model ready 37 s
+start 33 frames 480 832
+step 1 1119 s
+step 2 337 s
+step 3 335 s
+step 4 335 s
