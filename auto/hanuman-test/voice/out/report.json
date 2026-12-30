@@ -1,0 +1,20 @@
+{
+ "h1": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Achird",
+  "transcript": "[ 0m0s102ms - 0m1s712ms ] জি, বৈদ্য জি, লে আয়া।\n",
+  "check_model": "gemini-flash-lite-latest"
+ },
+ "h2": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Puck",
+  "transcript": "[ 0m0s694ms - 0m1s714ms ] जी वैद्य जी, ले आया।\n",
+  "check_model": "gemini-flash-lite-latest"
+ },
+ "s1": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Algenib",
+  "transcript": "[ 0m0s118ms - 0m3s248ms ] Hanuman maine ek patti mangi thi. (warm)",
+  "check_model": "gemini-flash-lite-latest"
+ }
+}
