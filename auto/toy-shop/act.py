@@ -3,7 +3,7 @@ from toy import *
 import bear as BR,nana as NN
 from scipy.interpolate import PchipInterpolator
 FPS=24; NF=272; T1,T2,T3,TN,T4_=.12,2.60,4.46,6.45,9.80; CB,CC,CD=2.62,4.50,6.30   # line starts, cut times
-L=np.load('/home/user/out/lips.npz')
+L=dict(np.load('/home/user/out/lips.npz'))
 _c={}
 def kv(t,K):
     k=id(K) if isinstance(K,tuple) else None; x=np.array([q[0] for q in K],float); y=np.array([q[1] for q in K],float); return PchipInterpolator(x,y,axis=0)(np.clip(t,x[0],x[-1]))
