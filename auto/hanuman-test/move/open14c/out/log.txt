@@ -1,0 +1,13 @@
+words read 69 s
+machine: Intel(R) Xeon(R) 6975P-C | fast half precision: True
+files ['Wan2.1_14B_VACE-BF16.gguf', 'Wan2.1_14B_VACE-F16.gguf', 'Wan2.1_14B_VACE-Q3_K_S.gguf', 'Wan2.1_14B_VACE-Q4_0.gguf', 'Wan2.1_14B_VACE-Q4_1.gguf', 'Wan2.1_14B_VACE-Q4_K_M.gguf', 'Wan2.1_14B_VACE-Q4_K_S.gguf', 'Wan2.1_14B_VACE-Q5_0.gguf', 'Wan2.1_14B_VACE-Q5_1.gguf', 'Wan2.1_14B_VACE-Q5_K_M.gguf', 'Wan2.1_14B_VACE-Q5_K_S.gguf', 'Wan2.1_14B_VACE-Q6_K.gguf', 'Wan2.1_14B_VACE-Q8_0.gguf']
+got Wan2.1_14B_VACE-Q4_K_S.gguf 10.6 GB 52 s
+model ready 82 s
+fast steps loaded 91 s
+start 45 frames 384 672
+step 1 1351 s
+step 2 709 s
+step 3 706 s
+step 4 713 s
+latent (1, 16, 13, 84, 48)
+done 4113 s
