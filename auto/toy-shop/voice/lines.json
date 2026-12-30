@@ -1,0 +1,6 @@
+{
+ "barley_a": {"voice": "Leda", "style": "small, shy, curious little boy, about six years old, speaking softly, natural American", "lines": ["Nana? Why is my tag on backwards?", "Yours says, she grew up. Sarge's says, too loud.", "Is it... that bad?"]},
+ "barley_b": {"voice": "Puck", "style": "small, shy, curious little boy, about six years old, speaking softly, natural American", "lines": ["Nana? Why is my tag on backwards?", "Yours says, she grew up. Sarge's says, too loud.", "Is it... that bad?"]},
+ "nana_a": {"voice": "Sulafat", "style": "warm old grandmother, gentle, a little worried, natural American", "lines": ["Oh, sweetie.", "Don't you ever turn it around."]},
+ "nana_b": {"voice": "Gacrux", "style": "warm old grandmother, gentle, a little worried, natural American", "lines": ["Oh, sweetie.", "Don't you ever turn it around."]}
+}

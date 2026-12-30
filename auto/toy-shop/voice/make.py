@@ -1,0 +1,28 @@
+"""Voices for the toy shop test (free key, lite voice model only), then one listen-back by a text model.
+Each character's lines go in one request, with a short speaking style."""
+import base64, json, os, sys, time, urllib.error
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
+import tts
+here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, 'out'); os.makedirs(out, exist_ok=True)
+key = os.environ['GEMINI_API_KEY']; spec = json.load(open(os.path.join(here, 'lines.json'), encoding='utf8'))
+rep = {}
+ASK = ('Transcribe this audio word for word, with the start and end time in seconds of each sentence. Then say in one line each: '
+       'how old the speaker sounds, man, woman, boy or girl, the accent, the feeling, and from 1 to 10 how much it sounds like a real '
+       'person and not a robot. If it says any words that sound like stage directions, add a line starting NOTE.')
+for name, c in spec.items():
+    p = os.path.join(out, name + '.wav')
+    if os.path.exists(p) and not c.get('redo'): continue
+    r = rep[name] = {'voice': c['voice'], 'style': c['style']}
+    audio, info = tts.call_model('gemini-3.8-flash-lite-tts', ' <short pause> '.join(c['lines']), c['voice'], c['style'], key)
+    if audio is None: r['failed'] = info; print(name, 'FAILED', info, flush=True); continue
+    if audio[:4] == b'RIFF': open(p, 'wb').write(audio)
+    else: tts.write_wav(p, audio, int(info.split('rate=')[1].split(';')[0]) if 'rate=' in info else 24000)
+    time.sleep(15)
+    b = {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/wav', 'data': base64.b64encode(open(p, 'rb').read()).decode()}}, {'text': ASK}]}]}
+    for m in ['gemini-flash-lite-latest', 'gemini-flash-latest']:
+        try: r['check'] = tts.post(f'{tts.API}/models/{m}:generateContent', b, key)['candidates'][0]['content']['parts'][0]['text']; break
+        except Exception as e: r['check_' + m] = str(e)[:200]
+    print(name, json.dumps(r), flush=True)
+rp = os.path.join(out, 'report.json'); old = json.load(open(rp)) if os.path.exists(rp) else {}
+old.update(rep); json.dump(old, open(rp, 'w'), indent=1)
+sys.exit(0 if any(f.endswith('.wav') for f in os.listdir(out)) else 1)
