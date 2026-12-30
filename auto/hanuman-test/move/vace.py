@@ -41,7 +41,10 @@ def render():
     vae = AutoencoderKLWan.from_pretrained(base, subfolder='vae', torch_dtype=torch.float32); vae.enable_tiling()
     pipe = WanVACEPipeline.from_pretrained(base, transformer=tr, vae=vae, text_encoder=None, tokenizer=None, torch_dtype=dt)
     if J.get('lora'):
-        r, w_ = J['lora']; pipe.load_lora_weights(r, weight_name=w_, adapter_name='fast'); pipe.set_adapters(['fast'], [J.get('lora_w', 1.0)]); log('fast steps loaded', el(), 's')
+        r, w_ = J['lora']
+        if isinstance(w_, list):
+            import fnmatch; from huggingface_hub import HfApi; al = HfApi().list_repo_files(r); hit = [f for q in w_ for f in al if fnmatch.fnmatch(f, q) or fnmatch.fnmatch(f, '*' + q)]; log('fast-step files', hit[:6]); w_ = hit[0]
+        pipe.load_lora_weights(r, weight_name=w_, adapter_name='fast'); pipe.set_adapters(['fast'], [J.get('lora_w', 1.0)]); log('fast steps loaded', el(), 's')
     sh = J.get('shift', 5.0); pipe.scheduler = (FlowMatchEulerDiscreteScheduler.from_config(pipe.scheduler.config, shift=sh) if J.get('euler') else UniPCMultistepScheduler.from_config(pipe.scheduler.config, flow_shift=sh))
     n, W, H = J['frames'], J['width'], J['height']; grey = Image.new('RGB', (W, H), (128, 128, 128)); black, white = Image.new('L', (W, H), 0), Image.new('L', (W, H), 255)
     v = video(D + '/control.mp4', n, W, H) if os.path.exists(D + '/control.mp4') else [grey] * n; m = [white] * n

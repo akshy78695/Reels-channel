@@ -33,7 +33,10 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers==0.43.0 transformers accelerate safetensors sentencepiece ftfy gguf peft pillow imageio imageio-ffmpeg
       - run: python auto/hanuman-test/move/vace.py encode $J && rm -rf ~/.cache/huggingface/hub
-      - run: python auto/hanuman-test/move/vace.py render $J
+      - run: |
+          say() { cp $J/out/log.txt /tmp/log.txt 2>/dev/null; rm -rf /tmp/r; git clone -q --depth 1 -b hanuman-test "$(git remote get-url origin)" /tmp/r 2>/dev/null; cd /tmp/r && git config user.name reels-bot && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git config http.https://github.com/.extraheader "$(git -C $GITHUB_WORKSPACE config --get http.https://github.com/.extraheader)"; mkdir -p $J; cp /tmp/log.txt $J/progress.txt; git add -f $J/progress.txt; git commit -qm "Progress ${{ matrix.j }}"; git push -q origin HEAD:hanuman-test || { git pull -q --rebase; git push -q origin HEAD:hanuman-test; }; cd $GITHUB_WORKSPACE; }
+          (while sleep 420; do say >/dev/null 2>&1 || true; done) &
+          python auto/hanuman-test/move/vace.py render $J
       - if: always()
         run: |
           git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
