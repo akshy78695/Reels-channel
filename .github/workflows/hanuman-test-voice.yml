@@ -1,9 +1,9 @@
-name: Lake girl test voice
+name: Hanuman test voice
 # Runs only on this branch. Free-key voice request (lite voice model) plus one transcript check.
 on:
   push:
-    branches: [lake-girl]
-    paths: ['auto/lake-girl/voice/lines.json', 'auto/lake-girl/voice/make.py']
+    branches: [hanuman-test]
+    paths: ['auto/hanuman-test/voice/lines.json', 'auto/hanuman-test/voice/make.py']
 permissions:
   contents: write
 jobs:
@@ -17,8 +17,8 @@ jobs:
       - run: pip install -q numpy
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python auto/lake-girl/voice/make.py
+        run: python auto/hanuman-test/voice/make.py
       - if: always()
         run: |
           git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f auto/lake-girl/voice/out && git commit -qm "Lake girl test voice" && git pull -q --rebase && git push -q origin HEAD:lake-girl
+          git add -f auto/hanuman-test/voice/out && git commit -qm "Hanuman test voice" && git pull -q --rebase && git push -q origin HEAD:hanuman-test
