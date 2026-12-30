@@ -1,0 +1,7 @@
+words read 84 s
+machine: AMD EPYC 9V45 96-Core Processor | fast half precision: True
+model ready 42 s
+fast-step files ['LoRAs/Wan2_1_self_forcing_1_3B/Wan2_1_self_forcing_dmd_1_3B_lora_rank_32_fp16.safetensors']
+fast steps loaded 49 s
+start 85 frames 480 832
+step 1 3878 s
