@@ -4,3 +4,4 @@ model ready 40 s
 fast-step files ['LoRAs/Wan2_1_self_forcing_1_3B/Wan2_1_self_forcing_dmd_1_3B_lora_rank_32_fp16.safetensors']
 fast steps loaded 45 s
 start 85 frames 384 672
+step 1 1897 s
