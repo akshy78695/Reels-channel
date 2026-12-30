@@ -83,7 +83,7 @@ class Show:
         s.catch=area('catch',(-.42,-2.2,2.25),(0,0,1.45),.34,5.5,(1.,.86,.70),True)
         l=bpy.data.lights.new('moonl','SUN'); l.energy=1.5; l.angle=.03; l.color=(.62,.74,1.); o=link(bpy.data.objects.new('moonl',l)); o.rotation_euler=(Vector((0,0,0))-Vector((3.4,4.0,5.2))).to_track_quat('-Z','Y').to_euler()
         l=bpy.data.lights.new('moonf','SUN'); l.energy=.55; l.angle=.2; l.color=(.55,.66,1.); o=link(bpy.data.objects.new('moonf',l)); o.rotation_euler=(Vector((0,0,0))-Vector((-3.,-5.0,4.0))).to_track_quat('-Z','Y').to_euler()
-        sc.render.engine='CYCLES'; cy=sc.cycles; cy.samples=samples; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.03; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.denoising_input_passes='RGB_ALBEDO_NORMAL'; cy.max_bounces=5; cy.diffuse_bounces=2; cy.glossy_bounces=3; cy.transmission_bounces=3; cy.transparent_max_bounces=6; cy.caustics_reflective=False; cy.caustics_refractive=False; cy.sample_clamp_indirect=3; cy.light_sampling_threshold=.02
+        sc.render.engine='CYCLES'; cy=sc.cycles; cy.samples=samples; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.03; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.denoising_input_passes='RGB_ALBEDO_NORMAL'; cy.max_bounces=5; cy.diffuse_bounces=2; cy.glossy_bounces=3; cy.transmission_bounces=3; cy.transparent_max_bounces=14; cy.caustics_reflective=False; cy.caustics_refractive=False; cy.sample_clamp_indirect=3; cy.light_sampling_threshold=.02
         sc.render.use_persistent_data=True; sc.render.resolution_x=W_; sc.render.resolution_y=W_*16//9; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.45; sc.render.image_settings.file_format='PNG'
     def leaf(s):
         x=NT('gleaf'); a=x.attr('vein'); x.set(Base_Color=x.mix(a,(.035,.33,.075),(.20,.62,.22)),Emission_Color=x.mix(a,(.03,.75,.16),(.35,1.,.5)),Emission_Strength=x.math('ADD',.16,x.math('MULTIPLY',a,.45)),Roughness=.35); vs,fs=[],[]; nu,nv=17,34
@@ -117,7 +117,8 @@ class Show:
         if on:
             q,Rh,e,u=L; base=Vector((0,0,1)).rotation_difference(Vector(NBN/np.linalg.norm(NBN)))@Quaternion((0,0,1),math.radians(68)); qe=Quaternion((0,1,0),math.radians(e[0]))@Quaternion((1,0,0),math.radians(e[1]))@Quaternion((0,0,1),math.radians(e[2])); s.lf.location=q; s.lf.rotation_quaternion=(Matrix(Rh.tolist()).to_quaternion() if Rh is not None else Quaternion())@qe@base; s.lfl.location=q+np.array([0,-.03,.022])
         for o,x,y,ph,sp,a,g in s.mt: z=3.0-((ph+t*sp+ (0 if g else (bump(t,SLIP+.5,.3,.8)*.0)))%3.2); o.location=(x+.10*math.sin(t*.9+a),y+.06*math.cos(t*.7+a),z)
-        for i,(o,l,e) in enumerate(s.fires): k=1+.10*math.sin(t*9.3+i*2)+.07*math.sin(t*15.1+i); l.energy=e*k; o.scale[2]=o.scale[0]/.7*(1+.16*math.sin(t*11+i)+.08*math.sin(t*23+i))
+        s.mt[59][0].hide_render=f>80          # this bit of earth falls right in front of his face
+        for i,(o,l,e) in enumerate(s.fires): k=1+.10*math.sin(t*9.3+i*2)+.07*math.sin(t*15.1+i); l.energy=e*k; o.update(t+i*3.1)
         s.key.data.energy=(62 if f<=80 else 44)*(1+.045*math.sin(t*9.3)+.03*math.sin(t*15.7)); s.fill.data.energy=17 if f<=80 else 14; s.rim.data.energy=125 if f<=80 else 95
         l,to,ln,fo,fs=CAM[f] if not os.environ.get('CAMX') else eval(os.environ['CAMX']); s.cam.location=l; s.cam.rotation_euler=(Vector(to)-Vector(l)).to_track_quat('-Z','Y').to_euler(); s.cam.data.lens=ln; s.cam.data.dof.aperture_fstop=fs; s.foc.location=fo; bpy.context.view_layer.update()
 def nrm_(v): return v/np.linalg.norm(v)

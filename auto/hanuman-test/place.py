@@ -63,10 +63,24 @@ def world(scene):
     for p,c in((.06,(.105,.085,.170,1)),(.20,(.040,.048,.135,1)),(.5,(.012,.018,.065,1))): q=e.new(p); q.color=c
     nt.links.new(sx.outputs[2],r.inputs[0]); v=nt.nodes.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value=95; nt.links.new(tc.outputs['Generated'],v.inputs['Vector']); m=nt.nodes.new('ShaderNodeMapRange'); m.inputs[1].default_value=.0; m.inputs[2].default_value=.055; m.inputs[3].default_value=1; m.inputs[4].default_value=0; nt.links.new(v.outputs['Distance'],m.inputs[0]); cr=nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(v.outputs['Color'],cr.inputs[0]); p=nt.nodes.new('ShaderNodeMath'); p.operation='POWER'; nt.links.new(cr.outputs[0],p.inputs[0]); p.inputs[1].default_value=6; q=nt.nodes.new('ShaderNodeMath'); q.operation='MULTIPLY'; nt.links.new(m.outputs[0],q.inputs[0]); nt.links.new(p.outputs[0],q.inputs[1]); hz=nt.nodes.new('ShaderNodeMapRange'); hz.inputs[1].default_value=.05; hz.inputs[2].default_value=.35; nt.links.new(sx.outputs[2],hz.inputs[0]); q2=nt.nodes.new('ShaderNodeMath'); q2.operation='MULTIPLY'; nt.links.new(q.outputs[0],q2.inputs[0]); nt.links.new(hz.outputs[0],q2.inputs[1])
     ad=nt.nodes.new('ShaderNodeMix'); ad.data_type='RGBA'; ad.blend_type='ADD'; ad.inputs[0].default_value=1; nt.links.new(r.outputs[0],ad.inputs[6]); st=nt.nodes.new('ShaderNodeMix'); st.data_type='RGBA'; nt.links.new(q2.outputs[0],st.inputs[0]); st.inputs[6].default_value=(0,0,0,1); st.inputs[7].default_value=(3.2,3.4,4.2,1); nt.links.new(st.outputs[2],ad.inputs[7]); nt.links.new(ad.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=1.
-def flame_mat(s=3.2):
+def flame_mat(s=3.4):
     m=bpy.data.materials.get('flame')
     if m: return m
-    x=NT('flame'); z=x.n('ShaderNodeTexCoord').outputs['Generated']; q=x.n('ShaderNodeSeparateXYZ'); x.l(z,q.inputs[0]); c=x.ramp(q.outputs[2],[(0,(1.,.50,.10)),(.35,(1.,.30,.035)),(1,(.75,.06,.01))]); x.set(Base_Color=(0,0,0),Emission_Color=c,Emission_Strength=s); return x.m
+    x=NT('flame'); h=x.attr('ht'); c=x.ramp(h,[(0,(1.,.42,.07)),(.30,(1.,.27,.025)),(1,(.80,.055,.006))]); lw=x.n('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value=.45; al=x.math('MULTIPLY',x.math('POWER',x.math('SUBTRACT',1.,lw.outputs['Facing'],clamp=True),1.1),x.ramp(h,[(0,(.9,)*3),(.55,(.85,)*3),(1,(.10,)*3)])); x.set(Base_Color=(0,0,0),Specular_IOR_Level=0,Emission_Color=c,Emission_Strength=x.math('MULTIPLY',x.math('SUBTRACT',1.35,h),s),Alpha=al); return x.m
+class Flame:
+    """seven tongues that lick upward; reshaped every frame"""
+    def __init__(s,loc,sc,mat,seed):
+        rng=np.random.default_rng(seed); s.t=[]; vs,fs,ht=[],[],[]; s.n,s.m=12,18
+        for k in range(8):
+            big=k<2; a=k*2.4; r_=0 if big else rng.uniform(.10,.24); s.t.append((r_*math.cos(a),r_*math.sin(a),(1.25 if k==0 else 1.0 if big else rng.uniform(.45,.85)),(.20 if big else rng.uniform(.09,.14)),rng.random()*6.3,rng.uniform(.8,1.25)))
+            o=len(vs); vs+=[(0,0,0)]*(s.n*s.m); ht+=[j/(s.m-1) for j in range(s.m) for i in range(s.n)]; fs+=[(o+j*s.n+i,o+j*s.n+(i+1)%s.n,o+(j+1)*s.n+(i+1)%s.n,o+(j+1)*s.n+i) for j in range(s.m-1) for i in range(s.n)]
+        s.o=mesh('fire',vs,fs,[mat]); fattr(s.o,'ht',ht); s.o.location=loc; s.o.scale=(sc,sc,sc)
+    def update(s,t):
+        V=[]; h=np.linspace(0,1,s.m); th=np.linspace(0,2*math.pi,s.n,endpoint=False)
+        for x,y,H,R,p,w in s.t:
+            hh=H*(1+.20*math.sin(t*9*w+p)+.12*math.sin(t*17*w+p*2)); r_=R*(np.sin(math.pi*np.clip(h*.80+.20,0,1))**1.1)*(1-h**3*.9)+.002; sx=(.16*np.sin(h*4.2-t*11*w+p)+.05*np.sin(h*9-t*19*w+p))*h**1.2*H; sy=.10*np.sin(h*3.7-t*9*w+p*1.7)*h**1.2*H; cx=x*(1-.55*h)+sx; cy=y*(1-.55*h)+sy
+            V.append(np.stack([cx[:,None]+r_[:,None]*np.cos(th),cy[:,None]+r_[:,None]*np.sin(th),np.repeat((h*hh)[:,None],s.n,1)],2).reshape(-1,3))
+        s.o.data.vertices.foreach_set('co',np.concatenate(V).astype(np.float32).ravel()); s.o.data.update()
 def camp():
     rng=np.random.default_rng(9)
     n=130; xs=np.linspace(-16,16,n); ys=np.concatenate([np.linspace(-9,4,90),np.linspace(4.3,40,60)]); V=np.array([(x,y,0.) for y in ys for x in xs]); d=np.hypot(V[:,0],V[:,1]); V[:,2]=(.10*grid_noise(V,.35,4,2.)+.018*grid_noise(V,2.2,3,3.))*sm(.4,2.4,d)+.35*sm(9,30,V[:,1])*(1+grid_noise(V,.1,3,5.)); V[:,2]-=.004; F=[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(len(ys)-1) for i in range(n-1)]
@@ -102,7 +116,7 @@ def camp():
         for q in P_: q.location=(tx,ty,gz(tx,ty)-.05); q.scale=(s,)*3; q.rotation_euler=(0,0,rot)
     fires=[]
     for fx,fy,s in((-1.55,4.0,.30),(2.0,4.9,.28),(-3.6,8.2,.32),(4.6,8.4,.3),(.2,9.2,.3)):
-        o=mesh('fire',*DR.lathe([(0,0),(.42,.10),(.5,.35),(.34,.75),(.14,1.15),(0,1.5)],14),[fm]); o.location=(fx,fy,gz(fx,fy)+.04); o.scale=(s*.7,s*.7,s); l=bpy.data.lights.new('fl','POINT'); l.color=(1.,.42,.13); l.energy=15 if fy<6 else 24; l.shadow_soft_size=.18; q=link(bpy.data.objects.new('fl',l)); q.location=(fx,fy-.1,gz(fx,fy)+.45); fires.append((o,l,l.energy)); 
+        o=Flame((fx,fy,gz(fx,fy)+.05),s*1.35,fm,len(fires)+3); l=bpy.data.lights.new('fl','POINT'); l.color=(1.,.42,.13); l.energy=15 if fy<6 else 24; l.shadow_soft_size=.18; q=link(bpy.data.objects.new('fl',l)); q.location=(fx,fy-.1,gz(fx,fy)+.45); fires.append((o,l,l.energy)); 
         for k in range(5): a=k*1.25; vs,fs=tube([np.array([fx+math.cos(a)*.24,fy+math.sin(a)*.24,gz(fx,fy)+.02]),np.array([fx-math.cos(a)*.05,fy-math.sin(a)*.05,gz(fx,fy)+.16])],lambda t:.028,'',None,7); mesh('log',vs,fs,[plain('logm%d%d'%(len(fires),k),(.05,.025,.014),.9)])
     sil=plain('sil',(.012,.018,.028),1.); sil2=plain('sil2',(.028,.036,.075),1.)
     for y_,h,mt,sd,fr in((17,2.6,sil,1,.9),(25,3.6,sil,2,.7)):

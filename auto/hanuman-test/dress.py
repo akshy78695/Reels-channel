@@ -44,7 +44,7 @@ def limb_ring(pile,bone,frac,mat,r_,flat=1.,gap=.004,end=None):
     def ell(o): d=pts@o; k=(pts@o)/np.linalg.norm(pts,axis=1)>.93; return (np.linalg.norm(pts[k],axis=1).max() if k.any() else np.percentile(np.linalg.norm(pts,axis=1),90))+gap
     th=np.linspace(0,2*math.pi,48,endpoint=False); pile.add(ring('r',c0+cc,ax,0,r_,mat,48,10,flat,ell),mat); return c0+cc,ax,ell
 def cloth_mat(name,c1,c2,fleck=True):
-    x=NT(name); tc=x.n('ShaderNodeTexCoord').outputs['Object']; n=x.noise(tc,34,4,.6); c=x.mix(n,tuple(v*.78 for v in c1),tuple(min(1,v*1.18) for v in c1)); c=x.mix(x.attr('bord'),c,c2); w=x.noise(tc,900,2); x.set(Base_Color=c,Metallic=x.math('MULTIPLY',x.attr('bord'),.75),Roughness=x.mix(x.attr('bord'),(.68,)*3,(.34,)*3),Sheen_Weight=.35,Sheen_Roughness=.4,Normal=x.bump(w,.25,.0006)); return x.m
+    x=NT(name); tc=x.n('ShaderNodeTexCoord').outputs['Object']; n=x.noise(tc,34,4,.6); c=x.mix(n,tuple(v*.78 for v in c1),tuple(min(1,v*1.18) for v in c1)); c=x.mix(x.attr('bord'),c,c2); w=x.noise(tc,900,2); mp=x.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(34,34,3.2); x.l(tc,mp.inputs[0]); folds=x.noise(mp.outputs[0],1.,3,.5,.6); x.set(Base_Color=c,Metallic=x.math('MULTIPLY',x.attr('bord'),.75),Roughness=x.mix(x.attr('bord'),(.68,)*3,(.34,)*3),Sheen_Weight=.35,Sheen_Roughness=.4,Normal=x.bump(folds,.75,.011,x.bump(w,.25,.0006))); return x.m
 HIDE=np.zeros(len(CO),bool)
 def hide(o):
     g=o.vertex_groups.new(name='under'); g.add([int(i) for i in np.nonzero(HIDE)[0]],1,'REPLACE'); m=o.modifiers.new('mask','MASK'); m.vertex_group='under'; m.invert_vertex_group=True; o.modifiers.move(len(o.modifiers)-1,0)
