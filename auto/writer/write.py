@@ -387,6 +387,10 @@ materials pbr(), real 3D models prop() and real skies sky(). Use these for every
   whoever is speaking is framed 'close' (waist-up) or 'over' (over the listener's shoulder onto the speaker),
   reactions and punchlines 'face' (chest-up), 'two' only when both act together, and 'wide' only for the first
   shot in a new place. At least two thirds of the shots are 'close', 'face' or 'over'.
+  Stage the story mostly with people seated or standing and talking in one room per scene: full-body walking
+  looks the least real, so use S.walk at most twice in the whole reel, each for a short distance (under 3 m),
+  and frame a walking person 'close' or 'face' so the legs stay out of view where you can. Wall things (an AC
+  unit, clock, mirror, sign, TV) go up with S.mount(model, x, y, z), never prop() in mid-air.
   Cast for this reel (so the three nightly reels don't all star the same man): {cast_note} Key everything over frames 1..n by
   fractions of n. Only use functions that exist in sets.py, toon.py, city.py and people.py with their exact names.
 - Horror: follow the horror look in the channel notes (diya amber vs moonlit blue, glowing eyes made with an
@@ -514,7 +518,7 @@ def check_render(d, stills=True):
     from PIL import Image, ImageStat
     for s in timing['shots']:
         rc, out = run([sys.executable, os.path.join(LIB, 'shotrun.py'), d, 'still', s, '0.15', '0.85'],
-                      env={'PCT': '20', 'SAMPLES': '2', 'NOOL': '', 'GEOCHECK': '1'}, timeout=900)
+                      env={'PCT': '20', 'SAMPLES': '2', 'NOOL': '', 'GEOCHECK': '1', 'ARMGUARD_STEP': '3'}, timeout=900)
         if rc:
             tail = '\n'.join(l for l in out.splitlines() if l.strip())[-1500:]
             err.append(f'shot {s}: build() raised an error:\n{tail}')

@@ -123,3 +123,6 @@ chaiwala kissa, Agar Suraj gayab ho jaye, Is aadmi ne niyam toda, Spotlight effe
 Roopkund skeleton lake, Papa ka WiFi password (Papa changes the WiFi password at 11 PM).
 - Dec 29: anything that hangs on a wall (AC unit, clock, mirror, sign, TV) goes through S.mount(model, x, y, z), which
   sets its back flat on the nearest wall. A prop() placed in mid-air next to a wall fails the floating check.
+- Dec 30: stage stories mostly seated or standing in one room per scene; at most two short S.walk moves per reel,
+  framed close so legs stay out of view where possible. Every shot now passes through lib/armguard.py, which swings
+  an arm out wherever a hand or forearm would sink into the torso, hips or a thigh.

@@ -112,6 +112,10 @@ def _floating(items, scene, verts=None):
     lo = np.array([tuple(i['lo']) for i in items]); hi = np.array([tuple(i['hi']) for i in items])
     big = [(i['hi'].x - i['lo'].x) * (i['hi'].y - i['lo'].y) > 1.0 for i in items]
     floor = min((items[k]['lo'].z for k in range(len(items)) if big[k]), default=float(lo[:, 2].min()))
+    # a floor slab has a thickness: things standing on it start at its top, not its underside
+    ftop = max((items[k]['hi'].z for k in range(len(items)) if big[k] and items[k]['lo'].z <= floor + 0.01
+                and items[k]['hi'].z - items[k]['lo'].z < 0.35), default=floor)
+    floor = max(floor, ftop)
     n = len(items)
     grounded = np.zeros(n, bool)
     for k, it in enumerate(items):
@@ -142,6 +146,9 @@ def _floating(items, scene, verts=None):
     first = {}
     for k, it in enumerate(items):
         g = it['group']
+        m = re.match(r'b(\d+)_', g)             # a city.building() part whose base empty was removed: still one building
+        if m:
+            g = f'bld{m.group(1)}'
         if g in first:
             u(k, first[g])
         else:
@@ -314,6 +321,15 @@ def _limbs(people):
                 out.append(f'{name}: the {side} hand/forearm goes into the body ({k} points inside the torso): '
                            f'keep the hand in front of or beside the body (hold_front(), reach() to a point in front, '
                            f'or free_arm())')
+                continue
+            th = 0
+            for leg in ('LeftUpLeg', 'RightUpLeg'):
+                li = [i for i, b in enumerate(top) if b == leg]
+                if li:
+                    th += _inside_slices(_slices(co, li), co, hand, 0.02)
+            if th > 10:
+                out.append(f'{name}: the {side} hand/forearm goes into a thigh ({th} points): keep the hand beside the leg '
+                           f'(hand_at() a little out to the side, or free_arm())')
                 continue
             upper = [i for i, b in enumerate(top) if b == sd + 'Arm'][::2]
             k = _inside_slices(cs, co, upper, 0.05)

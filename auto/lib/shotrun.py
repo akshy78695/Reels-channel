@@ -41,6 +41,11 @@ def render_blender(d, shot, dur, frames, out_frames, step):
     cb = shots.build(int(shot), dur, FPS)
     s = bpy.context.scene
     s.frame_start, s.frame_end = 1, n
+    try:                                   # hands and forearms never go into the body, in any frame
+        import armguard
+        armguard.guard(1, n, log=lambda m: print(f'shot {shot}: {m}', flush=True))
+    except Exception as e:
+        print(f'shot {shot}: armguard skipped: {e}', flush=True)
     for i, f in enumerate(frames):
         s.frame_set(f)
         if cb:

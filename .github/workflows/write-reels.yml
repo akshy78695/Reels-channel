@@ -71,3 +71,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: {name: failed-drafts, path: failed-drafts, retention-days: 7, if-no-files-found: ignore}
+      - name: Put failed drafts on the failed-drafts branch (small stills), so they can be read without the artifact
+        if: always()
+        run: |
+          [ -d failed-drafts ] && [ -n "$(ls -A failed-drafts)" ] || exit 0
+          d=$(mktemp -d); cp -r failed-drafts "$d/$(date -u +%Y-%m-%d)-run${{ github.run_id }}"
+          find "$d" -name '*.jpg' -o -name '*.png' | while read -r f; do
+            ffmpeg -loglevel error -y -i "$f" -vf scale=360:-2 "${f%.*}.small.jpg" && rm -f "$f"; done
+          cd "$d" && git init -q -b failed-drafts && git add -A
+          git -c user.name=reels-bot -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Failed drafts, run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" failed-drafts:failed-drafts

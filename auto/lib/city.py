@@ -550,7 +550,11 @@ def building(origin, floors=7, bays=5, bay_w=3.2, depth=9.0, floor_h=3.0, color=
                 for o in balcony_door(f'b{seed}_door{f}_{k}', (x, oy, z0 + 0.2), lit_here, rnd):
                     add(o)
                 if rnd.random() < laundry:
-                    pts = sag(Vector((x - bay_w / 2 + 0.3, oy - 0.9, z0 + 2.2)), Vector((x + bay_w / 2 - 0.3, oy - 0.9, z0 + 2.2)), 0.06)
+                    # the line is tied to two poles standing on the side railings (never strung across nothing)
+                    ex = (bay_w - 0.4) / 2
+                    for s in (-1, 1):
+                        add(cyl(f'b{seed}_lp{f}_{k}{s}', (x + s * ex, oy - 0.9, z0 + 1.65), 0.015, 1.2, grill, outline=0))
+                    pts = sag(Vector((x - ex, oy - 0.9, z0 + 2.2)), Vector((x + ex, oy - 0.9, z0 + 2.2)), 0.06)
                     from toon import wire
                     add(wire(f'b{seed}_line{f}_{k}', pts, 0.006, simple('rope', (0.85, 0.85, 0.8))))
                     # hang pieces left to right with a gap between them, so no two ever pass through each other
