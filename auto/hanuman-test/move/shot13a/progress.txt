@@ -5,3 +5,4 @@ fast-step files ['Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors', 'Wa
 fast steps loaded 48 s
 start 45 frames 480 832
 step 1 2371 s
+step 2 965 s
