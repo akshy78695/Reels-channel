@@ -1,0 +1,19 @@
+{
+ "width": 480,
+ "height": 832,
+ "prompt": "The camera slowly moves closer to a strong young hero with a gold crown as he turns his head, blinks and smiles warmly, embers drift by, night camp, animated film",
+ "refs": [
+  "ref1.png"
+ ],
+ "model": "14b",
+ "frames": 17,
+ "steps": 4,
+ "cfg": 1.0,
+ "shift": 5.0,
+ "euler": true,
+ "quant": "Q4_K_S",
+ "lora": [
+  "Kijai/WanVideo_comfy",
+  "Lightx2v/lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors"
+ ]
+}

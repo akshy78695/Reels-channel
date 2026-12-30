@@ -1,0 +1,13 @@
+{
+ "width": 480,
+ "height": 832,
+ "prompt": "The camera slowly moves closer to a strong young hero with a gold crown as he turns his head, blinks and smiles warmly, embers drift by, night camp, animated film",
+ "refs": [
+  "ref1.png"
+ ],
+ "model": "1.3b",
+ "frames": 33,
+ "steps": 20,
+ "cfg": 5.0,
+ "shift": 3.0
+}
