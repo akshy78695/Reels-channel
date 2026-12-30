@@ -1,0 +1,23 @@
+{
+ "barley_a": {
+  "voice": "Leda",
+  "style": "small, shy, curious little boy, about six years old, speaking softly, natural American",
+  "check_gemini-flash-lite-latest": "HTTP Error 503: Service Unavailable",
+  "check": "Nina, why is my tag on backwards? (00:00 - 00:03)  \nYours says \"she grew up.\" (00:04 - 00:06)  \nSarge's says \"too loud.\" (00:07 - 00:09)  \nIs it that bad? (00:10 - 00:13)  \n\nAge: 8-10 years old  \nGender: Girl  \nAccent: American  \nFeeling: Innocent, curious, slightly self-conscious  \nNaturalness: 9/10"
+ },
+ "barley_b": {
+  "voice": "Puck",
+  "style": "small, shy, curious little boy, about six years old, speaking softly, natural American",
+  "check": "[ 0m0s96ms - 0m3s416ms ] Nana, why is my tag on backwards?\n[ 0m3s896ms - 0m6s146ms ] Yours says she grew up.\n[ 0m6s326ms - 0m8s306ms ] Sarge's says too loud.\n[ 0m8s966ms - 0m11s436ms ] Is it that bad?\n"
+ },
+ "nana_a": {
+  "voice": "Sulafat",
+  "style": "warm old grandmother, gentle, a little worried, natural American",
+  "check": "[ 0m0s110ms - 0m3s240ms ] Oh sweetie, don't you ever turn it around.\n- Speaker age: 30s\n- Gender: Woman\n- Accent: American\n- Feeling: Serious and warm\n- Realness: 9"
+ },
+ "nana_b": {
+  "voice": "Gacrux",
+  "style": "warm old grandmother, gentle, a little worried, natural American",
+  "check": "["
+ }
+}
