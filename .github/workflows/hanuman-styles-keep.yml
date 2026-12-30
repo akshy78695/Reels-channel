@@ -1,0 +1,23 @@
+name: Keep Hanuman style pictures
+# Runs only on this branch. Copies the finished review pictures from one drawing run into the branch. Posts nothing.
+on:
+  push:
+    branches: [hanuman-test]
+    paths: ['auto/hanuman-test/styles/keep.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "id=$(head -1 auto/hanuman-test/styles/keep.txt | tr -dc 0-9)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {run-id: '${{ steps.r.outputs.id }}', github-token: '${{ github.token }}', path: /tmp/a}
+      - run: |
+          mkdir -p auto/hanuman-test/styles/out && find /tmp/a -name '*.png' -exec cp {} auto/hanuman-test/styles/out/ \;
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f auto/hanuman-test/styles/out && git commit -qm "Hanuman style pictures for review" && git pull -q --rebase && git push -q origin HEAD:hanuman-test
