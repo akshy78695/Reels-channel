@@ -1,0 +1,3 @@
+words read 286 s
+machine: AMD EPYC 9V74 80-Core Processor | fast half precision: False
+slow machine, leaving
