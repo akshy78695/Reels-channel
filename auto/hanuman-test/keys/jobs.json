@@ -102,5 +102,16 @@
    "gada.png"
   ],
   "prompt": "Edit image 1. Replace the golden pumpkin on a stick with the royal golden gada mace from image 2: the same shiny ribbed golden round head with its small pointed crown tip and the same slim golden handle with a round end knob. He holds its handle in his lowered fist and the heavy ribbed head rests on the ground beside his foot, its pointed tip touching the grass. Behind him one long furry golden tail curls out at the right. Everything else in image 1 stays exactly the same: the huge rock with roots, his face looking up, crown, fur, beads, blue sash, orange dhoti, falling leaves, tents, fires, moon"
+ },
+ "sheetb": {
+  "size": [
+   1216,
+   832
+  ],
+  "fast_only": true,
+  "refs": [
+   "mid21.png"
+  ],
+  "prompt": "Character design sheet for an animated film on a plain light grey background. The same furry monkey-faced hero as in the picture stands four times side by side, full body from head to feet, arms relaxed at his sides, nothing in his hands: front view, three-quarter view, side view, and back view. Golden-brown fur on broad muscular shoulders and arms, bare tan chest and muzzle, crown of gold leaves, long dark hair, red tilak line, rudraksha beads, deep blue sash, saffron dhoti, gold anklets, bare feet, exactly one long furry golden tail. Even soft studio light, same design in all four views, high-quality 3D animated film character, no text"
  }
 }

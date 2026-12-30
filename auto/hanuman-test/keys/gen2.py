@@ -8,7 +8,9 @@ if sys.argv[1] == 'encode':
     p = Flux2KleinPipeline.from_pretrained(M, transformer=None, vae=None, torch_dtype=torch.bfloat16)
     with torch.inference_mode(): torch.save(p.encode_prompt(prompt=it['prompt'], device='cpu')[0], '/tmp/e.pt')
 else:
-    print('fast', fast, flush=True); p = Flux2KleinPipeline.from_pretrained(M, text_encoder=None, tokenizer=None, torch_dtype=torch.bfloat16); e = torch.load('/tmp/e.pt').to(torch.bfloat16); os.makedirs(H + '/out', exist_ok=True); w, h = it['size']
+    print('fast', fast, flush=True)
+    if not fast and it.get('fast_only'): sys.exit(0)
+    p = Flux2KleinPipeline.from_pretrained(M, text_encoder=None, tokenizer=None, torch_dtype=torch.bfloat16); e = torch.load('/tmp/e.pt').to(torch.bfloat16); os.makedirs(H + '/out', exist_ok=True); w, h = it['size']
     R = []
     for r in it['refs']: im = Image.open(f'{H}/in/{r}').convert('RGB'); im.thumbnail((it.get('rs', 832),) * 2, Image.LANCZOS); R.append(im)
     for s in sys.argv[3].split(','):
