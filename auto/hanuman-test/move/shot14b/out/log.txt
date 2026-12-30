@@ -1,0 +1,13 @@
+words read 83 s
+machine: AMD EPYC 9V45 96-Core Processor | fast half precision: True
+files ['Wan2.1_14B_VACE-BF16.gguf', 'Wan2.1_14B_VACE-F16.gguf', 'Wan2.1_14B_VACE-Q3_K_S.gguf', 'Wan2.1_14B_VACE-Q4_0.gguf', 'Wan2.1_14B_VACE-Q4_1.gguf', 'Wan2.1_14B_VACE-Q4_K_M.gguf', 'Wan2.1_14B_VACE-Q4_K_S.gguf', 'Wan2.1_14B_VACE-Q5_0.gguf', 'Wan2.1_14B_VACE-Q5_1.gguf', 'Wan2.1_14B_VACE-Q5_K_M.gguf', 'Wan2.1_14B_VACE-Q5_K_S.gguf', 'Wan2.1_14B_VACE-Q6_K.gguf', 'Wan2.1_14B_VACE-Q8_0.gguf']
+got Wan2.1_14B_VACE-Q4_K_S.gguf 10.6 GB 58 s
+model ready 113 s
+fast steps loaded 126 s
+start 45 frames 384 672
+step 1 2236 s
+step 2 1593 s
+step 3 1637 s
+step 4 1578 s
+latent (1, 16, 14, 84, 48)
+done 7753 s
