@@ -1,0 +1,16 @@
+words read 237 s
+machine: INTEL(R) XEON(R) PLATINUM 8573C | fast half precision: False
+model ready 42 s
+fast-step files ['Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors', 'Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors', 'EchoShot/Wan2_1_EchoShot_1_3B_lora_rank_128_fp16.safetensors', 'LoRAs/Wan2_1_self_forcing_1_3B/Wan2_1_self_forcing_dmd_1_3B_lora_rank_32_fp16.safetensors', 'LoRAs/Wan2_1_self_forcing_1_3B/Wan2_1_self_forcing_sid_v2_1_3B_lora_rank_32_fp16.safetensors', 'LoRAs/rCM/Wan_2_1_T2V_1_3B_480p_rCM_lora_average_rank_64_bf16.safetensors']
+fast steps loaded 48 s
+start 45 frames 480 832
+step 1 2371 s
+step 2 965 s
+step 3 959 s
+step 4 960 s
+step 5 958 s
+step 6 959 s
+step 7 958 s
+step 8 958 s
+latent (1, 16, 14, 104, 60)
+done 10399 s
