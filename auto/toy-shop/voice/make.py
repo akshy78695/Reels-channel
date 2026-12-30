@@ -9,7 +9,7 @@ rep = {}
 FINAL = os.path.join(here, 'final')                 # finished takes: listened to only, never re-recorded
 for f in sorted(os.listdir(FINAL)) if os.path.isdir(FINAL) else []: spec[f[:-4]] = {'final': os.path.join(FINAL, f)}
 ASK = ('Transcribe this audio word for word, with the start and end time in seconds of each sentence. Then say in one line each: '
-       'how old the speaker sounds, man, woman, boy or girl, the accent, the feeling, and from 1 to 10 how much it sounds like a real '
+       'how old the speaker sounds, man, woman, little boy or little girl (pick one), the accent, the feeling, and from 1 to 10 how much it sounds like a real '
        'person and not a robot. If it says any words that sound like stage directions, add a line starting NOTE.')
 for name, c in spec.items():
     p = os.path.join(out, name + '.wav')
