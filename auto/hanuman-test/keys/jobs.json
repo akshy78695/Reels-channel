@@ -1,0 +1,65 @@
+{
+ "first": {
+  "size": [
+   768,
+   1344
+  ],
+  "refs": [
+   "b0001.png"
+  ],
+  "prompt": "Image 1 is a rough 3D layout. Redraw it as a finished film frame, keeping exactly the same camera angle, composition, sizes and pose; one large glowing green leaf falls in the middle of the picture in front of the steep dark slope of a gigantic mountain at night, tiny pine trees and ferns cling to the rock, hundreds of little glowing green and turquoise healing herbs shine on the slope, torn brown earth and roots at the bottom edge, moonlight, mist, fireflies. Finished still from a top-quality animated feature film: cinematic 3D character animation, individually groomed fur strands, soft skin, volumetric warm firelight from the left and cool moonlit rim light, rich detail, shallow depth of field, no text."
+ },
+ "mid": {
+  "size": [
+   768,
+   1344
+  ],
+  "refs": [
+   "b0035.png",
+   "face.png"
+  ],
+  "prompt": "Image 1 is a rough 3D layout. Redraw it as a finished film frame, keeping exactly the same camera angle, composition, sizes and pose; the hero is exactly the character in image 2, same face, same golden-brown furry shoulders and arms, same bare tan monkey muzzle, big amber eyes, thick dark eyebrows, long dark hair, crown of gold leaves, vertical red tilak line, gold hoop earrings, rudraksha beads, deep blue sash and saffron dhoti, broad heroic muscles, no tears. He stands small and barefoot in a moonlit war camp of cream tents with small fires, one arm raised straight up, carrying on his palm the torn rocky underside of a colossal mountain with hanging roots that fills the whole top half, a golden mace in his other hand, one long furry tail, he looks up at a small glowing green leaf falling towards him. Finished still from a top-quality animated feature film: cinematic 3D character animation, individually groomed fur strands, soft skin, volumetric warm firelight from the left and cool moonlit rim light, rich detail, shallow depth of field, no text."
+ },
+ "last": {
+  "size": [
+   768,
+   1344
+  ],
+  "refs": [
+   "b0081.png",
+   "face.png"
+  ],
+  "prompt": "Image 1 is a rough 3D layout. Redraw it as a finished film frame, keeping exactly the same camera angle, composition, sizes and pose; the hero is exactly the character in image 2, same face, same golden-brown furry shoulders and arms, same bare tan monkey muzzle, big amber eyes, thick dark eyebrows, long dark hair, crown of gold leaves, vertical red tilak line, gold hoop earrings, rudraksha beads, deep blue sash and saffron dhoti, broad heroic muscles, no tears. Close view of his face and chest. A small glowing green leaf sits on the tip of his nose, he looks straight at us with a shy, innocent, delighted smile, eyebrows raised in the middle. His raised arm goes up at the left edge to the dark rock at the top left. Blurred night camp with tents and fires behind, dark blue sky. Finished still from a top-quality animated feature film: cinematic 3D character animation, individually groomed fur strands, soft skin, volumetric warm firelight from the left and cool moonlit rim light, rich detail, shallow depth of field, no text."
+ },
+ "sheet": {
+  "size": [
+   1344,
+   896
+  ],
+  "refs": [
+   "face.png",
+   "body.png"
+  ],
+  "prompt": "Character design sheet for an animated film on a plain light grey background: the same furry monkey-faced hero as in image 1, no tears, shown four times full body standing side by side: front view, three-quarter view, side view and back view with one long golden furry tail, arms relaxed, crown of gold leaves, rudraksha beads, deep blue sash, saffron dhoti, barefoot, very muscular broad shoulders and short bare tan muzzle. Even soft studio light, consistent design, high-quality 3D animated film character, no text"
+ },
+ "faces": {
+  "size": [
+   1344,
+   896
+  ],
+  "refs": [
+   "face.png"
+  ],
+  "prompt": "Expression sheet for an animated film on a plain light grey background: six head-and-shoulders portraits in a grid of two rows of three of exactly the same furry monkey-faced hero as in image 1, no tears: calm smile, surprised with open mouth, shy sheepish smile looking down, laughing, determined and brave, looking up in wonder. Same crown of gold leaves, same red tilak line, same face, even soft studio light, high-quality 3D animated film character, no text"
+ },
+ "place": {
+  "size": [
+   768,
+   1344
+  ],
+  "refs": [
+   "b0035.png"
+  ],
+  "prompt": "Image 1 is a rough 3D layout. Redraw it as a finished film frame, keeping exactly the same camera angle, composition, sizes and pose; but remove the man completely, nobody is in the picture. Empty moonlit war camp of cream tents with orange flags and small fires on a grassy field, dark pine hills behind, and floating above it the torn rocky underside of a colossal mountain with hanging roots and glowing green herbs filling the top half, mist, fireflies. Finished still from a top-quality animated feature film: cinematic 3D character animation, individually groomed fur strands, soft skin, volumetric warm firelight from the left and cool moonlit rim light, rich detail, shallow depth of field, no text."
+ }
+}
