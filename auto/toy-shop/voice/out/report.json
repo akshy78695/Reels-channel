@@ -44,21 +44,22 @@
  "f_barley_c": {
   "voice": null,
   "style": null,
-  "check": "[ 0m0s651ms - 0m2s221ms ] Nana, why is my tag on backwards?\n[ 0m2s221ms - 0m4s331ms ] Yours says, she grew up.\n[ 0m4s601ms - 0m6s441ms ] Serge says, too loud.\n[ 0m6s721ms - 0m7s741ms ] Is it that bad?\n"
+  "check_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
+  "check": "```json\n{\n  \"words\": \"Nana, why is my tag on backwards? Your says, \\\"She grew up.\\\" Sarge's says, \\\"Too loud.\\\" Is it that bad?\",\n  \"sounds_like\": \"child of unclear gender\",\n  \"age_guess\": \"5\",\n  \"feeling\": \"confused and annoyed\",\n  \"human_1_to_10\": \"9\",\n  \"odd\": \"nothing\"\n}\n```"
  },
  "f_barley_d": {
   "voice": null,
   "style": null,
-  "check": "["
+  "check": "```json\n{\n  \"words\": \"Nana, why is my tag on backwards? Yours says she grew up. Sarge's says too loud. Is it that bad?\",\n  \"sounds_like\": \"little boy\",\n  \"age_guess\": 7,\n  \"feeling\": \"curious and slightly concerned\",\n  \"human_1_to_10\": 10,\n  \"odd\": \"nothing\"\n}\n```"
  },
  "f_nana_c": {
   "voice": null,
   "style": null,
-  "check": "[ 0m0s320ms - 0m3s250ms ] Oh sweetie, don't you ever turn it around?\n- Age: 30s-40s\n- Gender: Woman\n- Accent: American\n- Emotion: Concerned and gentle\n- Realism: 9"
+  "check": "```json\n{\n  \"words\": \"Oh sweetie, don't you ever turn it around?\",\n  \"sounds_like\": \"young woman\",\n  \"age_guess\": \"28\",\n  \"feeling\": \"affectionate and gently teasing\",\n  \"human_1_to_10\": 10,\n  \"odd\": \"nothing\"\n}\n```"
  },
  "f_nana_d": {
   "voice": null,
   "style": null,
-  "check": "[ 0m0s110ms - 0m3s240ms ] Oh sweetie, don't you ever turn it around.\n- Age: 30s\n- Gender: Woman\n- Accent: American\n- Feeling: Affectionate\n- Realism: 10"
+  "check": "```json\n{\n  \"words\": \"Oh sweetie, don't you ever turn it around?\",\n  \"sounds_like\": \"man\",\n  \"age_guess\": 45,\n  \"feeling\": \"affectionate\",\n  \"human_1_to_10\": 9,\n  \"odd\": \"nothing\"\n}\n```"
  }
 }
