@@ -144,5 +144,17 @@
   "style": "dry, tired, gravelly old man with a heart, low and quiet, a bit sarcastic, talking to a small child, American",
   "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
   "check": "```json\n{\n  \"words\": \"Kid, they only turn a tag for one reason. Friday. It's a mirror, kid. Go the other way.\",\n  \"sounds_like\": \"man\",\n  \"age_guess\": \"40s\",\n  \"feeling\": \"serious, warning\",\n  \"human_1_to_10\": 10,\n  \"odd\": \"nothing\"\n}\n```"
+ },
+ "p1_n2": {
+  "voice": "Despina",
+  "style": "eighty-year-old Southern grandmother, thin wavering elderly voice, low and slow, sad and frightened, close to tears",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "check": "```json\n{\n  \"words\": \"That's enough. Everybody, bed.\",\n  \"sounds_like\": \"old woman\",\n  \"age_guess\": \"60s - 70s\",\n  \"feeling\": \"stern\",\n  \"human_1_to_10\": \"9\",\n  \"odd\": \"nothing\"\n}\n```"
+ },
+ "p1_s2": {
+  "voice": "Algenib",
+  "style": "very deep gruff old army sergeant, a grown man, bellowing at the top of his lungs, comic",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "check": "```json\n{\n  \"words\": \"Just tell them, Nana.\",\n  \"sounds_like\": \"child of unclear gender\",\n  \"age_guess\": \"10\",\n  \"feeling\": \"bossy\",\n  \"human_1_to_10\": \"9\",\n  \"odd\": \"nothing\"\n}\n```"
  }
 }
