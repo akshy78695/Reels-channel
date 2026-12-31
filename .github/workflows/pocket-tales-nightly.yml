@@ -56,7 +56,7 @@ jobs:
 
   shots:
     needs: [plan, refs]
-    if: always() && needs.plan.outputs.reels != '[]'
+    if: ${{ !cancelled() && needs.plan.outputs.reels != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy: {fail-fast: false, matrix: {g: '${{ fromJson(needs.plan.outputs.groups) }}'}}
@@ -110,7 +110,7 @@ jobs:
 
   compose:
     needs: [plan, shots, voice]
-    if: always() && needs.plan.outputs.reels != '[]'
+    if: ${{ !cancelled() && needs.plan.outputs.reels != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy: {fail-fast: false, matrix: {reel: '${{ fromJson(needs.plan.outputs.reels) }}'}}
@@ -148,7 +148,7 @@ jobs:
 
   report:
     needs: [plan, compose]
-    if: always() && needs.plan.outputs.reels != '[]'
+    if: ${{ !cancelled() && needs.plan.outputs.reels != '[]' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
