@@ -229,7 +229,7 @@ if __name__ == '__main__':
     cuts = {'cuts': [a for _, a, _ in segs[1:]], 'stops': [o[0] for o in OVER if o[2].startswith('WAIT')], 'end': END_AT}
     json.dump(cuts, open(os.path.join(OUT, 'cuts.json'), 'w'))
     subprocess.run([sys.executable, os.path.join(HERE, 'music.py'), os.path.join(VOICE, 'timing.json'),
-                    os.path.join(OUT, 'cuts.json'), os.path.join(OUT, 'music.wav'), str(DUR)], check=True)
+                    os.path.join(OUT, 'cuts.json'), os.path.join(OUT, 'music.wav'), str(DUR), spec.get('music', 'comedy')], check=True)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-framerate', str(FPS), '-i', os.path.join(FR, '%05d.jpg'),
                     '-i', os.path.join(VOICE, 'voice.wav'), '-i', os.path.join(OUT, 'music.wav'), '-filter_complex',
                     '[1:a]aresample=48000,adelay=0|0,apad[v];[2:a]volume=0.20[m];[v][m]amix=inputs=2:duration=shortest:normalize=0,'
