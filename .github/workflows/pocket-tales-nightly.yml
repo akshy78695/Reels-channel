@@ -114,7 +114,7 @@ jobs:
 
   compose:
     needs: [plan, shots, voice]
-    if: ${{ !cancelled() && needs.plan.outputs.reels != '[]' && needs.voice.result == 'success' }}
+    if: ${{ !cancelled() && needs.plan.outputs.reels != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy: {fail-fast: false, matrix: {reel: '${{ fromJson(needs.plan.outputs.reels) }}'}}
