@@ -84,6 +84,6 @@ for o in(.95,1.45): step(b+.62+o,.16,.5)
 pad(((38,.6),(39,.45),(45,.3)),S('door')+.3,black,.042,420,.5)
 q=Q(.2); add(np.interp(q,[0,.2],[1,0])*np.sin(2*np.pi*np.cumsum(np.interp(q,[0,.2],[900,180]))/SR),[l for l in act1.LINES if l[1]=='s_fri'][0][2]+.92,.03,-.3)
 q=Q(1.7); add(np.sin(2*np.pi*(38+40*np.exp(-q*10))*q)*np.exp(-q*2.4),black-.02,.42); mel(black+.35,((0,81),(.28,86)),.040,.2); mel(black+.35,((0,57),),.030,.2)
-L=L+M_; rv=np.stack([fftconvolve(L[:,k],np.roll(ir,k*41))[:N] for k in(0,1)],1); L=L+rv*.22
-ev=lp(np.abs(V),7); ev=np.clip(ev/ev.max()*1.8,0,1); L*=(1-.45*ev)[:,None]; M=L*1.15+np.stack([V,V],1)*1.75; M*=np.clip((D-t)/.25,0,1)[:,None]; M=np.tanh(M*1.2)/1.2; M*=.86/np.abs(M).max()
+L=L*1.25+M_*2.4; rv=np.stack([fftconvolve(L[:,k],np.roll(ir,k*41))[:N] for k in(0,1)],1); L=L+rv*.22
+ev=lp(np.abs(V),7); ev=np.clip(ev/ev.max()*1.8,0,1); L*=(1-.45*ev)[:,None]; M=L*1.35+np.stack([V,V],1)*1.75; M*=np.clip((D-t)/.25,0,1)[:,None]; M=np.tanh(M*1.2)/1.2; M*=.86/np.abs(M).max()
 o=wave.open('/home/user/out/mix1.wav','wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((M*32767).astype('<i2').tobytes()); print('ok',D,'peak M',np.abs(L).max())

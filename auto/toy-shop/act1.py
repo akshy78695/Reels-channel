@@ -86,6 +86,10 @@ def old(name,t,d,A):
     if name=='hug': X=[0,ln('hug',0),ln('hug',0,True),ln('hug',1),ln('hug',1,True),d]; Y=[a,6.45,9.55,9.80,11.02,11.35]; X=np.maximum.accumulate(np.array(X)+np.arange(6)*1e-4)
     else: X=[0,d]; Y=[a,b]
     o=float(np.interp(t,X,Y)); B=OLD.at(o,None); A.update(B); A['who']='bns'; A['mood']=WARM; A['cphase']=o
+    if name=='grew':                                  # keep her trunk off his far eye
+        R0=A['nana']['root']; R1=T4(rot('z',-21),OLD.NP0+hs([.44,.08,0.])); A['nana']['root']=R1; A['nhand']={'L':R(R1,(1.16,-1.12,1.0)),'R':R(R1,(-1.02,-1.02,.98))}
+        A['trunk']=lambda n:(lambda a:np.array(a+[a[2]+R1[:3,:3]@(OLD.CURL[i]*np.array([.9,1,1.])+hs([.012*math.sin(NOW[0]*1.9+i*.6)*i,0,.03*math.sin(NOW[0]*1.9+i*.6)*i])) for i in range(6)]))([R(n.M['head'],p) for p in NN.TR[:3]])
+        c=A['cam']; A['cam']=dict(c,loc=hs(c['loc'])+hs([.10,0,0]),to=hs(c['to'])+hs([.16,0,0]),lens=79)
     if name=='hug':
         tb=BRt=T4(rot('z',10),OLD.BP); n0=OLD.NP0
         q=OLD.nhead(o); A['nana']['head']=(E(q[0]-4,q[2]-3,q[1]+21*sm(6.7,7.4,o)),None); A['nana']['root']=T4(rot('z',-20),OLD.NP0+hs([.46,.10,0.])); NR_=A['nana']['root']; A['nhand']={'L':R(NR_,(1.16,-1.12,1.0)),'R':R(NR_,(-1.02,-1.02,.98))}
@@ -107,8 +111,8 @@ def asleep(A,t): nana(A,t,**SLEEPN); sarge(A,t,head=hs((16,0,14)),wide=-6.,lo=-6
 def mir(b,p,rx,rz=0,ry=0): return b.M['chest']@T4(rot('z',rz)@rot('x',rx)@rot('y',ry),p)
 def s_tell(t,d,A):
     A['who']='bnsc'; w=ln('tell'); bear(A,t,head=K((0,(-3,-30,-5)),(.4,(-5,-36,-7)),(2,(-5,-36,-7))),lk=[(0,(-2.7,.6,2.8))],wide=62.); nana(A,t,head=K((0,(8,0,-5)),(.45,(6,-22,-4)),(2,(4,-24,-4))),lk=[(0,EYEB),(.3,(-2.8,.9,2.8))],wide=K((0,36.),(.4,52.),(2,54.)),brow=.10)
-    sarge(A,t,root=((-2.95,1.15,0.),20),head=K((0,(4,0,14)),(w,(-8,0,6)),(w+.5,(-12,-3,2)),(d,(-6,2,6))),wide=K((0,34.),(w,60.),(d,60.)),lo=K((0,-34.),(w,-46.),(d,-46.)),lk=[(0,EYEB),(max(.02,w-.05),(1.2,-1.6,3.2))],arms=K((0,0.),(w,10.),(w+.15,78.),(d,70.)),hop=K((0,0.),(w,0.),(w+.12,.14),(w+.24,0.),(w+.62,0.),(w+.72,.10),(w+.84,0.),(d+1,0.)),shake=K((0,0.),(w,0.),(w+.08,1.),(d,.8)),key=6.)
-    A['mood']=WARM; cam(A,t,d,(-2.35,-8.2,2.55),(-2.45,-7.3,2.55),(-2.72,.6,2.10),(-2.82,.6,2.20),(88,94),(-2.9,.55,2.7),.42,shake=.022*(w<t))
+    sarge(A,t,root=((-2.95,1.15,0.),20),head=K((0,(4,0,14)),(w,(-8,0,6)),(w+.5,(-12,-3,2)),(d,(-6,2,6))),wide=K((0,34.),(w,60.),(d,60.)),lo=K((0,-34.),(w,-46.),(d,-46.)),lk=[(0,EYEB),(max(.02,w-.05),(1.2,-1.6,3.2))],arms=K((0,0.),(w,10.),(w+.15,78.),(d,70.)),hop=K((0,0.),(w,0.),(w+.12,.14),(w+.24,0.),(w+.62,0.),(w+.72,.10),(w+.84,0.),(d+1,0.)),shake=K((0,0.),(w,0.),(w+.08,1.),(w+.75,.35),(d,.15)),key=6.)
+    A['mood']=WARM; cam(A,t,d,(-2.35,-8.2,2.55),(-2.45,-7.3,2.55),(-2.72,.6,2.10),(-2.82,.6,2.20),(88,94),(-2.9,.55,2.7),.42,shake=.016*(w<t)*math.exp(-max(0,t-w)*3.2))
 def s_shh(t,d,A):
     A['who']='m'; A['shelf']=1; h=ln('shh'); A['small']={}
     for i,(k,p,y0,y1) in enumerate((('rabbit',(-.82,4.5,6.0),118,10),('cat',(.86,4.55,6.0),-135,-8),('pig',(-.80,4.5,9.05),-120,8),('fox',(.84,4.5,9.05),150,-14))):
