@@ -1,0 +1,61 @@
+{
+ "id": "parkers-thermostat",
+ "series": "parkers",
+ "title": "The Parkers: who touched the thermostat?",
+ "size": [768, 1344],
+ "style": "3D animated family comedy film still, stylized Pixar-like characters with big expressive eyes, soft global illumination, warm cozy suburban American house in winter, rich detail, cinematic composition, vertical 9:16, no text, no letters, no numbers, no watermark",
+ "ref_style": "3D animated film character design, stylized Pixar-like proportions, big expressive eyes, soft studio light, plain light grey background, no text",
+ "cast": {
+  "greg": {"name": "DAD", "voice": "am_fenrir", "speed": 1.0, "color": "orange"},
+  "zoe": {"name": "ZOE", "voice": "af_aoede", "speed": 1.05, "color": "pink"},
+  "linda": {"name": "MOM", "voice": "af_bella", "speed": 1.0, "color": "green"},
+  "walt": {"name": "GRANDPA", "voice": "bm_george", "speed": 0.92, "color": "cyan"}
+ },
+ "refs": {
+  "greg": {"seed": 51, "prompt": "character sheet portrait of Greg Parker, a 47-year-old American dad, slightly heavy build, short brown hair thinning at the top, neat brown mustache, rectangular glasses, red plaid flannel shirt over a grey t-shirt, stern but lovable face, front view, head and shoulders"},
+  "zoe": {"seed": 52, "prompt": "character sheet portrait of Zoe Parker, a 15-year-old American girl, long wavy auburn hair, freckles, green eyes, oversized lavender hoodie, sly confident smile, front view, head and shoulders"},
+  "linda": {"seed": 53, "prompt": "character sheet portrait of Linda Parker, a 45-year-old American mom, shoulder-length blonde bob, warm blue eyes, cream cable-knit cardigan over a navy top, small gold necklace, amused knowing face, front view, head and shoulders"},
+  "walt": {"seed": 54, "prompt": "character sheet portrait of Walt Parker, a 78-year-old American grandpa, bald on top with fluffy white hair on the sides, bushy white eyebrows, round glasses, brown knitted sweater vest over a checked shirt, mischievous face, front view, head and shoulders"},
+  "house": {"seed": 55, "size": [768, 1344], "prompt": "empty cozy suburban American living room in winter, a brown leather recliner with a knit blanket, a big sofa with pillows, a fireplace with stockings, a hallway behind with a small white digital thermostat on the wall, family photos on the walls, a window with snow outside, warm lamps, wooden floor with a rug, open kitchen visible in the back, no people, rich detail"}
+ },
+ "shots": [
+  {"id": "s01", "refs": ["greg", "house"], "seed": 61, "who": ["greg"], "prompt": "close-up of Greg (the man from image 1) in the hallway of the house from image 2, slowly turning from a small white thermostat on the wall to stare straight at the camera with narrowed furious eyes, dramatic side light, head and shoulders"},
+  {"id": "s02", "refs": ["zoe", "house"], "seed": 62, "who": ["zoe"], "prompt": "medium shot of Zoe (the girl from image 1) lying on the sofa in the living room from image 2, holding her phone, looking up with an innocent wide-eyed face"},
+  {"id": "s03", "refs": ["linda", "house"], "seed": 63, "who": ["linda"], "prompt": "medium shot of Linda (the woman from image 1) in the open kitchen of the house from image 2, holding a coffee mug, looking over her shoulder with an innocent face"},
+  {"id": "s04", "refs": ["walt", "house"], "seed": 64, "who": ["walt"], "prompt": "medium shot of Walt (the old man from image 1) sitting in the brown leather recliner from image 2, wrapped up to his chin in three thick blankets, wearing a wool beanie, looking innocent"},
+  {"id": "s05", "refs": ["greg", "house"], "seed": 65, "who": ["greg"], "prompt": "medium shot of Greg (the man from image 1) standing in the living room from image 2, ranting, one finger raised high like a judge, red-faced, family photos and fireplace behind him"},
+  {"id": "s06", "refs": ["zoe", "house"], "seed": 66, "who": ["zoe"], "prompt": "close-up of Zoe (the girl from image 1) sitting up on the sofa from image 2, holding up her phone toward the camera with the screen glowing, sly smug grin, head and shoulders"},
+  {"id": "s07", "refs": ["greg", "house"], "seed": 67, "who": ["greg"], "prompt": "close-up of Greg (the man from image 1) in total shock and betrayal, eyes huge behind his glasses, hands on his head, the living room from image 2 behind him, head and shoulders"},
+  {"id": "s08", "refs": ["walt", "house"], "seed": 68, "who": ["walt"], "prompt": "close-up of Walt (the old man from image 1) in the recliner from image 2, wrapped in blankets, holding a single dollar bill between two fingers, smug sly smile, head and shoulders"},
+  {"id": "s09", "refs": ["linda", "house"], "seed": 69, "who": ["linda"], "prompt": "close-up of Linda (the woman from image 1) in the kitchen from image 2, holding her phone, raising one eyebrow with a guilty little smile, head and shoulders"},
+  {"id": "s10", "refs": ["greg", "house"], "seed": 70, "who": ["greg"], "prompt": "close-up of Greg (the man from image 1) in the living room from image 2, defeated, holding out his phone sheepishly, embarrassed half smile, head and shoulders"}
+ ],
+ "lines": [
+  {"who": "greg", "shot": "s01", "text": "Who. Touched. The thermostat?", "speed": 0.92},
+  {"who": "zoe", "shot": "s02", "text": "Not me."},
+  {"who": "linda", "shot": "s03", "text": "Not me."},
+  {"who": "walt", "shot": "s04", "text": "Not me."},
+  {"who": "greg", "shot": "s05", "text": "It's seventy-four degrees in here. Are we growing tomatoes?"},
+  {"who": "greg", "shot": "s05", "text": "I'm putting a lock on it. Tonight."},
+  {"who": "zoe", "shot": "s06", "text": "Dad. The thermostat has an app."},
+  {"who": "greg", "shot": "s07", "text": "A what?"},
+  {"who": "zoe", "shot": "s06", "text": "I've changed it from my bed since March."},
+  {"who": "greg", "shot": "s07", "text": "March?"},
+  {"who": "walt", "shot": "s08", "text": "She charges me a dollar a degree."},
+  {"who": "linda", "shot": "s09", "text": "I pay her two."},
+  {"who": "greg", "shot": "s10", "text": "What's the password?"}
+ ],
+ "hook": ["DAD FOUND OUT", "WHO DID IT"],
+ "overlays": [
+  {"line": 6, "text": "WAIT..."},
+  {"line": 10, "text": "IT GETS WORSE"}
+ ],
+ "end": {"share": "Send this to the dad who guards the thermostat", "question": "Team 68 or team 74?"},
+ "music": "comedy",
+ "post": {
+  "title": "Dad found out who's been changing the thermostat 😂 #shorts",
+  "description": "Nobody touched the thermostat. Nobody. 😂\n\nSend this to the dad who guards the thermostat.\nTeam 68 or team 74? Tell us in the comments 👇\n\nFollow @pocket.tales.shorts for more of the Parkers.\n\n#shorts #familycomedy #dadjokes #thermostat #animation",
+  "tags": ["the parkers", "family comedy", "thermostat", "dad", "animation", "pocket tales"],
+  "made_for_kids": false
+ }
+}

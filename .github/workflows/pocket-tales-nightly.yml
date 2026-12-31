@@ -99,6 +99,9 @@ jobs:
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4" soundfile faster-whisper
+          # spaCy's optional transformer plugin breaks on import and isn't needed by Kokoro's English reader
+          pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
+          python -c "import spacy; spacy.load('en_core_web_sm'); print('spacy ok')"
       - run: python pocket/lib/voice.py $D /tmp/voice
       - name: Check the voice says the script
         run: python pocket/lib/check_voice.py $D /tmp/voice || echo "::warning::voice check could not run"

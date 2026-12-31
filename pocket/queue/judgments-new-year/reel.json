@@ -1,0 +1,54 @@
+{
+ "id": "judgments-new-year",
+ "series": "judgments",
+ "title": "What you didn't see: January",
+ "size": [768, 1344],
+ "style": "3D animated film still, stylized Pixar-like characters with expressive eyes, soft cinematic light, detailed real American places in winter, rich detail, vertical 9:16, no text, no letters, no numbers, no watermark",
+ "ref_style": "3D animated film character design, stylized Pixar-like proportions, expressive eyes, soft studio light, plain light grey background, no text",
+ "cast": {
+  "judge": {"name": "WHAT YOU SAW", "voice": "af_bella", "speed": 1.05, "color": "red"},
+  "judge2": {"name": "WHAT YOU SAW", "voice": "am_puck", "speed": 1.05, "color": "red"},
+  "marcus": {"name": "WHAT YOU DIDN'T SEE", "voice": "am_fenrir", "speed": 0.98, "color": "yellow"},
+  "rosa": {"name": "WHAT YOU DIDN'T SEE", "voice": "af_sarah", "speed": 0.98, "color": "yellow"},
+  "dan": {"name": "WHAT YOU DIDN'T SEE", "voice": "am_michael", "speed": 0.95, "color": "yellow"},
+  "end": {"name": "", "voice": "af_heart", "speed": 0.95, "color": "white"}
+ },
+ "refs": {
+  "marcus": {"seed": 71, "prompt": "character sheet portrait of Marcus, a 52-year-old Black American man, short grey beard, warm brown eyes, slightly heavy build, faded grey gym t-shirt, front view, head and shoulders"},
+  "rosa": {"seed": 72, "prompt": "character sheet portrait of Rosa, a 34-year-old Latina mom, dark hair in a messy bun, tired kind eyes, puffy green winter coat, front view, head and shoulders"},
+  "leo_kid": {"seed": 73, "prompt": "character sheet portrait of a 7-year-old boy, curly dark hair, big brown eyes, red knit hat, blue puffer jacket, proud gap-toothed smile, front view, head and shoulders"},
+  "dan": {"seed": 74, "prompt": "character sheet portrait of Dan, a 31-year-old white man, messy light brown hair, dark circles under his eyes, stubble, navy hospital scrubs under an open winter jacket, front view, head and shoulders"}
+ },
+ "shots": [
+  {"id": "s01", "refs": ["marcus"], "seed": 81, "who": ["marcus"], "prompt": "medium shot in a busy bright American gym in January, Marcus (the man from image 1) at a squat rack taking a selfie with his phone held out, big smile, other gym members waiting behind him with annoyed faces"},
+  {"id": "s02", "refs": ["marcus"], "seed": 82, "who": ["marcus"], "prompt": "close-up of Marcus (the man from image 1) in the gym, eyes wet with happy tears, holding his phone to his chest, a cane leaning against the squat rack beside him, warm light, head and shoulders"},
+  {"id": "s03", "refs": ["rosa", "leo_kid"], "seed": 83, "who": ["rosa"], "prompt": "medium shot at a grocery store checkout counter, Rosa (the woman from image 1) slowly counting a big pile of coins onto the counter, a long line of impatient shoppers behind her, fluorescent store lights"},
+  {"id": "s04", "refs": ["rosa", "leo_kid"], "seed": 84, "who": ["rosa", "kid"], "prompt": "medium shot at the grocery checkout, Rosa (the woman from image 1) on the left smiling down at the little boy from image 2 on the right, who holds an empty pink piggy bank and beams with pride, a bag of groceries and a small birthday cake on the counter"},
+  {"id": "s05", "refs": ["dan"], "seed": 85, "who": ["dan"], "prompt": "medium shot inside a city bus at noon in winter, Dan (the man from image 1) asleep slumped against the window, mouth slightly open, sunlight through the windows, other passengers looking at him"},
+  {"id": "s06", "refs": ["dan"], "seed": 86, "who": ["dan"], "prompt": "close-up of Dan (the man from image 1) at home at night, gently rocking a sleeping newborn baby wrapped in a blanket, tired loving smile, hospital badge clipped to his scrubs, soft lamp light, head and shoulders"},
+  {"id": "s07", "refs": [], "seed": 87, "who": [], "prompt": "wide high view of a snowy American city street at dusk, warm lit windows in every apartment building, people walking with bags and umbrellas, soft falling snow, cozy and hopeful"}
+ ],
+ "lines": [
+  {"who": "judge", "shot": "s01", "text": "Ugh. January people. He'll be gone in two weeks."},
+  {"who": "marcus", "shot": "s02", "text": "Last January, I couldn't walk to my mailbox. Today I squatted my own weight."},
+  {"who": "judge2", "shot": "s03", "text": "Coins? Seriously? Some of us have places to be."},
+  {"who": "rosa", "shot": "s04", "text": "It's his piggy bank. He wanted to buy my birthday cake himself."},
+  {"who": "judge", "shot": "s05", "text": "Must be nice, napping at noon."},
+  {"who": "dan", "shot": "s06", "text": "Two night shifts. One at the hospital. One with her."},
+  {"who": "end", "shot": "s07", "text": "Everyone's in the middle of a story you can't see."}
+ ],
+ "hook": ["WHAT YOU SAW", "VS WHAT YOU DIDN'T"],
+ "overlays": [
+  {"line": 1, "text": "THE TRUTH"},
+  {"line": 3, "text": "THE TRUTH"},
+  {"line": 5, "text": "THE TRUTH"}
+ ],
+ "end": {"share": "Send this to someone who never judges first", "question": "Which one got you?"},
+ "music": "comedy",
+ "post": {
+  "title": "You never know what someone's going through ❤️ #shorts",
+  "description": "What you saw vs what you didn't see.\n\nSend this to someone who never judges first.\nWhich one got you? Tell us in the comments 👇\n\nFollow @pocket.tales.shorts for more.\n\n#shorts #kindness #perspective #wholesome #animation",
+  "tags": ["what you didn't see", "perspective", "kindness", "animation", "pocket tales"],
+  "made_for_kids": false
+ }
+}
