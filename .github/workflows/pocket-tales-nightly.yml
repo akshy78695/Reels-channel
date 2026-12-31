@@ -14,8 +14,12 @@ on:
       count:
         description: 'How many reels when the list is empty'
         default: '3'
+      pictures_from:
+        description: 'Optional: id of an earlier run whose pictures to reuse (makes only voice and video again)'
+        default: ''
 permissions:
   contents: write
+  actions: read
 concurrency: pocket-tales-nightly
 env:
   PIPV: diffusers==0.43.0 transformers accelerate safetensors pillow
@@ -32,7 +36,7 @@ jobs:
 
   refs:
     needs: plan
-    if: needs.plan.outputs.reels != '[]'
+    if: needs.plan.outputs.reels != '[]' && inputs.pictures_from == ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy: {fail-fast: false, matrix: {reel: '${{ fromJson(needs.plan.outputs.reels) }}'}}
@@ -56,7 +60,7 @@ jobs:
 
   shots:
     needs: [plan, refs]
-    if: ${{ !cancelled() && needs.plan.outputs.reels != '[]' }}
+    if: ${{ !cancelled() && needs.plan.outputs.reels != '[]' && inputs.pictures_from == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy: {fail-fast: false, matrix: {g: '${{ fromJson(needs.plan.outputs.groups) }}'}}
@@ -101,7 +105,7 @@ jobs:
           pip install -q "kokoro>=0.9.4" soundfile faster-whisper
           # spaCy's optional transformer plugin breaks on import and isn't needed by Kokoro's English reader
           pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
-          python -c "import spacy; spacy.load('en_core_web_sm'); print('spacy ok')"
+          python -m spacy download en_core_web_sm -q || python -m spacy download en_core_web_sm
       - run: python pocket/lib/voice.py $D /tmp/voice
       - name: Check the voice says the script
         run: python pocket/lib/check_voice.py $D /tmp/voice || echo "::warning::voice check could not run"
@@ -110,7 +114,7 @@ jobs:
 
   compose:
     needs: [plan, shots, voice]
-    if: ${{ !cancelled() && needs.plan.outputs.reels != '[]' }}
+    if: ${{ !cancelled() && needs.plan.outputs.reels != '[]' && needs.voice.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy: {fail-fast: false, matrix: {reel: '${{ fromJson(needs.plan.outputs.reels) }}'}}
@@ -127,9 +131,9 @@ jobs:
           curl -fsSL --retry 3 -o /tmp/models/midas_small.onnx https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx
           curl -fsSL --retry 3 -o /tmp/models/yunet.onnx https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
       - uses: actions/download-artifact@v4
-        with: {pattern: 'shots-${{ matrix.reel }}-*', path: /tmp/img, merge-multiple: true}
+        with: {pattern: 'shots-${{ matrix.reel }}-*', path: /tmp/img, merge-multiple: true, run-id: '${{ inputs.pictures_from || github.run_id }}', github-token: '${{ github.token }}'}
       - uses: actions/download-artifact@v4
-        with: {name: 'refs-${{ matrix.reel }}', path: /tmp/refs}
+        with: {name: 'refs-${{ matrix.reel }}', path: /tmp/refs, run-id: '${{ inputs.pictures_from || github.run_id }}', github-token: '${{ github.token }}'}
         continue-on-error: true
       - uses: actions/download-artifact@v4
         with: {name: 'voice-${{ matrix.reel }}', path: /tmp/voice}
