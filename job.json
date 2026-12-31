@@ -136,7 +136,6 @@
    }
   ],
   "speech_config": {
-   "mode": "conversational",
    "speakers": [
     {
      "speaker": "Dan",
