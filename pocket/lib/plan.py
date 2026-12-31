@@ -6,10 +6,11 @@ import json, os, sys, datetime
 Q = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'queue')
 want = [x.strip() for x in sys.argv[1].split(',') if x.strip()]
 count = int(sys.argv[2] or 1)
-made = set(json.load(open(os.path.join(Q, '..', 'made.json')))) if os.path.exists(os.path.join(Q, '..', 'made.json')) else set()
+made = set(os.environ.get('MADE', '').split())     # reels already on branch pocket-media
+if os.path.exists(os.path.join(Q, '..', 'made.json')): made |= set(json.load(open(os.path.join(Q, '..', 'made.json'))))
 if not want:
     sched = json.load(open(os.path.join(Q, '..', 'schedule.json')))
-    day = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+    day = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
     order = sched['days'][day.strftime('%a')]          # series for tonight, most wanted first
     todo = sorted(d for d in os.listdir(Q) if os.path.exists(os.path.join(Q, d, 'reel.json')) and d not in made)
     by = {}

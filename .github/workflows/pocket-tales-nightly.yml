@@ -32,7 +32,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: python3 pocket/lib/plan.py "${{ inputs.reels }}" "${{ inputs.count || '3' }}" >> "$GITHUB_OUTPUT"; cat "$GITHUB_OUTPUT"
+        run: |
+          git fetch -q origin pocket-media 2>/dev/null && export MADE="$(git ls-tree --name-only FETCH_HEAD reels/ | sed 's#reels/##')" || true
+          python3 pocket/lib/plan.py "${{ inputs.reels }}" "${{ inputs.count || '3' }}" >> "$GITHUB_OUTPUT"; cat "$GITHUB_OUTPUT"
 
   refs:
     needs: plan
