@@ -100,5 +100,49 @@
   "style": null,
   "check_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
   "check": "```json\n{\n  \"words\": \"Nana, why is my tag on backwards? Yours says, \\\"She grew up.\\\" Sergeant says, \\\"Too loud.\\\"\",\n  \"sounds_like\": \"child of unclear gender\",\n  \"age_guess\": \"8\",\n  \"feeling\": \"confused and annoyed\",\n  \"human_1_to_10\": \"9\",\n  \"odd\": \"sped up\"\n}\n```"
+ },
+ "p1_b0": {
+  "voice": "Leda",
+  "style": "curious little boy, five years old, natural and unhurried, talking to his grandma, American",
+  "check": "```json\n{\n  \"words\": \"Nana, why is my tag on backwards? Yours says she grew up. Sarge's says too loud. Is it that bad?\",\n  \"sounds_like\": \"little girl\",\n  \"age_guess\": 6,\n  \"feeling\": \"curious and slightly concerned\",\n  \"human_1_to_10\": 10,\n  \"odd\": \"nothing\"\n}\n```"
+ },
+ "p1_b1": {
+  "voice": "Leda",
+  "style": "curious little boy, five years old, natural and unhurried, talking to his grandma, American",
+  "check": "```json\n{\n  \"words\": \"What reason? T-O-N, ton? I weigh a ton? N-O-T, not. Not what? Nana, who turned it around?\",\n  \"sounds_like\": \"little boy\",\n  \"age_guess\": 7,\n  \"feeling\": \"confused\",\n  \"human_1_to_10\": 10,\n  \"odd\": \"nothing\"\n}\n```"
+ },
+ "p1_bw": {
+  "voice": "Leda",
+  "style": "little boy, five years old, whispering very quietly in the dark so nobody wakes up, American",
+  "check": "```json\n{\n  \"words\": \"She said don't turn it. She never said don't look. Sarge, what's tomorrow?\",\n  \"sounds_like\": \"little boy\",\n  \"age_guess\": 8,\n  \"feeling\": \"secretive\",\n  \"human_1_to_10\": 9,\n  \"odd\": \"nothing\"\n}\n```"
+ },
+ "p1_n1": {
+  "voice": "Despina",
+  "style": "eighty-year-old Southern grandmother, thin wavering elderly voice, tender but uneasy",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "check": "{\"words\":"
+ },
+ "p1_s1": {
+  "voice": "Fenrir",
+  "style": "big bossy drill sergeant shouting at the top of his lungs, comic, American",
+  "check": "```json\n{\n  \"words\": \"Just tell him, Nana!\",\n  \"sounds_like\": \"little boy\",\n  \"age_guess\": 8,\n  \"feeling\": \"impatient\",\n  \"human_1_to_10\": 9,\n  \"odd\": \"nothing\"\n}\n```"
+ },
+ "p1_sw": {
+  "voice": "Fenrir",
+  "style": "big gruff man whispering, scared, almost no voice",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "check": "```json\n{"
+ },
+ "p1_c1": {
+  "voice": "Algenib",
+  "style": "dry, tired, gravelly old man with a heart, low and quiet, a bit sarcastic, talking to a small child, American",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "check": "{\"words\": \"Kid, they only turn a tag for one reason. Friday. It's a mirror, kid. Go the other way.\", \"sounds_like\": \"man\", \"age_guess\": \"40s\", \"feeling\": \"sinister, dark\", \"human_1_to_10\": \"9\", \"odd\": \"nothing\"}"
+ },
+ "p1_c2": {
+  "voice": "Charon",
+  "style": "dry, tired, gravelly old man with a heart, low and quiet, a bit sarcastic, talking to a small child, American",
+  "check_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+  "check": "```json\n{\n  \"words\": \"Kid, they only turn a tag for one reason. Friday. It's a mirror, kid. Go the other way.\",\n  \"sounds_like\": \"man\",\n  \"age_guess\": \"40s\",\n  \"feeling\": \"serious, warning\",\n  \"human_1_to_10\": 10,\n  \"odd\": \"nothing\"\n}\n```"
  }
 }
