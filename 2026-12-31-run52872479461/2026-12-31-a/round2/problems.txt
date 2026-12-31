@@ -1,0 +1,7 @@
+shot 1: The character's outfit and proportions (broad shoulders, flat face) look unnatural and generic, violating character design standards (Rule 3). (fix: Re-sculpt the character proportions and update wardrobe for better realism.)
+
+shot 5: Severe clipping and floating objects: floating black rectangular artifact in the middle of the room and a detached floating shelf above (Rule 2). (fix: Remove floating primitive artifacts and attach shelves properly to the wall geometry.)
+
+shot 9: The phone prop is held unnaturally through the palm/fingers rather than gripped correctly (Rule 5). (fix: Adjust hand rigging and placement so the character realistically grips the phone.)
+
+shot 17: Continuity error: character suddenly switches outfits from brown jacket to a gray suit in the final wide shot without narrative transition, and character clipping near the window (Rule 3 & 5). (fix: Ensure character costume remains consistent with the setup in the scene and fix clipping through the window frame.)

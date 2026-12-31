@@ -1,0 +1,7 @@
+shot 6: Left arm of the character passes through and clips into his own shoulder/chest area during the motion. (fix: Adjust the arm rig and keyframes to prevent self-intersection and keep limbs clear of the body.)
+
+shot 7: Left arm and sleeve heavily clip through the upper chest and jacket during the gesture. (fix: Recalculate arm placement and elbow rotation to avoid clipping through the torso mesh.)
+
+shot 9: The character's left arm bends awkwardly and clips straight through the left side of the jacket. (fix: Adjust armature weights and pose to ensure the arm stays outside the jacket geometry.)
+
+shot 17: In the background, the seated character's arm extends unnaturally and clips through the bed frame/mattress. (fix: Reposition the sitting pose so the arms and hands remain entirely clear of surrounding furniture.)

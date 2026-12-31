@@ -1,0 +1,377 @@
+<<<FILE reel.json>>>
+{
+  "id": "2026-12-31-a",
+  "title": "Aadhi Raat Ka Bulawa",
+  "style": "blender",
+  "voice": {
+    "name": "Charon",
+    "style": "eerie intense Hindi folk horror storyteller, slow deep cadence",
+    "tempo": 1.05
+  },
+  "phrases": [
+    {
+      "hi": "अगर आधी रात को बंद दरवाज़े के पीछे से आपकी मां की आवाज़ आए, तो क्या आप दरवाज़ा खोलेंगे?",
+      "cap": "Agar aadhi raat ko band darwaze ke peeche se aapki maa ki awaaz aaye, toh kya aap darwaza kholenge?",
+      "shot": 1
+    },
+    {
+      "hi": "पहाड़ों के पुराने गेस्ट हाउस में रघु काका ने विरेन को एक सख्त चेतावनी दी थी।",
+      "cap": "Pahadon ke purane guest house mein Raghu kaka ne Viren ko ek sakht chetavni di thi.",
+      "shot": 2
+    },
+    {
+      "hi": "रात दो बजे कोई भी आवाज़ दे, भूलकर भी दरवाज़ा मत खोलना।",
+      "cap": "Raat do baje koi bhi awaaz de, bhoolkar bhi darwaza mat kholna.",
+      "shot": 3
+    },
+    {
+      "hi": "विरेन हंसा और उसने काका की बात को सिर्फ एक पुराना वहम समझा।",
+      "cap": "Viren hansa aur usne kaka ki baat ko sirf ek purana waham samjha.",
+      "shot": 4
+    },
+    {
+      "hi": "ठीक रात के दो बजते ही पूरे गेस्ट हाउस में अजीब सा सन्नाटा छा गया।",
+      "cap": "Theek raat ke do bajte hi poore guest house mein ajeeb sa sannata chha gaya.",
+      "shot": 5
+    },
+    {
+      "hi": "तभी दरवाज़े की लकड़ी पर हल्की सी दस्तक हुई, खट, खट, खट।",
+      "cap": "Tabhi darwaze ki lakdi par halki si dastak hui, khat, khat, khat.",
+      "shot": 6
+    },
+    {
+      "hi": "और बाहर से एक बेहद जानी-पहचानी आवाज़ आई, विरेन बेटा, दरवाज़ा खोल!",
+      "cap": "Aur baahar se ek behad jaani-pehchaani awaaz aayi, Viren beta, darwaza khol!",
+      "shot": 7
+    },
+    {
+      "hi": "विरेन के रोंगटे खड़े हो गए, क्योंकि उसकी मां तो पांच साल पहले ही गुज़र चुकी थीं!",
+      "cap": "Viren ke rongte khade ho gaye, kyunki uski maa toh paanch saal pehle hi guzar chuki thi!",
+      "shot": 8
+    },
+    {
+      "hi": "कांपते हाथों से उसने अपना फोन उठाया, पर नेटवर्क पूरी तरह गायब था।",
+      "cap": "Kaanpte haathon se usne apna phone uthaya, par network poori tarah gayab tha.",
+      "shot": 9
+    },
+    {
+      "hi": "अचानक दरवाज़े की भारी कुंडी खुद-ब-खुद नीचे गिरी और दरवाज़ा खुल गया।",
+      "cap": "Achanak darwaze ki bhaari kundi khud-ba-khud neeche giri aur darwaza khul gaya.",
+      "shot": 10
+    },
+    {
+      "hi": "सामने अंधेरे गलियारे में रघु काका लालटेन लिए खड़े शांत मुस्कुरा रहे थे।",
+      "cap": "Saamne andhere galiyare mein Raghu kaka lantern liye khade shaant muskura rahe the.",
+      "shot": 11
+    },
+    {
+      "hi": "विरेन ने राहत की गहरी सांस ली कि कम से कम कोई इंसान तो साथ है।",
+      "cap": "Viren ne rahat ki gehri saans li ki kam se kam koi insaan toh saath hai.",
+      "shot": 12
+    },
+    {
+      "hi": "लेकिन रुकिए, असली ट्विस्ट अभी बाकी है!",
+      "cap": "Lekin rukiye, asli twist abhi baaki hai!",
+      "shot": 13
+    },
+    {
+      "hi": "लालटेन की रोशनी जब फर्श पर पड़ी, तो काका के दोनों पैर पीछे की तरफ उल्टे मुड़े थे!",
+      "cap": "Lantern ki roshni jab farsh par padi, toh kaka ke dono pair peeche ki taraf ulte mude the!",
+      "shot": 14
+    },
+    {
+      "hi": "तभी विरेन की जेब में फोन थरथराया, स्क्रीन पर असली रघु काका का नाम चमक रहा था!",
+      "cap": "Tabhi Viren ki jeb mein phone thartharaya, screen par asli Raghu kaka ka naam chamak raha tha!",
+      "shot": 15
+    },
+    {
+      "hi": "कॉल उठाते ही काका फुसफुसाए, साहब, मैं रास्ते में फंसा हूं, आप कमरे में अकेले हैं ना?",
+      "cap": "Call uthate hi kaka phusphusaye, Sahab, main raste mein phansa hoon, aap kamre mein akele hain na?",
+      "shot": 16
+    },
+    {
+      "hi": "पार्ट दो के लिए फॉलो कीजिए, विरेन उस बंद कमरे से जिंदा कैसे निकलेगा?",
+      "cap": "Part 2 ke liye follow kijiye, Viren us band kamre se zinda kaise niklega?",
+      "shot": 17
+    },
+    {
+      "hi": "ये रील उस दोस्त को भेजो जो रात को हॉरर मूवी देखकर वॉशरूम जाने से डरता है।",
+      "cap": "Ye reel us dost ko bhejo jo raat ko horror movie dekhkar washroom jaane se darta hai.",
+      "cta": true
+    },
+    {
+      "hi": "अगर आप विरेन की जगह होते तो क्या करते, खिड़की से कूदते या बेड के नीचे छिपते? कमेंट करो।",
+      "cap": "Agar aap Viren ki jagah hote toh kya karte, khidki se koodte ya bed ke neeche chhipte? Comment karo.",
+      "cta": true
+    }
+  ],
+  "keywords": ["AWAZ", "MAA", "DASTAK", "KUNDI", "ULTE", "AKELA", "PART", "TWIST", "SAAVDHAN"],
+  "overlays": [
+    {
+      "text": "DARWAZA MAT KHOLNA!",
+      "from": 0,
+      "to": 0,
+      "kind": "big",
+      "y": 360,
+      "color": "red"
+    },
+    {
+      "text": "Raat 2:00 AM",
+      "from": 5,
+      "to": 6,
+      "kind": "box",
+      "y": 330,
+      "color": "yellow"
+    },
+    {
+      "text": "MAA 5 SAAL PEHLE...",
+      "from": 7,
+      "to": 7,
+      "kind": "big",
+      "y": 360,
+      "color": "white"
+    },
+    {
+      "text": "ASLI TWIST ABHI HAI!",
+      "from": 12,
+      "to": 12,
+      "kind": "big",
+      "y": 360,
+      "color": "red"
+    },
+    {
+      "text": "FOLLOW FOR PART 2",
+      "from": 16,
+      "to": 16,
+      "kind": "big",
+      "y": 360,
+      "color": "yellow"
+    }
+  ],
+  "end_card": {
+    "question": "Aap hote toh kya karte, A ya B?",
+    "note": "Bhejo us dost ko jo raat ko akele darte hain",
+    "helpline": false
+  },
+  "end_seconds": 2.8,
+  "music": "thriller",
+  "grade": "dark",
+  "cover": {
+    "shot": 14,
+    "u": 0.5,
+    "top": "Ek Tha Kissa",
+    "lines": [
+      ["Aadhi Raat Ka", "white", 100],
+      ["Bulawa", "red", 160]
+    ]
+  },
+  "render": {
+    "pct": 75,
+    "samples": 8,
+    "step": 2
+  },
+  "post": {
+    "youtube": {
+      "title": "Aadhi raat ko kiski aawaz aayi? 😱🚪 #shorts",
+      "description": "Pahadon ke purane guest house mein aadhi raat ko ek aisi aawaz aayi jisne Viren ke hosh uda diye. Part 2 ke liye follow kijiye! Ye reel us dost ko bhejo jo raat ko horror movie dekhkar washroom jaane se darta hai. Follow @ek.tha.kissa",
+      "tags": ["ekthakissa", "horrorstory", "folktales", "hindistories", "ghoststories", "shorts"],
+      "made_for_kids": false
+    },
+    "instagram": {
+      "caption": "Aadhi raat ko band darwaze ke peeche se agar aisi aawaz aaye toh kya karoge? 😱🚪\n\nComment mein batao: A) Khidki se koodoge ya B) Bed ke neeche chhipoge?\n\nYe reel us dost ko bhejo jo raat ko horror movie dekhkar washroom jaane se darta hai.\n\nFollow @ek.tha.kissa for Part 2!\n\n#ekthakissa #horrorstories #hindikahani #creepypasta #folklore #reelsindia"
+    }
+  }
+}
+<<<END>>>
+<<<FILE shots.py>>>
+"""Shots for 2026-12-31-a: Aadhi Raat Ka Bulawa.
+Horror folk kissa: Viren stays at an old guest house where the caretaker Raghu warns him never to open
+the door at 2:00 AM. Staged safely using ready-made sets and safe framing."""
+from sets import *
+
+
+def build(shot, dur, fps):
+    n = max(2, round(dur * fps))
+    F = lambda u: max(1, min(n, 1 + round(u * (n - 1))))
+
+    if shot == 1:
+        # Hook: Viren on bed at night, startled and looking toward the door
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n, seed=1)
+        S.look(viren, 1, F(0.3), 'door')
+        S.camera(n, 'close', viren, push=0.08)
+
+    elif shot == 2:
+        # Caretaker Raghu warns Viren in the living room
+        S = living_room(time='night', seed=2)
+        raghu = S.cast('boss', 'raghu')
+        viren = S.cast('young_b', 'viren')
+        S.stand(raghu, 'centre')
+        S.talk(raghu, 1, n, seed=1)
+        S.stand(viren, 'door')
+        S.idle(viren, 1, n)
+        S.look(viren, 1, F(0.3), raghu)
+        S.camera(n, 'over', viren, raghu, push=0.06)
+
+    elif shot == 3:
+        # Raghu strict warning, close on face
+        S = living_room(time='night', seed=2)
+        raghu = S.cast('boss', 'raghu')
+        S.stand(raghu, 'centre')
+        S.talk(raghu, 1, n, seed=2)
+        S.camera(n, 'face', raghu, push=0.08)
+
+    elif shot == 4:
+        # Viren dismisses warning, chuckling
+        S = living_room(time='night', seed=2)
+        viren = S.cast('young_b', 'viren')
+        S.stand(viren, 'door')
+        S.talk(viren, 1, n, seed=3)
+        S.camera(n, 'close', viren, push=0.06)
+
+    elif shot == 5:
+        # Bedroom at night: eerie stillness as clock hits 2:00 AM
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n, seed=2)
+        S.camera(n, 'wide', viren, push=0.05)
+
+    elif shot == 6:
+        # Knock at the door: Viren turns sharply to look
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n, seed=2)
+        S.look(viren, 1, F(0.4), 'door')
+        S.camera(n, 'close', viren, push=0.08)
+
+    elif shot == 7:
+        # Mother's voice from hallway: Viren freezes in dread
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n, seed=1)
+        S.look(viren, 1, F(0.2), 'door')
+        S.camera(n, 'face', viren, push=0.1)
+
+    elif shot == 8:
+        # Revelation: Mother passed away 5 years ago, face reacts with dread
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n, seed=3)
+        S.camera(n, 'face', viren, push=0.08)
+
+    elif shot == 9:
+        # Viren checks his phone frantically
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n)
+        S.phone(viren, 1, n)
+        S.camera(n, 'close', viren, push=0.07)
+
+    elif shot == 10:
+        # Door latch opens on its own, Viren stares at the entrance
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n)
+        S.look(viren, 1, F(0.3), 'door')
+        S.camera(n, 'close', viren, push=0.06)
+
+    elif shot == 11:
+        # Raghu appears in the dark doorway holding lantern
+        S = bedroom(time='night', seed=1)
+        raghu = S.cast('boss', 'raghu')
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n)
+        S.stand(raghu, 'door')
+        S.idle(raghu, 1, n)
+        S.look(viren, 1, F(0.2), raghu)
+        S.camera(n, 'over', viren, raghu, push=0.06)
+
+    elif shot == 12:
+        # Viren breathes a sigh of relief
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n, talk=True)
+        S.camera(n, 'face', viren, push=0.06)
+
+    elif shot == 13:
+        # Re-hook shot: sinister stillness on Raghu
+        S = bedroom(time='night', seed=1)
+        raghu = S.cast('boss', 'raghu')
+        S.stand(raghu, 'door')
+        S.idle(raghu, 1, n)
+        S.camera(n, 'face', raghu, push=0.1)
+
+    elif shot == 14:
+        # Payoff reveal: unnatural stance, over Raghu onto Viren's shock
+        S = bedroom(time='night', seed=1)
+        raghu = S.cast('boss', 'raghu')
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n)
+        S.stand(raghu, 'door')
+        S.idle(raghu, 1, n)
+        S.look(raghu, 1, F(0.2), viren)
+        S.camera(n, 'over', raghu, viren, push=0.08)
+
+    elif shot == 15:
+        # Phone rings in Viren's hand with the real Raghu's caller ID
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n)
+        S.phone(viren, 1, n)
+        S.camera(n, 'close', viren, push=0.09)
+
+    elif shot == 16:
+        # Viren on phone hearing real Raghu's terrifying warning
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        S.sit(viren, 'bed', 1, n)
+        S.phone(viren, 1, n)
+        S.camera(n, 'face', viren, push=0.1)
+
+    elif shot == 17:
+        # Cliffhanger two-shot: entity steps into room, Viren trapped
+        S = bedroom(time='night', seed=1)
+        viren = S.cast('young_b', 'viren')
+        raghu = S.cast('boss', 'raghu')
+        S.sit(viren, 'bed', 1, n)
+        S.stand(raghu, 'centre')
+        S.look(raghu, 1, F(0.2), viren)
+        S.camera(n, 'two', raghu, viren, push=0.06)
+
+    return None
+<<<END>>>
+<<<FILE hooks.md>>>
+# Hooks & Share Lines for 2026-12-31-a
+
+## Spoken Hooks (Phrase 0)
+1. **Chosen:** "अगर आधी रात को बंद दरवाज़े के पीछे से आपकी मां की आवाज़ आए, तो क्या आप दरवाज़ा खोलेंगे?"
+   - On-screen text: `DARWAZA MAT KHOLNA!`
+   - Why: Taps into primal psychological horror and Indian folklore immediately. The thought of hearing a deceased parent calling you at 2:00 AM instantly commands attention and triggers high curiosity within the first 2 seconds.
+2. "पहाड़ों में रात दो बजे कमरे का दरवाज़ा खटखटाने पर बाहर देखना क्यों मना है?"
+   - On-screen text: `RAAT KA NIYAM`
+   - Why: Good folk premise, but feels slightly generic compared to the personal terror of an entity mimicking a mother's voice.
+3. "क्या आपने कभी ऐसे इंसान को देखा है जिसके दोनों पैर उल्टे मुड़े हों?"
+   - On-screen text: `ULTE PAIR KA SAAKSHI`
+   - Why: Gives away the physical twist too early in the narrative instead of preserving the slow horror build.
+
+## Share Lines (Last Phrase before comment question)
+1. **Chosen:** "ये रील उस दोस्त को भेजो जो रात को हॉरर मूवी देखकर वॉशरूम जाने से डरता है।"
+   - End card note: `Bhejo us dost ko jo raat ko akele darte hain`
+   - Why: Extremely relatable, funny, harmless real-world habit that prompts immediate tags and shares in friend groups.
+2. "उस दोस्त को भेजो जो रात में चादर के बाहर पैर निकालने से भी कांपता है।"
+   - End card note: `Bhejo us dost ko jo chadar se darta hai`
+   - Why: Good imagery, but slightly more niche than the classic horror movie reaction.
+3. "ये रील उन दोस्तों को भेजिए जो दिन में शेर बनते हैं पर रात को अकेले कमरे में बत्ती बंद नहीं करते।"
+   - End card note: `Bhejo jo batti band karne se darte hain`
+   - Why: A bit wordy compared to option 1.
+<<<END>>>
+<<<FILE sources.md>>>
+# Sources & Lore Reference for 2026-12-31-a
+
+- **Kind:** Folk horror fiction (original story structured around Indian oral folklore).
+- **Core Folklore Motifs:**
+  1. *Chhalawa / Bulawa lore:* Prevalent across rural North India and the Himalayan foothills (Uttarakhand / Himachal folklore), where nocturnal entities or *chhalawa* mimic the voices of loved ones (especially a mother or sibling) to lure travelers out of safe enclosures late at night.
+  2. *Ulte Pair (Backwards Feet):* Traditional South Asian folklore telltale sign that a seemingly human apparition is supernatural (feet pointing backwards at the heels).
+  3. Reference studies: "Folk Legends of the Central Himalayas" (E.S. Oakley and Tara Dutt Gairola); Indian ghost lore documentation on mimicry spirits (*Nishi Daak* in Bengal, *Chhalawa* in Awadh/Pahari traditions).
+<<<END>>>
