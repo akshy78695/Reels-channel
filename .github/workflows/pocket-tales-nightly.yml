@@ -1,0 +1,169 @@
+name: Pocket Tales nightly reels
+# Makes Pocket Tales reels for free: pictures with FLUX.2 [klein] 4B on GitHub's machines, voices with Kokoro,
+# faces that blink and talk, captions, music. Costs nothing and uses no Gemini request, so it never touches
+# Ek Tha Kissa's free Gemini limits. Posts nothing: finished reels go to branch pocket-media for review.
+# The nightly schedule stays off until the user says yes. To switch it on, uncomment the two schedule lines.
+on:
+  # schedule:
+  #   - cron: '30 21 * * *'     # 3:00 AM India time, after Ek Tha Kissa's nightly writing and building
+  workflow_dispatch:
+    inputs:
+      reels:
+        description: 'Queue folders to make, comma list (empty = the next ones by series schedule)'
+        default: ''
+      count:
+        description: 'How many reels when the list is empty'
+        default: '3'
+permissions:
+  contents: write
+concurrency: pocket-tales-nightly
+env:
+  PIPV: diffusers==0.43.0 transformers accelerate safetensors pillow
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      reels: ${{ steps.p.outputs.reels }}
+      groups: ${{ steps.p.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 pocket/lib/plan.py "${{ inputs.reels }}" "${{ inputs.count || '3' }}" >> "$GITHUB_OUTPUT"; cat "$GITHUB_OUTPUT"
+
+  refs:
+    needs: plan
+    if: needs.plan.outputs.reels != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {reel: '${{ fromJson(needs.plan.outputs.reels) }}'}}
+    env: {D: 'pocket/queue/${{ matrix.reel }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q $PIPV
+      - run: cp $D/reel.json $D/shots.json && python illustrated/gen_images.py encode $D
+      - uses: actions/upload-artifact@v4
+        with: {name: 'embeds-${{ matrix.reel }}', path: '${{ env.D }}/build/embeds.pt', retention-days: 3}
+      - run: python illustrated/gen_images.py render $D refs
+      - uses: actions/upload-artifact@v4
+        with: {name: 'refs-${{ matrix.reel }}', path: '${{ env.D }}/build/img', retention-days: 3}
+
+  shots:
+    needs: [plan, refs]
+    if: always() && needs.plan.outputs.reels != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: {fail-fast: false, matrix: {g: '${{ fromJson(needs.plan.outputs.groups) }}'}}
+    env: {D: 'pocket/queue/${{ matrix.g.reel }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q $PIPV
+      - uses: actions/download-artifact@v4
+        with: {name: 'embeds-${{ matrix.g.reel }}', path: '${{ env.D }}/build'}
+      - uses: actions/download-artifact@v4
+        with: {name: 'refs-${{ matrix.g.reel }}', path: '${{ env.D }}/build/img'}
+      - run: cp $D/reel.json $D/shots.json && python illustrated/gen_images.py render $D ${{ matrix.g.ids }}
+      - name: Keep only this job's pictures
+        run: mkdir -p /tmp/o && for i in $(echo "${{ matrix.g.ids }}" | tr ',' ' '); do cp $D/build/img/$i.png /tmp/o/; done
+      - id: n
+        run: echo "n=shots-${{ matrix.g.reel }}-$(echo '${{ matrix.g.ids }}' | tr ',' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ steps.n.outputs.n }}', path: /tmp/o, retention-days: 3}
+
+  voice:
+    needs: plan
+    if: needs.plan.outputs.reels != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {reel: '${{ fromJson(needs.plan.outputs.reels) }}'}}
+    env: {D: 'pocket/queue/${{ matrix.reel }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash .github/scripts/apt.sh espeak-ng
+      - name: Install (free, open voices; no API key)
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9.4" soundfile faster-whisper
+      - run: python pocket/lib/voice.py $D /tmp/voice
+      - name: Check the voice says the script
+        run: python pocket/lib/check_voice.py $D /tmp/voice || echo "::warning::voice check could not run"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'voice-${{ matrix.reel }}', path: /tmp/voice, retention-days: 3}
+
+  compose:
+    needs: [plan, shots, voice]
+    if: always() && needs.plan.outputs.reels != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {reel: '${{ fromJson(needs.plan.outputs.reels) }}'}}
+    env: {D: 'pocket/queue/${{ matrix.reel }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash .github/scripts/apt.sh ffmpeg
+      - run: pip install -q opencv-python-headless numpy pillow
+      - name: Face finder and depth models (open, from GitHub)
+        run: |
+          mkdir -p /tmp/models
+          curl -fsSL --retry 3 -o /tmp/models/midas_small.onnx https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx
+          curl -fsSL --retry 3 -o /tmp/models/yunet.onnx https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'shots-${{ matrix.reel }}-*', path: /tmp/img, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: 'refs-${{ matrix.reel }}', path: /tmp/refs}
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: {name: 'voice-${{ matrix.reel }}', path: /tmp/voice}
+      - run: ls /tmp/img /tmp/voice
+      - run: python pocket/lib/compose.py $D /tmp/img /tmp/voice /tmp/models /tmp/out
+      - name: Publish for review (branch pocket-media; nothing is posted)
+        run: |
+          mkdir -p /tmp/pub/pictures && cp /tmp/out/reel.mp4 /tmp/out/sheet.jpg /tmp/out/cover.jpg /tmp/out/report.json /tmp/pub/
+          cp /tmp/voice/timing.json /tmp/pub/; cp /tmp/voice/voice_check.json /tmp/pub/ 2>/dev/null || true
+          cp /tmp/img/*.png /tmp/pub/pictures/; cp /tmp/refs/*.png /tmp/pub/pictures/ 2>/dev/null || true
+          cp $D/reel.json /tmp/pub/
+          bash pocket/lib/publish.sh /tmp/pub reels/${{ matrix.reel }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'reel-${{ matrix.reel }}', path: /tmp/out/reel.mp4, retention-days: 7}
+
+  report:
+    needs: [plan, compose]
+    if: always() && needs.plan.outputs.reels != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Night report (branch pocket-media, nightly/latest.json)
+        env:
+          REELS: ${{ needs.plan.outputs.reels }}
+          RESULT: ${{ needs.compose.result }}
+        run: |
+          mkdir -p /tmp/r && python3 - <<'PY' > /tmp/r/latest.json
+          import json, os, datetime, subprocess
+          reels = json.loads(os.environ['REELS'])
+          subprocess.run(['git', 'fetch', '-q', 'origin', 'pocket-media'])
+          out = {'run': os.environ.get('GITHUB_RUN_ID'), 'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'reels': []}
+          for r in reels:
+              p = subprocess.run(['git', 'show', f'FETCH_HEAD:reels/{r}/report.json'], capture_output=True, text=True)
+              rep = json.loads(p.stdout) if p.returncode == 0 else None
+              out['reels'].append({'id': r, 'built': rep is not None, 'report': rep,
+                  'video': f'https://raw.githubusercontent.com/${{ github.repository }}/pocket-media/reels/{r}/reel.mp4'})
+          print(json.dumps(out, indent=1))
+          PY
+          cat /tmp/r/latest.json; bash pocket/lib/publish.sh /tmp/r nightly

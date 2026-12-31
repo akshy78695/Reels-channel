@@ -1,0 +1,56 @@
+{
+ "id": "mia-leo-resolutions",
+ "series": "mia-leo",
+ "title": "Mia and Leo: New Year's resolutions",
+ "size": [768, 1344],
+ "style": "Korean webtoon style digital illustration, clean confident line art, soft painted cel shading, expressive faces, cozy detailed American apartment, warm string lights, cinematic composition, vertical 9:16, no text, no letters, no watermark",
+ "ref_style": "Korean webtoon style character design, clean line art, soft painted cel shading, plain light grey background, no text",
+ "cast": {
+  "mia": {"name": "MIA", "voice": "af_heart", "speed": 1.0, "color": "pink"},
+  "leo": {"name": "LEO", "voice": "am_michael", "speed": 1.04, "color": "cyan"}
+ },
+ "refs": {
+  "mia": {"seed": 31, "prompt": "character sheet portrait of Mia, a 26-year-old woman, long straight black hair with soft bangs, warm brown eyes, cream knit sweater, small silver earrings, friendly playful face, front view, head and shoulders"},
+  "leo": {"seed": 32, "prompt": "character sheet portrait of Leo, a 27-year-old man, short tousled black hair, dark brown eyes, clean-shaven, heather grey hoodie over a white t-shirt, easygoing face, front view, head and shoulders"},
+  "room": {"seed": 33, "size": [768, 1344], "prompt": "empty cozy small American apartment living room on New Year's Eve, a soft beige couch with cushions and a knit blanket, a wooden coffee table, a small decorated Christmas tree in the corner, warm string lights along the window, a big window with a snowy city at night, framed posters, a floor lamp, bookshelf with plants, wooden floor with a rug, no people, illustrated background painting"}
+ },
+ "shots": [
+  {"id": "s01", "refs": ["mia", "leo", "room"], "seed": 41, "who": ["mia", "leo"], "prompt": "medium shot of Mia (the woman from image 1) sitting on the left of a beige couch and Leo (the man from image 2) on the right, in the living room from image 3, Leo holds a small notepad, Mia turns toward him smiling, string lights and a small Christmas tree behind them, both faces clearly visible"},
+  {"id": "s02", "refs": ["leo", "room"], "seed": 42, "who": ["leo"], "prompt": "close-up of Leo (the man from image 1) on the couch reading proudly from a small notepad held in front of his chest, chin up, confident, warm string lights blurred behind him, head and shoulders"},
+  {"id": "s03", "refs": ["mia", "room"], "seed": 43, "who": ["mia"], "prompt": "close-up of Mia (the woman from image 1) on the couch, impressed warm smile, hands together, string lights blurred behind her, head and shoulders"},
+  {"id": "s04", "refs": ["leo", "room"], "seed": 44, "who": ["leo"], "prompt": "close-up of Leo (the man from image 1) raising one finger like a teacher explaining a big plan, very serious confident face, holding the notepad in his other hand, cozy living room behind him, head and shoulders"},
+  {"id": "s05", "refs": ["mia", "room"], "seed": 45, "who": ["mia"], "prompt": "close-up of Mia (the woman from image 1) with narrowed unimpressed eyes and one raised eyebrow, arms crossed, deadpan, cozy living room behind her, head and shoulders"},
+  {"id": "s06", "refs": ["mia", "room"], "seed": 46, "who": ["mia"], "prompt": "medium close-up of Mia (the woman from image 1) holding up her own small notepad and a pen, mischievous sly grin, eyebrows raised, sitting on the couch, string lights behind her"},
+  {"id": "s07", "refs": ["leo", "room"], "seed": 47, "who": ["leo"], "prompt": "medium close-up of Leo (the man from image 1) looking shocked and betrayed, eyes wide, clutching his brown leather wallet to his chest with both hands, leaning back on the couch, cozy living room behind him"},
+  {"id": "s08", "refs": ["mia", "leo", "room"], "seed": 48, "who": ["mia", "leo"], "prompt": "medium shot of Mia (the woman from image 1) on the left and Leo (the man from image 2) on the right, laughing together on the beige couch, open takeout noodle boxes and chopsticks on the coffee table in front of them, the living room from image 3, warm light, both faces clearly visible"}
+ ],
+ "lines": [
+  {"who": "mia", "shot": "s01", "text": "New year, new us. Read me your resolutions."},
+  {"who": "leo", "shot": "s02", "text": "Number one. Go to the gym."},
+  {"who": "mia", "shot": "s03", "text": "Love that."},
+  {"who": "leo", "shot": "s02", "text": "Number two. No more takeout."},
+  {"who": "mia", "shot": "s03", "text": "I'm so proud of you."},
+  {"who": "leo", "shot": "s04", "text": "Number three. Cancel the gym."},
+  {"who": "mia", "shot": "s05", "text": "That was number one."},
+  {"who": "leo", "shot": "s04", "text": "It's a process, Mia."},
+  {"who": "mia", "shot": "s06", "text": "Okay. My turn. Number one. Support Leo."},
+  {"who": "leo", "shot": "s01", "text": "Aww, babe."},
+  {"who": "mia", "shot": "s06", "text": "Number two. Hide his credit card."},
+  {"who": "leo", "shot": "s07", "text": "That's not support. That's prison."},
+  {"who": "mia", "shot": "s08", "text": "Number three. Order takeout. Together."},
+  {"who": "leo", "shot": "s08", "text": "Best resolution yet."}
+ ],
+ "hook": ["HIS NEW YEAR'S", "RESOLUTIONS"],
+ "overlays": [
+  {"line": 5, "text": "WAIT..."},
+  {"line": 8, "text": "HER TURN"}
+ ],
+ "end": {"share": "Send this to the one who'll cancel the gym by Friday", "question": "Gym or takeout? Pick one."},
+ "music": "comedy",
+ "post": {
+  "title": "His New Year's resolutions lasted 3 lines 😂 #shorts",
+  "description": "New year, new us... right? 😂\n\nSend this to the one who'll cancel the gym by Friday.\nGym or takeout? Tell us in the comments 👇\n\nFollow @pocket.tales.shorts for more Mia and Leo.\n\n#shorts #couplegoals #newyearsresolutions #relationshiphumor #animation",
+  "tags": ["mia and leo", "couple comedy", "new years resolutions", "animation", "pocket tales"],
+  "made_for_kids": false
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "_note": "Which series the nightly batch makes first on each India day. Posting: 1 reel a day to YouTube at 7 PM US Eastern (5:30 AM India), Windsor's free plan.",
+ "days": {
+  "Mon": ["judgments", "mia-leo", "parkers"],
+  "Tue": ["mia-leo", "parkers", "judgments"],
+  "Wed": ["parkers", "judgments", "mia-leo"],
+  "Thu": ["judgments", "mia-leo", "parkers"],
+  "Fri": ["mia-leo", "parkers", "judgments"],
+  "Sat": ["parkers", "judgments", "mia-leo"],
+  "Sun": ["mia-leo", "judgments", "parkers"]
+ }
+}
