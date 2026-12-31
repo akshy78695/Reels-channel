@@ -25,11 +25,11 @@ def tag_img(path,lines,price,ink=(28,22,24),W=560,H=860):
     from PIL import Image,ImageDraw,ImageFont,ImageFilter
     rng=np.random.default_rng(len(price or '')+len(lines)); a=np.full((H,W,3),(226,190,138),float); n=rng.normal(size=(H//4,W//4)); n=np.asarray(Image.fromarray(((n-n.min())/(n.max()-n.min())*255).astype('uint8')).resize((W,H),Image.BICUBIC),float)/255-.5; a+=n[...,None]*20+rng.normal(size=(H,W,1))*5; I=Image.fromarray(np.clip(a,0,255).astype('uint8')); d=ImageDraw.Draw(I); F=lambda s:ImageFont.truetype('/home/user/font/PermanentMarker.ttf',s)
     if lines:
-        y=205
-        for l in lines:
-            s=205 if len(lines)>2 else 250
+        y=205; front=lines[0]=='NOT'; y=150 if front else y
+        for li,l in enumerate(lines):
+            s=(255 if li==0 else 150) if front else 205 if len(lines)>2 else 250
             while d.textlength(l,font=F(s))>W*.86: s-=4
-            b=d.textbbox((0,0),l,font=F(s)); d.text(((W-(b[2]-b[0]))/2-b[0],y-b[1]),l,font=F(s),fill=ink); y+=b[3]-b[1]+26
+            b=d.textbbox((0,0),l,font=F(s)); d.text(((W-(b[2]-b[0]))/2-b[0],y-b[1]),l,font=F(s),fill=ink); y+=b[3]-b[1]+((190,30,0)[min(li,2)] if front else 26)
         if price: b=d.textbbox((0,0),price,font=F(120)); d.text((W-56-(b[2]-b[0]),H-b[3]-34),price,font=F(120),fill=(176,24,30))
     else:
         # the marker has soaked through a little from the hidden side, mirrored
@@ -119,7 +119,7 @@ class Bear(Char):
             cv=s.E[0].curve(np.array(H),np.tile(COCOA*1.7,(n,1))*(.7+.6*rng.random(n))[:,None],fm,.0052,None); s.brows.append((cv,q))
 
     def pose(s,pose,prm,push=None):
-        s.solve(pose); s.update(prm,push); o=prm.get('open',0); s.tongue.matrix_world=Matrix((s.M['head']@T4(rot('x',-8-10*o),(0,-.735,1.535-.150*o))).tolist()); s.tongue.hide_render=o<.12
+        s.solve(pose); s.update(prm,push); o=prm.get('open',0); s.tongue.matrix_world=Matrix((s.M['head']@T4(rot('x',-8-10*o),(0,-.735,1.535-.150*o))).tolist()); s.tongue.hide_render=bool(o<.12)
         L=prm['lids']
         for i,e in enumerate(s.E): gx,gy=prm['gaze'][i]; e.update(gx,gy,*L[i])
         for (o_,q),b in zip(s.brows,prm['brows']): up,ang=b; o_.matrix_world=Matrix((s.M['head']@T4(rot('z',q*20)@rot('x',-np.interp(2.375+up,s.by[0],s.by[2]))@rot('y',q*ang),(q*.315,np.interp(2.375+up,*s.by[:2])-.050,2.375+up))).tolist())

@@ -86,7 +86,7 @@ class Nana(Char):
         s.M['t0']=s.M['head']
     def trunkrad(s): return np.interp(np.linspace(0,1,s.NB),np.linspace(0,1,12),TRR)
     def pose(s,pose,prm,trunk,push=None):
-        s.solve(pose); s.trunkpose(trunk(s) if callable(trunk) else trunk); s.update(prm,push); o=prm.get('open',0); s.tongue.matrix_world=Matrix((s.M['head']@T4(rot('x',-6-8*o),(0,-.76,2.70-.20*o))).tolist()); s.tongue.hide_render=o<.12
+        s.solve(pose); s.trunkpose(trunk(s) if callable(trunk) else trunk); s.update(prm,push); o=prm.get('open',0); s.tongue.matrix_world=Matrix((s.M['head']@T4(rot('x',-6-8*o),(0,-.76,2.70-.20*o))).tolist()); s.tongue.hide_render=bool(o<.12)
         for i,e in enumerate(s.E): e.update(*prm['gaze'][i],*prm['lids'][i])
         for (o_,q),(up,ang) in zip(s.brows,prm['brows']): o_.matrix_world=Matrix((s.M['head']@T4(rot('z',q*24)@rot('y',q*ang),(q*.50,-.835+.2*max(0,up),3.835+up))).tolist())
 def rest_attr(o,v): attr(o,'rest',v,True)
