@@ -1,0 +1,24 @@
+{
+ "prompt": "One continuous film shot at night in a war camp. A strong, handsome, furry monkey-faced young hero with golden-brown fur on his face and body, a crown of gold leaves, big amber eyes, long dark hair, a red tilak line, brown rudraksha beads and a thin white cotton thread across his chest holds up a colossal rock with one raised arm and a golden mace in the other hand. He bows shyly to someone, talks with a warm innocent smile, then puffs his chest with pride and lifts the rock a little. His whole body acts: shoulders, chest, hips and arms shift under the weight. Warm firelight, moonlit rim light, detailed soft fur, blurred tents and campfires behind, top-quality 3D animated feature film, natural smooth movement",
+ "refs": [
+  "face.png",
+  "place.png"
+ ],
+ "frames": 45,
+ "cfg": 1.0,
+ "seed": 5,
+ "model": "14b",
+ "width": 384,
+ "height": 672,
+ "steps": 4,
+ "shift": 5.0,
+ "euler": true,
+ "quant": "Q4_K_S",
+ "lora": [
+  "Kijai/WanVideo_comfy",
+  "Lightx2v/lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors"
+ ],
+ "scale": 0.85,
+ "rough_first": 1,
+ "join": ""
+}
