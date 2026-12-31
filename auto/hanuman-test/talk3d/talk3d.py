@@ -45,13 +45,22 @@ def HIP_(t): return KV(t,[(3.3,.0),(4.0,.035),(5.1,.03),(5.6,-.01),(5.95,-.01),(
 def CHE_(t): return KV(t,[(3.3,-7),(4.1,8),(4.9,9),(5.5,-2),(5.9,-4),(6.12,-15),(6.6,-9),(7.3,-1),(8.2,10),(8.9,-3),(9.5,5),(11,2)],[(3.3,-1),(4.2,4),(5.0,3),(5.6,-2),(6.12,-10),(6.6,-5),(7.4,0),(8.3,7),(9.4,4),(11,1)],[(3.3,-2),(4.15,9),(4.45,5),(4.75,9),(5.1,4),(5.55,-8),(5.9,-8),(6.12,5),(6.5,-3),(7.16,0),(7.25,-4),(7.6,1),(8.3,6),(8.9,-3),(9.5,3),(11,1)])
 def SHO_(t): return KV(t,[(3.3,0),(4.2,5),(5.0,3),(5.6,-3),(6.12,9),(6.6,4),(7.4,1),(8.25,8),(8.8,3),(9.5,4),(11,0)],[(3.3,0),(4.2,-7),(5.0,-4),(5.6,3),(6.12,-10),(6.6,-4),(7.4,0),(8.25,-15),(8.7,-5),(9.4,-7),(11,-1)])
 def LEFT_(t): return np.array(KV(t,[(3.3,0),(4.2,-.02),(5.55,.05),(6.12,.09),(6.6,.04),(7.4,0),(8.3,.05),(9.0,.02),(11,0)],[(3.3,0),(4.2,-.01),(5.55,-.02),(6.12,-.05),(7.0,0),(11,0)],[(3.3,0),(4.2,-.015),(5.0,0),(5.55,.075),(5.9,.06),(6.12,-.045),(6.6,.01),(7.4,0),(8.3,.055),(8.8,.01),(11,0)]))
-PO.HIP=HIP_; PO.CHE=CHE_; PO.SHO=SHO_; PO.LEFT=LEFT_
+# Dec 31: the whole body acts half as much again, and never stands still (6.4-7.3 s he sways after the leaf, after 9.6 s he laughs and shifts his weight)
+AMP=float(os.environ.get('AMP','1.5')); on=lambda t,a,b,s=.18: 1/(1+math.exp(-(t-a)/s))/(1+math.exp((t-b)/s))
+def more(fn,ex): 
+    z=np.array(fn(3.3),float)
+    def g(t): v=z+AMP*(np.array(fn(t),float)-z)+np.array(ex(t),float); return v if fn is LEFT_ else list(v)
+    return g
+WL=lambda t:on(t,6.45,7.3); WE=lambda t:on(t,9.6,12); LA=lambda t:WE(t)*abs(math.sin((t-9.6)*7.5))*math.exp(-max(0,t-9.9)*.7)
+PO.HIP=more(HIP_,lambda t:[.045*WL(t)*math.sin((t-6.45)*5.2)-.055*WE(t)*math.sin((t-9.6)*2.4),.0,-.018*WE(t)*abs(math.sin((t-9.6)*2.4)),6*WL(t)*math.sin((t-6.45)*5.2)-6*WE(t)*math.sin((t-9.6)*2.4),0,0])
+PO.CHE=more(CHE_,lambda t:[-5*WL(t)*math.sin((t-6.45)*3.6)+6*LA(t),5*WL(t)*math.sin((t-6.45)*5.2)-5*WE(t)*math.sin((t-9.6)*2.4),3*WL(t)*math.cos((t-6.45)*4)-3*LA(t)])
+PO.SHO=more(SHO_,lambda t:[7*LA(t)+3*WL(t),-7*LA(t)-3*WL(t)]); PO.LEFT=more(LEFT_,lambda t:[.02*WE(t)*math.sin((t-9.6)*2.4),0,.022*LA(t)])
 def hand_off(f):
     t=T0+(f-1)/FPS; s=t-SLIP; w=0 if s<0 else math.exp(-s*3.0)*math.sin(s*13); q=kv(t,[(3.3,0),(4.2,-.008),(5.2,-.004),(5.55,.034),(5.9,.028),(6.10,-.050),(6.5,-.012),(7.2,0),(8.3,-.008),(9.4,.004),(11,0)]); h=PO.HIP(t); return np.array([.018*w+h[0]*.75,h[1]*.6,-.026*(w if w>0 else w*.6)+q]),w
 _b=PO.body
 PO_HOLD=PO.HOLD
 def body(f):
-    o,_=hand_off(f); PO.HOLD=lambda t:PO_HOLD(t)+o; return _b(f,head(f))
+    o,_=hand_off(f); PO.HOLD=lambda t:PO_HOLD(t)+o; return _b(1+(T0+(f-1)/FPS)*PO.FPS,head(f))   # Dec 31: the body now follows the same clock as the voice; before, it stood still for the first 5 s
 MB={}
 def mats(f):
     if f not in MB: MB[f]=body(f)
@@ -140,6 +149,6 @@ if __name__=='__main__':
     W_,sp_,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; a,b_,st=[int(v) for v in sys.argv[4].split(':')]; t0=time.time(); S_=Show(W_,sp_,float(os.environ.get('FUR','.12')),True); sc=S_.sc; print('built',round(time.time()-t0,1),flush=True); os.makedirs(out+'/rgb',exist_ok=True); os.makedirs(out+'/dep',exist_ok=True); vl=sc.view_layers[0]; dm=depth_mat(); wo=sc.world; bw=bpy.data.worlds.new('blk'); bw.use_nodes=True; bw.node_tree.nodes['Background'].inputs[0].default_value=(0,0,0,1); sc.cycles.max_bounces=3
     for f in range(a,b_+1,st):
         t0=time.time(); S_.frame(f); vs_=(sc.view_settings.view_transform,sc.view_settings.look,sc.view_settings.exposure)
-        if not os.path.exists(f'{out}/rgb/{f:04d}.png'): sc.render.filepath=f'{out}/rgb/{f:04d}.png'; bpy.ops.render.render(write_still=True)
+        if not os.environ.get('NORGB') and not os.path.exists(f'{out}/rgb/{f:04d}.png'): sc.render.filepath=f'{out}/rgb/{f:04d}.png'; bpy.ops.render.render(write_still=True)
         vl.material_override=dm; sc.world=bw; sc.view_settings.view_transform='Raw'; sc.view_settings.look='None'; sc.view_settings.exposure=0; sc.cycles.samples=6; sc.cycles.use_denoising=False; dof=S_.cam.data.dof.use_dof; S_.cam.data.dof.use_dof=False; sc.render.filepath=f'{out}/dep/{f:04d}.png'; bpy.ops.render.render(write_still=True)
         vl.material_override=None; sc.world=wo; sc.view_settings.view_transform,sc.view_settings.look,sc.view_settings.exposure=vs_; sc.cycles.samples=sp_; sc.cycles.use_denoising=True; S_.cam.data.dof.use_dof=dof; print('done',f,round(time.time()-t0,1),flush=True)
