@@ -1,21 +1,181 @@
 [
  {
-  "name": "dwellwalk-dining-voice",
+  "name": "dan-greg-take1",
   "content": [
    {
     "type": "text",
-    "text": "So... will a dining table fit in this two BHK? By the balcony? Lovely light. But sit down, and you've blocked the balcony door. Okay... next to the kitchen. Pull out the chairs, and we're ten inches short of a walkway. Hmm. Don't buy a smaller table! Swap two chairs for a bench. Same table, same spot... and now there's four feet to walk past. Wanna see your home like this, before you buy anything? Just comment: 3D.",
+    "text": "There's a burglar in my kitchen. And he thinks I'm one too.",
     "annotations": [
      {
       "type": "speech_metadata",
-      "style": "Natural, warm and conversational, like a real person talking to a friend, relaxed pace, not an announcer"
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 29, light voice, tense, too polite. Nearly whispering, confiding, scared but keeping still",
+      "speaker": "Dan"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Oh, thank God. You robbing this place too?",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 33, low voice, tired, warm. Quiet relief, friendly, tired",
+      "speaker": "Greg"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Yep.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 29, light voice, tense, too polite. Tiny pause, then a tight little lie",
+      "speaker": "Dan"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Fridge is garbage. Guy wrote his name on an egg.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 33, low voice, tired, warm. Flat, tired disgust, dry",
+      "speaker": "Greg"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Maybe somebody keeps eating his eggs.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 29, light voice, tense, too polite. Quietly hurt, controlled",
+      "speaker": "Dan"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Maybe they were good eggs.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 33, low voice, tired, warm. Quiet, a little guilty",
+      "speaker": "Greg"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Okay, I can't do this. I'm not a burglar. I live here. I'm Greg. I work nights.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 33, low voice, tired, warm. A tired breath out, then giving up and admitting it plainly",
+      "speaker": "Greg"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "I live here. I'm Dan.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 29, light voice, tense, too polite. Confused, flat, slow",
+      "speaker": "Dan"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Egg Dan?",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 33, low voice, tired, warm. Quiet, dawning recognition",
+      "speaker": "Greg"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "That was you?",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 29, light voice, tense, too polite. Louder than everything else, suddenly outraged",
+      "speaker": "Dan"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "No.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 29, light voice, tense, too polite. Low, wary, unsettled",
+      "speaker": "Dan"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Rent's due Friday, Paul.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 29, light voice, tense, too polite. Low, flat, dry, tired",
+      "speaker": "Dan"
+     }
+    ]
+   }
+  ],
+  "speech_config": {
+   "mode": "conversational",
+   "speakers": [
+    {
+     "speaker": "Dan",
+     "voice": "Puck"
+    },
+    {
+     "speaker": "Greg",
+     "voice": "Algenib"
+    }
+   ]
+  }
+ },
+ {
+  "name": "paul-take1",
+  "content": [
+   {
+    "type": "text",
+    "text": "So neither of you is a burglar?",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 40, soft, calm, reasonable. Mild, curious, gentle"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "Yeah. Me neither. I'm Paul. I live here too.",
+    "annotations": [
+     {
+      "type": "speech_metadata",
+      "style": "American man, 3 AM, dark kitchen, low natural voice, close and real, small breaths, unhurried. About 40, soft, calm, reasonable. Mild, friendly, matter of fact"
      }
     ]
    }
   ],
   "speech_config": [
    {
-    "voice": "Sulafat"
+    "voice": "Charon"
    }
   ]
  }
