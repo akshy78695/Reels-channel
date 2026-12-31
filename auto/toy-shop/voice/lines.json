@@ -1,1 +1,80 @@
-{}
+{
+ "p1_b0": {
+  "voice": "Leda",
+  "style": "curious little boy, five years old, natural and unhurried, talking to his grandma, American",
+  "lines": [
+   "Nana? Why's my tag on backwards?",
+   "Yours says... she grew up.",
+   "Sarge's says... too loud.",
+   "Is it that bad?"
+  ],
+  "model": "gemini-3.8-flash-tts"
+ },
+ "p1_b1": {
+  "voice": "Leda",
+  "style": "curious little boy, five years old, natural and unhurried, talking to his grandma, American",
+  "lines": [
+   "What reason?",
+   "T... O... N... Ton? I weigh a ton?",
+   "N... O... T... Not.",
+   "Not what?",
+   "Nana? Who turned it around?"
+  ],
+  "model": "gemini-3.8-flash-tts"
+ },
+ "p1_bw": {
+  "voice": "Leda",
+  "style": "little boy, five years old, whispering very quietly in the dark so nobody wakes up, American",
+  "lines": [
+   "She said don't turn it.",
+   "She never said don't look.",
+   "Sarge? What's tomorrow?"
+  ],
+  "model": "gemini-3.8-flash-tts"
+ },
+ "p1_n1": {
+  "voice": "Despina",
+  "style": "eighty-year-old Southern grandmother, thin wavering elderly voice, tender but uneasy",
+  "lines": [
+   "That's enough. Everybody, bed.",
+   "I did."
+  ],
+  "model": "gemini-3.8-flash-tts"
+ },
+ "p1_s1": {
+  "voice": "Fenrir",
+  "style": "big bossy drill sergeant shouting at the top of his lungs, comic, American",
+  "lines": [
+   "Just tell him, Nana!"
+  ],
+  "model": "gemini-3.8-flash-tts"
+ },
+ "p1_sw": {
+  "voice": "Fenrir",
+  "style": "big gruff man whispering, scared, almost no voice",
+  "lines": [
+   "Friday."
+  ],
+  "model": "gemini-3.8-flash-tts"
+ },
+ "p1_c1": {
+  "voice": "Algenib",
+  "style": "dry, tired, gravelly old man with a heart, low and quiet, a bit sarcastic, talking to a small child, American",
+  "lines": [
+   "Kid. They only turn a tag for one reason.",
+   "Friday.",
+   "It's a mirror, kid. Go the other way."
+  ],
+  "model": "gemini-3.8-flash-tts"
+ },
+ "p1_c2": {
+  "voice": "Charon",
+  "style": "dry, tired, gravelly old man with a heart, low and quiet, a bit sarcastic, talking to a small child, American",
+  "lines": [
+   "Kid. They only turn a tag for one reason.",
+   "Friday.",
+   "It's a mirror, kid. Go the other way."
+  ],
+  "model": "gemini-3.8-flash-tts"
+ }
+}
