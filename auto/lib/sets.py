@@ -34,6 +34,7 @@ from toon import *
 from city import *
 from people import person
 import city as _city
+_FRONT = []          # names of the things hung on the open 4th wall
 
 T = {'day': 'day', 'evening': 'evening', 'night': 'night'}
 
@@ -51,7 +52,7 @@ CAST = {
                         facial='moustache', over={'male_casualsuit01': 0.012}),
     'uncle':       dict(look='man_middle', outfit='kurta_pyjama', outfit_color=(0.86, 0.8, 0.62), hair='short04',
                         tone='wheatish', facial='beard', shape=dict(age=0.8, weight=0.75, height=0.4)),
-    'boss':        dict(look='man_middle', clothes=['male_elegantsuit01', 'shoes02'], hair='short04', tone='wheatish',
+    'boss':        dict(look='man_middle', clothes=['male_casualsuit04', 'shoes02'], hair='short04', tone='wheatish',
                         shape=dict(weight=0.55, muscle=0.55, height=0.62, race={'asian': 0.25, 'caucasian': 0.6, 'african': 0.15})),
     'mother':      dict(look='woman_middle', outfit='saree', outfit_color=(0.72, 0.18, 0.2), hair='braid01',
                         tone='wheatish', drape=False),        # the pallu band read as a lump behind the shoulder
@@ -254,6 +255,8 @@ class Set:
         kw = dict(CAST[key]); kw.update(over)
         p = person(name or key, style=style, **kw)
         p.cast_key = key
+        for sd in ('L', 'R'):                # relaxed, half-curled fingers (open, splayed hands look stiff)
+            p.grip(sd, 1, 0.35)
         self.used.add(key)
         self.info[p.name] = dict(p=p, seated=False, xy=(0, 0), face=0)
         return p
@@ -486,6 +489,11 @@ class Set:
         fw = bpy.data.objects.get('wall_front')
         if fw is not None:                 # the open 4th wall: hidden only while the camera stands outside it
             fw.visible_camera = pos.y >= 0.05
+            fw.visible_shadow = pos.y >= 0.05      # else the floor strip the camera sees in front of it lies in black shadow
+            for nm in _FRONT + ['sk_f']:
+                o = bpy.data.objects.get(nm)
+                if o is not None:
+                    o.visible_camera = pos.y >= 0.05; o.visible_shadow = pos.y >= 0.05
         key(cam, 'location', 1, tuple(pos)); key(cam, 'location', n, tuple(end))
         key(tgt, 'location', 1, tuple(tg)); key(tgt, 'location', n, tuple(tg + Vector((0, 0, 0.02))))
         return cam, tgt
@@ -498,8 +506,8 @@ def _shell(W, D, H, wall, floor, time, seed, back_win=None, right_win=None, door
     """Four walls (x -W/2..W/2, y 0..D), floor, ceiling, skirting, switchboards, a door in the left wall at y=door_left,
     windows with grills: back_win/right_win = (centre, width) along that wall."""
     t = 0.12
-    _b('floor', (0, (D - 2.0) / 2, -0.05), (W + 2 * t, D + 2.0 + 2 * t, 0.1), floor, bevel=0)
-    _b('ceiling', (0, (D - 2.0) / 2, H + 0.05), (W + 2 * t, D + 2.0 + 2 * t, 0.1), _paint('ceiling', ceiling_col, 0.9), bevel=0)
+    _b('floor', (0, (D - 4.0) / 2, -0.05), (W + 2 * t, D + 4.0 + 2 * t, 0.1), floor, bevel=0)
+    _b('ceiling', (0, (D - 4.0) / 2, H + 0.05), (W + 2 * t, D + 4.0 + 2 * t, 0.1), _paint('ceiling', ceiling_col, 0.9), bevel=0)
 
     def wall_y(name, y, win):           # wall along X at y
         if not win:
@@ -519,7 +527,7 @@ def _shell(W, D, H, wall, floor, time, seed, back_win=None, right_win=None, door
         if door is not None:
             cuts.append((door - 0.45, door + 0.45, 0.0, 2.1, 'door'))
         cuts.sort()
-        y = -2.0 - t
+        y = -4.0 - t
         for a, b, z0, z1, kind in cuts:
             _b(f'{name}_s{len(segs)}', (x, (y + a) / 2, H / 2), (t, a - y, H), wall, bevel=0); segs.append(1)
             if z0 > 0:
@@ -537,9 +545,12 @@ def _shell(W, D, H, wall, floor, time, seed, back_win=None, right_win=None, door
     fw = bpy.data.objects['wall_front']; fw.visible_camera = False      # the open 'fourth wall' the camera looks through
     wall_x('wall_left', -W / 2 - t / 2, None, door_left)
     wall_x('wall_right', W / 2 + t / 2, right_win)
+    before = set(bpy.data.objects)
     _picture('front_pic', (0.4, 0.0, 1.5), 0.7, 0.5, 'fy', seed + 3)   # seen when the camera looks back at the front wall
     _b('front_shelf', (-0.6, 0.12, 1.75), (0.8, 0.24, 0.03), _m('shelfwood', 'wood_table_worn', 1.0))
     prop('book_encyclopedia_set_01', (-0.6, 0.12, 1.765), 180, height=0.2)
+    _FRONT[:] = [o.name for o in bpy.data.objects if o not in before]   # hidden with the 4th wall (seen from behind
+                                                                        # they read as black boxes in mid-air)
     sk = _m('skirting', 'dark_wood', 1.0, skirting)
     for nm, loc, size in (('sk_b', (0, D - 0.008, 0.05), (W, 0.016, 0.1)), ('sk_f', (0, 0.008, 0.05), (W, 0.016, 0.1)),
                           ('sk_r', (W / 2 - 0.008, D / 2, 0.05), (0.016, D, 0.1))):

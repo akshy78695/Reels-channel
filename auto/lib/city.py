@@ -691,7 +691,7 @@ def shop_stock(name, shop, x, y, bay_w, shelf_m, rnd, add):
         while px < x + w / 2 - 0.1:
             if kind == 'kirana':
                 c = rnd.random()
-                real = INDEX['models'] and c < 0.55
+                real = INDEX['models'] and c < 0.7
                 if real:                         # real cans, jars, boxes and baskets between the packets
                     mdl, h, step = rnd.choice([('russian_food_cans_01', 0.11, 0.2), ('ceramic_vase_04', 0.2, 0.16),
                                                ('jug_01', 0.17, 0.2), ('cardboard_box_01', 0.2, 0.2),
@@ -706,9 +706,15 @@ def shop_stock(name, shop, x, y, bay_w, shelf_m, rnd, add):
                 elif c < 0.4 and r == 0:
                     o = box(f'{name}_sack{i}', (px + 0.15, y, z + 0.2), (0.3, 0.28, 0.38), fabric('sack', (0.8, 0.72, 0.55)),
                             bevel=0.08, outline=0); o.modifiers['bv'].segments = 4; step = 0.34
-                else:
-                    h = rnd.uniform(0.12, 0.3); o = box(f'{name}_p{r}_{i}', (px + 0.05, y, z + h / 2 + 0.015), (0.09, 0.16, h),
-                                                        rnd.choice(pk), bevel=0.004, outline=0); step = 0.11
+                else:                            # a facing row of one product, as shops line them up
+                    h = rnd.uniform(0.16, 0.26); m = rnd.choice(pk); cnt = rnd.randint(3, 5)
+                    for q in range(cnt):
+                        pq = box(f'{name}_p{r}_{i}_{q}', (px + 0.04 + q * 0.075, y + rnd.uniform(-0.01, 0.01), z + h / 2 + 0.015),
+                                 (0.065, 0.12, h), m, bevel=0.006, outline=0)
+                        pq.rotation_euler = (0, rnd.uniform(-0.03, 0.03), rnd.uniform(-0.06, 0.06))
+                        if q < cnt - 1:
+                            add(pq)
+                    o = pq; step = 0.075 * cnt + 0.05
             elif kind == 'tailor':
                 col = rnd.choice(CLOTH)
                 o = cyl(f'{name}_bolt{r}_{i}', (px + 0.08, y, z + 0.09), 0.075, 0.3, fabric(f'{CLOTH.index(col)}', col),

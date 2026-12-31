@@ -19,7 +19,7 @@ import geocheck as G
 B = 'mixamorig:'
 STEP = int(os.environ.get('ARMGUARD_STEP', '2'))   # frames between looks (the writer's quick checks use 3)
 SPREAD = 6        # frames the correction eases in and out over
-MAX_DEG = 24.0
+MAX_DEG = 16.0
 
 
 def _clip(co, top, sd):
@@ -154,7 +154,7 @@ def guard(f0, f1, log=print):
             break
         for (name, sd), fr in bad.items():
             rig = bpy.data.objects[name]
-            add = {f: min(MAX_DEG - total.get((name, sd, f), 0), 7.0 + 0.15 * k) for f, (k, _c) in fr.items()}
+            add = {f: min(MAX_DEG - total.get((name, sd, f), 0), 5.0 + 0.12 * k) for f, (k, _c) in fr.items()}
             add = {f: a for f, a in add.items() if a > 0.5}
             if not add:
                 continue
