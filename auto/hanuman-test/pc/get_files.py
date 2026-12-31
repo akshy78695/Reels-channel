@@ -14,6 +14,7 @@ print('Total to download: %.1f GB into %s' % (sum(f[3] for f in FILES), M)); os.
 if '--list' in sys.argv: [print('%6.2f GB  %s / %s' % (g, r, f)) for r, f, d, g in FILES]; sys.exit()
 if free < 40: sys.exit('Stopping: less than 40 GB free.')
 from huggingface_hub import hf_hub_download
+if os.name == 'nt': import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)   # keeps the PC awake only while this runs
 bad = 0
 for r, f, d, g in FILES:
     dst = os.path.join(M, d, os.path.basename(f)); os.makedirs(os.path.dirname(dst), exist_ok=True)
