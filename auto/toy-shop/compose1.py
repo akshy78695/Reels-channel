@@ -41,7 +41,7 @@ def frame(f):
     a=np.asarray(I).astype(np.float32); s=I.resize((W//4,H//4),Image.BILINEAR); b=np.asarray(s).astype(np.float32); m=np.clip((b.max(2)-215)/40,0,1)[...,None]; g=Image.fromarray((b*m).astype('uint8')); g=np.asarray(g.filter(ImageFilter.GaussianBlur(7)).resize((W,H),Image.BILINEAR)).astype(np.float32)*.30+np.asarray(g.filter(ImageFilter.GaussianBlur(26)).resize((W,H),Image.BILINEAR)).astype(np.float32)*.38
     a=255-(255-a)*(1-np.clip(g*np.array([1.,.76,.48]),0,255)/255); l=a@np.array([.3,.59,.11]); a=l[...,None]+(a-l[...,None])*1.10; n_=act1.where((f-1)/24)[0]; k_=NG.get(n_,0.)
     if k_: l=a@np.array([.3,.59,.11]); a=l[...,None]+(a-l[...,None])*(1+.32*k_); a=a*(1+k_*np.array([.075,.02,-.05]))
-    a=(a-128)*1.04+131; a*=vig; rng=np.random.default_rng(f); a+=rng.normal(size=(H,W,1))*1.3; I=Image.fromarray(np.clip(a,0,255).astype('uint8')); 
+    a=(a-128)*1.04+131; a*=vig; rng=np.random.default_rng(f); a+=rng.normal(size=(H,W,1))*.9; I=Image.fromarray(np.clip(a,0,255).astype('uint8')); 
     if n_ not in('ton1','not1','what'): I.paste(B,((W-B.width)//2,150),B)
     c=cap((f-1)/24)
     if c is not None: I.paste(c,(0,0),c)

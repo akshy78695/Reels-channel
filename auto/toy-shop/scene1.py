@@ -1,9 +1,9 @@
 """Part 1: puts the acting in front of the camera. usage: scene1.py WIDTH SAMPLES OUTDIR frames...   (24 fps)"""
-import sys,os,time; sys.path.insert(0,'/home/user/ts'); import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
+import sys,os,time; sys.path.insert(0,'/home/user/run1'); import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
 from toy import *; import bear as BR,nana as NN,light,shop; from sarge import Sarge; from chomp import Chomp; from small import Small; import props,act1,act; from scene import pusher
 O='/home/user/out/'; FPS=24
 def tag_images():
-    BR.tag_img(O+'tag_back.png',[],None); BR.tag_img(O+'tag_front.png',['NOT','FOR','SALE'],None); BR.tag_img(O+'tag_nana.png',['SHE','GREW','UP'],'$4'); BR.tag_img(O+'tag_sarge.png',['TOO','LOUD'],'$6'); BR.tag_img(O+'tag_chomp.png',['DOG','ATE','LEG'],'$2'); props.reflection(O+'refl.png')
+    BR.tag_img(O+'tag_back.png',[],None); BR.tag_img(O+'tag_front.png',['NOT','FOR','SALE'],None); __import__('nfix').front(O+'tag_front.png'); BR.tag_img(O+'tag_nana.png',['SHE','GREW','UP'],'$4'); BR.tag_img(O+'tag_sarge.png',['TOO','LOUD'],'$6'); BR.tag_img(O+'tag_chomp.png',['DOG','ATE','LEG'],'$2'); props.reflection(O+'refl.png')
 class Group:
     """everything made while it is open; shown or hidden together"""
     def __init__(s): s.k0=set(bpy.data.objects)
@@ -80,6 +80,7 @@ hs=np.array
 if __name__=='__main__':
     W,spp,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; t0=time.time(); S=Show(float(os.environ.get('FD','1'))); light.setup(W,W*16//9,spp); print('built',round(time.time()-t0,1),flush=True); os.makedirs(out,exist_ok=True); fr=[int(x) for x in sys.argv[4:]] or list(range(1,act1.NF+1))
     if os.environ.get('PERSIST','1')=='0': C.scene.render.use_persistent_data=False
+    if os.environ.get('DN'): import dn; dn.setup(float(os.environ['DN']))
     bd=os.environ.get('BORDER')
     if bd:
         r=C.scene.render; r.use_border=True; r.use_crop_to_border=True; r.border_min_x,r.border_min_y,r.border_max_x,r.border_max_y=map(float,bd.split(','))
