@@ -80,7 +80,10 @@ hs=np.array
 if __name__=='__main__':
     W,spp,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; t0=time.time(); S=Show(float(os.environ.get('FD','1'))); light.setup(W,W*16//9,spp); print('built',round(time.time()-t0,1),flush=True); os.makedirs(out,exist_ok=True); fr=[int(x) for x in sys.argv[4:]] or list(range(1,act1.NF+1))
     if os.environ.get('PERSIST','1')=='0': C.scene.render.use_persistent_data=False
+    bd=os.environ.get('BORDER')
+    if bd:
+        r=C.scene.render; r.use_border=True; r.use_crop_to_border=True; r.border_min_x,r.border_min_y,r.border_max_x,r.border_max_y=map(float,bd.split(','))
     for f in fr:
         p=f'{out}/{f:04d}.png'
         if os.path.exists(p) and not os.environ.get('FORCE'): continue
-        t0=time.time(); A=S.frame(f); a=time.time()-t0; C.scene.render.filepath=p; bpy.ops.render.render(write_still=True); print('done',f,A['shot'],round(a,1),round(time.time()-t0,1),flush=True)
+        t0=time.time(); A=S.frame(f); a=time.time()-t0; C.scene.cycles.seed=f; C.scene.render.filepath=p; bpy.ops.render.render(write_still=True); print('done',f,A['shot'],round(a,1),round(time.time()-t0,1),flush=True)

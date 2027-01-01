@@ -55,7 +55,7 @@ def bear(A,t,root=((-1.,-.10,0.),10),head=hs((0,0,0)),lean=hs((2,0,0)),up=0.,hl=
     def bhand(b,n):
         q=lambda s:(tb(b)@hs([s*.36,.02,-.46,1]))[:3]; w=lambda p:(ch(b)@np.append(p,1))[:3]; return {'L':q(1) if hl is None else hl(t,b,q(1),w),'R':q(-1) if hr is None else hr(t,b,q(-1),w)}
     A['bhand']=bhand; A['pole']=pole; bb=blink(t,bl); wl=V(wide,t); sd=V(sad,t); A['bprm']=dict(open=ob,wide=float(lb[1]),smile=V(smile,t)*(1-.4*ob),puff=V(puff,t),lids=[(wl*(1-bb)-13.5*bb,V(lo,t)*(1-bb)-12*bb,sd),(wl*(1-bb)-13.5*bb,V(lo,t)*(1-bb)-12*bb,-sd)],brows=[(V(brow,t),sd*1.3)]*2); A['blook']=pick(t,lk); A['bjit']=sac(g,3,jit); return Rt
-def nana(A,t,root=((1.40,.66,0.),-24),head=hs((10,-6,-6)),lean=hs((3,0,0)),trunk=None,bl=(),wide=38.,lo=-32.,sad=14.,brow=.06,smile=.2,lk=((0,(-1.,-.8,2.2)),),ears=0.,talk=1.,lift=0.,flap=1.,still=False,hands=None,jit=.7):
+def nana(A,t,root=((1.40,.66,0.),-24),head=hs((10,-6,-6)),lean=hs((3,0,0)),trunk=None,bl=(),wide=38.,lo=-32.,sad=14.,brow=.06,smile=.2,lk=((0,(-1.,-.8,2.2)),),ears=0.,talk=1.,lift=0.,flap=1.,still=False,hands=None,jit=.7,lv=((.06,.03,.10),(.42,.10,.30))):
     g=NOW[0]; br=0 if still else math.sin(g*2*math.pi/3.7+1); l_=lip('n')*talk; on=float(l_[0])**.8*.95; H=V(head,t); lag=hs(H)-hs(V(head,max(0,t-.14))); lx,ly,lz=V(lean,t); rp,rz=root; Rt=T4(rot('z',rz),rp); fl=(0 if still else 4*math.sin(g*1.7))*flap+V(ears,t); dr=8.
     A['nana']={'root':Rt,'hips':(E(0,ly*.3,0),None),'chest':(E(lx,ly,lz)@np.diag([1+.010*br,1+.014*br,1.]),hs([0,0,.012*br])),'head':(E(H[0]+on*2,H[2],H[1]),None),'earL':(E(0,dr-lag[2]*.8,-14-fl-lag[1]*1.3),None),'earR':(E(0,-dr-lag[2]*.8,14+fl-lag[1]*1.3),None),'eartipL':(E(0,dr*.6-lag[2]*.6,-6-fl*1.2-lag[1]*1.2),None),'eartipR':(E(0,-dr*.6-lag[2]*.6,6+fl*1.2-lag[1]*1.2),None)}
     hd=hands or ((1.16,-1.12,1.0),(-1.02,-1.02,.98)); A['nhand']={'L':R(Rt,hd[0]),'R':R(Rt,hd[1])}
@@ -63,7 +63,7 @@ def nana(A,t,root=((1.40,.66,0.),-24),head=hs((10,-6,-6)),lean=hs((3,0,0)),trunk
         Hm=n.M['head']; a=[R(Hm,p) for p in NN.TR[:3]]; Rz=Rt[:3,:3]
         if trunk is None: c=[a[2]+Rz@(OLD.CURL[i]+hs([.012*math.sin(g*1.9+i*.6)*i,0,.03*math.sin(g*1.9+i*.6)*i])) for i in range(6)]
         else: c=trunk(t,a,Rz,n)
-        k=V(lift,t); a[1]=a[1]+Rz@hs((.06,.03,.10))*k; a[2]=a[2]+Rz@hs((.42,.10,.30))*k
+        k=V(lift,t); a[1]=a[1]+Rz@hs(lv[0])*k; a[2]=a[2]+Rz@hs(lv[1])*k
         return np.array(a+c)
     A['trunk']=tr; nb=blink(t,bl); w=V(wide,t); sd=V(sad,t); A['nprm']=dict(open=on,smile=V(smile,t)*(1-.3*on),lids=[(w*(1-nb)-12.5*nb,V(lo,t)*(1-nb)-11.5*nb,sd),(w*(1-nb)-12.5*nb,V(lo,t)*(1-nb)-11.5*nb,-sd)],brows=[(V(brow,t),sd*1.2)]*2); A['nlook']=pick(t,lk); A['njit']=sac(g,9,jit); A['tagn']=lambda n:n.M['chest']@T4(E(-9+(0 if still else 1.5*math.sin(g*2.1)),0,0),(0,-1.10,2.10)); return Rt
 def sarge(A,t,root=((-2.95,1.35,0.),26),head=hs((6,0,18)),wide=34.,lo=-34.,bl=(),lk=((0,(-1.,-.8,2.2)),),arms=0.,hop=0.,shake=0.,key=1.,bulb=1.,jit=0.):
@@ -134,6 +134,7 @@ def s_lean(t,d,A):
     fl=1-sm(.15,.32,t); A['mood']=mixl(DUSK,dict(DUSK,up=.8),fl); cam(A,t,d,(-1.70,-9.8,2.35),(-1.75,-8.7,2.35),(-1.80,0,1.80),(-1.80,0,1.88),(84,88),(-1.6,-.75,2.2),.30)
 def s_friday(t,d,A):
     A['who']='x'; A['box']=T4(rot('z',-34)@np.diag([1.55]*3),(12.1,11.3,-9.)); A['mood']=dict(DUSK,fk=1.,dk=1.,sbulb=.6); u=t/d; cam(A,t,d,(9.9,-3.0,1.2),(10.3,-.6,-1.4),(12.9,11.3,-5.4),(12.4,11.3,-7.3),(46,60),(12.0,10.0,-7.6),.35,ease=True)
+_BL=__import__('os').environ.get('BL','0')=='1'
 def s_bed(t,d,A):
     A['who']='bns'; w=ln('bed'); e0=ln('bed',0,True); g=NOW[0]
     bear(A,t,head=K((0,(4,14,4)),(.8,(6,22,5)),(1.7,(-6,26,7)),(d,(8,16,8))),lean=K((0,(1,3,2)),(1.,(1,6,3)),(d,(4,5,3))),up=.03,wide=K((0,56.),(1.,50.),(1.8,58.),(d,38.)),sad=K((0,14.),(d,24.)),brow=.07,smile=-.8,bl=(.7,2.3),lk=[(0,(-.9,-1.3,.9)),(.95,EYEN),(d-.75,(-1.,-1.4,.6))],earsq=.6)
@@ -141,7 +142,7 @@ def s_bed(t,d,A):
     P0=hs([(.92,-.42,3.00),(.74,-.70,2.52),(.56,-.98,2.04),(.28,-1.18,1.60),(-.16,-1.28,1.22),(-.70,-1.22,.98)])
     def trunk(t,a,Rz,n):
         w_=hs((.03*math.sin(t*3.2),0,.04*math.sin(t*2.6))); st=hs((-.05,-.02,-.10))*bump(t,.55,.15,.2)+hs((.04,0,-.06))*bump(t,1.1,.15,.2); L=sm(d-.75,d-.1,t)*hs((.35,-.10,.55)); return [P0[i]+j(i)*(i/5)**1.2+(w_+st+L)*(i/5) for i in range(6)]
-    nana(A,t,root=((1.74,.72,0.),-18),head=K((0,(16,-14,-8)),(w+.3,(14,-10,-6)),(w+.9,(6,16,-2)),(e0,(9,22,0)),(d,(15,10,-3))),trunk=trunk,lift=.08,wide=K((0,30.),(w+.4,40.),(d,24.)),sad=18.,brow=K((0,.05),(w+.5,.11),(d,.04)),smile=-.2,bl=(.5,1.9,d-.35),lk=[(0,(-1.,-1.3,.9)),(w+.55,(.5,-9,2.6)),(e0+.1,(-1.,-1.3,.9))])
+    nana(A,t,root=((1.74,.72,0.),-18),head=K((0,(16,-14,-8)),(w+.3,(14,-10,-6)),(w+.9,(6,16,-2)),(e0,(9,22,0)),(d,(15,10,-3))),trunk=trunk,lift=1. if _BL else .08,**(dict(lv=((.0,.0,-.10),(.12,-.05,-.22))) if _BL else {}),wide=K((0,30.),(w+.4,40.),(d,24.)),sad=18.,brow=K((0,.05),(w+.5,.11),(d,.04)),smile=-.2,bl=(.5,1.9,d-.35),lk=[(0,(-1.,-1.3,.9)),(w+.55,(.5,-9,2.6)),(e0+.1,(-1.,-1.3,.9))])
     sarge(A,t,head=K((0,(4,0,20)),(1.6,(14,0,16)),(d,(16,0,14))),wide=K((0,40.),(1.7,34.),(d-.5,-6.)),lo=K((0,-34.),(1.7,-34.),(d-.5,-6.)),key=.4,bulb=K((0,1.),(d-.7,1.),(d,.1)))
     A['mood']=mixl(DUSK,NIGHT,sm(d-1.0,d-.15,t)); cam(A,t,d,(-.30,-10.0,2.45),(-.25,-9.5,2.5),(.42,0,2.02),(.46,0,2.05),(78,80),(-.6,-.9,1.9),.26)
 WK=1.55                                             # steps a second
@@ -202,9 +203,14 @@ def s_who(t,d,A):
     bear(A,t,root=((-1.,-.10,0.),4),head=K((0,(12,2,2)),(.30,(10,6,0)),(w+.35,(-12,24,10)),(w+.8,(-16,31,13)),(e0,(-17,33,15)),(d,(-15,35,12))),lean=K((0,(5,0,0)),(w+.5,(-2,14,4)),(d,(-4,16,5))),up=.30,hr=lambda t,b,q,W:W((-.14,-.80,.02)),wide=K((0,64.),(w,56.),(d,60.)),brow=K((0,.12),(w+.4,.06),(e0,.10),(d,.10)),sad=K((0,8.),(d,24.)),smile=K((0,-.2),(d,-.8)),bl=(.18,w+.45,e0+.2),lk=[(0,(-.8,-1.4,.9)),(.22,(-.4,-1.3,1.4)),(w+.15,(.4,.1,3.35))],earsq=.6)
     nana(A,t,root=NQ,head=K((0,(16,-6,-4)),(w,(18,-14,-6)),(e0,(20,-18,-8)),(d,(22,-14,-6))),trunk=lambda t,a,Rz,n:tr_over(t,a,Rz,n,1.-.75*sm(w+.6,e0+.3,t)),wide=K((0,40.),(e0,36.),(d,28.)),sad=22.,brow=K((0,.06),(e0,.12),(d,.08)),smile=-.4,bl=(.55,w+1.2),lk=[(0,(-1.,-1.3,.9)),(w+.1,EYEB+hs((.1,0,.1))),(d-.45,(-.6,-2.,.6))])
     sarge(A,t,head=hs((16,0,14)),wide=-6.,lo=-6.,key=0,bulb=.10); A['mirror']=lambda b:mir(b,MP,-26); A['wet']=.6; A['mood']=dict(NIGHT,mb=.7,catch=1.3,fill=.2); cam(A,t,d,(-.95,-10.2,1.75),(-.85,-9.6,1.75),(-.22,0,2.12),(-.18,0,2.15),(80,82),[(0,hs((-1.,-.9,2.0))),(w+.8,hs((-1.,-.9,2.0))),(d,hs((-.5,-.8,2.5)))],.40)
+import os as _o
+_v=_o.environ.get('LV','1')
+LVD={'1':((.08,.0,-.02),(.50,.10,-.02)),'2':((.10,.05,-.10),(.44,.25,-.16)),'3':((.04,.0,.02),(.46,.02,.10))}[_v]
+def tr_low(t,a,Rz,n):
+    g=NOW[0]; B=hs([(1.02,-.40,2.66),(1.24,-.48,2.36),(1.34,-.54,2.04),(1.30,-.60,1.72),(1.14,-.66,1.44),(.92,-.72,1.26)]); return [B[i]+hs((.012*math.sin(g*1.9+i),0,.012*math.sin(g*2.3+i)))*i*.4 for i in range(6)]
 def s_idid(t,d,A):
     A['who']='bn'; w,e0=ln('idid'),ln('idid',0,True)
-    nana(A,t,root=NQ,head=K((0,(12,-14,-6)),(.55,(11,-8,-5)),(w-.15,(1,-12,-7)),(w+.3,(3,-14,-8)),(e0+.3,(9,-2,-3)),(d,(14,4,-2))),trunk=lambda t,a,Rz,n:tr_over(t,a,Rz,n,.0),lift=K((0,.1),(w-.55,.15),(w-.05,1.),(e0+.2,.95),(d,.45)),wide=K((0,30.),(.6,22.),(w-.1,38.),(e0,30.),(d,14.)),lo=K((0,-30.),(d,-24.)),sad=K((0,22.),(w,26.),(d,28.)),brow=K((0,.08),(w,.13),(d,.09)),smile=K((0,-.3),(.5,-.6),(w,-.2),(d,-.8)),bl=(.35,e0+.45),lk=[(0,(-.6,-2.,.6)),(w-.30,EYEB+hs((.1,0,.1))),(e0+.35,(.8,-3.,.2))],hands=None)
+    nana(A,t,root=NQ,head=K((0,(12,-14,-6)),(.55,(11,-8,-5)),(w-.15,(1,-12,-7)),(w+.3,(3,-14,-8)),(e0+.3,(9,-2,-3)),(d,(14,4,-2))),trunk=lambda t,a,Rz,n:tr_low(t,a,Rz,n),lv=LVD,lift=K((0,.1),(w-.55,.15),(w-.05,1.),(e0+.2,.95),(d,.45)),wide=K((0,30.),(.6,22.),(w-.1,38.),(e0,30.),(d,14.)),lo=K((0,-30.),(d,-24.)),sad=K((0,22.),(w,26.),(d,28.)),brow=K((0,.08),(w,.13),(d,.09)),smile=K((0,-.3),(.5,-.6),(w,-.2),(d,-.8)),bl=(.35,e0+.45),lk=[(0,(-.6,-2.,.6)),(w-.30,EYEB+hs((.1,0,.1))),(e0+.35,(.8,-3.,.2))],hands=None)
     bear(A,t,root=((-1.,-.10,0.),4),head=K((0,(-15,35,12)),(d,(-10,30,8))),lean=hs((-2,6,3)),up=.30,wide=60.,sad=26.,brow=.1,smile=-1.,lk=[(0,(-.2,.5,3.35))]); A['mirror']=lambda b:mir(b,MP,-26); A['wet']=1.; A['tear']=sm(e0-.05,d+.25,t); A['mood']=dict(NIGHT,mb=.6,catch=1.5,fill=.25); cam(A,t,d,(-1.1,-8.6,1.75),(-.95,-7.8,1.70),(.46,.3,2.98),(.50,.3,3.04),(96,104),(.35,-.15,3.2),.30)
 BXP=(1.42,-.02,0.); NS=((-.45,1.75,0.),0)
 def stiff_b(A,t,go=True,lk=((0,(-1.,-10,2.2)),),**k): bear(A,t,root=((-1.05,-.10,0.),0),**{**dict(head=hs((-3,0,0)),lean=hs((0,0,0)),wide=60.,lo=-44.,sad=0.,brow=.03,smile=.75,lk=lk,jit=0.,still=True,talk=0.,hl=lambda t,b,q,W:W((.72,-.62,.62)),hr=lambda t,b,q,W:W((-.72,-.62,.62)),up=0.,tagsw=0.),**k})

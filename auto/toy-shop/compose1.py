@@ -37,10 +37,11 @@ def frame(f):
     p=f'{src}/{f:04d}.png'
     if os.environ.get('SMALL') and not os.path.exists(p): I=last[0]
     else: I=last[0]=Image.open(p).convert('RGB').resize((W,H),Image.LANCZOS)
+    if os.environ.get('SH','1')=='1': I=I.filter(ImageFilter.UnsharpMask(radius=1.0,percent=45,threshold=1))
     a=np.asarray(I).astype(np.float32); s=I.resize((W//4,H//4),Image.BILINEAR); b=np.asarray(s).astype(np.float32); m=np.clip((b.max(2)-215)/40,0,1)[...,None]; g=Image.fromarray((b*m).astype('uint8')); g=np.asarray(g.filter(ImageFilter.GaussianBlur(7)).resize((W,H),Image.BILINEAR)).astype(np.float32)*.30+np.asarray(g.filter(ImageFilter.GaussianBlur(26)).resize((W,H),Image.BILINEAR)).astype(np.float32)*.38
     a=255-(255-a)*(1-np.clip(g*np.array([1.,.76,.48]),0,255)/255); l=a@np.array([.3,.59,.11]); a=l[...,None]+(a-l[...,None])*1.10; n_=act1.where((f-1)/24)[0]; k_=NG.get(n_,0.)
     if k_: l=a@np.array([.3,.59,.11]); a=l[...,None]+(a-l[...,None])*(1+.32*k_); a=a*(1+k_*np.array([.075,.02,-.05]))
-    a=(a-128)*1.04+131; a*=vig; rng=np.random.default_rng(f); a+=rng.normal(size=(H//2,W//2,1)).repeat(2,0).repeat(2,1)*1.4; I=Image.fromarray(np.clip(a,0,255).astype('uint8')); 
+    a=(a-128)*1.04+131; a*=vig; rng=np.random.default_rng(f); a+=rng.normal(size=(H,W,1))*1.3; I=Image.fromarray(np.clip(a,0,255).astype('uint8')); 
     if n_ not in('ton1','not1','what'): I.paste(B,((W-B.width)//2,150),B)
     c=cap((f-1)/24)
     if c is not None: I.paste(c,(0,0),c)
@@ -49,7 +50,7 @@ if only: [frame(f).save(f'{out}_{f:04d}.png') for f in only]; sys.exit()
 from multiprocessing import Pool
 def one(f): return frame(f).tobytes()
 if __name__=='__main__':
-    sz=['-vf','scale=360:-2'] if os.environ.get('SMALL') else []; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-i','/home/user/out/mix1.wav',*sz,'-c:v','libx264','-crf',os.environ.get('CRF','17'),'-preset','medium' if not sz else 'veryfast','-pix_fmt','yuv420p','-r','24','-af','loudnorm=I=-14:TP=-1.2:LRA=11','-ar','48000','-c:a','aac','-b:a','256k','-movflags','+faststart','-t',f'{(NF+TAIL)/24:.4f}',out],stdin=subprocess.PIPE)
+    sz=['-vf','scale=360:-2'] if os.environ.get('SMALL') else []; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-i',os.environ.get('MIX','/home/user/out/mix2.wav'),*sz,'-c:v','libx264','-crf',os.environ.get('CRF','17'),'-preset','medium' if not sz else 'veryfast','-pix_fmt','yuv420p','-r','24','-af','loudnorm=I=-14:TP=-1.2:LRA=11','-ar','48000','-c:a','aac','-b:a','256k','-movflags','+faststart','-t',f'{(NF+TAIL)/24:.4f}',out],stdin=subprocess.PIPE)
     with Pool(4) as P:
         for b in P.imap(one,range(1,NF+TAIL+1),chunksize=6): p.stdin.write(b)
     p.stdin.close(); p.wait(); print('ok')
