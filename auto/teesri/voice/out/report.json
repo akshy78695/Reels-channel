@@ -1,0 +1,14 @@
+{
+ "naina2": {
+  "voice": "Kore",
+  "model": "gemini-3.8-flash-tts",
+  "check": "00:00 - 00:01 गाँव का एक ही नियम है,\n00:01 - 00:05 रात को कोई नाम ले, तो तीसरी आवाज़ से पहले मत बोलना।\n00:06 - 00:09 वो सिर्फ़ दो बार बुला सकती है।\n00:09 - 00:16 पर माँ का हाथ अब भी मेरे मुँह पर है, और उनकी चूड़ियाँ बज क्यों नहीं रहीं?\n00:16 - 00:19 वो दो बार ले चुकी है।\n00:20 - 00:23 आज रात कोई तुम्हारा नाम ले, तो गिनना।\n\nPRONUNCIATION: None\nNATURAL: 7/10. The acting is emotive and captures the spooky, suspenseful tone well, though the whispered delivery and forced gasps sound slightly theatrical and rehearsed rather than completely spontaneous.\nEXTRA: None",
+  "check_model": "gemini-flash-latest"
+ },
+ "maa_in2": {
+  "voice": "Vindemiatrix",
+  "model": "gemini-3.8-flash-tts",
+  "check": "00:00 - 00:02 नैना, चुप।\n00:02 - 00:03 वो मैं नहीं हूँ।\n00:04 - 00:05 देखा?\n00:05 - 00:07 बस दो बार।\n00:07 - 00:09 अब सो जा नैना।\n\nPRONUNCIATION: None\nNATURAL: 10/10. The whispered delivery, breath control, and pacing sound completely natural and convincing for an authentic dramatic scene.\nEXTRA: None",
+  "check_model": "gemini-flash-latest"
+ }
+}
