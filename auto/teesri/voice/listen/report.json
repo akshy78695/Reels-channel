@@ -1,16 +1,10 @@
 {
- "place_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
- "place_gemini-pro-latest": "HTTP Error 429: Too Many Requests",
- "place": "I can't hear any human voice.  Other sounds include air conditioning.",
- "place_model": "gemini-flash-lite-latest",
- "fx": "Yes, the recording contains a human voice speaking words.\n\n### Spoken Words\n* **00:00 – 00:02:** *\"100 bagel, take 4.\"*\n\n---\n\n### Other Sounds Heard by Second\n* **00:02 – 00:03:** Sharp wooden snap/clack sound of a film production slate (clapperboard).\n* **00:03 – 00:05:** Room tone and ambient background noise / silence.",
- "fx_model": "gemini-flash-latest",
- "music_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
- "music_gemini-pro-latest": "HTTP Error 429: Too Many Requests",
- "music": "I can't hear any human voice.",
- "music_model": "gemini-flash-lite-latest",
- "creak_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
- "creak_gemini-pro-latest": "HTTP Error 429: Too Many Requests",
- "creak": "00:00 - 00:00: \"Number eight\"\n00:01 - 00:01: \"Cut\"\n00:01 - 00:03: \"100\"\n00:01 - 00:03: \"Bagel\"\n00:02 - 00:03: \"Take\"\n00:02 - 00:03: \"Four\"\n00:04 - 00:04: \"Action\"\n",
- "creak_model": "gemini-flash-lite-latest"
+ "words_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
+ "words_gemini-pro-latest": "HTTP Error 429: Too Many Requests",
+ "words": "[ 0m0s421ms - 0m1s711ms ] clear\n[ 0m1s711ms - 0m2s41ms ] माँ, तुम्हारे घर.\n[ 0m2s41ms - 0m2s601ms ] Naina?\n[ 0m2s601ms - 0m5s601ms ] और माँ ये बाहर से बुला रही है.\n[ 0m5s601ms - 0m11s681ms ] वो गांव का एक ही नियम है रात को कोई नाम ले, तो तीसरी आवाज़ से पहले मत बोलना.\n[ 0m11s681ms - 0m14s641ms ] वो सिर्फ दो बार बुला सकती है.\n[ 0m15s11ms - 0m18s211ms ] Naina, चुप. वो मैं नहीं हूँ.\n[ 0m18s831ms - 0m20s591ms ] Naina, दरवाजा खोल.\n[ 0m21s311ms - 0m25s781ms ] देखा, बस दो बार. अब सो जा Naina.\n[ 0m26s691ms - 0m29s661ms ] पर माँ का हाथ अब भी मेरे मुंह पर है.\n[ 0m29s901ms - 0m32s411ms ] पर उनकी चूडियाँ बज क्यों नहीं रही?\n[ 0m34s141ms - 0m36s271ms ] Naina, अंदर तेरे साथ कौन है?\n[ 0m36s791ms - 0m41s91ms ] तीसरी आवाज़?\n[ 0m41s861ms - 0m47s531ms ] माँ एक बार मेरा नाम लो ना.\n[ 0m46s171ms - 0m47s531ms ] clear\n[ 0m51s341ms - 0m52s381ms ] बस, बस मैं हूँ.\n[ 0m54s761ms - 0m57s71ms ] माँ, वो मैं नहीं हूँ.\n[ 0m57s981 - 1m1s31ms ] आज रात कोई तुम्हारा नाम ले,\n[ 1m1s31ms - 1m4s491ms ] तो गिनना.",
+ "words_model": "gemini-flash-lite-latest",
+ "mixer_gemini-flash-latest": "HTTP Error 429: Too Many Requests",
+ "mixer_gemini-pro-latest": "HTTP Error 429: Too Many Requests",
+ "mixer": "0:00 - 0:02 The \"mother\" voice sounds too close/clear for outside a closed door.\n0:03 - 0:05 Another \"mother\" voice whispers, also very close (unrealistic).\n0:06 - 0:07 Music/drone covers the voice.\n0:11 - 0:13 Voice sounds strained/artificial.\n0:24 - 0:26 Music jumps in volume.\n0:26 - 0:29 Hand sound effect feels a bit exaggerated/unrealistic.\n0:30 - 0:32 Bang/knock sound effect is loud and distorted.\n0:36 - 0:38 Voice sounds compressed/processed.\n0:41 - 0:43 Music builds, covering the voice.\n0:46 - 0:48 Door slam/bang feels loud and unnatural.\n0:50 - 0:53 Breathing sounds exaggerated.\n0:55 - 0:57 Voice sounds processed.\n1:01 - 1:04 Final knock/hit sounds very artificial and harsh.\n\nFive most useful changes:\n1. Make the outside \"mother\" voice sound muffled and distant (behind a door).\n2. Adjust the whispering voice to sound more ambient/spatial, not directly in the ear.\n3. Smooth out music and drone volume jumps to avoid masking dialogue.\n4. Soften and make the door knocks/bangs sound less harsh and distorted.\n5. Make breathing and hand sounds more subtle and realistic.",
+ "mixer_model": "gemini-flash-lite-latest"
 }
