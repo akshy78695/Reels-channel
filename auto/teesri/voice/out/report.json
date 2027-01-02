@@ -1,0 +1,30 @@
+{
+ "naina": {
+  "voice": "Kore",
+  "model": "gemini-3.8-flash-tts",
+  "check_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
+  "check": "[ 0m0s110ms - 0m3s240ms ] मां ने मेरा मुंह दबा रखा है।\n[ 0m3s240ms - 0m6s100ms ] और मां ही बाहर से बुला रही है।\n[ 0m7s330ms - 0m8s990ms ] गांव का यह कैसा नियम है?\n[ 0m9s400ms - 0m13s830ms ] रात को कोई नाम ले, तो तीसरी आवाज से पहले मत बोलना।\n[ 0m14s350ms - 0m16s710ms ] वह सिर्फ दो बार बुला सकती है।\n[ 0m17s450ms - 0m23s210ms ] पर मां का हाथ अभी मेरे मुंह पर है और उनकी चूड़ियां बच क्यों नहीं रही?\n[ 0m24s180ms - 0m28s490ms ] तीसरी आवाज वह दो बार ले चुकी है।\n[ 0m29s160ms - 0m32s190ms ] आज रात कोई तुम्हारा नाम ले तो किनना।\n",
+  "check_model": "gemini-flash-lite-latest"
+ },
+ "naina_live": {
+  "voice": "Kore",
+  "model": "gemini-3.8-flash-tts",
+  "check_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
+  "check": "[ 00:00 - 00:03 ] मां, एक बार मेरा नाम लो ना।\n[ 00:03 - 00:06 ] मां, वो मैं नहीं हूं।\nPRONUNCIATION: None\nNATURAL: 8, the voice acting feels authentic and emotional, capturing the distress of the character well.\nEXTRA: None",
+  "check_model": "gemini-flash-lite-latest"
+ },
+ "maa_out": {
+  "voice": "Vindemiatrix",
+  "model": "gemini-3.8-flash-tts",
+  "check_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
+  "check": "[ 0m0s110ms - 0m3s230ms ] नैना नैना दरवाजा खोल।\n[ 0m3s230ms - 0m6s440ms ] नैना अंदर तेरे साथ कौन है?\n[ 0m6s440ms - 0m8s120ms ] बस बस मैं हूं।\nPRONUNCIATION: None\nNATURAL: 8, the voice acting sounds convincing and desperate, fitting the scene well.\nEXTRA: None",
+  "check_model": "gemini-flash-lite-latest"
+ },
+ "maa_in": {
+  "voice": "Vindemiatrix",
+  "model": "gemini-3.8-flash-tts",
+  "check_gemini-flash-latest": "HTTP Error 503: Service Unavailable",
+  "check": "[ 0m0s639ms - 0m3s919ms ] नैना चुप वो मैं नहीं हूं।\n[ 0m5s147ms - 0m7s277ms ] देखा तू ही बाहर।\n[ 0m8s507ms - 0m9s967ms ] सो जा नैना।\nPRONUNCIATION: None\nNATURAL: 8, sounds natural and a bit whispery, like a lullaby.\nEXTRA: None",
+  "check_model": "gemini-flash-lite-latest"
+ }
+}
