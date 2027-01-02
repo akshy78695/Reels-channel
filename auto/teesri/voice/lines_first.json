@@ -1,0 +1,15 @@
+{
+ "naina": {"voice": "Kore", "style": "a frightened young Indian woman telling it in a low, close, breathy near-whisper at night, real fear under control, natural uneven pauses, like talking to a friend and never like an announcer",
+  "lines": ["माँ ने मेरा मुँह दबा रखा है... और माँ ही, बाहर से बुला रही है।",
+   "गाँव का एक ही नियम है। रात को कोई नाम ले... तो तीसरी आवाज़ से पहले मत बोलना। वो... सिर्फ़ दो बार बुला सकती है।",
+   "पर माँ का हाथ... अब भी मेरे मुँह पर है। और उनकी चूड़ियाँ... बज क्यों नहीं रहीं?",
+   "तीसरी... आवाज़।",
+   "वो दो बार... ले चुकी है।",
+   "आज रात कोई तुम्हारा नाम ले... तो गिनना।"]},
+ "naina_live": {"voice": "Kore", "style": "a terrified young woman speaking very softly to her mother beside her, voice trembling, close to tears",
+  "lines": ["माँ... एक बार, मेरा नाम लो ना।", "माँ... वो मैं नहीं हूँ।"]},
+ "maa_out": {"voice": "Vindemiatrix", "style": "a worried Indian mother of fifty calling her daughter through a closed door at night, loud enough to carry, warm and then urgent",
+  "lines": ["नैना?", "नैना... दरवाज़ा खोल।", "नैना! अंदर, तेरे साथ कौन है?", "बस... बस, मैं हूँ।"]},
+ "maa_in": {"voice": "Vindemiatrix", "style": "a mother of fifty whispering right at her daughter's ear, slow, far too calm and tender, slightly wrong",
+  "lines": ["नैना, चुप। वो मैं नहीं हूँ।", "देखा? दो ही बार। सो जा, नैना।"]}
+}
