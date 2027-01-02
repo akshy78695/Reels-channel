@@ -103,7 +103,7 @@ def t3(S, f, t):
     n, m = S['na'], S['ma']; n.reset(); m.reset(); chest(n, 1.0 * math.sin(t * 7)); spin(n, 'Head', .8 * math.sin(t * 8)); flick(S, t, 14); cam_set(S['cam'], (1.02, .42, 1.06), (1.27, -1.6, .80), (0, 0, 1), 34, (1.15, -.5, .9), 3.2)
 
 
-def t4_setup(S): t1_setup(S); S['sc'].view_settings.exposure = .8; light('AREA', 'prof', 1.6, (1, .58, .30), (NP[0] - .35, NP[1] - .7, .75), (NP[0] - .15, NP[1], .87), size=.25)
+def t4_setup(S): t1_setup(S); S['ma'].rig.location += Vector((-.030, .030, .004)); bpy.context.view_layer.update(); S['sc'].view_settings.exposure = .8; light('AREA', 'prof', 1.6, (1, .58, .30), (NP[0] - .35, NP[1] - .7, .75), (NP[0] - .15, NP[1], .87), size=.25)
 def t4(S, f, t):
     n, m = S['na'], S['ma']; n.reset(); m.reset(); T = T0['t4'] + t; o = loud(T); spin(m, 'Head', 20); spin(m, 'Neck', 5); chest(n, 1.2 * math.sin(t * 7)); n.ex(eye_closure=.0 + math.exp(-((t - 1.1) / .06) ** 2), eye_opened_up=.55, eyebrows_inner_up=1.0, eyebrows_up=.3); n.gaze(-20 * sm(.5, .6, t), -3); m.ex(eye_closure=.25, mouth_open=.42 * o, mouth_retraction=.10 * o, eyebrows_inner_up=.3, mouth_compression=0); m.gaze(20, -6); cover(m, n); flick(S, t)
     h = Vector((NP[0] - .085, NP[1] - .02, .855)); cam_set(S['cam'], h + Vector((-.16, -.52, .03)), h, (0, 0, 1), 52, h + Vector((-.02, -.05, 0)), 2.4)
@@ -174,7 +174,7 @@ def swing(S, a): S['hg'].rotation_euler = (0, 0, math.radians(-a))
 def holdlamp(S, m, p, side='Right'): S['la'].location = Vector(p) - Vector((0, 0, .275)); st.reach(m, side, Vector(p) + Vector((0, -.088, .022)), Vector(p) + Vector((.15, -.45, -.25)), palm=(0, 0, -1), fingers=(-.2, 1, -.25)); close(m, side, 68, 1); bpy.context.view_layer.update()
 DP = (1.34, -2.72)
 def t13_setup(S): S['na'].hide(); hinge(S); outside(S); m = S['ma']; stand(m, *DP, -.02, 180); keep(m); S['sc'].view_settings.exposure = .55; S['ll'].data.energy = 16; light('AREA', 'out', 10, (.45, .62, 1), (1.0, -3.9, 2.3), (1.34, -2.7, 1.2), size=.8); light('AREA', 'in', 2, (.45, .6, 1), (1.0, -.6, 1.9), (1.3, -2.2, 1.0), size=.8)
-def t13(S, f, t): m = S['ma']; m.reset(); swing(S, 82 * sm(.0, .55, t) + 3 * math.sin(t * 9) * math.exp(-t * 2)); m.ex(eye_closure=0, eye_opened_up=.5, eyebrows_inner_up=1.1, eyebrows_up=.3, mouth_open=.15); m.gaze(0, 0); holdlamp(S, m, (1.56, DP[1] + .34, 1.34 + .02 * math.sin(t * 3))); flick(S, t, 16); cam_set(S['cam'], (1.30, -.98, 1.34), (1.36, -2.4, 1.26), (0, 0, 1), 34, (1.34, -2.6, 1.4), 3.5)
+def t13(S, f, t): m = S['ma']; m.reset(); swing(S, 82 * sm(.0, .55, t) + 3 * math.sin(t * 9) * math.exp(-t * 2)); m.ex(eye_closure=0, eye_opened_up=.5, eyebrows_inner_up=1.1, eyebrows_up=.3, mouth_open=.15); m.gaze(0, 0); holdlamp(S, m, (1.56, DP[1] + .14 + .20 * sm(.15, .8, t), 1.34 + .02 * math.sin(t * 3))); flick(S, t, 16); cam_set(S['cam'], (1.30, -.98, 1.34), (1.36, -2.4, 1.26), (0, 0, 1), 34, (1.34, -2.6, 1.4), 3.5)
 
 
 HP = (1.33, -2.05)

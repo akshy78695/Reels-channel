@@ -77,7 +77,7 @@ fx(R+'latch.mp3',20.35,-6,.7,a=.34,b=.9,room=.5); fx(R+'padlock.mp3',20.36,-5,.7
 fx(R+'cloth.mp3',29.9,-20,.8); fx(R+'cloth.mp3',31.0,-22,.8)          # only her sleeve: the bangles make no sound
 for t,g,r in((32.85,-4,.62),(33.15,-3,.60),(33.45,-1,.56)): fx(WH(2),t,g,r,room=.7); fx(WH(4),t+.006,g-3,r*.85,room=.6); drum(t,g-2,'hit_f',.6,.8); fx(R+'chain-jingle.mp3',t,g-17,.8,lo=300,room=.4,b=.5); fx(R+'latch.mp3',t+.01,g-10,.7,a=.34,b=.7,room=.4)
 heart(36.15,42.6,-14,-10,1.0); nose(36.3,-13,1.3); nose(38.45,-15,1.35)
-creak(43.05,2.0,3.4,-22,.42,80,1800,room=.3); creak(44.4,3.4,5.2,-15,.40,80,1800,room=.3)          # a jaw that keeps opening
+creak(43.05,2.0,3.4,-14,.42,80,1800,room=.3); creak(44.3,3.4,5.2,-8,.40,80,1800,room=.3)          # a jaw that keeps opening
 fx(R+'padlock.mp3',47.50,-3,.85,lo=120,a=.62,b=1.1,room=.5); fx(R+'latch.mp3',47.52,-5,.8,a=.34,b=.9,room=.5); fx(M+'foley/latch.mp3',47.66,-9,.7,room=.4); nose(47.15,-12,1.5)
 creak(48.15,1.95,3.6,-8,.85,150,3500,room=.6); fx(WH(4),48.78,-13,.7,hi=2500,room=.6); fx(R+'cloth.mp3',50.2,-13,.9,room=.2); fx(R+'cloth.mp3',50.75,-17,.75); nose(50.25,-14,1.2)
 nose(54.15,-12,1.5,.25,1.4); fx(R+'cloth.mp3',54.9,-22,1.1); heart(52.6,57.6,-20,-12,1.05)
@@ -97,8 +97,8 @@ VC.play(n('D3'),25.9,3.8,-21,a=1.); VC.play(n('D#3'),27.6,4.7,-24,a=1.,rel=.1); 
 VT.play(n('D3'),33.5,2.55,-17,a=.3,rel=.02,hall=.2,swell=[(0,-6),(2.5,6)]); VT.play(n('G#3'),33.6,2.45,-19,a=.4,rel=.02,hall=.2,swell=[(0,-6),(2.4,6)]); VR.play(n('D6'),34.5,1.55,-26,a=.4,rel=.02,hall=.2,swell=[(0,-6),(1.5,6)]); drum(33.46,-4,'hit_ff',.5,.9)
 CB.play(n('D2'),38.5,4.1,-15,a=1.5,rel=.2); wg('glass4_D5',40.9,2.2,-25)
 # the mouth opens: everything climbs, then stops dead on the white eyes
-CB.play(n('D2'),42.6,2.9,-10,a=.6,rel=.02,hall=.2); VT.play(n('D#3'),42.8,2.7,-17,a=.8,rel=.02,hall=.25,swell=[(0,-8),(2.7,7)])
-for k,t in(('D4',42.9),('F4',43.4),('G#4',43.9),('B4',44.3),('D#5',44.6)): VR.play(n(k),t,45.5-t,-21,a=.25,rel=.02,hall=.25,swell=[(0,-7),(45.5-t,6)])
+CB.play(n('D2'),42.6,2.9,-6,a=.6,rel=.02,hall=.2); VT.play(n('D#3'),42.8,2.7,-12,a=.8,rel=.02,hall=.25,swell=[(0,-8),(2.7,7)])
+for k,t in(('D4',42.9),('F4',43.4),('G#4',43.9),('B4',44.3),('D#5',44.6)): VR.play(n(k),t,45.5-t,-16,a=.25,rel=.02,hall=.25,swell=[(0,-7),(45.5-t,6)])
 put('music',norm(rd(cy)),44.02,-17,hall=.2,rel=.05); drum(45.5,-2,'hit_ff',.6,.85); PN.play(n('D2'),45.5,1.9,-4,a=.002,hall=.9); PN.play(n('D#2'),45.5,1.9,-7,a=.002,hall=.9); put('music',rate(norm(rd(G1)),.66)[:int(1.9*SR)],45.52,-14,hall=.4,rel=.8)
 VR.play(n('A5'),46.6,.85,-22,a=.2,rel=.02,swell=[(0,-6),(.85,7)])
 # mother: warm
@@ -131,9 +131,9 @@ t=np.arange(N)/SR; gate=np.ones(N)
 for a,b in((36.10,36.6),(45.49,45.5),(60.50,60.6)): gate*=1-np.clip((t-a)/.10,0,1)*(t<b)
 back=sum(STEM.values())+sum(wets.values())*gate[:,None]
 v=VO['near']+VO['out']; ve=np.stack([fftconvolve(VR_['door'][:,c],ir(.9,.012,150,2600,7)[:,c])[:N]*.22+fftconvolve(VR_['close'][:,c],ir(.45,.004,200,5000,8)[:,c])[:N]*.06 for c in(0,1)],1)
-sp=np.sqrt(np.clip(sosfiltfilt(butter(2,3/(SR/2),output='sos'),(v**2).mean(1)),0,None)); duck=1-.55*np.clip(sp/.05,0,1)
+sp=np.sqrt(np.clip(sosfiltfilt(butter(2,3/(SR/2),output='sos'),(v**2).mean(1)),0,None)); duck=1-.70*np.clip(sp/.05,0,1)
 def rms(x,a,b): return 20*np.log10(np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())+1e-9)
-BG=float(os.environ.get('BG',.5)); back=back*BG*duck[:,None]; full=flt(back+v+ve,28)[:int(END*SR)]; full[-int(.2*SR):]*=np.linspace(1,0,int(.2*SR))[:,None]
+BG=float(os.environ.get('BG',.68)); back=back*BG*duck[:,None]; full=flt(back+v+ve,28)[:int(END*SR)]; full[-int(.2*SR):]*=np.linspace(1,0,int(.2*SR))[:,None]
 def save(p,x): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-c:a','pcm_s24le',p],input=x.astype(np.float32).tobytes(),check=True)
 y=np.tanh(full*1.5/.95)*.95; save(OUT+'/mix.wav',y); save(OUT+'/voice.wav',(v+ve)[:int(END*SR)]*1.5); save(OUT+'/back.wav',back[:int(END*SR)]*1.5); open(OUT+'/used.txt','w').write('\n'.join(sorted(p.replace(S,'') for p in USED)))
 for a in range(0,65,3): print(a,'all',round(rms(y,a,a+3),1),'peak',round(np.abs(y[int(a*SR):int((a+3)*SR)]).max(),2))
