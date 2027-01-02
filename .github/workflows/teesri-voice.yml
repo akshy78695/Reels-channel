@@ -1,9 +1,9 @@
-name: Chappal reel voices
+name: Teesri awaaz reel voices
 # Runs only on this branch. Free-key voice request (lite voice model) plus one transcript check.
 on:
   push:
-    branches: [raat-niyam-chappal]
-    paths: ['auto/chappal/voice/lines.json', 'auto/chappal/voice/make.py']
+    branches: [raat-niyam-teesri]
+    paths: ['auto/teesri/voice/lines.json', 'auto/teesri/voice/make.py']
 permissions:
   contents: write
 jobs:
@@ -17,8 +17,8 @@ jobs:
       - run: pip install -q numpy
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python auto/chappal/voice/make.py
+        run: python auto/teesri/voice/make.py
       - if: always()
         run: |
           git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f auto/chappal/voice/out && git commit -qm "Chappal reel voices" && git pull -q --rebase && git push -q origin HEAD:raat-niyam-chappal
+          git add -f auto/teesri/voice/out && git commit -qm "Teesri awaaz reel voices" && git pull -q --rebase && git push -q origin HEAD:raat-niyam-teesri
