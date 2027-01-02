@@ -3,7 +3,7 @@ name: Teesri awaaz reel voices
 on:
   push:
     branches: [raat-niyam-teesri]
-    paths: ['auto/teesri/voice/lines.json', 'auto/teesri/voice/make.py', 'auto/teesri/voice/listen/mix.mp3']
+    paths: ['auto/teesri/voice/lines.json', 'auto/teesri/voice/make.py', 'auto/teesri/voice/listen/ask.json']
 permissions:
   contents: write
 jobs:
