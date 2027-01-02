@@ -75,16 +75,16 @@ def bangle(t,g,seed):
     for k in range(5): fx(M+f'impact/glass-{1 if k%2 else 4}.mp3',t+k*.055+r_.uniform(0,.03),g-k*1.5-r_.uniform(0,3),r_.uniform(1.15,1.6),lo=1500,hi=11000,room=.3,pan=r_.uniform(-.2,.3))
 bangle(50.28,-15,1); bangle(50.95,-17,2); bangle(51.9,-20,3); bangle(32.84,-22,4); bangle(33.44,-20,5)
 BR=rd(R+'breath-sigh.mp3')
-def nose(t,g,r=1.5,a=.25,b=1.2): put('fx',flt(rate(norm(cut(BR,a,b)),r),500,6500),t,g,a=.05,rel=.1)          # her breath through the nose, hand on her mouth
+def nose(t,g,r=1.5,a=.25,b=1.2): put('fx',flt(rate(norm(cut(BR,a,b)),r),500,6500),t,g-2,a=.05,rel=.1)          # her breath through the nose, hand on her mouth
 for t,g in((.0,-15),(.78,-19),(2.9,-17),(5.55,-20),(7.48,-22),(9.15,-22),(11.75,-21),(14.68,-19),(17.9,-20),(20.25,-17),(23.85,-21),(25.6,-19),(27.84,-20),(29.5,-21)): nose(t,g,1.45+.1*((t*7)%1))
-heart(0,2.9,-17,-13,1.15)
+heart(0,2.9,-21,-16,1.15)
 fx(SF,2.345,-20,.6,hi=900,room=.5)
 for t,g,i in((3.36,-16,1),(3.74,-14,2),(4.13,-12,4),(4.24,-15,5)): fx(M+f'footstep/dirt-{i}.mp3',t,g,.72,hi=2600,room=.5); drum(t,g-4,'hit_pp1',.5,.8)          # somebody walks up to the door
 creak(7.0,.4,1.5,-24,.8,room=.5); creak(13.45,2.0,2.9,-17,.8,room=.5); fx(M+'footstep/dirt-3.mp3',13.5,-20,.7,hi=2400,room=.4)
 fx(R+'cloth.mp3',14.72,-22,.9); fx(R+'cloth.mp3',21.0,-24,.9)
 fx(R+'latch.mp3',20.35,-6,.7,a=.34,b=.9,room=.5); fx(R+'padlock.mp3',20.36,-5,.75,lo=100,a=.62,b=1.1,room=.5); fx(WH(2),20.35,-10,.7,hi=2500,room=.6); drum(20.35,-6,'hit_mf1',.5,.9)
 fx(R+'cloth.mp3',29.9,-20,.8); fx(R+'cloth.mp3',31.0,-22,.8)          # only her sleeve: the bangles make no sound
-for t,g,r in((32.85,-4,.62),(33.15,-3,.60),(33.45,-1,.56)): fx(R+'wood-knock.mp3',t-.005,g-1,.62,room=.8,hall=.25,a=.28,b=.58) if False else fx(R+'wood-knock.mp3',t-.005,g-1,.66,room=.8,valley=.15,b=.26); fx(WH(2),t,g-3,r,room=.7); fx(WH(4),t+.006,g-3,r*.85,room=.6); drum(t,g-2,'hit_f',.6,.8); fx(R+'chain-jingle.mp3',t,g-17,.8,lo=300,room=.4,b=.5); fx(R+'latch.mp3',t+.01,g-10,.7,a=.34,b=.7,room=.4)
+for t,g,r in((32.85,-7,.62),(33.15,-6,.60),(33.45,-4,.56)): fx(R+'wood-knock.mp3',t-.005,g-1,.62,room=.8,hall=.25,a=.28,b=.58) if False else fx(R+'wood-knock.mp3',t-.005,g-1,.66,room=.8,valley=.15,b=.26); fx(WH(2),t,g-3,r,room=.7); fx(WH(4),t+.006,g-3,r*.85,room=.6); drum(t,g-2,'hit_f',.6,.8); fx(R+'chain-jingle.mp3',t,g-17,.8,lo=300,room=.4,b=.5); fx(R+'latch.mp3',t+.01,g-10,.7,a=.34,b=.7,room=.4)
 heart(36.15,42.6,-14,-10,1.0); nose(36.3,-13,1.3); nose(38.45,-15,1.35)
 creak(43.0,.3,1.3,-15,.72,120,2600,room=.3); creak(44.1,1.0,2.1,-9,.62,120,2600,room=.3); [fx(M+'foley/creak-3.mp3',t_,g_,r_,lo=150,hi=3500,room=.3) for t_,g_,r_ in((43.45,-13,.8),(44.35,-10,.72),(44.95,-7,.62),(45.25,-6,.55))]          # a jaw that keeps opening
 fx(R+'padlock.mp3',47.50,-3,.85,lo=120,a=.62,b=1.1,room=.5); fx(R+'latch.mp3',47.52,-5,.8,a=.34,b=.9,room=.5); fx(M+'foley/latch.mp3',47.66,-9,.7,room=.4); nose(47.15,-12,1.5)
@@ -92,9 +92,9 @@ fx(M+'foley/door-open-2.mp3',48.02,-10,.8,room=.5); creak(48.12,.45,1.9,-6,1.05,
 nose(54.15,-12,1.5,.25,1.4); fx(R+'cloth.mp3',54.9,-22,1.1); heart(52.6,57.6,-20,-12,1.05)
 for t,g,r in((58.15,-16,.9),(58.55,-15,.8),(58.95,-13,.72),(59.35,-12,.66),(59.7,-10,.6)): fx(M+'foley/creak-1.mp3',t,g,r,lo=200,hi=4000,room=.3)          # her fingers grow
 heart(57.7,60.5,-14,-7,1.15); fx(R+'cloth.mp3',60.1,-18,.8)
-for t,g in((63.72,-4),(64.16,-2)): fx(R+'wood-knock.mp3',t,g,.74,room=.9,valley=.2,b=.26); fx(WH(2),t,g-8,.68,hi=3500,room=.7); drum(t,g-4,'hit_mf2',.5,.9)          # two knocks. Only two.
+for t,g in((63.72,-7),(64.16,-5)): fx(R+'wood-knock.mp3',t,g,.74,room=.9,valley=.2,b=.26); fx(WH(2),t,g-8,.68,hi=3500,room=.7); drum(t,g-4,'hit_mf2',.5,.9)          # two knocks. Only two.
 # ------------------------------------------------------------- music
-CB.play(n('D2'),0,5.6,-12,a=.02,rel=1.); drum(0.02,-6,'hit_f',.5,.9); VT.play(n('D3'),0,2.3,-19,a=.05,rel=.4,swell=[(0,2),(1.,-4),(2.3,3)]); VR.play(n('G#5'),.0,2.3,-27,a=.2,rel=.1,swell=[(0,-4),(2.2,5)])
+CB.play(n('D2'),0,5.6,-16,a=.02,rel=1.); drum(0.02,-6,'hit_f',.5,.9); VT.play(n('D3'),0,2.3,-25,a=.05,rel=.4,swell=[(0,2),(1.,-4),(2.3,3)]); VR.play(n('G#5'),.0,2.3,-27,a=.2,rel=.1,swell=[(0,-4),(2.2,5)])
 PN.play(n('D2'),2.36,2.6,-8,a=.002,hall=.9); wg('glass1_D#4',2.5,3.,-24)
 for t,k,g in((5.85,'D4',-13),(7.65,'F4',-14),(9.35,'E4',-13),(11.0,'A3',-14),(12.85,'D#4',-12)): PN.play(n(k),t,2.4,g,a=.002,hall=.9)
 VC.play(n('D3'),5.7,4.6,-22,-.2,a=1.2); VA.play(n('F4'),7.6,4.2,-26,.2,a=1.2); VC.play(n('A#2'),10.0,4.6,-22,a=1.); VT.play(n('D3'),12.0,2.7,-26,a=1.,rel=.2,swell=[(0,-6),(2.7,5)]); CB.play(n('D2'),9.2,5.5,-17,a=1.5,rel=.4)
@@ -128,7 +128,7 @@ def voice(k): x=rd(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voic
 VR_={}
 for k,a,b,t in CUTS:
     x=cut(voice(k),a,b).copy(); e=int(.012*SR); x[:e]*=np.linspace(0,1,e)[:,None]; e=int(.05*SR); x[-e:]*=np.linspace(1,0,e)[:,None]; w=x[:,0]; act=w[np.abs(w)>.02*np.abs(w).max()]; x*=.10/np.sqrt((act**2).mean()); i=int(t*SR)
-    if k=='maa_out' and t<48: x=flt(flt(x,170,2300,1),None,3400,2)*1.65; q='out'; VR_.setdefault('door',np.zeros((N,2)))[i:i+len(x)]+=x
+    if k=='maa_out' and t<48: x=flt(flt(x,170,1700,1),None,2900,2)*1.9; q='out'; VR_.setdefault('door',np.zeros((N,2)))[i:i+len(x)]+=x
     elif k=='maa_in2': x=flt(x,90)*np.array([.80,1.18])*1.05; q='near'; VR_.setdefault('close',np.zeros((N,2)))[i:i+len(x)]+=x*.5
     else: x=flt(x,85); q='near'; VR_.setdefault('close',np.zeros((N,2)))[i:i+len(x)]+=x*(2.2 if k=='maa_out' else 1.2 if k=='naina_live' else .8)
     VO[q][i:i+len(x)]+=x
@@ -140,7 +140,7 @@ t=np.arange(N)/SR; gate=np.ones(N)
 for a,b in((36.10,36.6),(45.49,45.5),(60.50,60.6)): gate*=1-np.clip((t-a)/.10,0,1)*(t<b)
 back=sum(STEM.values())+sum(wets.values())*gate[:,None]
 if os.environ.get('STEMS'): [subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-b:a','96k',OUT+f'/p_{k}.mp3'],input=(v_[int(47.4*SR):int(52.6*SR)]*(.5/max(1e-6,np.abs(v_[int(47.4*SR):int(52.6*SR)]).max()))).astype(np.float32).tobytes(),check=True) for k,v_ in STEM.items()]
-v=VO['near']+VO['out']; ve=np.stack([fftconvolve(VR_['door'][:,c],ir(.9,.012,150,2600,7)[:,c])[:N]*.34+fftconvolve(VR_['close'][:,c],ir(.45,.004,200,5000,8)[:,c])[:N]*.06 for c in(0,1)],1)
+v=VO['near']+VO['out']; ve=np.stack([fftconvolve(VR_['door'][:,c],ir(.9,.012,150,2600,7)[:,c])[:N]*.42+fftconvolve(VR_['close'][:,c],ir(.45,.004,200,5000,8)[:,c])[:N]*.06 for c in(0,1)],1)
 sp=np.sqrt(np.clip(sosfiltfilt(butter(2,3/(SR/2),output='sos'),(v**2).mean(1)),0,None)); duck=1-.78*np.clip(sp/.05,0,1)
 def rms(x,a,b): return 20*np.log10(np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())+1e-9)
 BG=float(os.environ.get('BG',.68)); back=back*BG*duck[:,None]; full=flt(back+v+ve,28)[:int(END*SR)]; full[-int(.2*SR):]*=np.linspace(1,0,int(.2*SR))[:,None]
