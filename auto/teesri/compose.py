@@ -17,7 +17,7 @@ CAP = [(.15, .88, [('Maa ne', WH)]), (.95, 2.30, [('mera ', WH), ('MUNH DABA', Y
        (33.75, 34.45, [('NAINA!', G)]), (34.55, 36.1, [('Andar ', G), ('TERE SAATH', Y), (' kaun hai?', G)]),
        (36.7, 37.4, [('Teesri...', WH)]), (37.5, 38.4, [('AWAAZ', Y)]),
        (38.8, 39.4, [('Maa...', WH)]), (39.5, 40.1, [('ek baar', WH)]), (40.2, 41.6, [('MERA NAAM', Y), (' lo na', WH)]),
-       (45.0, 45.95, [('Wo ', WH), ('DO BAAR', Y)]), (46.0, 47.3, [('LE CHUKI HAI', Y)]),
+       (45.75, 46.48, [('Wo ', WH), ('DO BAAR', Y)]), (46.50, 47.38, [('LE CHUKI HAI', Y)]),
        (50.5, 52.45, [('Bas... bas, ', G), ('main hoon', Y)]),
        (54.7, 55.35, [('Maa...', WH)]), (55.4, 57.2, [('wo ', WH), ('MAIN NAHI', Y), (' hoon', WH)]),
        (57.9, 58.5, [('Aaj raat', WH)]), (58.6, 60.1, [('koi ', WH), ('TUMHARA NAAM', Y), (' le...', WH)]), (60.9, 62.6, [('toh ', WH), ('GINNA', Y)])]
